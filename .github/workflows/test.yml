@@ -7,13 +7,17 @@ on:
 jobs:
   build:
     runs-on: macos-latest
+    strategy:
+      matrix:
+        msgsend: [ jna, direct, ffm ]
+    name: build (${{ matrix.msgsend }})
     steps:
       - uses: actions/checkout@v6
       - name: Set up JDK
         uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
-          java-version: 21
+          java-version: 25
           cache: maven
       - name: Build with Maven
-        run: mvn -B verify --file rococoa/pom.xml
+        run: mvn -B verify --file rococoa/pom.xml -Drococoa.msgsend=${{ matrix.msgsend }}

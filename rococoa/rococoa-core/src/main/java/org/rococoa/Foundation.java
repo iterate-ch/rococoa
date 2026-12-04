@@ -23,6 +23,9 @@ import com.sun.jna.Library;
 import com.sun.jna.Native;
 import org.rococoa.cocoa.CFIndex;
 import org.rococoa.internal.*;
+import org.rococoa.internal.msgsend.DirectMappingMessageSender;
+import org.rococoa.internal.msgsend.FfmMessageSender;
+import org.rococoa.internal.msgsend.MessageSender;
 
 import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
@@ -52,6 +55,12 @@ public abstract class Foundation {
     private static final MsgSendLibrary messageSendLibrary;
     private static final RococoaLibrary rococoaLibrary;
 
+    /**
+     * Optional fast path for message sends selected with system property <code>rococoa.msgsend</code>
+     * (<code>jna</code> (default), <code>direct</code> or <code>ffm</code>). Null to always use the generic JNA path.
+     */
+    private static final MessageSender messageSender;
+
     private static final Map<String, Selector> selectorCache = new HashMap<>();
 
     static {
@@ -68,7 +77,24 @@ public abstract class Foundation {
 
         foundationLibrary = Native.load("Foundation", FoundationLibrary.class);
         rococoaLibrary = Native.load("rococoa", RococoaLibrary.class);
+        messageSender = createMessageSender(System.getProperty("rococoa.msgsend", "jna"));
         logging.finest("exit initializing Foundation");
+    }
+
+    private static MessageSender createMessageSender(final String type) {
+        switch (type.trim().toLowerCase(java.util.Locale.ROOT)) {
+            case "direct":
+                logging.fine("Using JNA direct mapping for objc_msgSend");
+                return new DirectMappingMessageSender();
+            case "ffm":
+                logging.fine("Using Panama FFM for objc_msgSend");
+                return new FfmMessageSender();
+            case "jna":
+                return null;
+            default:
+                logging.warning(String.format("Unknown value %s for rococoa.msgsend. Use one of jna, direct or ffm. Falling back to jna", type));
+                return null;
+        }
     }
 
     private Foundation() {
@@ -205,7 +231,14 @@ public abstract class Foundation {
             logging.finest(String.format("sending (%s) %s.%s(%s)",
                     returnType.getSimpleName(), receiver, selector.getName(), new VarArgsUnpacker(args)));
         }
-        if (method != null && method.isVarArgs()) {
+        final boolean varArgs = method != null && method.isVarArgs();
+        if (messageSender != null) {
+            final Object result = messageSender.send(returnType, receiver, selector, varArgs, args);
+            if (result != MessageSender.UNHANDLED) {
+                return (T) result;
+            }
+        }
+        if (varArgs) {
             return (T) messageSendLibrary.syntheticSendVarArgsMessage(returnType, receiver, selector, args);
         }
         return (T) messageSendLibrary.syntheticSendMessage(returnType, receiver, selector, args);

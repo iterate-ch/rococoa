@@ -15,8 +15,7 @@
     </parent>
 
     <properties>
-        <maven.compiler.source>1.8</maven.compiler.source>
-        <maven.compiler.target>1.8</maven.compiler.target>
+        <maven.compiler.release>25</maven.compiler.release>
         <argLine />
     </properties>
 
@@ -205,7 +204,7 @@
             <plugin>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
-                    <argLine>@{argLine}-Djava.library.path=${project.build.directory}</argLine>
+                    <argLine>@{argLine} --enable-native-access=ALL-UNNAMED -Djava.library.path=${project.build.directory}</argLine>
                     <systemPropertyVariables>
                         <jna.library.path>${project.build.directory}</jna.library.path>
                     </systemPropertyVariables>
