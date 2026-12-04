@@ -21,6 +21,7 @@ package org.rococoa;
 
 import com.sun.jna.Library;
 import com.sun.jna.Native;
+import com.sun.jna.NativeLong;
 import org.rococoa.cocoa.CFIndex;
 import org.rococoa.internal.*;
 
@@ -173,6 +174,18 @@ public abstract class Foundation {
         Selector result = foundationLibrary.sel_registerName(selectorName).initName(selectorName);
         selectorCache.put(selectorName, result);
         return result;
+    }
+
+    /**
+     * @param value Native <code>SEL</code> value
+     * @return Selector with name resolved from the runtime or null if value is zero
+     */
+    public static Selector selector(NativeLong value) {
+        if (value == null || value.longValue() == 0) {
+            return null;
+        }
+        Selector selector = new Selector(null, value.longValue());
+        return selector.initName(foundationLibrary.sel_getName(selector));
     }
 
     @SuppressWarnings("unchecked")

@@ -46,4 +46,5 @@ public interface FoundationLibrary extends Library {
     ID objc_getClass(String className);
     ID class_createInstance(ID pClass, int extraBytes);
     Selector sel_registerName(String selectorName);
+    String sel_getName(Selector selector);
 }

@@ -24,6 +24,10 @@ import com.sun.jna.NativeLong;
 import com.sun.jna.Pointer;
 import org.junit.Test;
 import org.rococoa.ID;
+import org.rococoa.IDByReference;
+import org.rococoa.ObjCObjectByReference;
+import org.rococoa.Selector;
+import org.rococoa.SelectorByReference;
 import org.rococoa.TestStruct;
 import org.rococoa.cocoa.foundation.NSObject;
 import org.rococoa.cocoa.foundation.NSString;
@@ -80,6 +84,21 @@ public class OCInvocationCallbacksTest {
         public NSString returnsNSStringTakesNSString(NSString s) {
             return null;
         }
+
+        public Selector returnsSelectorTakesSelector(Selector s) {
+            return null;
+        }
+
+        public Pointer returnsPointerTakesPointer(Pointer p) {
+            return null;
+        }
+
+        public boolean returnsBooleanTakesIDByReference_selectorByReference(IDByReference id, SelectorByReference s) {
+            return false;
+        }
+
+        public void returnsVoidTakesObjCObjectByReference(ObjCObjectByReference o) {
+        }
     }
 
     private OCInvocationCallbacks callbacks = new OCInvocationCallbacks(new JavaImplementor());
@@ -117,6 +136,10 @@ public class OCInvocationCallbacksTest {
             assertEquals("q@:q", callbacks.methodSignatureForSelector("returnsNativeLongTakesNativeLong:"));
         assertEquals("@@:@", callbacks.methodSignatureForSelector("returnsStringTakesString:"));
         assertEquals("@@:@", callbacks.methodSignatureForSelector("returnsNSStringTakesNSString:"));
+        assertEquals(":@::", callbacks.methodSignatureForSelector("returnsSelectorTakesSelector:"));
+        assertEquals("^v@:^v", callbacks.methodSignatureForSelector("returnsPointerTakesPointer:"));
+        assertEquals("c@:^@^:", callbacks.methodSignatureForSelector("returnsBooleanTakesIDByReference:selectorByReference:"));
+        assertEquals("v@:^@", callbacks.methodSignatureForSelector("returnsVoidTakesObjCObjectByReference:"));
     }
 
     @Test
