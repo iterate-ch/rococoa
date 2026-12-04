@@ -6,14 +6,21 @@ on:
     branches: [ master ]
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # macos-latest is arm64, macos-15-intel is x86_64
+        os: [ macos-latest, macos-15-intel ]
+        msgsend: [ ffm, direct, jna ]
+    name: build (${{ matrix.os }}, ${{ matrix.msgsend }})
     steps:
       - uses: actions/checkout@v6
       - name: Set up JDK
         uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
-          java-version: 21
+          java-version: 25
           cache: maven
       - name: Build with Maven
-        run: mvn -B verify --file rococoa/pom.xml
+        run: mvn -B verify --file rococoa/pom.xml -Drococoa.msgsend=${{ matrix.msgsend }}
