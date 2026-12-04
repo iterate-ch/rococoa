@@ -23,6 +23,10 @@ import com.sun.jna.Library;
 import com.sun.jna.Native;
 import org.rococoa.cocoa.CFIndex;
 import org.rococoa.internal.*;
+import org.rococoa.internal.foundation.DirectFoundationFunctions;
+import org.rococoa.internal.foundation.FfmFoundationFunctions;
+import org.rococoa.internal.foundation.FoundationFunctions;
+import org.rococoa.internal.foundation.JnaFoundationFunctions;
 import org.rococoa.internal.msgsend.DirectMappingMessageSender;
 import org.rococoa.internal.msgsend.FfmMessageSender;
 import org.rococoa.internal.msgsend.MessageSender;
@@ -61,6 +65,11 @@ public abstract class Foundation {
      */
     private static final MessageSender messageSender;
 
+    /**
+     * Core Foundation and runtime functions bound with the backend selected by <code>rococoa.msgsend</code>
+     */
+    private static final FoundationFunctions functions;
+
     private static final Map<String, Selector> selectorCache = new HashMap<>();
 
     static {
@@ -77,23 +86,48 @@ public abstract class Foundation {
 
         foundationLibrary = Native.load("Foundation", FoundationLibrary.class);
         rococoaLibrary = Native.load("rococoa", RococoaLibrary.class);
-        messageSender = createMessageSender(System.getProperty("rococoa.msgsend", "jna"));
+        final String backend = backend(System.getProperty("rococoa.msgsend", "jna"));
+        messageSender = createMessageSender(backend);
+        functions = createFoundationFunctions(backend);
         logging.finest("exit initializing Foundation");
     }
 
-    private static MessageSender createMessageSender(final String type) {
-        switch (type.trim().toLowerCase(java.util.Locale.ROOT)) {
+    /**
+     * @return One of jna, direct or ffm
+     */
+    private static String backend(final String property) {
+        final String backend = property.trim().toLowerCase(java.util.Locale.ROOT);
+        switch (backend) {
+            case "jna":
             case "direct":
-                logging.fine("Using JNA direct mapping for objc_msgSend");
+            case "ffm":
+                logging.fine(String.format("Using %s backend for native calls", backend));
+                return backend;
+            default:
+                logging.warning(String.format("Unknown value %s for rococoa.msgsend. Use one of jna, direct or ffm. Falling back to jna", property));
+                return "jna";
+        }
+    }
+
+    private static MessageSender createMessageSender(final String backend) {
+        switch (backend) {
+            case "direct":
                 return new DirectMappingMessageSender();
             case "ffm":
-                logging.fine("Using Panama FFM for objc_msgSend");
                 return new FfmMessageSender();
-            case "jna":
-                return null;
             default:
-                logging.warning(String.format("Unknown value %s for rococoa.msgsend. Use one of jna, direct or ffm. Falling back to jna", type));
                 return null;
+        }
+    }
+
+    private static FoundationFunctions createFoundationFunctions(final String backend) {
+        switch (backend) {
+            case "direct":
+                return new DirectFoundationFunctions();
+            case "ffm":
+                return new FfmFoundationFunctions();
+            default:
+                return new JnaFoundationFunctions(foundationLibrary);
         }
     }
 
@@ -119,9 +153,7 @@ public abstract class Foundation {
         // Use a byte[] rather than letting jna do the String -> char* marshalling itself.
         // Turns out about 10% quicker for long strings.
         byte[] utf16Bytes = s.getBytes(StandardCharsets.UTF_16LE);
-        return foundationLibrary.CFStringCreateWithBytes(null, utf16Bytes,
-                utf16Bytes.length,
-                StringEncoding.kCFStringEncodingUTF16LE.value, (byte) 0);
+        return ID.fromLong(functions.CFStringCreateWithBytes(utf16Bytes, StringEncoding.kCFStringEncodingUTF16LE.value));
     }
 
     /**
@@ -131,7 +163,7 @@ public abstract class Foundation {
         if (logging.isLoggable(Level.FINEST)) {
             logging.finest(String.format("calling cfRetain(%s)", id));
         }
-        return foundationLibrary.CFRetain(id);
+        return ID.fromLong(functions.CFRetain(id.longValue()));
     }
 
     /**
@@ -141,11 +173,13 @@ public abstract class Foundation {
         if (logging.isLoggable(Level.FINEST)) {
             logging.finest(String.format("calling cfRelease(%s)", id));
         }
-        foundationLibrary.CFRelease(id);
+        functions.CFRelease(id.longValue());
     }
 
     public static CFIndex cfGetRetainCount(ID cfTypeRef) {
-        return foundationLibrary.CFGetRetainCount(cfTypeRef);
+        final CFIndex count = new CFIndex();
+        count.setValue(functions.CFGetRetainCount(cfTypeRef.longValue()));
+        return count;
     }
 
     public static String toString(ID cfString) {
@@ -154,24 +188,22 @@ public abstract class Foundation {
 
     /* Experimental */
     static String toStringViaUTF16(ID cfString) {
-        int lengthInChars = foundationLibrary.CFStringGetLength(cfString);
+        int lengthInChars = (int) functions.CFStringGetLength(cfString.longValue());
         int potentialLengthInBytes = 3 * lengthInChars + 1; // UTF16 fully escaped 16 bit chars, plus nul
 
         byte[] buffer = new byte[potentialLengthInBytes];
-        byte ok = foundationLibrary.CFStringGetCString(cfString, buffer, buffer.length, StringEncoding.kCFStringEncodingUTF16LE.value);
-        if (ok == 0) {
+        if (!functions.CFStringGetCString(cfString.longValue(), buffer, StringEncoding.kCFStringEncodingUTF16LE.value)) {
             throw new RococoaException("Could not convert string");
         }
         return new String(buffer, StandardCharsets.UTF_16LE).substring(0, lengthInChars);
     }
 
     static String toStringViaUTF8(ID cfString) {
-        int lengthInChars = foundationLibrary.CFStringGetLength(cfString);
+        int lengthInChars = (int) functions.CFStringGetLength(cfString.longValue());
         int potentialLengthInBytes = 3 * lengthInChars + 1; // UTF8 fully escaped 16 bit chars, plus nul
 
         byte[] buffer = new byte[potentialLengthInBytes];
-        byte ok = foundationLibrary.CFStringGetCString(cfString, buffer, buffer.length, StringEncoding.kCFStringEncodingUTF8.value);
-        if (ok == 0) {
+        if (!functions.CFStringGetCString(cfString.longValue(), buffer, StringEncoding.kCFStringEncodingUTF8.value)) {
             throw new RococoaException("Could not convert string");
         }
         return Native.toString(buffer);
@@ -184,7 +216,7 @@ public abstract class Foundation {
         if (logging.isLoggable(Level.FINEST)) {
             logging.finest(String.format("calling objc_getClass(%s)", className));
         }
-        ID classID = foundationLibrary.objc_getClass(className);
+        ID classID = ID.fromLong(functions.objc_getClass(className));
         if (classID.isNull()) {
             throw new RococoaException(new ClassNotFoundException(className));
         }
@@ -196,7 +228,7 @@ public abstract class Foundation {
         if (cached != null) {
             return cached;
         }
-        Selector result = foundationLibrary.sel_registerName(selectorName).initName(selectorName);
+        Selector result = new Selector(selectorName, functions.sel_registerName(selectorName));
         selectorCache.put(selectorName, result);
         return result;
     }
