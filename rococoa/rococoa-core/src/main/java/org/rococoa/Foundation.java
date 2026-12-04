@@ -29,6 +29,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.Callable;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -52,7 +53,7 @@ public abstract class Foundation {
     private static final MsgSendLibrary messageSendLibrary;
     private static final RococoaLibrary rococoaLibrary;
 
-    private static final Map<String, Selector> selectorCache = new HashMap<>();
+    private static final Map<String, Selector> selectorCache = new ConcurrentHashMap<>();
 
     static {
         logging.finest("Initializing Foundation");
@@ -166,13 +167,7 @@ public abstract class Foundation {
     }
 
     public static Selector selector(String selectorName) {
-        Selector cached = selectorCache.get(selectorName);
-        if (cached != null) {
-            return cached;
-        }
-        Selector result = foundationLibrary.sel_registerName(selectorName).initName(selectorName);
-        selectorCache.put(selectorName, result);
-        return result;
+        return selectorCache.computeIfAbsent(selectorName, name -> foundationLibrary.sel_registerName(name).initName(name));
     }
 
     @SuppressWarnings("unchecked")
