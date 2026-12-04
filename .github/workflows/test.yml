@@ -6,11 +6,14 @@ on:
     branches: [ master ]
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
-        msgsend: [ jna, direct, ffm ]
-    name: build (${{ matrix.msgsend }})
+        # macos-latest is arm64, macos-15-intel is x86_64
+        os: [ macos-latest, macos-15-intel ]
+        msgsend: [ ffm, direct, jna ]
+    name: build (${{ matrix.os }}, ${{ matrix.msgsend }})
     steps:
       - uses: actions/checkout@v6
       - name: Set up JDK

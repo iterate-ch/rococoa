@@ -25,7 +25,6 @@ import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.rococoa.Foundation;
 import org.rococoa.ID;
-import org.rococoa.internal.FoundationLibrary;
 import org.rococoa.test.RococoaTestCase;
 
 import java.nio.charset.StandardCharsets;
@@ -43,7 +42,7 @@ public class FoundationFunctionsTest extends RococoaTestCase {
     @Parameterized.Parameters(name = "{0}")
     public static Collection<Object[]> functions() {
         return Arrays.asList(
-                new Object[]{"jna", new JnaFoundationFunctions(Native.load("Foundation", FoundationLibrary.class))},
+                new Object[]{"jna", new JnaFoundationFunctions()},
                 new Object[]{"direct", new DirectFoundationFunctions()},
                 new Object[]{"ffm", new FfmFoundationFunctions()});
     }

@@ -19,19 +19,15 @@
 
 package org.rococoa.internal.foundation;
 
+import com.sun.jna.Native;
 import org.rococoa.ID;
-import org.rococoa.internal.FoundationLibrary;
 
 /**
- * Delegates to the JNA interface mapping {@link FoundationLibrary}.
+ * Binds with JNA interface mapping ({@link CoreFoundationLibrary}).
  */
 public final class JnaFoundationFunctions implements FoundationFunctions {
 
-    private final FoundationLibrary library;
-
-    public JnaFoundationFunctions(final FoundationLibrary library) {
-        this.library = library;
-    }
+    private final CoreFoundationLibrary library = Native.load("Foundation", CoreFoundationLibrary.class);
 
     @Override
     public long CFStringCreateWithBytes(final byte[] bytes, final int encoding) {
@@ -60,7 +56,7 @@ public final class JnaFoundationFunctions implements FoundationFunctions {
 
     @Override
     public long CFGetRetainCount(final long cf) {
-        return library.CFGetRetainCount(ID.fromLong(cf)).longValue();
+        return library.CFGetRetainCount(ID.fromLong(cf));
     }
 
     @Override

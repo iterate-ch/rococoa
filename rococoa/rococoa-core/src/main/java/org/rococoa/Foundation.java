@@ -132,7 +132,7 @@ public abstract class Foundation {
             case "ffm":
                 return new FfmFoundationFunctions();
             default:
-                return new JnaFoundationFunctions(foundationLibrary);
+                return new JnaFoundationFunctions();
         }
     }
 
