@@ -73,7 +73,7 @@ public abstract class MainThreadUtils {
                 }
             }};
 
-        rococoaLibrary.callOnMainThread(callback, true);
+        rococoaLibrary.callOnMainThread(CallbackThreads.register(callback), true);
         rethrow(thrown[0]);
         return (T) result[0];
     }
@@ -103,6 +103,7 @@ public abstract class MainThreadUtils {
                 }
             }};
 
+        CallbackThreads.register(callback);
         if (!waitUntilDone) {
             asynchronousCallbacks.add(callback);
         }

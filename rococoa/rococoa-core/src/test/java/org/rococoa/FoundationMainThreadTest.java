@@ -49,10 +49,10 @@ public class FoundationMainThreadTest extends RococoaTestCase {
             return Thread.currentThread();
         });
         assertNotSame(t1, Thread.currentThread());
-        assertNotSame(t1, t2);
-        assertNotEquals(t1, t2);
+        // Native thread is kept attached to the JVM between callbacks (#21)
+        assertSame(t1, t2);
+        assertTrue(t1.isDaemon());
         assertSame(t1.getThreadGroup(), t2.getThreadGroup());
-        assertNotSame(Thread.currentThread().getThreadGroup(), t1.getThreadGroup());
     }
 
     @Test

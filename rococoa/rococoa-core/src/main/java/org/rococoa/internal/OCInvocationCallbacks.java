@@ -60,7 +60,7 @@ public class OCInvocationCallbacks {
      *
      * @see "http://www.cocoadev.com/index.pl?NSMethodSignature"
      */
-    public final RococoaLibrary.MethodSignatureCallback methodSignatureCallback =
+    public final RococoaLibrary.MethodSignatureCallback methodSignatureCallback = CallbackThreads.register(
         new RococoaLibrary.MethodSignatureCallback() {
             public String callback(String selectorName) {
                 if (logging.isLoggable(Level.FINEST)) {
@@ -68,12 +68,12 @@ public class OCInvocationCallbacks {
                 }
                 return methodSignatureForSelector(selectorName);
             }
-    };
+    });
 
     /**
      * Called when method has been invoked on OC proxy and needs to be forwarded to javaObject
      */
-    public final RococoaLibrary.SelectorInvokedCallback selectorInvokedCallback =
+    public final RococoaLibrary.SelectorInvokedCallback selectorInvokedCallback = CallbackThreads.register(
         new RococoaLibrary.SelectorInvokedCallback() {
             public void callback(String selectorName, ID nsInvocation) {
                 if (logging.isLoggable(Level.FINEST)) {
@@ -81,7 +81,7 @@ public class OCInvocationCallbacks {
                 }
                 callMethod(javaObject, selectorName, Rococoa.wrap(nsInvocation, NSInvocation.class));
             }
-    };
+    });
 
     public OCInvocationCallbacks(Object javaObject) {
         this.javaObject = javaObject;
