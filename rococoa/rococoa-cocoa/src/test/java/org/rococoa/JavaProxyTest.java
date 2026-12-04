@@ -279,7 +279,7 @@ public class JavaProxyTest extends RococoaTestCase {
                 "MyNotification",
                 null);
         pool.drain();
-        pool = NSAutoreleasePool.new_();
+        pool = org.rococoa.internal.NSAutoreleasePool.new_();
 
         NSNotification notification = NSNotification.CLASS.notificationWithName_object("MyNotification", null);
         notificationCentre.postNotification(notification);

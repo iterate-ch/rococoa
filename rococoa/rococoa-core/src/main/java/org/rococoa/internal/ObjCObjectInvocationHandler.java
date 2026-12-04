@@ -21,7 +21,6 @@ package org.rococoa.internal;
 
 import com.sun.jna.Pointer;
 import org.rococoa.*;
-import org.rococoa.cocoa.CFIndex;
 
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.InvocationHandler;

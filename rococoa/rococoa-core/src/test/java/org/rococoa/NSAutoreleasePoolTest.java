@@ -21,7 +21,7 @@ package org.rococoa;
 
 import org.junit.After;
 import org.junit.Test;
-import org.rococoa.cocoa.foundation.NSAutoreleasePool;
+import org.rococoa.internal.NSAutoreleasePool;
 import org.rococoa.test.RococoaTestCase;
 
 /**

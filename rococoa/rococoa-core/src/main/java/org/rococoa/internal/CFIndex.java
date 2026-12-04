@@ -16,14 +16,14 @@
  * You should have received a copy of the GNU Lesser General Public License
  * along with Rococoa.  If not, see <http://www.gnu.org/licenses/>.
  */
- 
-package org.rococoa.cocoa.qtkit;
+package org.rococoa.internal;
 
-import com.sun.jna.Library;
-import com.sun.jna.Native;
+import com.sun.jna.NativeLong;
 
-public interface QTKit extends Library {
-    
-    QTKit instance = Native.load("QTKit", QTKit.class);
-
+/**
+ *
+ * @author pixel
+ */
+public class CFIndex extends NativeLong {
+    private static final long serialVersionUID = 0;
 }

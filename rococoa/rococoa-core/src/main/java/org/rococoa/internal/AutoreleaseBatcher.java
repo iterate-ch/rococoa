@@ -18,7 +18,6 @@
  */
 
 package org.rococoa.internal;
-import org.rococoa.cocoa.foundation.NSAutoreleasePool;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;

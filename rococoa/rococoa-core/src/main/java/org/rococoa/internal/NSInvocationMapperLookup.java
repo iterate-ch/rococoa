@@ -22,14 +22,13 @@ package org.rococoa.internal;
 import com.sun.jna.Memory;
 import com.sun.jna.Native;
 import com.sun.jna.NativeLong;
+import com.sun.jna.NativeMapped;
 import com.sun.jna.Structure;
 import org.rococoa.Foundation;
 import org.rococoa.ID;
 import org.rococoa.ObjCObject;
 import org.rococoa.Rococoa;
-import org.rococoa.cocoa.CGFloat;
-import org.rococoa.cocoa.foundation.NSInteger;
-import org.rococoa.cocoa.foundation.NSUInteger;
+import org.rococoa.RococoaException;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -46,7 +45,6 @@ public final class NSInvocationMapperLookup {
     private static final String NATIVE_LONG_ENCODING = NATIVE_LONG_SIZE == 4 ? "l" : "q";
     private static final String NSINTEGER_ENCODING = NATIVE_LONG_SIZE == 4 ? "i" : "q";
     private static final String NSUINTEGER_ENCODING = NATIVE_LONG_SIZE == 4 ? "I" : "Q";
-    private static final String CGFLOAT_ENCODING = NATIVE_LONG_SIZE == 4 ? "f" : "d";
 
     private static final Map<Class<?>, NSInvocationMapper> classToMapperLookup = new HashMap<Class<?>, NSInvocationMapper>();
 
@@ -64,9 +62,22 @@ public final class NSInvocationMapperLookup {
         if (OCOBJECT.type.isAssignableFrom(type)) {
             return OCOBJECT;
         }
-        // Now if it is any subclass of NSObject, then the generic mapper will do
-        if (NATIVE_LONG.type.isAssignableFrom(type)) {
+        if (NATIVE_LONG.type.equals(type)) {
             return NATIVE_LONG;
+        }
+        // Subclasses of NativeLong such as NSInteger, NSUInteger or CFIndex
+        if (NATIVE_LONG.type.isAssignableFrom(type)) {
+            NSInvocationMapper result = new NativeLongSubclassMapper(type);
+            addToLookup(result);
+            return result;
+        }
+        // Other types mapping to a native primitive such as CGFloat
+        if (NativeMapped.class.isAssignableFrom(type)) {
+            NSInvocationMapper result = NativeMappedMapper.forType(type);
+            if (result != null) {
+                addToLookup(result);
+                return result;
+            }
         }
         // finally if it's a structure (that wasn't found in classToMapperLookup)
         // create a mapper for the actual type and add it for next time
@@ -238,56 +249,6 @@ public final class NSInvocationMapperLookup {
                 return buffer;
             }
         });
-        addToLookup(new NSInvocationMapper(NSINTEGER_ENCODING, NSInteger.class) {
-            @Override
-            public Object readFrom(Memory buffer, Class<?> type) {
-                return new NSInteger(buffer.getNativeLong(0));
-            }
-
-            @Override
-            public Memory bufferForResult(Object methodCallResult) {
-                Memory result = new Memory(NATIVE_LONG_SIZE);
-                result.setNativeLong(0, ((NativeLong) methodCallResult));
-                return result;
-            }
-        });
-        addToLookup(new NSInvocationMapper(NSUINTEGER_ENCODING, NSUInteger.class) {
-            @Override
-            public Object readFrom(Memory buffer, Class<?> type) {
-                return new NSUInteger(buffer.getNativeLong(0));
-            }
-
-            @Override
-            public Memory bufferForResult(Object methodCallResult) {
-                Memory result = new Memory(NATIVE_LONG_SIZE);
-                result.setNativeLong(0, ((NativeLong) methodCallResult));
-                return result;
-            }
-        });
-        addToLookup(new NSInvocationMapper(CGFLOAT_ENCODING, CGFloat.class) {
-            @Override
-            public Object readFrom(Memory buffer, Class<?> type) {
-                if (NATIVE_LONG_SIZE == 4) {
-                    return new CGFloat(buffer.getFloat(0));
-                }
-                if (NATIVE_LONG_SIZE == 8) {
-                    return new CGFloat(buffer.getDouble(0));
-                }
-                throw new IllegalStateException();
-            }
-
-            @Override
-            public Memory bufferForResult(Object methodCallResult) {
-                Memory result = new Memory(NATIVE_LONG_SIZE);
-                if (NATIVE_LONG_SIZE == 4) {
-                    result.setFloat(0, ((CGFloat) methodCallResult).floatValue());
-                }
-                if (NATIVE_LONG_SIZE == 8) {
-                    result.setDouble(0, ((CGFloat) methodCallResult).doubleValue());
-                }
-                return result;
-            }
-        });
     }
 
     static final NSInvocationMapper OCOBJECT = new NSInvocationMapper("@", ObjCObject.class) {
@@ -322,6 +283,112 @@ public final class NSInvocationMapperLookup {
             return result;
         }
     };
+
+    /**
+     * Maps any subclass of {@link NativeLong} (such as NSInteger, NSUInteger or CFIndex) by
+     * instantiating the requested type, so that mappings need not be known to rococoa-core.
+     */
+    private static class NativeLongSubclassMapper extends NSInvocationMapper {
+        NativeLongSubclassMapper(Class<?> type) {
+            super(encodingFor(type), type);
+        }
+
+        private static String encodingFor(Class<?> type) {
+            return "NSUInteger".equals(type.getSimpleName()) ? NSUINTEGER_ENCODING : NSINTEGER_ENCODING;
+        }
+
+        @Override
+        public Object readFrom(Memory buffer, Class<?> type) {
+            NativeLong result = (NativeLong) newInstance(type);
+            result.setValue(buffer.getNativeLong(0).longValue());
+            return result;
+        }
+
+        @Override
+        public Memory bufferForResult(Object methodCallResult) {
+            Memory result = new Memory(NATIVE_LONG_SIZE);
+            result.setNativeLong(0, ((NativeLong) methodCallResult));
+            return result;
+        }
+    }
+
+    /**
+     * Maps {@link NativeMapped} types (such as CGFloat) with a native type of float, double,
+     * int or long using {@link NativeMapped#toNative()} and {@link NativeMapped#fromNative}.
+     */
+    private static class NativeMappedMapper extends NSInvocationMapper {
+        private final Class<?> nativeType;
+        private final int size;
+
+        private NativeMappedMapper(String typeString, Class<?> type, Class<?> nativeType, int size) {
+            super(typeString, type);
+            this.nativeType = nativeType;
+            this.size = size;
+        }
+
+        static NativeMappedMapper forType(Class<?> type) {
+            Class<?> nativeType = ((NativeMapped) newInstance(type)).nativeType();
+            if (nativeType == Float.class || nativeType == float.class) {
+                return new NativeMappedMapper("f", type, Float.class, 4);
+            }
+            if (nativeType == Double.class || nativeType == double.class) {
+                return new NativeMappedMapper("d", type, Double.class, 8);
+            }
+            if (nativeType == Integer.class || nativeType == int.class) {
+                return new NativeMappedMapper("i", type, Integer.class, 4);
+            }
+            if (nativeType == Long.class || nativeType == long.class) {
+                return new NativeMappedMapper("q", type, Long.class, 8);
+            }
+            return null;
+        }
+
+        @Override
+        public Object readFrom(Memory buffer, Class<?> type) {
+            final Object value;
+            if (nativeType == Float.class) {
+                value = buffer.getFloat(0);
+            }
+            else if (nativeType == Double.class) {
+                value = buffer.getDouble(0);
+            }
+            else if (nativeType == Integer.class) {
+                value = buffer.getInt(0);
+            }
+            else {
+                value = buffer.getLong(0);
+            }
+            return ((NativeMapped) newInstance(type)).fromNative(value, null);
+        }
+
+        @Override
+        public Memory bufferForResult(Object methodCallResult) {
+            Object value = ((NativeMapped) methodCallResult).toNative();
+            Memory result = new Memory(size);
+            if (nativeType == Float.class) {
+                result.setFloat(0, ((Number) value).floatValue());
+            }
+            else if (nativeType == Double.class) {
+                result.setDouble(0, ((Number) value).doubleValue());
+            }
+            else if (nativeType == Integer.class) {
+                result.setInt(0, ((Number) value).intValue());
+            }
+            else {
+                result.setLong(0, ((Number) value).longValue());
+            }
+            return result;
+        }
+    }
+
+    private static Object newInstance(Class<?> type) {
+        try {
+            return type.getDeclaredConstructor().newInstance();
+        }
+        catch (ReflectiveOperationException e) {
+            throw new RococoaException("Could not instantiate " + type, e);
+        }
+    }
 
     private static void addToLookup(NSInvocationMapper mapper) {
         Class<?> type = mapper.type;
