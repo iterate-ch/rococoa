@@ -21,6 +21,7 @@ package org.rococoa.contrib.dispatch;
 
 import java.util.List;
 import java.util.concurrent.Callable;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Future;
@@ -83,28 +84,26 @@ public class GCDExecutorServiceTest {
      */
     @Test
     public void testShutdownNow() throws InterruptedException {
-        Object lock = new Object();
+        CountDownLatch gate = new CountDownLatch(1);
         int count = 100;
-        queueUpSomeTasks(lock, count);
+        queueUpSomeTasks(gate, count);
         List<Runnable> outstandingTasks = fixture.shutdownNow();
         assertEquals(count, outstandingTasks.size());
         assertTrue(fixture.isShutdown());
-        synchronized(lock) {
-            lock.notifyAll();
-        }
+        gate.countDown();
         assertTrue(fixture.awaitTermination(10, TimeUnit.SECONDS));
     }
 
-    private void queueUpSomeTasks(final Object lock, int count) {
+    /** Queue tasks that block until the gate is opened. A latch is used rather than wait/notify
+     *  so that a task which starts after the gate has been opened does not block forever.*/
+    private void queueUpSomeTasks(final CountDownLatch gate, int count) {
         for (int i=0; i < count; i++) {
             fixture.execute(new Runnable() {
                 public void run() {
                     try {
-                        synchronized(lock) {
-                            lock.wait();
-                        }
+                        gate.await();
                     } catch (InterruptedException ie) {
-
+                        Thread.currentThread().interrupt();
                     }
                 }
             });
@@ -126,14 +125,12 @@ public class GCDExecutorServiceTest {
     @Test
     public void testAwaitTermination() throws Exception {
         int count=100;
-        Object lock = new Object();
-        queueUpSomeTasks(lock, count);
+        CountDownLatch gate = new CountDownLatch(1);
+        queueUpSomeTasks(gate, count);
         List<Runnable> outstandingTasks = fixture.shutdownNow();
         assertEquals(count, outstandingTasks.size());
         assertTrue(fixture.isShutdown());
-        synchronized(lock) {
-            lock.notifyAll();
-        }
+        gate.countDown();
         assertTrue(fixture.awaitTermination(5, TimeUnit.SECONDS));
         assertTrue(fixture.isTerminated());
     }

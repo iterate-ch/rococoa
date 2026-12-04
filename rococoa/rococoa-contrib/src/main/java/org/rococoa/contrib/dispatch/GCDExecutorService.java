@@ -132,7 +132,11 @@ public class GCDExecutorService extends AbstractExecutorService {
                 if ( wait <= 0) {
                     return false;
                 }
-                wait = shutdownCondition.awaitNanos(wait);
+                // Wake up periodically to re-check the queue, as concurrently finishing
+                // tasks may each observe the other still enqueued and never signal.
+                long slice = Math.min(wait, TimeUnit.MILLISECONDS.toNanos(100));
+                long remaining = shutdownCondition.awaitNanos(slice);
+                wait -= slice - Math.max(remaining, 0);
                 terminateIfDone(queue.operationCount().intValue() == 0);
             }
             return true;
