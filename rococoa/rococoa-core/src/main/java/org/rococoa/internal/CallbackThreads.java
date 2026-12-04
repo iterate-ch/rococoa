@@ -19,40 +19,81 @@
 
 package org.rococoa.internal;
 
-import com.sun.jna.Callback;
-import com.sun.jna.CallbackThreadInitializer;
 import com.sun.jna.Native;
 
 /**
- * Configures how native threads are attached to the JVM when they invoke Rococoa callbacks.
+ * Tracks nesting of Rococoa callbacks on the current thread to avoid failing detaches.
  * <p>
- * By default JNA attaches a native thread for the duration of a callback and detaches it on return.
+ * JNA attaches a native thread to the JVM for the duration of a callback and detaches it on return.
  * When callbacks nest on the same native thread (e.g. an Objective-C proxy for a Java object is messaged
  * from within another callback, as happens with {@code NSOperationQueue} or GCD worker threads), JNA also
  * tries to detach after the inner callback returns. The JVM refuses this as the outer callback still has
  * Java frames on the stack, and JNA prints {@code JNA: could not detach thread} to stderr.
  * <p>
- * Workaround for <a href="https://github.com/iterate-ch/rococoa/issues/21">#21</a>: keep native threads
- * attached as daemon threads. JNA detaches them automatically when the native thread terminates. This also
- * saves the cost of attaching and detaching on every callback.
+ * Workaround for <a href="https://github.com/iterate-ch/rococoa/issues/21">#21</a>: a nested callback
+ * disables the detach with {@link Native#detach(boolean) Native.detach(false)} before it returns, and the
+ * outermost callback enables it again, so the thread is still detached when the outermost callback returns.
+ * Native threads therefore get a new {@link Thread} for every outermost callback, as without this workaround.
+ * <p>
+ * Nesting is only seen between Rococoa callbacks. A Rococoa callback nested in another JNA callback can
+ * still produce the warning.
+ * <p>
+ * Usage in a callback:
+ * <pre>
+ * CallbackThreads.enter();
+ * try {
+ *     ...
+ * }
+ * finally {
+ *     CallbackThreads.exit();
+ * }
+ * </pre>
  */
 public final class CallbackThreads {
 
-    private static final CallbackThreadInitializer INITIALIZER =
-            new CallbackThreadInitializer(true, false, "Rococoa Callback");
+    private static final class State {
+        /** Number of Rococoa callbacks running on this thread */
+        int depth;
+        /** A nested callback disabled the detach */
+        boolean detachDisabled;
+    }
+
+    private static final ThreadLocal<State> state = ThreadLocal.withInitial(State::new);
 
     private CallbackThreads() {
         //
     }
 
     /**
-     * Register the Rococoa thread initializer for callback. Must be called before the callback is
-     * first passed to native code.
-     *
-     * @return callback
+     * Call when entering a callback from native code.
      */
-    public static <T extends Callback> T register(T callback) {
-        Native.setCallbackThreadInitializer(callback, INITIALIZER);
-        return callback;
+    public static void enter() {
+        state.get().depth++;
+    }
+
+    /**
+     * Call when returning from a callback to native code, after {@link #enter()}.
+     */
+    public static void exit() {
+        final State s = state.get();
+        if (--s.depth > 0) {
+            // Nested in another callback on this thread. Detaching would fail as the outer callback
+            // still has Java frames on the stack.
+            if (!s.detachDisabled) {
+                Native.detach(false);
+                s.detachDisabled = true;
+            }
+            return;
+        }
+        state.remove();
+        if (s.detachDisabled) {
+            // Restore the default for the outermost callback
+            try {
+                Native.detach(true);
+            }
+            catch (IllegalStateException e) {
+                // Thread is a JVM thread that is never detached
+            }
+        }
     }
 }

@@ -66,14 +66,17 @@ public abstract class MainThreadUtils {
         final Throwable[] thrown = new Throwable[1];
         RococoaLibrary.VoidCallback callback = new RococoaLibrary.VoidCallback() {
             public void callback() {
+                CallbackThreads.enter();
                 try {
                     result[0] = callable.call();
                 } catch (Throwable t) {
                     thrown[0] = t;
+                } finally {
+                    CallbackThreads.exit();
                 }
             }};
 
-        rococoaLibrary.callOnMainThread(CallbackThreads.register(callback), true);
+        rococoaLibrary.callOnMainThread(callback, true);
         rethrow(thrown[0]);
         return (T) result[0];
     }
@@ -87,6 +90,7 @@ public abstract class MainThreadUtils {
         final Throwable[] thrown = new Throwable[1];
         RococoaLibrary.VoidCallback callback = new RococoaLibrary.VoidCallback() {
             public void callback() {
+                CallbackThreads.enter();
                 try {
                     runnable.run();
                 } catch (Throwable t) {
@@ -100,10 +104,10 @@ public abstract class MainThreadUtils {
                     if (!waitUntilDone) {
                         asynchronousCallbacks.remove(this);
                     }
+                    CallbackThreads.exit();
                 }
             }};
 
-        CallbackThreads.register(callback);
         if (!waitUntilDone) {
             asynchronousCallbacks.add(callback);
         }

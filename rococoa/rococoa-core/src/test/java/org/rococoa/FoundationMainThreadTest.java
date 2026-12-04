@@ -49,10 +49,10 @@ public class FoundationMainThreadTest extends RococoaTestCase {
             return Thread.currentThread();
         });
         assertNotSame(t1, Thread.currentThread());
-        // Native thread is kept attached to the JVM between callbacks (#21)
-        assertSame(t1, t2);
-        assertTrue(t1.isDaemon());
+        assertNotSame(t1, t2);
+        assertNotEquals(t1, t2);
         assertSame(t1.getThreadGroup(), t2.getThreadGroup());
+        assertNotSame(Thread.currentThread().getThreadGroup(), t1.getThreadGroup());
     }
 
     @Test
@@ -70,6 +70,21 @@ public class FoundationMainThreadTest extends RococoaTestCase {
             return insideThread;
         });
         assertNotSame(mainThread, Thread.currentThread());
+    }
+
+    @Test
+    public void testDetachAfterNestedCallOnMainThread() {
+        // Nested callback must not keep the native thread attached once the outer callback returns (#21)
+        Thread outer = Foundation.callOnMainThread(() -> {
+            Foundation.callOnMainThread(() -> null);
+            Thread.currentThread().interrupt();
+            return Thread.currentThread();
+        });
+        Thread next = Foundation.callOnMainThread(() -> {
+            assertFalse(Thread.currentThread().isInterrupted());
+            return Thread.currentThread();
+        });
+        assertNotSame(outer, next);
     }
 
     @Test
