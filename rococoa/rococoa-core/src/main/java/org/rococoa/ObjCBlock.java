@@ -28,8 +28,14 @@ import com.sun.jna.Native;
 import com.sun.jna.NativeLibrary;
 import com.sun.jna.NativeLong;
 import com.sun.jna.Pointer;
+import com.sun.jna.Structure;
 import org.rococoa.internal.RococoaTypeMapper;
 
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.lang.reflect.Proxy;
 import java.util.Collections;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -214,7 +220,7 @@ public final class ObjCBlock implements AutoCloseable {
     }
 
     private ObjCBlock(final String signature, final Callback callback) {
-        this.callback = callback;
+        this.callback = writeStructureResult(callback);
         this.cookie = cookies.incrementAndGet();
         this.references = new AtomicInteger(1);
         if(null == signature) {
@@ -235,11 +241,60 @@ public final class ObjCBlock implements AutoCloseable {
         this.literal.clear();
         this.literal.setPointer(ISA_OFFSET, NSConcreteStackBlock);
         this.literal.setInt(FLAGS_OFFSET, BLOCK_HAS_COPY_DISPOSE | (null == signature ? 0 : BLOCK_HAS_SIGNATURE));
-        this.literal.setPointer(INVOKE_OFFSET, CallbackReference.getFunctionPointer(callback));
+        this.literal.setPointer(INVOKE_OFFSET, CallbackReference.getFunctionPointer(this.callback));
         this.literal.setPointer(DESCRIPTOR_OFFSET, descriptor);
         this.literal.setLong(COOKIE_OFFSET, cookie);
         this.block = literal;
         registry.put(cookie, this);
+    }
+
+    /**
+     * JNA does not write the memory of structures returned by value from callbacks
+     *
+     * @return Callback writing structure returned by value to native memory or callback if not returning a structure
+     */
+    private static Callback writeStructureResult(final Callback callback) {
+        final Class<?> type = findCallbackInterface(callback.getClass());
+        if(null == type) {
+            return callback;
+        }
+        Method method = null;
+        for(Method m : type.getMethods()) {
+            if(!Modifier.isStatic(m.getModifiers()) && !m.isDefault()) {
+                method = m;
+            }
+        }
+        if(null == method || !Structure.ByValue.class.isAssignableFrom(method.getReturnType())) {
+            return callback;
+        }
+        method.setAccessible(true);
+        final Method callbackMethod = method;
+        return (Callback) Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type}, new InvocationHandler() {
+            @Override
+            public Object invoke(final Object proxy, final Method m, final Object[] args) throws Throwable {
+                try {
+                    final Object result = m.invoke(callback, args);
+                    if(callbackMethod.equals(m) && result instanceof Structure) {
+                        ((Structure) result).write();
+                    }
+                    return result;
+                }
+                catch(InvocationTargetException e) {
+                    throw e.getCause();
+                }
+            }
+        });
+    }
+
+    private static Class<?> findCallbackInterface(final Class<?> type) {
+        for(Class<?> c = type; c != null; c = c.getSuperclass()) {
+            for(Class<?> i : c.getInterfaces()) {
+                if(Callback.class.isAssignableFrom(i) && i != Callback.class) {
+                    return i;
+                }
+            }
+        }
+        return null;
     }
 
     /**
@@ -279,7 +334,14 @@ public final class ObjCBlock implements AutoCloseable {
             final Object[] arguments = new Object[args.length + 1];
             arguments[0] = block;
             System.arraycopy(args, 0, arguments, 1, args.length);
-            return (T) Function.getFunction(block.getPointer(INVOKE_OFFSET)).invoke(returnType, arguments, options);
+            final Function function = Function.getFunction(block.getPointer(INVOKE_OFFSET));
+            if(ObjCObject.class.isAssignableFrom(returnType)) {
+                // Objects returned from blocks are not owned by the caller. Avoid the type mapper inferring
+                // ownership from a selector name in the arguments.
+                final ID result = (ID) function.invoke(ID.class, arguments, options);
+                return result.isNull() ? null : (T) Rococoa.wrap(result, (Class<? extends ObjCObject>) returnType, true);
+            }
+            return (T) function.invoke(returnType, arguments, options);
         }
         finally {
             this.unreference();

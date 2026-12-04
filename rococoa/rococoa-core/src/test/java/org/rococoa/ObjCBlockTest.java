@@ -22,11 +22,13 @@ package org.rococoa;
 import com.sun.jna.Callback;
 import com.sun.jna.NativeLong;
 import com.sun.jna.Pointer;
+import com.sun.jna.Structure;
 import org.junit.Test;
 import org.rococoa.test.RococoaTestCase;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -48,6 +50,61 @@ public class ObjCBlockTest extends RococoaTestCase {
 
     public interface ObjectBlock extends Callback {
         ID callback(Pointer block, ID obj);
+    }
+
+    public static class Size extends Structure implements Structure.ByValue {
+        public double width;
+        public double height;
+
+        public Size() {
+        }
+
+        public Size(double width, double height) {
+            this.width = width;
+            this.height = height;
+        }
+
+        @Override
+        protected List<String> getFieldOrder() {
+            return Arrays.asList("width", "height");
+        }
+    }
+
+    /**
+     * Larger than 16 bytes requiring indirect return on x86_64
+     */
+    public static class Rect extends Structure implements Structure.ByValue {
+        public double x;
+        public double y;
+        public double width;
+        public double height;
+
+        public Rect() {
+        }
+
+        public Rect(double x, double y, double width, double height) {
+            this.x = x;
+            this.y = y;
+            this.width = width;
+            this.height = height;
+        }
+
+        @Override
+        protected List<String> getFieldOrder() {
+            return Arrays.asList("x", "y", "width", "height");
+        }
+    }
+
+    public interface SizeBlock extends Callback {
+        Size callback(Pointer block, Size size);
+    }
+
+    public interface RectBlock extends Callback {
+        Rect callback(Pointer block, Size size, Rect rect);
+    }
+
+    public interface SelectorBlock extends Callback {
+        ID callback(Pointer block, Selector selector);
     }
 
     @Test
@@ -131,6 +188,43 @@ public class ObjCBlockTest extends RococoaTestCase {
         assertEquals("Hi World", copy.invoke(String.class, "Hi"));
         copy.close();
         assertFalse(block.isAlive());
+    }
+
+    @Test
+    public void testStructureByValue() {
+        try (ObjCBlock block = ObjCBlock.create((SizeBlock) (literal, size) -> new Size(size.width * 2, size.height * 3))) {
+            // Invoke the copy through the native invoke function of the block
+            try (ObjCBlock copy = ObjCBlock.wrap(block.id())) {
+                final Size result = copy.invoke(Size.class, new Size(10, 20));
+                assertEquals(20, result.width, 0);
+                assertEquals(60, result.height, 0);
+            }
+        }
+    }
+
+    @Test
+    public void testLargeStructureByValue() {
+        try (ObjCBlock block = ObjCBlock.create("{CGRect={CGPoint=dd}{CGSize=dd}}@?{CGSize=dd}{CGRect={CGPoint=dd}{CGSize=dd}}",
+                (RectBlock) (literal, size, rect) -> new Rect(rect.x + 1, rect.y + 2, size.width, size.height))) {
+            try (ObjCBlock copy = ObjCBlock.wrap(block.id())) {
+                final Rect result = copy.invoke(Rect.class, new Size(30, 40), new Rect(1, 2, 3, 4));
+                assertEquals(2, result.x, 0);
+                assertEquals(4, result.y, 0);
+                assertEquals(30, result.width, 0);
+                assertEquals(40, result.height, 0);
+            }
+        }
+    }
+
+    @Test
+    public void testObjectResultRetainedRegardlessOfSelectorArgument() {
+        try (ObjCBlock block = ObjCBlock.create((SelectorBlock) (literal, selector) ->
+                Foundation.sendReturnsID(Foundation.sendReturnsID(Foundation.getClass("NSMutableArray"), "new"), "autorelease"))) {
+            // Selector named like a method returning an owned object as first argument
+            final ObjCObject result = block.invoke(ObjCObject.class, Foundation.selector("copy"));
+            // Autoreleased plus retained by Java wrapper
+            assertEquals(2, Foundation.cfGetRetainCount(result.id()).intValue());
+        }
     }
 
     @Test(expected = IllegalStateException.class)
