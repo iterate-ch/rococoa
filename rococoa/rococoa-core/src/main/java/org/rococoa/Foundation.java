@@ -21,7 +21,6 @@ package org.rococoa;
 
 import com.sun.jna.Library;
 import com.sun.jna.Native;
-import org.rococoa.cocoa.CFIndex;
 import org.rococoa.internal.*;
 
 import java.lang.reflect.Method;

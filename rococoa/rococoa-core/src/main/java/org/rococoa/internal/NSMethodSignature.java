@@ -16,24 +16,21 @@
  * You should have received a copy of the GNU Lesser General Public License
  * along with Rococoa.  If not, see <http://www.gnu.org/licenses/>.
  */
- 
-package org.rococoa.cocoa.qtkit;
+package org.rococoa.internal;
 
-import com.sun.jna.Structure;
+import org.rococoa.ObjCObject;
+import org.rococoa.ReturnType;
 
-//long   long         timeValue;   long            timeScale;   long            flags;
-public class QTTime extends QTTimeByReference implements Structure.ByValue {
+import com.sun.jna.Pointer;
 
-    public QTTime() {
-        super();
-    }
+/**
+ * Minimal mapping of NSMethodSignature required by the Rococoa runtime.
+ */
+public abstract class NSMethodSignature implements ObjCObject {
 
-    public QTTime(long timeValue, int timeScale, int flags) {
-        super(timeValue, timeScale, flags);
-    }
+    public abstract int numberOfArguments();
 
-    public QTTime(long timeValue, int timeScale) {
-        super(timeValue, timeScale);
-    }
-    
+    public abstract @ReturnType(Pointer.class) String getArgumentTypeAtIndex(int index);
+    public abstract @ReturnType(Pointer.class) String methodReturnType();
+
 }

@@ -20,7 +20,6 @@
 package org.rococoa.internal;
 
 import org.rococoa.ObjCObject;
-import org.rococoa.cocoa.foundation.NSObject;
 
 import com.sun.jna.DefaultTypeMapper;
 import com.sun.jna.FromNativeConverter;
@@ -28,7 +27,7 @@ import com.sun.jna.FromNativeConverter;
 /**
  * A JNA TypeMapper that knows how to convert :
  * <ul>
- *   <li>{@link NSObject} to and from an integer type with the right size to be an id.</li>
+ *   <li>{@link org.rococoa.ObjCObject} to and from an integer type with the right size to be an id.</li>
  *   <li>{@link String} to and from an integer type with the right size to be an id.</li>
  *   <li>{@link boolean} to a byte with the right values for Mac.</li>
  * </ul>
