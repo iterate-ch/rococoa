@@ -23,10 +23,8 @@
     <modules>
         <module>rococoa-auto</module>
         <module>rococoa-cocoa</module>
-        <module>rococoa-contrib</module>
         <module>rococoa-core</module>
         <module>rococoa-core/dylib</module>
-        <module>rococoa-functionaltest</module>
     </modules>
 
     <developers>
@@ -129,16 +127,6 @@
                 <groupId>org.rococoa</groupId>
                 <artifactId>rococoa-core</artifactId>
                 <type>test-jar</type>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.rococoa</groupId>
-                <artifactId>rococoa-contrib</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.rococoa</groupId>
-                <artifactId>rococoa-functionaltest</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
