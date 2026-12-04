@@ -73,13 +73,19 @@ public class OCInvocationCallbacks {
     public final RococoaLibrary.MethodSignatureCallback methodSignatureCallback =
         new RococoaLibrary.MethodSignatureCallback() {
             public Pointer callback(String selectorName) {
-                if (logging.isLoggable(Level.FINEST)) {
-                    logging.finest(String.format("callback wanting methodSignature for selector %s", selectorName));
+                CallbackThreads.enter();
+                try {
+                    if (logging.isLoggable(Level.FINEST)) {
+                        logging.finest(String.format("callback wanting methodSignature for selector %s", selectorName));
+                    }
+                    String signature = methodSignatureForSelector(selectorName);
+                    return signature == null ?
+                            null :
+                            nativeMethodSignature(signature);
                 }
-                String signature = methodSignatureForSelector(selectorName);
-                return signature == null ?
-                        null :
-                        nativeMethodSignature(signature);
+                finally {
+                    CallbackThreads.exit();
+                }
             }
     };
 
@@ -89,10 +95,16 @@ public class OCInvocationCallbacks {
     public final RococoaLibrary.SelectorInvokedCallback selectorInvokedCallback =
         new RococoaLibrary.SelectorInvokedCallback() {
             public void callback(String selectorName, ID nsInvocation) {
-                if (logging.isLoggable(Level.FINEST)) {
-                    logging.finest(String.format("callback invoking %s on %s", selectorName, javaObject));
+                CallbackThreads.enter();
+                try {
+                    if (logging.isLoggable(Level.FINEST)) {
+                        logging.finest(String.format("callback invoking %s on %s", selectorName, javaObject));
+                    }
+                    callMethod(javaObject, selectorName, Rococoa.wrap(nsInvocation, NSInvocation.class));
                 }
-                callMethod(javaObject, selectorName, Rococoa.wrap(nsInvocation, NSInvocation.class));
+                finally {
+                    CallbackThreads.exit();
+                }
             }
     };
 

@@ -31,6 +31,9 @@ import java.util.concurrent.TimeoutException;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
+import org.rococoa.Foundation;
+import org.rococoa.ObjCObject;
+import org.rococoa.Rococoa;
 import static org.junit.Assert.*;
 
 /** Test the API of the GCDExecutorService.
@@ -148,6 +151,35 @@ public class GCDExecutorServiceTest {
         });
         Thread.sleep(1000);
         assertTrue(done[0]);
+    }
+
+    public static class ThreadRecorder {
+        public volatile Thread thread;
+
+        public void record() {
+            thread = Thread.currentThread();
+        }
+    }
+
+    @Test
+    public void testNestedCallbackOnWorkerThread() throws InterruptedException, ExecutionException {
+        // Message a Java proxy from a task running in a callback on an NSOperationQueue thread (#21)
+        final ThreadRecorder recorder = new ThreadRecorder();
+        final ObjCObject proxy = Rococoa.proxy(recorder);
+        Thread[] threads = fixture.submit(new Callable<Thread[]>() {
+            public Thread[] call() {
+                Foundation.send(proxy.id(), "record", void.class);
+                return new Thread[]{Thread.currentThread(), recorder.thread};
+            }
+        }).get();
+        assertSame(threads[0], threads[1]);
+        Thread next = fixture.submit(new Callable<Thread>() {
+            public Thread call() {
+                return Thread.currentThread();
+            }
+        }).get();
+        // Native thread is detached after the outermost callback returns
+        assertNotSame(threads[0], next);
     }
 
     @Test

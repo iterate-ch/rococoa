@@ -73,6 +73,21 @@ public class FoundationMainThreadTest extends RococoaTestCase {
     }
 
     @Test
+    public void testDetachAfterNestedCallOnMainThread() {
+        // Nested callback must not keep the native thread attached once the outer callback returns (#21)
+        Thread outer = Foundation.callOnMainThread(() -> {
+            Foundation.callOnMainThread(() -> null);
+            Thread.currentThread().interrupt();
+            return Thread.currentThread();
+        });
+        Thread next = Foundation.callOnMainThread(() -> {
+            assertFalse(Thread.currentThread().isInterrupted());
+            return Thread.currentThread();
+        });
+        assertNotSame(outer, next);
+    }
+
+    @Test
     public void isMainThread() {
         assertFalse(Foundation.isMainThread());
         assertTrue(Foundation.callOnMainThread(() -> Foundation.isMainThread()));
