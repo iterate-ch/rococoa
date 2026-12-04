@@ -21,6 +21,7 @@ package org.rococoa.internal;
 
 import com.sun.jna.Native;
 import com.sun.jna.NativeLong;
+import com.sun.jna.Pointer;
 import org.junit.Test;
 import org.rococoa.ID;
 import org.rococoa.TestStruct;
@@ -29,6 +30,7 @@ import org.rococoa.cocoa.foundation.NSString;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 
 public class OCInvocationCallbacksTest {
 
@@ -115,6 +117,18 @@ public class OCInvocationCallbacksTest {
             assertEquals("q@:q", callbacks.methodSignatureForSelector("returnsNativeLongTakesNativeLong:"));
         assertEquals("@@:@", callbacks.methodSignatureForSelector("returnsStringTakesString:"));
         assertEquals("@@:@", callbacks.methodSignatureForSelector("returnsNSStringTakesNSString:"));
+    }
+
+    @Test
+    public void testMethodSignatureCallback() {
+        assertNull(callbacks.methodSignatureCallback.callback("nosuch"));
+
+        final Pointer signature = callbacks.methodSignatureCallback.callback("returnsVoidTakesOCObject:");
+        assertEquals("v@:@", signature.getString(0));
+        // The native memory must not be replaced when an equal signature is returned again
+        assertSame(signature, callbacks.methodSignatureCallback.callback("returnsVoidTakesOCObject:"));
+        assertSame(signature, new OCInvocationCallbacks(new JavaImplementor()).methodSignatureCallback.callback("returnsVoidTakesOCObject:"));
+        assertEquals("v@:@", signature.getString(0));
     }
 
 

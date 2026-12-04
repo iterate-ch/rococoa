@@ -28,10 +28,14 @@ import org.rococoa.RococoaException;
 import org.rococoa.cocoa.foundation.NSInvocation;
 import org.rococoa.cocoa.foundation.NSMethodSignature;
 
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import com.sun.jna.Memory;
+import com.sun.jna.Pointer;
 
 /**
  * Holds the callbacks called when a method is invoked on an Objective-C proxy
@@ -53,6 +57,12 @@ public class OCInvocationCallbacks {
 
     private static final Logger logging = Logger.getLogger("org.rococoa.callback");
 
+    /**
+     * Native memory of method signature strings by signature. Never released as the pointer returned from
+     * methodSignatureCallback is read by the Objective-C proxy after the callback returned.
+     */
+    private static final ConcurrentMap<String, Memory> signatures = new ConcurrentHashMap<String, Memory>();
+
     private final Object javaObject;
 
     /**
@@ -62,11 +72,14 @@ public class OCInvocationCallbacks {
      */
     public final RococoaLibrary.MethodSignatureCallback methodSignatureCallback = CallbackThreads.register(
         new RococoaLibrary.MethodSignatureCallback() {
-            public String callback(String selectorName) {
+            public Pointer callback(String selectorName) {
                 if (logging.isLoggable(Level.FINEST)) {
                     logging.finest(String.format("callback wanting methodSignature for selector %s", selectorName));
                 }
-                return methodSignatureForSelector(selectorName);
+                String signature = methodSignatureForSelector(selectorName);
+                return signature == null ?
+                        null :
+                        nativeMethodSignature(signature);
             }
     });
 
@@ -92,6 +105,24 @@ public class OCInvocationCallbacks {
         return method == null ?
                 null :
                 ocMethodSignatureAsString(method);
+    }
+
+    /**
+     * @return Pointer to null terminated signature valid for the lifetime of the process
+     */
+    private static Pointer nativeMethodSignature(String signature) {
+        Memory memory = signatures.get(signature);
+        if (memory == null) {
+            byte[] bytes = signature.getBytes(StandardCharsets.US_ASCII);
+            Memory allocated = new Memory(bytes.length + 1);
+            allocated.write(0, bytes, 0, bytes.length);
+            allocated.setByte(bytes.length, (byte) 0);
+            memory = signatures.putIfAbsent(signature, allocated);
+            if (memory == null) {
+                memory = allocated;
+            }
+        }
+        return memory;
     }
 
     protected Method methodForSelector(String selectorName) {

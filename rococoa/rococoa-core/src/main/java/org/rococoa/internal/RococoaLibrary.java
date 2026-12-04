@@ -24,6 +24,7 @@ import org.rococoa.ID;
 
 import com.sun.jna.Callback;
 import com.sun.jna.Library;
+import com.sun.jna.Pointer;
 
 /**
  * JNA Library for special operations provided by our own native code
@@ -34,7 +35,13 @@ public interface RococoaLibrary extends Library {
      * Callback from Obj-C to get method signature string for Java method matching selectorName 
      */
     interface MethodSignatureCallback extends Callback {
-        String callback(String selectorName);
+        /**
+         * @return Null terminated type encoding or null if no method is found. The memory must remain valid after
+         * the callback returned as it is read by the caller. A String return value is not suitable as the native
+         * memory allocated for it is released when the string is garbage collected or another callback returns an
+         * equal string.
+         */
+        Pointer callback(String selectorName);
     }
     
     /**
