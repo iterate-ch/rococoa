@@ -179,8 +179,11 @@ public class NSOperationQueueTest extends RococoaTestCase {
     public void testOperationCount() {
         int numItems = 250;
         RunnableHolder runnables = new RunnableHolder(numItems);
+        // Suspend to keep operations from finishing before counting them
+        fixture.setSuspended(true);
         runnables.addOperations(fixture);
-        assertTrue(fixture.operationCount().intValue() > 0);
+        assertEquals(numItems, fixture.operationCount().intValue());
+        fixture.setSuspended(false);
         fixture.waitUntilAllOperationsAreFinished();
         assertEquals(0, fixture.operationCount().intValue());
     }
@@ -192,8 +195,11 @@ public class NSOperationQueueTest extends RococoaTestCase {
     public void testOperations() {
         int numItems = 250;
         RunnableHolder runnables = new RunnableHolder(numItems);
+        // Suspend to keep operations from finishing before counting them
+        fixture.setSuspended(true);
         runnables.addOperations(fixture);
-        assertTrue("Should have some operations", fixture.operations().count() > 0);
+        assertEquals("Should have all operations", numItems, fixture.operations().count());
+        fixture.setSuspended(false);
         fixture.waitUntilAllOperationsAreFinished();
         assertTrue("Should have completed all operations", fixture.operations().count() == 0);
     }
