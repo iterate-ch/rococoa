@@ -61,9 +61,14 @@ public abstract class Foundation {
 
     /**
      * Optional fast path for message sends selected with system property <code>rococoa.msgsend</code>
-     * (<code>jna</code> (default), <code>direct</code> or <code>ffm</code>). Null to always use the generic JNA path.
+     * (<code>ffm</code> (default), <code>direct</code> or <code>jna</code>). Null to always use the generic JNA path.
      */
     private static final MessageSender messageSender;
+
+    /**
+     * Backend used when <code>rococoa.msgsend</code> is not set
+     */
+    private static final String DEFAULT_BACKEND = "ffm";
 
     /**
      * Core Foundation and runtime functions bound with the backend selected by <code>rococoa.msgsend</code>
@@ -86,7 +91,7 @@ public abstract class Foundation {
 
         foundationLibrary = Native.load("Foundation", FoundationLibrary.class);
         rococoaLibrary = Native.load("rococoa", RococoaLibrary.class);
-        final String backend = backend(System.getProperty("rococoa.msgsend", "jna"));
+        final String backend = backend(System.getProperty("rococoa.msgsend", DEFAULT_BACKEND));
         messageSender = createMessageSender(backend);
         functions = createFoundationFunctions(backend);
         logging.finest("exit initializing Foundation");
@@ -104,8 +109,8 @@ public abstract class Foundation {
                 logging.fine(String.format("Using %s backend for native calls", backend));
                 return backend;
             default:
-                logging.warning(String.format("Unknown value %s for rococoa.msgsend. Use one of jna, direct or ffm. Falling back to jna", property));
-                return "jna";
+                logging.warning(String.format("Unknown value %s for rococoa.msgsend. Use one of ffm, direct or jna. Falling back to %s", property, DEFAULT_BACKEND));
+                return DEFAULT_BACKEND;
         }
     }
 
