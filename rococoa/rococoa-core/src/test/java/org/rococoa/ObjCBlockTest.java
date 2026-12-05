@@ -20,13 +20,18 @@
 package org.rococoa;
 
 import com.sun.jna.Callback;
+import com.sun.jna.Library;
+import com.sun.jna.Native;
 import com.sun.jna.NativeLong;
 import com.sun.jna.Pointer;
 import com.sun.jna.Structure;
 import org.junit.Test;
 import org.rococoa.test.RococoaTestCase;
 
+import java.io.File;
 import java.lang.ref.WeakReference;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -105,6 +110,91 @@ public class ObjCBlockTest extends RococoaTestCase {
 
     public interface SelectorBlock extends Callback {
         ID callback(Pointer block, Selector selector);
+    }
+
+    public interface LibC extends Library {
+        LibC INSTANCE = Native.load("c", LibC.class);
+
+        int creat(String path, int mode);
+
+        int dup(int fd);
+
+        int dup2(int fd, int fd2);
+
+        int close(int fd);
+    }
+
+    private interface Action {
+        void run() throws Exception;
+    }
+
+    /**
+     * @return Output written to native standard error such as warnings from JNA
+     */
+    private static String captureStandardError(final Action action) throws Exception {
+        final File file = File.createTempFile("stderr", ".log");
+        file.deleteOnExit();
+        final int fd = LibC.INSTANCE.creat(file.getAbsolutePath(), 0600);
+        final int saved = LibC.INSTANCE.dup(2);
+        LibC.INSTANCE.dup2(fd, 2);
+        try {
+            action.run();
+        }
+        finally {
+            LibC.INSTANCE.dup2(saved, 2);
+            LibC.INSTANCE.close(saved);
+            LibC.INSTANCE.close(fd);
+        }
+        return new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
+    }
+
+    /**
+     * Run on a thread of an operation queue and wait for completion
+     */
+    private static void runOnQueue(final ID operation) {
+        final ID queue = Foundation.sendReturnsID(Foundation.getClass("NSOperationQueue"), "new");
+        Foundation.sendReturnsVoid(queue, "addOperation:", operation);
+        Foundation.sendReturnsVoid(queue, "waitUntilAllOperationsAreFinished");
+        Foundation.sendReturnsVoid(queue, "release");
+    }
+
+    @Test
+    public void testNoDetachWarningForBlockCallingProxy() throws Exception {
+        final AtomicInteger invocations = new AtomicInteger();
+        final ObjCObject proxy = Rococoa.proxy((Runnable) invocations::incrementAndGet);
+        final String output;
+        // Java block on queue thread calling a method implemented in Java
+        try (ObjCBlock block = ObjCBlock.create((VoidBlock) literal -> Foundation.sendReturnsVoid(proxy.id(), "run"))) {
+            output = captureStandardError(() -> {
+                final ID operation = Foundation.sendReturnsID(Foundation.getClass("NSBlockOperation"), "blockOperationWithBlock:", block.id());
+                runOnQueue(operation);
+            });
+        }
+        assertEquals(1, invocations.get());
+        assertFalse(output, output.contains("could not detach"));
+    }
+
+    @Test
+    public void testNoDetachWarningForCopyInProxy() throws Exception {
+        final AtomicInteger invocations = new AtomicInteger();
+        // Method implemented in Java on queue thread passing block to API copying it
+        final ObjCObject target = Rococoa.proxy((Runnable) () -> {
+            final ID operation = Foundation.sendReturnsID(Foundation.getClass("NSBlockOperation"), "new");
+            try (ObjCBlock block = ObjCBlock.create((VoidBlock) literal -> invocations.incrementAndGet())) {
+                Foundation.sendReturnsVoid(operation, "addExecutionBlock:", block.id());
+            }
+            Foundation.sendReturnsVoid(operation, "start");
+            // Dispose helper called when operation releases copy of block
+            Foundation.sendReturnsVoid(operation, "release");
+        });
+        final String output = captureStandardError(() -> {
+            final ID operation = Foundation.sendReturnsID(Foundation.sendReturnsID(Foundation.getClass("NSInvocationOperation"), "alloc"),
+                    "initWithTarget:selector:object:", target.id(), Foundation.selector("run"), null);
+            runOnQueue(operation);
+            Foundation.sendReturnsVoid(operation, "release");
+        });
+        assertEquals(1, invocations.get());
+        assertFalse(output, output.contains("could not detach"));
     }
 
     @Test

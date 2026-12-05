@@ -29,6 +29,8 @@ import com.sun.jna.NativeLibrary;
 import com.sun.jna.NativeLong;
 import com.sun.jna.Pointer;
 import com.sun.jna.Structure;
+import org.rococoa.internal.AutoreleaseBatcher;
+import org.rococoa.internal.CallbackThreads;
 import org.rococoa.internal.RococoaTypeMapper;
 
 import java.lang.reflect.InvocationHandler;
@@ -117,6 +119,8 @@ public final class ObjCBlock implements AutoCloseable {
      */
     private static final int DESCRIPTOR_SIZE = 5 * Native.POINTER_SIZE;
 
+    private static final int FINALIZE_AUTORELEASE_BATCH_SIZE = 1000;
+
     private static final Map<String, Object> options
             = Collections.<String, Object>singletonMap(Library.OPTION_TYPE_MAPPER, new RococoaTypeMapper());
 
@@ -137,10 +141,16 @@ public final class ObjCBlock implements AutoCloseable {
     private static final CopyHelper copyHelper = new CopyHelper() {
         @Override
         public void callback(final Pointer dst, final Pointer src) {
-            final ObjCBlock block = registry.get(src.getLong(COOKIE_OFFSET));
-            if(null == block || !block.reference()) {
-                // Cannot fail the copy. Callback may be collected while the copy is still referenced from Objective-C.
-                logger.severe(String.format("Copy of block %s already closed. Copy will crash when invoked after garbage collection.", src));
+            CallbackThreads.enter();
+            try {
+                final ObjCBlock block = registry.get(src.getLong(COOKIE_OFFSET));
+                if(null == block || !block.reference()) {
+                    // Cannot fail the copy. Callback may be collected while the copy is still referenced from Objective-C.
+                    logger.severe(String.format("Copy of block %s already closed. Copy will crash when invoked after garbage collection.", src));
+                }
+            }
+            finally {
+                CallbackThreads.exit();
             }
         }
     };
@@ -148,12 +158,18 @@ public final class ObjCBlock implements AutoCloseable {
     private static final DisposeHelper disposeHelper = new DisposeHelper() {
         @Override
         public void callback(final Pointer src) {
-            final ObjCBlock block = registry.get(src.getLong(COOKIE_OFFSET));
-            if(null == block) {
-                logger.severe(String.format("Dispose of unknown block %s", src));
-                return;
+            CallbackThreads.enter();
+            try {
+                final ObjCBlock block = registry.get(src.getLong(COOKIE_OFFSET));
+                if(null == block) {
+                    logger.severe(String.format("Dispose of unknown block %s", src));
+                    return;
+                }
+                block.unreference();
             }
-            block.unreference();
+            finally {
+                CallbackThreads.exit();
+            }
         }
     };
 
@@ -220,7 +236,7 @@ public final class ObjCBlock implements AutoCloseable {
     }
 
     private ObjCBlock(final String signature, final Callback callback) {
-        this.callback = writeStructureResult(callback);
+        this.callback = wrap(callback);
         this.cookie = cookies.incrementAndGet();
         this.references = new AtomicInteger(1);
         if(null == signature) {
@@ -249,11 +265,12 @@ public final class ObjCBlock implements AutoCloseable {
     }
 
     /**
-     * JNA does not write the memory of structures returned by value from callbacks
+     * Wrap callback to register the native thread with {@link CallbackThreads} to avoid failing detach when
+     * nested in other callbacks and to write structures returned by value to native memory as JNA does not.
      *
-     * @return Callback writing structure returned by value to native memory or callback if not returning a structure
+     * @return Proxy for callback or callback if no callback interface is found
      */
-    private static Callback writeStructureResult(final Callback callback) {
+    private static Callback wrap(final Callback callback) {
         final Class<?> type = findCallbackInterface(callback.getClass());
         if(null == type) {
             return callback;
@@ -264,7 +281,7 @@ public final class ObjCBlock implements AutoCloseable {
                 method = m;
             }
         }
-        if(null == method || !Structure.ByValue.class.isAssignableFrom(method.getReturnType())) {
+        if(null == method) {
             return callback;
         }
         method.setAccessible(true);
@@ -272,12 +289,25 @@ public final class ObjCBlock implements AutoCloseable {
         return (Callback) Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type}, new InvocationHandler() {
             @Override
             public Object invoke(final Object proxy, final Method m, final Object[] args) throws Throwable {
+                if(!callbackMethod.equals(m)) {
+                    return invokeTarget(m, args);
+                }
+                CallbackThreads.enter();
                 try {
-                    final Object result = m.invoke(callback, args);
-                    if(callbackMethod.equals(m) && result instanceof Structure) {
+                    final Object result = invokeTarget(m, args);
+                    if(result instanceof Structure.ByValue) {
                         ((Structure) result).write();
                     }
                     return result;
+                }
+                finally {
+                    CallbackThreads.exit();
+                }
+            }
+
+            private Object invokeTarget(final Method m, final Object[] args) throws Throwable {
+                try {
+                    return m.invoke(callback, args);
                 }
                 catch(InvocationTargetException e) {
                     throw e.getCause();
@@ -366,7 +396,10 @@ public final class ObjCBlock implements AutoCloseable {
     @Override
     protected void finalize() throws Throwable {
         try {
+            // No autorelease pool on finalizer thread for objects autoreleased when releasing the block
+            final AutoreleaseBatcher batcher = AutoreleaseBatcher.forThread(FINALIZE_AUTORELEASE_BATCH_SIZE);
             this.close();
+            batcher.operate();
         }
         finally {
             super.finalize();
