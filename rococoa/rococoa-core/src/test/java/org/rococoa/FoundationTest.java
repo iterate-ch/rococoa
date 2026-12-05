@@ -28,6 +28,26 @@ import static org.junit.Assert.*;
 public class FoundationTest extends RococoaTestCase {
 
     @Test
+    public void testSelectorConcurrently() throws Exception {
+        final int threads = 8;
+        final java.util.concurrent.ExecutorService executor = java.util.concurrent.Executors.newFixedThreadPool(threads);
+        try {
+            final java.util.List<java.util.concurrent.Future<Selector>> futures = new java.util.ArrayList<>();
+            for (int i = 0; i < threads * 100; i++) {
+                final String name = "rococoaConcurrentSelector" + (i % 50) + ":";
+                futures.add(executor.submit(() -> Foundation.selector(name)));
+            }
+            for (int i = 0; i < futures.size(); i++) {
+                final Selector selector = futures.get(i).get();
+                assertSame(selector, Foundation.selector(selector.getName()));
+                assertEquals("rococoaConcurrentSelector" + (i % 50) + ":", selector.getName());
+            }
+        } finally {
+            executor.shutdownNow();
+        }
+    }
+
+    @Test
     public void testCFString() {
         ID string = Foundation.cfString("Hello World");
         assertNotNull(string);
