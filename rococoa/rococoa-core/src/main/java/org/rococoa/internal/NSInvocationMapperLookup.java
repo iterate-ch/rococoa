@@ -22,11 +22,17 @@ package org.rococoa.internal;
 import com.sun.jna.Memory;
 import com.sun.jna.Native;
 import com.sun.jna.NativeLong;
+import com.sun.jna.Pointer;
 import com.sun.jna.Structure;
+import com.sun.jna.ptr.ByReference;
 import org.rococoa.Foundation;
 import org.rococoa.ID;
+import org.rococoa.IDByReference;
 import org.rococoa.ObjCObject;
+import org.rococoa.ObjCObjectByReference;
 import org.rococoa.Rococoa;
+import org.rococoa.Selector;
+import org.rococoa.SelectorByReference;
 import org.rococoa.cocoa.CGFloat;
 import org.rococoa.cocoa.foundation.NSInteger;
 import org.rococoa.cocoa.foundation.NSUInteger;
@@ -238,6 +244,60 @@ public final class NSInvocationMapperLookup {
                 return buffer;
             }
         });
+        addToLookup(new NSInvocationMapper(":", Selector.class) {
+            @Override
+            public Object readFrom(Memory buffer, Class<?> type) {
+                return Foundation.selector(buffer.getNativeLong(0));
+            }
+
+            @Override
+            public Memory bufferForResult(Object methodCallResult) {
+                Memory result = new Memory(NATIVE_POINTER_SIZE);
+                result.setNativeLong(0, ((Selector) methodCallResult));
+                return result;
+            }
+        });
+        addToLookup(new NSInvocationMapper("^v", Pointer.class) {
+            @Override
+            public Object readFrom(Memory buffer, Class<?> type) {
+                return buffer.getPointer(0);
+            }
+
+            @Override
+            public Memory bufferForResult(Object methodCallResult) {
+                Memory result = new Memory(NATIVE_POINTER_SIZE);
+                result.setPointer(0, ((Pointer) methodCallResult));
+                return result;
+            }
+        });
+        // Out parameters. The Java argument is backed by the native memory passed by the caller
+        // such that values set in the Java method are visible to the caller.
+        addToLookup(new ByReferenceMapper("^@", IDByReference.class) {
+            @Override
+            protected ByReference referenceFor(Pointer pointer) {
+                IDByReference reference = new IDByReference();
+                reference.setPointer(pointer);
+                return reference;
+            }
+        });
+        addToLookup(new ByReferenceMapper("^@", ObjCObjectByReference.class) {
+            @Override
+            protected ByReference referenceFor(Pointer pointer) {
+                ObjCObjectByReference reference = new ObjCObjectByReference();
+                // Out parameter only. The initial value is not read as callers are not required to initialize
+                // the memory pointed to. Value set in Java method is written back in OCInvocationCallbacks
+                reference.setPointer(pointer);
+                return reference;
+            }
+        });
+        addToLookup(new ByReferenceMapper("^:", SelectorByReference.class) {
+            @Override
+            protected ByReference referenceFor(Pointer pointer) {
+                SelectorByReference reference = new SelectorByReference();
+                reference.setPointer(pointer);
+                return reference;
+            }
+        });
         addToLookup(new NSInvocationMapper(NSINTEGER_ENCODING, NSInteger.class) {
             @Override
             public Object readFrom(Memory buffer, Class<?> type) {
@@ -322,6 +382,31 @@ public final class NSInvocationMapperLookup {
             return result;
         }
     };
+
+    /**
+     * Maps a pointer argument to a {@link ByReference} backed by the native memory pointed to.
+     */
+    private abstract static class ByReferenceMapper extends NSInvocationMapper {
+        ByReferenceMapper(String typeString, Class<? extends ByReference> type) {
+            super(typeString, type);
+        }
+
+        @Override
+        public Object readFrom(Memory buffer, Class<?> type) {
+            Pointer pointer = buffer.getPointer(0);
+            if (pointer == null) {
+                return null;
+            }
+            return referenceFor(pointer);
+        }
+
+        protected abstract ByReference referenceFor(Pointer pointer);
+
+        @Override
+        public Memory bufferForResult(Object methodCallResult) {
+            throw new UnsupportedOperationException(String.format("Cannot return %s", type));
+        }
+    }
 
     private static void addToLookup(NSInvocationMapper mapper) {
         Class<?> type = mapper.type;

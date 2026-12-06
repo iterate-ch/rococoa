@@ -21,6 +21,7 @@ package org.rococoa;
 
 import com.sun.jna.Library;
 import com.sun.jna.Native;
+import com.sun.jna.NativeLong;
 import org.rococoa.cocoa.CFIndex;
 import org.rococoa.internal.*;
 import org.rococoa.internal.foundation.JnaFoundationFunctions;
@@ -33,6 +34,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.Callable;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -67,7 +69,7 @@ public abstract class Foundation {
      */
     private static final FoundationFunctions functions;
 
-    private static final Map<String, Selector> selectorCache = new HashMap<>();
+    private static final Map<String, Selector> selectorCache = new ConcurrentHashMap<>();
 
     static {
         logging.finest("Initializing Foundation");
@@ -187,13 +189,25 @@ public abstract class Foundation {
     }
 
     public static Selector selector(String selectorName) {
-        Selector cached = selectorCache.get(selectorName);
-        if (cached != null) {
-            return cached;
+        return selectorCache.computeIfAbsent(selectorName, name -> new Selector(name, functions.sel_registerName(name)));
+    }
+
+    /**
+     * The value is not dereferenced as it may not be a registered selector, such as the initial value
+     * of an out parameter. The name is resolved lazily in {@link Selector#getName()}.
+     *
+     * @param value Native <code>SEL</code> value
+     * @return Selector or null if value is zero
+     */
+    public static Selector selector(NativeLong value) {
+        if (value == null || value.longValue() == 0) {
+            return null;
         }
-        Selector result = new Selector(selectorName, functions.sel_registerName(selectorName));
-        selectorCache.put(selectorName, result);
-        return result;
+        return new Selector(null, value.longValue());
+    }
+
+    static String selectorName(Selector selector) {
+        return foundationLibrary.sel_getName(selector);
     }
 
     @SuppressWarnings("unchecked")
