@@ -20,7 +20,6 @@
     </properties>
 
     <modules>
-        <module>rococoa-auto</module>
         <module>rococoa-cocoa</module>
         <module>rococoa-core</module>
         <module>rococoa-core/dylib</module>
