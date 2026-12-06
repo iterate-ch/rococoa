@@ -1,5 +1,5 @@
 /*
- * Copyright 2007, 2008, 2009 Duncan McGregor
+ * Copyright 2026 iterate GmbH
  *
  * This file is part of Rococoa, a library to allow Java to talk to Cocoa.
  *
@@ -17,7 +17,7 @@
  * along with Rococoa.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package org.rococoa.internal.msgsend;
+package org.rococoa.spi;
 
 import org.rococoa.ID;
 import org.rococoa.Selector;
@@ -27,7 +27,7 @@ import org.rococoa.Selector;
  * <code>objc_msgSend</code> instead of JNA's generic, reflective <code>Function.invoke</code>.
  * <p>
  * Implementations only handle calls whose argument and return types can be reduced to primitives
- * (see {@link Signature}) and return {@link #UNHANDLED} for everything else, in which case the caller
+ * (see {@link TypedMessageSender}) and return {@link #UNHANDLED} for everything else, in which case the caller
  * falls back to the generic JNA path.
  */
 public interface MessageSender {

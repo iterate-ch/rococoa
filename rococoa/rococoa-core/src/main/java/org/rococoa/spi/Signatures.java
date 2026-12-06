@@ -1,5 +1,5 @@
 /*
- * Copyright 2007, 2008, 2009 Duncan McGregor
+ * Copyright 2026 iterate GmbH
  *
  * This file is part of Rococoa, a library to allow Java to talk to Cocoa.
  *
@@ -17,19 +17,19 @@
  * along with Rococoa.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package org.rococoa.internal.msgsend;
+package org.rococoa.spi;
 
 import java.lang.invoke.MethodType;
 
 /**
  * Converts signature keys of {@link TypedMessageSender} to Java types.
  */
-final class Signatures {
+public final class Signatures {
 
     private Signatures() {
     }
 
-    static Class<?> type(final char kind) {
+    public static Class<?> type(final char kind) {
         switch (kind) {
             case 'V':
                 return void.class;
@@ -50,7 +50,7 @@ final class Signatures {
         }
     }
 
-    static MethodType methodType(final String key) {
+    public static MethodType methodType(final String key) {
         final Class<?>[] parameters = new Class<?>[key.length() - 1];
         for (int i = 1; i < key.length(); i++) {
             parameters[i - 1] = type(key.charAt(i));

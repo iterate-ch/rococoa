@@ -1,5 +1,5 @@
 /*
- * Copyright 2007, 2008, 2009 Duncan McGregor
+ * Copyright 2026 iterate GmbH
  *
  * This file is part of Rococoa, a library to allow Java to talk to Cocoa.
  *
@@ -17,15 +17,16 @@
  * along with Rococoa.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package org.rococoa.internal.foundation;
+package org.rococoa.spi;
 
 /**
  * Plain C functions from Core Foundation and the Objective-C runtime used by {@link org.rococoa.Foundation}
  * on hot paths (object ownership and string conversion). Pointers (<code>CFTypeRef</code>, <code>id</code>,
  * <code>Class</code>, <code>SEL</code>) and <code>CFIndex</code> are passed as <code>long</code>.
  * <p>
- * Implementations bind with JNA interface mapping ({@link JnaFoundationFunctions}), JNA direct mapping
- * ({@link DirectFoundationFunctions}) or Panama FFM ({@link FfmFoundationFunctions}).
+ * The built-in implementation binds with JNA interface mapping. Faster implementations are provided by a
+ * {@link NativeBackend} such as <code>rococoa-direct</code> (JNA direct mapping) or <code>rococoa-ffm</code>
+ * (Panama FFM).
  */
 public interface FoundationFunctions {
 

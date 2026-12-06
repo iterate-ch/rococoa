@@ -1,5 +1,5 @@
 /*
- * Copyright 2007, 2008, 2009 Duncan McGregor
+ * Copyright 2026 iterate GmbH
  *
  * This file is part of Rococoa, a library to allow Java to talk to Cocoa.
  *
@@ -17,10 +17,11 @@
  * along with Rococoa.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package org.rococoa.internal.foundation;
+package org.rococoa.direct;
 
 import com.sun.jna.Native;
 import com.sun.jna.NativeLibrary;
+import org.rococoa.spi.FoundationFunctions;
 
 /**
  * Binds with JNA direct mapping ({@link Native#register(Class, NativeLibrary)}).

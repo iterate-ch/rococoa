@@ -1,5 +1,5 @@
 /*
- * Copyright 2007, 2008, 2009 Duncan McGregor
+ * Copyright 2026 iterate GmbH
  *
  * This file is part of Rococoa, a library to allow Java to talk to Cocoa.
  *
@@ -17,41 +17,29 @@
  * along with Rococoa.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package org.rococoa.internal.foundation;
+package org.rococoa.spi;
 
 import com.sun.jna.Native;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
 import org.rococoa.Foundation;
 import org.rococoa.ID;
 import org.rococoa.test.RococoaTestCase;
 
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.Collection;
 
 import static org.junit.Assert.*;
 
-@RunWith(Parameterized.class)
-public class FoundationFunctionsTest extends RococoaTestCase {
+/**
+ * Tests for {@link FoundationFunctions} implementations.
+ */
+public abstract class AbstractFoundationFunctionsTest extends RococoaTestCase {
 
     private static final int kCFStringEncodingUTF8 = 0x08000100;
     private static final int kCFStringEncodingUTF16LE = 0x14000100;
 
-    @Parameterized.Parameters(name = "{0}")
-    public static Collection<Object[]> functions() {
-        return Arrays.asList(
-                new Object[]{"jna", new JnaFoundationFunctions()},
-                new Object[]{"direct", new DirectFoundationFunctions()},
-                new Object[]{"ffm", new FfmFoundationFunctions()});
-    }
+    private final FoundationFunctions functions = create();
 
-    private final FoundationFunctions functions;
-
-    public FoundationFunctionsTest(final String name, final FoundationFunctions functions) {
-        this.functions = functions;
-    }
+    protected abstract FoundationFunctions create();
 
     @Test
     public void testStringRoundTrip() {

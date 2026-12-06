@@ -25,6 +25,8 @@
         <module>rococoa-contrib</module>
         <module>rococoa-core</module>
         <module>rococoa-core/dylib</module>
+        <module>rococoa-direct</module>
+        <module>rococoa-ffm</module>
         <module>rococoa-functionaltest</module>
     </modules>
 
@@ -104,6 +106,16 @@
             <dependency>
                 <groupId>org.rococoa</groupId>
                 <artifactId>rococoa-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.rococoa</groupId>
+                <artifactId>rococoa-direct</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.rococoa</groupId>
+                <artifactId>rococoa-ffm</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
@@ -318,6 +330,8 @@
             </activation>
             <modules>
                 <module>rococoa-core</module>
+                <module>rococoa-direct</module>
+                <module>rococoa-ffm</module>
             </modules>
             <build>
                 <plugins>

@@ -1,5 +1,5 @@
 /*
- * Copyright 2007, 2008, 2009 Duncan McGregor
+ * Copyright 2026 iterate GmbH
  *
  * This file is part of Rococoa, a library to allow Java to talk to Cocoa.
  *
@@ -17,7 +17,7 @@
  * along with Rococoa.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package org.rococoa.internal.msgsend;
+package org.rococoa.direct;
 
 import com.sun.jna.Native;
 import net.bytebuddy.ByteBuddy;
@@ -26,6 +26,8 @@ import net.bytebuddy.description.modifier.Ownership;
 import net.bytebuddy.description.modifier.Visibility;
 import net.bytebuddy.dynamic.loading.ClassLoadingStrategy;
 import org.rococoa.RococoaException;
+import org.rococoa.spi.Signatures;
+import org.rococoa.spi.TypedMessageSender;
 
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;

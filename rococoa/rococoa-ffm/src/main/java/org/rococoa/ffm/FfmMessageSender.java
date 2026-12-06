@@ -1,5 +1,5 @@
 /*
- * Copyright 2007, 2008, 2009 Duncan McGregor
+ * Copyright 2026 iterate GmbH
  *
  * This file is part of Rococoa, a library to allow Java to talk to Cocoa.
  *
@@ -17,9 +17,10 @@
  * along with Rococoa.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package org.rococoa.internal.msgsend;
+package org.rococoa.ffm;
 
 import com.sun.jna.Pointer;
+import org.rococoa.spi.TypedMessageSender;
 
 import java.lang.foreign.FunctionDescriptor;
 import java.lang.foreign.Linker;

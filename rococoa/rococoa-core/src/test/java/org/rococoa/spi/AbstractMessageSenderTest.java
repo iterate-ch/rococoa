@@ -1,5 +1,5 @@
 /*
- * Copyright 2007, 2008, 2009 Duncan McGregor
+ * Copyright 2026 iterate GmbH
  *
  * This file is part of Rococoa, a library to allow Java to talk to Cocoa.
  *
@@ -17,11 +17,9 @@
  * along with Rococoa.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-package org.rococoa.internal.msgsend;
+package org.rococoa.spi;
 
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
 import org.rococoa.Foundation;
 import org.rococoa.ID;
 import org.rococoa.cocoa.CFRange;
@@ -31,26 +29,16 @@ import org.rococoa.cocoa.foundation.NSString;
 import org.rococoa.cocoa.foundation.NSUInteger;
 import org.rococoa.test.RococoaTestCase;
 
-import java.util.Arrays;
-import java.util.Collection;
-
 import static org.junit.Assert.*;
 
-@RunWith(Parameterized.class)
-public class TypedMessageSenderTest extends RococoaTestCase {
+/**
+ * Tests for {@link MessageSender} implementations of a {@link NativeBackend}.
+ */
+public abstract class AbstractMessageSenderTest extends RococoaTestCase {
 
-    @Parameterized.Parameters(name = "{0}")
-    public static Collection<Object[]> senders() {
-        return Arrays.asList(
-                new Object[]{"direct", new DirectMappingMessageSender()},
-                new Object[]{"ffm", new FfmMessageSender()});
-    }
+    private final MessageSender sender = create();
 
-    private final MessageSender sender;
-
-    public TypedMessageSenderTest(final String name, final MessageSender sender) {
-        this.sender = sender;
-    }
+    protected abstract MessageSender create();
 
     private Object send(Class<?> returnType, ID receiver, String selector, Object... args) {
         return sender.send(returnType, receiver, Foundation.selector(selector), false, args);
@@ -130,13 +118,5 @@ public class TypedMessageSenderTest extends RococoaTestCase {
     public void testNilReceiverIsLeftToGenericPath() {
         assertSame(MessageSender.UNHANDLED, sender.send(String.class, null, Foundation.selector("description"), false, null));
         assertNull(Foundation.send(null, "description", String.class));
-    }
-
-    @Test
-    public void testSignatureKey() {
-        assertEquals("VJJ", TypedMessageSender.key(1L));
-        assertEquals("IJJ", TypedMessageSender.key(4L));
-        // Return D, arguments B J F
-        assertEquals("DJJBJF", TypedMessageSender.key(((7L << 3 | 2L) << 3 | 5L) << 3 | 6L));
     }
 }

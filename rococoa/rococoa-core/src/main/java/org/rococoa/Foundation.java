@@ -23,13 +23,10 @@ import com.sun.jna.Library;
 import com.sun.jna.Native;
 import org.rococoa.cocoa.CFIndex;
 import org.rococoa.internal.*;
-import org.rococoa.internal.foundation.DirectFoundationFunctions;
-import org.rococoa.internal.foundation.FfmFoundationFunctions;
-import org.rococoa.internal.foundation.FoundationFunctions;
 import org.rococoa.internal.foundation.JnaFoundationFunctions;
-import org.rococoa.internal.msgsend.DirectMappingMessageSender;
-import org.rococoa.internal.msgsend.FfmMessageSender;
-import org.rococoa.internal.msgsend.MessageSender;
+import org.rococoa.spi.FoundationFunctions;
+import org.rococoa.spi.MessageSender;
+import org.rococoa.spi.NativeBackend;
 
 import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
@@ -60,18 +57,13 @@ public abstract class Foundation {
     private static final RococoaLibrary rococoaLibrary;
 
     /**
-     * Optional fast path for message sends selected with system property <code>rococoa.msgsend</code>
-     * (<code>ffm</code> (default), <code>direct</code> or <code>jna</code>). Null to always use the generic JNA path.
+     * Fast path for message sends provided by the selected {@link NativeBackend}. Null to always use the generic
+     * JNA path.
      */
     private static final MessageSender messageSender;
 
     /**
-     * Backend used when <code>rococoa.msgsend</code> is not set
-     */
-    private static final String DEFAULT_BACKEND = "ffm";
-
-    /**
-     * Core Foundation and runtime functions bound with the backend selected by <code>rococoa.msgsend</code>
+     * Core Foundation and runtime functions bound with the selected {@link NativeBackend}
      */
     private static final FoundationFunctions functions;
 
@@ -91,49 +83,15 @@ public abstract class Foundation {
 
         foundationLibrary = Native.load("Foundation", FoundationLibrary.class);
         rococoaLibrary = Native.load("rococoa", RococoaLibrary.class);
-        final String backend = backend(System.getProperty("rococoa.msgsend", DEFAULT_BACKEND));
-        messageSender = createMessageSender(backend);
-        functions = createFoundationFunctions(backend);
+        final NativeBackend backend = NativeBackends.select();
+        if (backend == null) {
+            messageSender = null;
+            functions = new JnaFoundationFunctions();
+        } else {
+            messageSender = backend.createMessageSender();
+            functions = backend.createFoundationFunctions();
+        }
         logging.finest("exit initializing Foundation");
-    }
-
-    /**
-     * @return One of jna, direct or ffm
-     */
-    private static String backend(final String property) {
-        final String backend = property.trim().toLowerCase(java.util.Locale.ROOT);
-        switch (backend) {
-            case "jna":
-            case "direct":
-            case "ffm":
-                logging.fine(String.format("Using %s backend for native calls", backend));
-                return backend;
-            default:
-                logging.warning(String.format("Unknown value %s for rococoa.msgsend. Use one of ffm, direct or jna. Falling back to %s", property, DEFAULT_BACKEND));
-                return DEFAULT_BACKEND;
-        }
-    }
-
-    private static MessageSender createMessageSender(final String backend) {
-        switch (backend) {
-            case "direct":
-                return new DirectMappingMessageSender();
-            case "ffm":
-                return new FfmMessageSender();
-            default:
-                return null;
-        }
-    }
-
-    private static FoundationFunctions createFoundationFunctions(final String backend) {
-        switch (backend) {
-            case "direct":
-                return new DirectFoundationFunctions();
-            case "ffm":
-                return new FfmFoundationFunctions();
-            default:
-                return new JnaFoundationFunctions();
-        }
     }
 
     private Foundation() {
