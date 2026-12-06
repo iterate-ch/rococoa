@@ -122,7 +122,7 @@ public class JavaProxyTest extends RococoaTestCase {
 
         public boolean menuHasKeyEquivalent_forEvent_target_action(NSObject menu, NSObject event,
                                                                    IDByReference target, SelectorByReference action) {
-            arg = new Object[]{target.getValue(), action.getValue()};
+            arg = new Object[]{target.getValue(), action.getValue(), String.valueOf(action.getValue())};
             target.setValue(Foundation.cfString("target"));
             action.setValue(Foundation.selector("performAction:"));
             return true;
@@ -301,13 +301,15 @@ public class JavaProxyTest extends RococoaTestCase {
 
     @Test
     public void testTakesReferencesFilledInByJava() {
+        // AppKit initializes the out parameters with nil and (SEL)-1 which is not a registered selector
         IDByReference target = new IDByReference();
-        SelectorByReference action = new SelectorByReference();
+        SelectorByReference action = new SelectorByReference(new Selector(null, -1));
         assertTrue(Foundation.send(proxy.id(), "menuHasKeyEquivalent:forEvent:target:action:",
                 boolean.class, new Object[]{null, null, target, action}));
         Object[] arg = (Object[]) implementor.arg;
         assertTrue(((ID) arg[0]).isNull());
-        assertNull(arg[1]);
+        assertEquals(-1, ((Selector) arg[1]).longValue());
+        assertEquals("[Selector 0xffffffffffffffff]", arg[2]);
         assertEquals("target", Foundation.toString(target.getValue()));
         assertEquals("performAction:", action.getValue().getName());
         assertEquals(Foundation.selector("performAction:").longValue(), action.getValue().longValue());

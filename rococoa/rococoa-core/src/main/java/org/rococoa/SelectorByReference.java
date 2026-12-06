@@ -42,6 +42,9 @@ public class SelectorByReference extends ByReference {
     }
 
     /**
+     * The value is returned without resolving its name, as callers may initialize out parameters
+     * with values that are not registered selectors such as <code>(SEL)-1</code>.
+     *
      * @return Selector or null if not set
      */
     public Selector getValue() {

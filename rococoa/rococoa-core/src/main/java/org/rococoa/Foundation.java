@@ -177,15 +177,21 @@ public abstract class Foundation {
     }
 
     /**
+     * The value is not dereferenced as it may not be a registered selector, such as the initial value
+     * of an out parameter. The name is resolved lazily in {@link Selector#getName()}.
+     *
      * @param value Native <code>SEL</code> value
-     * @return Selector with name resolved from the runtime or null if value is zero
+     * @return Selector or null if value is zero
      */
     public static Selector selector(NativeLong value) {
         if (value == null || value.longValue() == 0) {
             return null;
         }
-        Selector selector = new Selector(null, value.longValue());
-        return selector.initName(foundationLibrary.sel_getName(selector));
+        return new Selector(null, value.longValue());
+    }
+
+    static String selectorName(Selector selector) {
+        return foundationLibrary.sel_getName(selector);
     }
 
     @SuppressWarnings("unchecked")
