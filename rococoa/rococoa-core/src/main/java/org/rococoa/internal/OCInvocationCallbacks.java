@@ -22,7 +22,10 @@ package org.rococoa.internal;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
+import org.rococoa.Foundation;
 import org.rococoa.ID;
+import org.rococoa.ObjCObject;
+import org.rococoa.ObjCObjectByReference;
 import org.rococoa.Rococoa;
 import org.rococoa.RococoaException;
 import org.rococoa.cocoa.foundation.NSInvocation;
@@ -211,7 +214,8 @@ public class OCInvocationCallbacks {
             Object[] marshalledArgs = argsForFrom(method, invocation, nsMethodSignature);
             method.setAccessible(true); // needed if implementation is an anonymous subclass of Object
             Object result  = method.invoke(o, marshalledArgs);
-            putResultIntoInvocation(invocation, typeToReturnToObjC, result);
+            fillInReferences(marshalledArgs);
+            putResultIntoInvocation(invocation, typeToReturnToObjC, method.getReturnType(), result);
         } catch (InvocationTargetException e) {
             logging.log(Level.SEVERE, "Exception calling method for selector " + selectorName, e);
             throw new RococoaException("Exception calling method for selector " + selectorName, e.getCause());
@@ -259,7 +263,26 @@ public class OCInvocationCallbacks {
         return mapper.readArgumentFrom(invocation, indexInInvocation, javaParameterType);
     }
 
-    private void putResultIntoInvocation(NSInvocation invocation, String typeToReturnToObjC, Object result) {
+    /**
+     * Write objects set in {@link ObjCObjectByReference} arguments back to the native memory of the caller.
+     * Objects are returned autoreleased following the Cocoa convention for out parameters. The caller's
+     * value is left untouched if no object was set.
+     */
+    private void fillInReferences(Object[] marshalledArgs) {
+        for (Object arg : marshalledArgs) {
+            if (arg instanceof ObjCObjectByReference) {
+                ObjCObjectByReference reference = (ObjCObjectByReference) arg;
+                ObjCObject object = reference.getValueAs(ObjCObject.class);
+                if (null != object) {
+                    Foundation.cfRetain(object.id());
+                    Foundation.sendReturnsID(object.id(), "autorelease");
+                    reference.getPointer().setNativeLong(0, object.id());
+                }
+            }
+        }
+    }
+
+    private void putResultIntoInvocation(NSInvocation invocation, String typeToReturnToObjC, Class<?> returnType, Object result) {
         if (typeToReturnToObjC.equals("v")) {
             if (result != null) {
                 throw new IllegalStateException("Java method returned a result, but expected void");// void
@@ -269,7 +292,7 @@ public class OCInvocationCallbacks {
         if (null == result) {
             return;
         }
-        Memory buffer = bufferForReturn(result);
+        Memory buffer = bufferForReturn(returnType, result);
         if (buffer == null) {
             throw new IllegalStateException(
                     String.format("Don't (yet) know how to marshall result %s as Objective-C type %s", result, typeToReturnToObjC));
@@ -277,8 +300,9 @@ public class OCInvocationCallbacks {
         invocation.setReturnValue(buffer);
     }
 
-    private Memory bufferForReturn(Object methodCallResult) {
-        NSInvocationMapper mapper = NSInvocationMapperLookup.mapperForType(methodCallResult.getClass());
+    private Memory bufferForReturn(Class<?> returnType, Object methodCallResult) {
+        // Look up by declared type as the result may be a subclass such as Memory for Pointer
+        NSInvocationMapper mapper = NSInvocationMapperLookup.mapperForType(returnType);
         return mapper == null ? null : mapper.bufferForResult(methodCallResult);
     }
 

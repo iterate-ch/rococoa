@@ -19,6 +19,7 @@
 
 package org.rococoa;
 
+import com.sun.jna.NativeLong;
 import org.junit.Ignore;
 import org.junit.Test;
 import org.rococoa.test.RococoaTestCase;
@@ -122,6 +123,19 @@ public class FoundationTest extends RococoaTestCase {
         Selector noSuchSelector = Foundation.selector("noSelector:NamedThis:OrribleThing:");
         assertTrue(noSuchSelector.longValue() != 0);
         assertSame("noSelector:NamedThis:OrribleThing:", noSuchSelector.getName());
+    }
+
+    @Test
+    public void testSelectorFromValueResolvesNameLazily() {
+        assertNull(Foundation.selector(new NativeLong(0)));
+        Selector selector = Foundation.selector(new NativeLong(Foundation.selector("hash").longValue()));
+        assertEquals(String.format("[Selector 0x%x]", selector.longValue()), selector.toString());
+        assertEquals("hash", selector.getName());
+        assertEquals("[Selector hash]", selector.toString());
+        // Not a registered selector. Must not be dereferenced
+        Selector invalid = Foundation.selector(new NativeLong(-1));
+        assertEquals(-1, invalid.longValue());
+        assertEquals("[Selector 0xffffffffffffffff]", invalid.toString());
     }
 
     @Test

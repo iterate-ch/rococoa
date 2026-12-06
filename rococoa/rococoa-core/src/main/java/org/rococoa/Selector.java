@@ -40,13 +40,27 @@ public class Selector extends NativeLong {
         return this;
     }
 
+    /**
+     * Resolves the name from the runtime when not known yet. The value must be a registered selector,
+     * as the runtime reads the name from the address of the selector.
+     */
     public String getName() {
+        if (name == null && longValue() != 0) {
+            name = Foundation.selectorName(this);
+        }
         return name;
     }
-    
+
+    /**
+     * Does not resolve the name from the runtime to allow logging of arbitrary values
+     * such as uninitialized out parameters.
+     */
     @Override
     public String toString() {
-        return String.format("[Selector %s]", name); 
+        if (name == null) {
+            return String.format("[Selector 0x%x]", longValue());
+        }
+        return String.format("[Selector %s]", name);
     }
     
 }

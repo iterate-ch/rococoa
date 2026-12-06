@@ -21,6 +21,7 @@ package org.rococoa;
 
 import com.sun.jna.Library;
 import com.sun.jna.Native;
+import com.sun.jna.NativeLong;
 import org.rococoa.cocoa.CFIndex;
 import org.rococoa.internal.*;
 
@@ -168,6 +169,24 @@ public abstract class Foundation {
 
     public static Selector selector(String selectorName) {
         return selectorCache.computeIfAbsent(selectorName, name -> foundationLibrary.sel_registerName(name).initName(name));
+    }
+
+    /**
+     * The value is not dereferenced as it may not be a registered selector, such as the initial value
+     * of an out parameter. The name is resolved lazily in {@link Selector#getName()}.
+     *
+     * @param value Native <code>SEL</code> value
+     * @return Selector or null if value is zero
+     */
+    public static Selector selector(NativeLong value) {
+        if (value == null || value.longValue() == 0) {
+            return null;
+        }
+        return new Selector(null, value.longValue());
+    }
+
+    static String selectorName(Selector selector) {
+        return foundationLibrary.sel_getName(selector);
     }
 
     @SuppressWarnings("unchecked")
