@@ -24,6 +24,10 @@ import com.sun.jna.Native;
 import com.sun.jna.NativeLong;
 import org.rococoa.cocoa.CFIndex;
 import org.rococoa.internal.*;
+import org.rococoa.internal.foundation.JnaFoundationFunctions;
+import org.rococoa.spi.FoundationFunctions;
+import org.rococoa.spi.MessageSender;
+import org.rococoa.spi.NativeBackend;
 
 import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
@@ -54,6 +58,17 @@ public abstract class Foundation {
     private static final MsgSendLibrary messageSendLibrary;
     private static final RococoaLibrary rococoaLibrary;
 
+    /**
+     * Fast path for message sends provided by the selected {@link NativeBackend}. Null to always use the generic
+     * JNA path.
+     */
+    private static final MessageSender messageSender;
+
+    /**
+     * Core Foundation and runtime functions bound with the selected {@link NativeBackend}
+     */
+    private static final FoundationFunctions functions;
+
     private static final Map<String, Selector> selectorCache = new ConcurrentHashMap<>();
 
     static {
@@ -70,6 +85,14 @@ public abstract class Foundation {
 
         foundationLibrary = Native.load("Foundation", FoundationLibrary.class);
         rococoaLibrary = Native.load("rococoa", RococoaLibrary.class);
+        final NativeBackend backend = NativeBackends.select();
+        if (backend == null) {
+            messageSender = null;
+            functions = new JnaFoundationFunctions();
+        } else {
+            messageSender = backend.createMessageSender();
+            functions = backend.createFoundationFunctions();
+        }
         logging.finest("exit initializing Foundation");
     }
 
@@ -95,9 +118,7 @@ public abstract class Foundation {
         // Use a byte[] rather than letting jna do the String -> char* marshalling itself.
         // Turns out about 10% quicker for long strings.
         byte[] utf16Bytes = s.getBytes(StandardCharsets.UTF_16LE);
-        return foundationLibrary.CFStringCreateWithBytes(null, utf16Bytes,
-                utf16Bytes.length,
-                StringEncoding.kCFStringEncodingUTF16LE.value, (byte) 0);
+        return ID.fromLong(functions.CFStringCreateWithBytes(utf16Bytes, StringEncoding.kCFStringEncodingUTF16LE.value));
     }
 
     /**
@@ -107,7 +128,7 @@ public abstract class Foundation {
         if (logging.isLoggable(Level.FINEST)) {
             logging.finest(String.format("calling cfRetain(%s)", id));
         }
-        return foundationLibrary.CFRetain(id);
+        return ID.fromLong(functions.CFRetain(id.longValue()));
     }
 
     /**
@@ -117,11 +138,13 @@ public abstract class Foundation {
         if (logging.isLoggable(Level.FINEST)) {
             logging.finest(String.format("calling cfRelease(%s)", id));
         }
-        foundationLibrary.CFRelease(id);
+        functions.CFRelease(id.longValue());
     }
 
     public static CFIndex cfGetRetainCount(ID cfTypeRef) {
-        return foundationLibrary.CFGetRetainCount(cfTypeRef);
+        final CFIndex count = new CFIndex();
+        count.setValue(functions.CFGetRetainCount(cfTypeRef.longValue()));
+        return count;
     }
 
     public static String toString(ID cfString) {
@@ -130,24 +153,22 @@ public abstract class Foundation {
 
     /* Experimental */
     static String toStringViaUTF16(ID cfString) {
-        int lengthInChars = foundationLibrary.CFStringGetLength(cfString);
+        int lengthInChars = (int) functions.CFStringGetLength(cfString.longValue());
         int potentialLengthInBytes = 3 * lengthInChars + 1; // UTF16 fully escaped 16 bit chars, plus nul
 
         byte[] buffer = new byte[potentialLengthInBytes];
-        byte ok = foundationLibrary.CFStringGetCString(cfString, buffer, buffer.length, StringEncoding.kCFStringEncodingUTF16LE.value);
-        if (ok == 0) {
+        if (!functions.CFStringGetCString(cfString.longValue(), buffer, StringEncoding.kCFStringEncodingUTF16LE.value)) {
             throw new RococoaException("Could not convert string");
         }
         return new String(buffer, StandardCharsets.UTF_16LE).substring(0, lengthInChars);
     }
 
     static String toStringViaUTF8(ID cfString) {
-        int lengthInChars = foundationLibrary.CFStringGetLength(cfString);
+        int lengthInChars = (int) functions.CFStringGetLength(cfString.longValue());
         int potentialLengthInBytes = 3 * lengthInChars + 1; // UTF8 fully escaped 16 bit chars, plus nul
 
         byte[] buffer = new byte[potentialLengthInBytes];
-        byte ok = foundationLibrary.CFStringGetCString(cfString, buffer, buffer.length, StringEncoding.kCFStringEncodingUTF8.value);
-        if (ok == 0) {
+        if (!functions.CFStringGetCString(cfString.longValue(), buffer, StringEncoding.kCFStringEncodingUTF8.value)) {
             throw new RococoaException("Could not convert string");
         }
         return Native.toString(buffer);
@@ -160,7 +181,7 @@ public abstract class Foundation {
         if (logging.isLoggable(Level.FINEST)) {
             logging.finest(String.format("calling objc_getClass(%s)", className));
         }
-        ID classID = foundationLibrary.objc_getClass(className);
+        ID classID = ID.fromLong(functions.objc_getClass(className));
         if (classID.isNull()) {
             throw new RococoaException(new ClassNotFoundException(className));
         }
@@ -168,7 +189,7 @@ public abstract class Foundation {
     }
 
     public static Selector selector(String selectorName) {
-        return selectorCache.computeIfAbsent(selectorName, name -> foundationLibrary.sel_registerName(name).initName(name));
+        return selectorCache.computeIfAbsent(selectorName, name -> new Selector(name, functions.sel_registerName(name)));
     }
 
     /**
@@ -219,7 +240,14 @@ public abstract class Foundation {
             logging.finest(String.format("sending (%s) %s.%s(%s)",
                     returnType.getSimpleName(), receiver, selector.getName(), new VarArgsUnpacker(args)));
         }
-        if (method != null && method.isVarArgs()) {
+        final boolean varArgs = method != null && method.isVarArgs();
+        if (messageSender != null) {
+            final Object result = messageSender.send(returnType, receiver, selector, varArgs, args);
+            if (result != MessageSender.UNHANDLED) {
+                return (T) result;
+            }
+        }
+        if (varArgs) {
             return (T) messageSendLibrary.syntheticSendVarArgsMessage(returnType, receiver, selector, args);
         }
         return (T) messageSendLibrary.syntheticSendMessage(returnType, receiver, selector, args);

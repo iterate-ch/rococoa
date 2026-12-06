@@ -13,6 +13,17 @@
     </parent>
 
     <dependencies>
+        <!-- Backends selected with system property rococoa.msgsend in tests -->
+        <dependency>
+            <groupId>org.rococoa</groupId>
+            <artifactId>rococoa-direct</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.rococoa</groupId>
+            <artifactId>rococoa-ffm</artifactId>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>org.rococoa</groupId>
             <artifactId>rococoa-core</artifactId>
