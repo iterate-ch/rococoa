@@ -21,14 +21,20 @@ package org.rococoa.internal;
 
 import com.sun.jna.Native;
 import com.sun.jna.NativeLong;
+import com.sun.jna.Pointer;
 import org.junit.Test;
 import org.rococoa.ID;
+import org.rococoa.IDByReference;
+import org.rococoa.ObjCObjectByReference;
+import org.rococoa.Selector;
+import org.rococoa.SelectorByReference;
 import org.rococoa.TestStruct;
 import org.rococoa.cocoa.foundation.NSObject;
 import org.rococoa.cocoa.foundation.NSString;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 
 public class OCInvocationCallbacksTest {
 
@@ -78,6 +84,21 @@ public class OCInvocationCallbacksTest {
         public NSString returnsNSStringTakesNSString(NSString s) {
             return null;
         }
+
+        public Selector returnsSelectorTakesSelector(Selector s) {
+            return null;
+        }
+
+        public Pointer returnsPointerTakesPointer(Pointer p) {
+            return null;
+        }
+
+        public boolean returnsBooleanTakesIDByReference_selectorByReference(IDByReference id, SelectorByReference s) {
+            return false;
+        }
+
+        public void returnsVoidTakesObjCObjectByReference(ObjCObjectByReference o) {
+        }
     }
 
     private OCInvocationCallbacks callbacks = new OCInvocationCallbacks(new JavaImplementor());
@@ -115,6 +136,22 @@ public class OCInvocationCallbacksTest {
             assertEquals("q@:q", callbacks.methodSignatureForSelector("returnsNativeLongTakesNativeLong:"));
         assertEquals("@@:@", callbacks.methodSignatureForSelector("returnsStringTakesString:"));
         assertEquals("@@:@", callbacks.methodSignatureForSelector("returnsNSStringTakesNSString:"));
+        assertEquals(":@::", callbacks.methodSignatureForSelector("returnsSelectorTakesSelector:"));
+        assertEquals("^v@:^v", callbacks.methodSignatureForSelector("returnsPointerTakesPointer:"));
+        assertEquals("c@:^@^:", callbacks.methodSignatureForSelector("returnsBooleanTakesIDByReference:selectorByReference:"));
+        assertEquals("v@:^@", callbacks.methodSignatureForSelector("returnsVoidTakesObjCObjectByReference:"));
+    }
+
+    @Test
+    public void testMethodSignatureCallback() {
+        assertNull(callbacks.methodSignatureCallback.callback("nosuch"));
+
+        final Pointer signature = callbacks.methodSignatureCallback.callback("returnsVoidTakesOCObject:");
+        assertEquals("v@:@", signature.getString(0));
+        // The native memory must not be replaced when an equal signature is returned again
+        assertSame(signature, callbacks.methodSignatureCallback.callback("returnsVoidTakesOCObject:"));
+        assertSame(signature, new OCInvocationCallbacks(new JavaImplementor()).methodSignatureCallback.callback("returnsVoidTakesOCObject:"));
+        assertEquals("v@:@", signature.getString(0));
     }
 
 

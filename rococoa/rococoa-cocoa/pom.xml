@@ -9,10 +9,21 @@
     <parent>
         <groupId>org.rococoa</groupId>
         <artifactId>rococoa-parent</artifactId>
-        <version>0.10.1-SNAPSHOT</version>
+        <version>0.10.3-SNAPSHOT</version>
     </parent>
 
     <dependencies>
+        <!-- Backends selected with system property rococoa.msgsend in tests -->
+        <dependency>
+            <groupId>org.rococoa</groupId>
+            <artifactId>rococoa-direct</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.rococoa</groupId>
+            <artifactId>rococoa-ffm</artifactId>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>org.rococoa</groupId>
             <artifactId>rococoa-core</artifactId>

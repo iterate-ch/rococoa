@@ -4,7 +4,7 @@
     <groupId>org.rococoa</groupId>
     <artifactId>rococoa-parent</artifactId>
     <packaging>pom</packaging>
-    <version>0.10.1-SNAPSHOT</version>
+    <version>0.10.3-SNAPSHOT</version>
     <name>Rococoa Parent Project</name>
     <url>https://github.com/iterate-ch/rococoa</url>
 
@@ -15,8 +15,7 @@
     </parent>
 
     <properties>
-        <maven.compiler.source>1.8</maven.compiler.source>
-        <maven.compiler.target>1.8</maven.compiler.target>
+        <maven.compiler.release>25</maven.compiler.release>
         <argLine />
     </properties>
 
@@ -25,6 +24,8 @@
         <module>rococoa-cocoa</module>
         <module>rococoa-core</module>
         <module>rococoa-core/dylib</module>
+        <module>rococoa-direct</module>
+        <module>rococoa-ffm</module>
     </modules>
 
     <developers>
@@ -103,6 +104,16 @@
             <dependency>
                 <groupId>org.rococoa</groupId>
                 <artifactId>rococoa-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.rococoa</groupId>
+                <artifactId>rococoa-direct</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.rococoa</groupId>
+                <artifactId>rococoa-ffm</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
@@ -193,7 +204,7 @@
             <plugin>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
-                    <argLine>@{argLine}-Djava.library.path=${project.build.directory}</argLine>
+                    <argLine>@{argLine} --enable-native-access=ALL-UNNAMED -Djava.library.path=${project.build.directory}</argLine>
                     <systemPropertyVariables>
                         <jna.library.path>${project.build.directory}</jna.library.path>
                     </systemPropertyVariables>
@@ -307,6 +318,8 @@
             </activation>
             <modules>
                 <module>rococoa-core</module>
+                <module>rococoa-direct</module>
+                <module>rococoa-ffm</module>
             </modules>
             <build>
                 <plugins>

@@ -19,6 +19,7 @@
 
 package org.rococoa;
 
+import com.sun.jna.NativeLong;
 import org.junit.Ignore;
 import org.junit.Test;
 import org.rococoa.test.RococoaTestCase;
@@ -26,6 +27,26 @@ import org.rococoa.test.RococoaTestCase;
 import static org.junit.Assert.*;
 
 public class FoundationTest extends RococoaTestCase {
+
+    @Test
+    public void testSelectorConcurrently() throws Exception {
+        final int threads = 8;
+        final java.util.concurrent.ExecutorService executor = java.util.concurrent.Executors.newFixedThreadPool(threads);
+        try {
+            final java.util.List<java.util.concurrent.Future<Selector>> futures = new java.util.ArrayList<>();
+            for (int i = 0; i < threads * 100; i++) {
+                final String name = "rococoaConcurrentSelector" + (i % 50) + ":";
+                futures.add(executor.submit(() -> Foundation.selector(name)));
+            }
+            for (int i = 0; i < futures.size(); i++) {
+                final Selector selector = futures.get(i).get();
+                assertSame(selector, Foundation.selector(selector.getName()));
+                assertEquals("rococoaConcurrentSelector" + (i % 50) + ":", selector.getName());
+            }
+        } finally {
+            executor.shutdownNow();
+        }
+    }
 
     @Test
     public void testCFString() {
@@ -102,6 +123,19 @@ public class FoundationTest extends RococoaTestCase {
         Selector noSuchSelector = Foundation.selector("noSelector:NamedThis:OrribleThing:");
         assertTrue(noSuchSelector.longValue() != 0);
         assertSame("noSelector:NamedThis:OrribleThing:", noSuchSelector.getName());
+    }
+
+    @Test
+    public void testSelectorFromValueResolvesNameLazily() {
+        assertNull(Foundation.selector(new NativeLong(0)));
+        Selector selector = Foundation.selector(new NativeLong(Foundation.selector("hash").longValue()));
+        assertEquals(String.format("[Selector 0x%x]", selector.longValue()), selector.toString());
+        assertEquals("hash", selector.getName());
+        assertEquals("[Selector hash]", selector.toString());
+        // Not a registered selector. Must not be dereferenced
+        Selector invalid = Foundation.selector(new NativeLong(-1));
+        assertEquals(-1, invalid.longValue());
+        assertEquals("[Selector 0xffffffffffffffff]", invalid.toString());
     }
 
     @Test

@@ -58,6 +58,19 @@ Maven artifacts are available in a repository hosted on Amazon S3.
     </dependency>
     ```
 
+3. Optionally add a backend for faster native calls. Without a backend, all calls go through JNA interface mapping.
+    ```
+    <dependency>
+        <groupId>org.rococoa</groupId>
+        <artifactId>rococoa-ffm</artifactId>
+        <version>${rococoa.version}</version>
+    </dependency>
+    ```
+    * `rococoa-ffm` binds `objc_msgSend` and Core Foundation functions with the Panama Foreign Function & Memory API. Run with `--enable-native-access=ALL-UNNAMED`.
+    * `rococoa-direct` binds them with JNA direct mapping.
+
+    With several backends on the class path, `rococoa-ffm` is preferred. Use the system property `rococoa.msgsend` with `ffm`, `direct` or `jna` to select one explicitly.
+
 ## Documentation
  * [Building](Building.md)
  * [How To](HowTo.md)

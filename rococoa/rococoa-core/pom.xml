@@ -8,8 +8,12 @@
     <parent>
         <groupId>org.rococoa</groupId>
         <artifactId>rococoa-parent</artifactId>
-        <version>0.10.1-SNAPSHOT</version>
+        <version>0.10.3-SNAPSHOT</version>
     </parent>
+    <properties>
+        <!-- Backends requiring newer releases are in rococoa-ffm and rococoa-direct -->
+        <maven.compiler.release>8</maven.compiler.release>
+    </properties>
     <dependencies>
         <dependency>
             <groupId>net.java.dev.jna</groupId>

@@ -22,14 +22,21 @@ package org.rococoa.internal;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 
+import org.rococoa.Foundation;
 import org.rococoa.ID;
+import org.rococoa.ObjCObject;
+import org.rococoa.ObjCObjectByReference;
 import org.rococoa.Rococoa;
 import org.rococoa.RococoaException;
 
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import com.sun.jna.Memory;
+import com.sun.jna.Pointer;
 
 /**
  * Holds the callbacks called when a method is invoked on an Objective-C proxy
@@ -51,6 +58,12 @@ public class OCInvocationCallbacks {
 
     private static final Logger logging = Logger.getLogger("org.rococoa.callback");
 
+    /**
+     * Native memory of method signature strings by signature. Never released as the pointer returned from
+     * methodSignatureCallback is read by the Objective-C proxy after the callback returned.
+     */
+    private static final ConcurrentMap<String, Memory> signatures = new ConcurrentHashMap<String, Memory>();
+
     private final Object javaObject;
 
     /**
@@ -60,11 +73,20 @@ public class OCInvocationCallbacks {
      */
     public final RococoaLibrary.MethodSignatureCallback methodSignatureCallback =
         new RococoaLibrary.MethodSignatureCallback() {
-            public String callback(String selectorName) {
-                if (logging.isLoggable(Level.FINEST)) {
-                    logging.finest(String.format("callback wanting methodSignature for selector %s", selectorName));
+            public Pointer callback(String selectorName) {
+                CallbackThreads.enter();
+                try {
+                    if (logging.isLoggable(Level.FINEST)) {
+                        logging.finest(String.format("callback wanting methodSignature for selector %s", selectorName));
+                    }
+                    String signature = methodSignatureForSelector(selectorName);
+                    return signature == null ?
+                            null :
+                            nativeMethodSignature(signature);
                 }
-                return methodSignatureForSelector(selectorName);
+                finally {
+                    CallbackThreads.exit();
+                }
             }
     };
 
@@ -74,10 +96,16 @@ public class OCInvocationCallbacks {
     public final RococoaLibrary.SelectorInvokedCallback selectorInvokedCallback =
         new RococoaLibrary.SelectorInvokedCallback() {
             public void callback(String selectorName, ID nsInvocation) {
-                if (logging.isLoggable(Level.FINEST)) {
-                    logging.finest(String.format("callback invoking %s on %s", selectorName, javaObject));
+                CallbackThreads.enter();
+                try {
+                    if (logging.isLoggable(Level.FINEST)) {
+                        logging.finest(String.format("callback invoking %s on %s", selectorName, javaObject));
+                    }
+                    callMethod(javaObject, selectorName, Rococoa.wrap(nsInvocation, NSInvocation.class));
                 }
-                callMethod(javaObject, selectorName, Rococoa.wrap(nsInvocation, NSInvocation.class));
+                finally {
+                    CallbackThreads.exit();
+                }
             }
     };
 
@@ -90,6 +118,24 @@ public class OCInvocationCallbacks {
         return method == null ?
                 null :
                 ocMethodSignatureAsString(method);
+    }
+
+    /**
+     * @return Pointer to null terminated signature valid for the lifetime of the process
+     */
+    private static Pointer nativeMethodSignature(String signature) {
+        Memory memory = signatures.get(signature);
+        if (memory == null) {
+            byte[] bytes = signature.getBytes(StandardCharsets.US_ASCII);
+            Memory allocated = new Memory(bytes.length + 1);
+            allocated.write(0, bytes, 0, bytes.length);
+            allocated.setByte(bytes.length, (byte) 0);
+            memory = signatures.putIfAbsent(signature, allocated);
+            if (memory == null) {
+                memory = allocated;
+            }
+        }
+        return memory;
     }
 
     protected Method methodForSelector(String selectorName) {
@@ -166,7 +212,8 @@ public class OCInvocationCallbacks {
             Object[] marshalledArgs = argsForFrom(method, invocation, nsMethodSignature);
             method.setAccessible(true); // needed if implementation is an anonymous subclass of Object
             Object result  = method.invoke(o, marshalledArgs);
-            putResultIntoInvocation(invocation, typeToReturnToObjC, result);
+            fillInReferences(marshalledArgs);
+            putResultIntoInvocation(invocation, typeToReturnToObjC, method.getReturnType(), result);
         } catch (InvocationTargetException e) {
             logging.log(Level.SEVERE, "Exception calling method for selector " + selectorName, e);
             throw new RococoaException("Exception calling method for selector " + selectorName, e.getCause());
@@ -214,7 +261,26 @@ public class OCInvocationCallbacks {
         return mapper.readArgumentFrom(invocation, indexInInvocation, javaParameterType);
     }
 
-    private void putResultIntoInvocation(NSInvocation invocation, String typeToReturnToObjC, Object result) {
+    /**
+     * Write objects set in {@link ObjCObjectByReference} arguments back to the native memory of the caller.
+     * Objects are returned autoreleased following the Cocoa convention for out parameters. The caller's
+     * value is left untouched if no object was set.
+     */
+    private void fillInReferences(Object[] marshalledArgs) {
+        for (Object arg : marshalledArgs) {
+            if (arg instanceof ObjCObjectByReference) {
+                ObjCObjectByReference reference = (ObjCObjectByReference) arg;
+                ObjCObject object = reference.getValueAs(ObjCObject.class);
+                if (null != object) {
+                    Foundation.cfRetain(object.id());
+                    Foundation.sendReturnsID(object.id(), "autorelease");
+                    reference.getPointer().setNativeLong(0, object.id());
+                }
+            }
+        }
+    }
+
+    private void putResultIntoInvocation(NSInvocation invocation, String typeToReturnToObjC, Class<?> returnType, Object result) {
         if (typeToReturnToObjC.equals("v")) {
             if (result != null) {
                 throw new IllegalStateException("Java method returned a result, but expected void");// void
@@ -224,7 +290,7 @@ public class OCInvocationCallbacks {
         if (null == result) {
             return;
         }
-        Memory buffer = bufferForReturn(result);
+        Memory buffer = bufferForReturn(returnType, result);
         if (buffer == null) {
             throw new IllegalStateException(
                     String.format("Don't (yet) know how to marshall result %s as Objective-C type %s", result, typeToReturnToObjC));
@@ -232,8 +298,9 @@ public class OCInvocationCallbacks {
         invocation.setReturnValue(buffer);
     }
 
-    private Memory bufferForReturn(Object methodCallResult) {
-        NSInvocationMapper mapper = NSInvocationMapperLookup.mapperForType(methodCallResult.getClass());
+    private Memory bufferForReturn(Class<?> returnType, Object methodCallResult) {
+        // Look up by declared type as the result may be a subclass such as Memory for Pointer
+        NSInvocationMapper mapper = NSInvocationMapperLookup.mapperForType(returnType);
         return mapper == null ? null : mapper.bufferForResult(methodCallResult);
     }
 

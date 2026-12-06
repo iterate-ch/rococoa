@@ -19,7 +19,10 @@
 
 package org.rococoa;
 
+import com.sun.jna.Memory;
+import com.sun.jna.Native;
 import com.sun.jna.NativeLong;
+import com.sun.jna.Pointer;
 import org.junit.Before;
 import org.junit.Ignore;
 import org.junit.Test;
@@ -99,6 +102,49 @@ public class JavaProxyTest extends RococoaTestCase {
         public void notify(NSNotification notification) {
             this.arg = notification;
         }
+
+        public Selector takesSelectorReturnsSelector(Selector s) {
+            arg = s;
+            return Foundation.selector("description");
+        }
+
+        public void takesPointer(Pointer p) {
+            arg = p;
+            p.setInt(0, 42);
+        }
+
+        public Pointer returnsPointer() {
+            Memory memory = new Memory(4);
+            memory.setInt(0, 42);
+            arg = memory;
+            return memory;
+        }
+
+        public boolean menuHasKeyEquivalent_forEvent_target_action(NSObject menu, NSObject event,
+                                                                   IDByReference target, SelectorByReference action) {
+            arg = new Object[]{target.getValue(), action.getValue(), String.valueOf(action.getValue())};
+            target.setValue(Foundation.cfString("target"));
+            action.setValue(Foundation.selector("performAction:"));
+            return true;
+        }
+
+        public void takesObjCObjectByReference(ObjCObjectByReference reference) {
+            arg = reference.getValueAs(NSString.class);
+            reference.setObject(NSString.stringWithString("out"));
+        }
+
+        public void takesObjCObjectByReferenceNotSet(ObjCObjectByReference reference) {
+            arg = reference.getValueAs(NSString.class);
+        }
+    }
+
+    public interface JavaImplementorProxy extends ObjCObject {
+        boolean menuHasKeyEquivalent_forEvent_target_action(NSObject menu, NSObject event,
+                                                            IDByReference target, SelectorByReference action);
+
+        void takesObjCObjectByReference(ObjCObjectByReference reference);
+
+        void takesObjCObjectByReferenceNotSet(ObjCObjectByReference reference);
     }
 
     private JavaImplementor implementor;
@@ -233,6 +279,93 @@ public class JavaProxyTest extends RococoaTestCase {
         result = Foundation.send(proxy.id(), "takesDoubleReturnsDouble:",
                 double.class, new Double[]{Double.MAX_VALUE});
         assertEquals(Double.doubleToLongBits(Double.MAX_VALUE), Double.doubleToLongBits(result));
+    }
+
+    @Test
+    public void testSendAndReceiveSelector() {
+        Selector result = Foundation.send(proxy.id(), "takesSelectorReturnsSelector:",
+                Selector.class, new Selector[]{Foundation.selector("hash")});
+        assertEquals(Foundation.selector("description").longValue(), result.longValue());
+        assertTrue(implementor.arg instanceof Selector);
+        assertEquals("hash", ((Selector) implementor.arg).getName());
+        assertEquals(Foundation.selector("hash").longValue(), ((Selector) implementor.arg).longValue());
+    }
+
+    @Test
+    public void testTakesPointer() {
+        Memory memory = new Memory(4);
+        memory.setInt(0, 0);
+        Foundation.send(proxy.id(), "takesPointer:", void.class, new Object[]{memory});
+        assertEquals(42, memory.getInt(0));
+    }
+
+    @Test
+    public void testTakesReferencesFilledInByJava() {
+        // AppKit initializes the out parameters with nil and (SEL)-1 which is not a registered selector
+        IDByReference target = new IDByReference();
+        SelectorByReference action = new SelectorByReference(new Selector(null, -1));
+        assertTrue(Foundation.send(proxy.id(), "menuHasKeyEquivalent:forEvent:target:action:",
+                boolean.class, new Object[]{null, null, target, action}));
+        Object[] arg = (Object[]) implementor.arg;
+        assertTrue(((ID) arg[0]).isNull());
+        assertEquals(-1, ((Selector) arg[1]).longValue());
+        assertEquals("[Selector 0xffffffffffffffff]", arg[2]);
+        assertEquals("target", Foundation.toString(target.getValue()));
+        assertEquals("performAction:", action.getValue().getName());
+        assertEquals(Foundation.selector("performAction:").longValue(), action.getValue().longValue());
+    }
+
+    @Test
+    public void testTakesReferencesFromInterface() {
+        JavaImplementorProxy caller = Rococoa.cast(proxy, JavaImplementorProxy.class);
+        IDByReference target = new IDByReference(Foundation.cfString("initial"));
+        SelectorByReference action = new SelectorByReference(Foundation.selector("hash"));
+        assertTrue(caller.menuHasKeyEquivalent_forEvent_target_action(null, null, target, action));
+        Object[] arg = (Object[]) implementor.arg;
+        assertEquals("initial", Foundation.toString((ID) arg[0]));
+        assertEquals("hash", ((Selector) arg[1]).getName());
+        assertEquals("target", Foundation.toString(target.getValue()));
+        assertEquals("performAction:", action.getValue().getName());
+    }
+
+    @Test
+    public void testTakesObjCObjectByReference() {
+        JavaImplementorProxy caller = Rococoa.cast(proxy, JavaImplementorProxy.class);
+        ObjCObjectByReference reference = new ObjCObjectByReference();
+        caller.takesObjCObjectByReference(reference);
+        assertNull(implementor.arg);
+        assertEquals("out", reference.getValueAs(NSString.class).toString());
+
+        // Out parameter only. Initial value is not read
+        reference.setObject(NSString.stringWithString("in"));
+        caller.takesObjCObjectByReference(reference);
+        assertNull(implementor.arg);
+        assertEquals("out", reference.getValueAs(NSString.class).toString());
+    }
+
+    @Test
+    public void testTakesObjCObjectByReferenceWithUninitializedMemory() {
+        // Callers are not required to initialize out parameters
+        Memory memory = new Memory(Native.POINTER_SIZE);
+        memory.setLong(0, 0xdeadbeefL);
+        Foundation.send(proxy.id(), "takesObjCObjectByReference:", void.class, new Object[]{memory});
+        assertNull(implementor.arg);
+        assertEquals("out", Foundation.toString(ID.fromLong(memory.getNativeLong(0).longValue())));
+    }
+
+    @Test
+    public void testTakesObjCObjectByReferenceNotSetLeavesValue() {
+        Memory memory = new Memory(Native.POINTER_SIZE);
+        memory.setNativeLong(0, Foundation.cfString("unchanged"));
+        Foundation.send(proxy.id(), "takesObjCObjectByReferenceNotSet:", void.class, new Object[]{memory});
+        assertNull(implementor.arg);
+        assertEquals("unchanged", Foundation.toString(ID.fromLong(memory.getNativeLong(0).longValue())));
+    }
+
+    @Test
+    public void testReturnsPointerAsMemory() {
+        Pointer result = Foundation.send(proxy.id(), "returnsPointer", Pointer.class);
+        assertEquals(42, result.getInt(0));
     }
 
     @Test
