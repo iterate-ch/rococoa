@@ -12,6 +12,10 @@
         <version>0.10.3-SNAPSHOT</version>
     </parent>
 
+    <properties>
+        <maven.compiler.release>8</maven.compiler.release>
+    </properties>
+
     <dependencies>
         <!-- Backends selected with system property rococoa.msgsend in tests -->
         <dependency>
