@@ -33,7 +33,7 @@ public class PlayMovieExample {
 
 One of the complications involved in using QTKit from Java is that all access to QTKit must be on the Cocoa event thread, which is not the same as the AWT event thread.
 
-The `QTMovieView` and `QTMovie` classes are annotated with `@RunOnMainThread` - Rococoa dispatches all method calls to such classes on the Cocoa event thread.
+Calls to `QTMovieView` and `QTMovie` must be made on the Cocoa event thread. Dispatch them with `Foundation.runOnMainThread` or `Foundation.callOnMainThread`.
 
 If you plan to extend the QTKit coverage your classes may need to be similarly annotated.
 

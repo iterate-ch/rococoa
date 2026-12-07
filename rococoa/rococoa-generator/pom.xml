@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <artifactId>rococoa-generator</artifactId>
+    <packaging>jar</packaging>
+    <name>Rococoa Mapping Generator</name>
+    <description>Generates the Foundation and AppKit mappings from the macOS SDK headers using libclang</description>
+    <url>https://github.com/iterate-ch/rococoa</url>
+
+    <parent>
+        <groupId>org.rococoa</groupId>
+        <artifactId>rococoa-parent</artifactId>
+        <version>0.10.3-SNAPSHOT</version>
+    </parent>
+
+    <properties>
+        <!-- Build tool only, not used at runtime -->
+        <maven.compiler.release>21</maven.compiler.release>
+        <maven.deploy.skip>true</maven.deploy.skip>
+        <maven.install.skip>true</maven.install.skip>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>net.java.dev.jna</groupId>
+            <artifactId>jna</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.6.3</version>
+                <configuration>
+                    <mainClass>org.rococoa.generator.Generator</mainClass>
+                    <arguments>
+                        <argument>${project.basedir}/..</argument>
+                    </arguments>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

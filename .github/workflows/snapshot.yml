@@ -4,7 +4,7 @@ on:
     branches: [ master ]
 jobs:
   snapshot:
-    runs-on: macos-latest
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v6
       - name: Set up JDK

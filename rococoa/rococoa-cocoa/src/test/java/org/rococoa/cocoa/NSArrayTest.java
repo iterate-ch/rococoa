@@ -23,6 +23,7 @@ import org.junit.Test;
 import org.rococoa.Rococoa;
 import org.rococoa.cocoa.foundation.NSArray;
 import org.rococoa.cocoa.foundation.NSNumber;
+import org.rococoa.cocoa.foundation.NSUInteger;
 import org.rococoa.test.RococoaTestCase;
 
 import static org.junit.Assert.assertEquals;
@@ -31,14 +32,14 @@ public class NSArrayTest extends RococoaTestCase {
 
     @Test
     public void test() {
-        NSArray array = NSArray.CLASS.arrayWithObjects(
+        NSArray array = TestMappings.nsArrayClass().arrayWithObjects(
                 NSNumber.CLASS.numberWithInt(42),
                 NSNumber.CLASS.numberWithInt(64)
         );
-        assertEquals(2, array.count());
-        NSNumber first = Rococoa.cast(array.objectAtIndex(0), NSNumber.class);
+        assertEquals(2, array.count().intValue());
+        NSNumber first = Rococoa.cast(array.objectAtIndex(new NSUInteger(0)), NSNumber.class);
         assertEquals(42, first.intValue());
-        NSNumber second = Rococoa.cast(array.objectAtIndex(1), NSNumber.class);
+        NSNumber second = Rococoa.cast(array.objectAtIndex(new NSUInteger(1)), NSNumber.class);
         assertEquals(64, second.intValue());
     }
 }

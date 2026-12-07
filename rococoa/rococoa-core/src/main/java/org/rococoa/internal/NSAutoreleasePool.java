@@ -19,13 +19,12 @@
 package org.rococoa.internal;
 
 import org.rococoa.ObjCObject;
-import org.rococoa.ReleaseInFinalize;
 import org.rococoa.Rococoa;
 
 /**
  * Minimal mapping of NSAutoreleasePool required by the Rococoa runtime.
  */
-public @ReleaseInFinalize(false) abstract class NSAutoreleasePool implements ObjCObject {
+public abstract class NSAutoreleasePool implements ObjCObject {
 
     public static NSAutoreleasePool new_() {
         return Rococoa.create("NSAutoreleasePool", NSAutoreleasePool.class);

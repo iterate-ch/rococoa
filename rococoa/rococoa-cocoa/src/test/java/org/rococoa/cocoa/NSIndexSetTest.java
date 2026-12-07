@@ -34,7 +34,7 @@ public class NSIndexSetTest extends RococoaTestCase {
 
     @Test
     public void testIndexWithRange() {
-        NSMutableIndexSet index = NSMutableIndexSet.new_();
+        NSMutableIndexSet index = NSMutableIndexSet.CLASS.new_();
         index.addIndex(new NSUInteger(1));
         index.addIndex(new NSUInteger(2));
         assertEquals(new NSUInteger(2), index.count());
@@ -46,7 +46,7 @@ public class NSIndexSetTest extends RococoaTestCase {
 
     @Test
     public void testIndexWithDoubleRange() {
-        NSMutableIndexSet index = NSMutableIndexSet.new_();
+        NSMutableIndexSet index = NSMutableIndexSet.CLASS.new_();
         index.addIndex(new NSUInteger(1));
         index.addIndex(new NSUInteger(2));
         index.addIndex(new NSUInteger(4));
