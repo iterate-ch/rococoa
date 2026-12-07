@@ -43,5 +43,7 @@ interface CoreFoundationLibrary extends Library {
 
     ID objc_getClass(String name);
 
+    ID object_getClass(ID object);
+
     ID sel_registerName(String name);
 }

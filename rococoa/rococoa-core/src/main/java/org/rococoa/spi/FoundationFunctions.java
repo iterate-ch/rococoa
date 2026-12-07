@@ -59,5 +59,10 @@ public interface FoundationFunctions {
      */
     long objc_getClass(String name);
 
+    /**
+     * @return Class of object without sending a message
+     */
+    long object_getClass(long object);
+
     long sel_registerName(String name);
 }

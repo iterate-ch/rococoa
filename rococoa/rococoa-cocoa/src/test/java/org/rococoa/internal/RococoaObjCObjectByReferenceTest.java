@@ -61,7 +61,7 @@ public class RococoaObjCObjectByReferenceTest extends RococoaTestCase {
     @Test
     @Ignore
     public void testArgument() {
-        NSAutoreleasePool pool = NSAutoreleasePool.new_();
+        NSAutoreleasePool pool = NSAutoreleasePool.CLASS.new_();
         TestShunt shunt = Rococoa.create("TestShunt", TestShunt.class);
         ObjCObjectByReference reference = new ObjCObjectByReference();
         shunt.testNSNumberByReference_with(reference, 42);
@@ -76,7 +76,7 @@ public class RococoaObjCObjectByReferenceTest extends RococoaTestCase {
 
     @Test
     public void testDelegate() {
-        NSAutoreleasePool pool = NSAutoreleasePool.new_();
+        NSAutoreleasePool pool = NSAutoreleasePool.CLASS.new_();
         TestShunt shunt = Rococoa.create("TestShunt", TestShunt.class);
         final CountDownLatch count = new CountDownLatch(1);
         final ObjCObject callback = Rococoa.proxy(new TestShuntDelegate() {
