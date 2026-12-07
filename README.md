@@ -79,7 +79,6 @@ Maven artifacts are available in a repository hosted on Amazon S3.
  * [Memory](Memory.md)
  * [NIBLoading](NIBLoading.md)
  * [ObjcMsgSend](ObjcMsgSend.md)
- * [Quicktime](Quicktime.md)
  * [Help Wanted](HelpWanted.md)
  * [How To](HowTo.md)
 
