@@ -50,6 +50,8 @@ public final class DirectFoundationFunctions implements FoundationFunctions {
          */
         static native long objc_getClass(String name);
 
+        static native long object_getClass(long object);
+
         static native long sel_registerName(String name);
     }
 
@@ -86,6 +88,11 @@ public final class DirectFoundationFunctions implements FoundationFunctions {
     @Override
     public long objc_getClass(final String name) {
         return Natives.objc_getClass(name);
+    }
+
+    @Override
+    public long object_getClass(final long object) {
+        return Natives.object_getClass(object);
     }
 
     @Override

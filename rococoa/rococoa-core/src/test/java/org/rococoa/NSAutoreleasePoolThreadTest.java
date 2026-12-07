@@ -47,7 +47,7 @@ public class NSAutoreleasePoolThreadTest {
         RococoaTestCase.initializeLogging();
     }
 
-    // This is the test that is made pass by marking NSAutoreleasePool as ReleaseInFinalize(false)
+    // This is the test that is made pass by not releasing a drained pool in finalize
     @Test
     public void garbageCollectDrainedPool() throws InterruptedException {
         Thread thread = new Thread("test") {

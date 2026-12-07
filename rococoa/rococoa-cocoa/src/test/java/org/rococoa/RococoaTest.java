@@ -20,6 +20,7 @@
 package org.rococoa;
 
 import org.junit.Test;
+import org.rococoa.cocoa.TestMappings;
 import org.rococoa.cocoa.foundation.*;
 import org.rococoa.test.RococoaTestCase;
 
@@ -46,8 +47,8 @@ public class RococoaTest extends RococoaTestCase {
 
     @Test
     public void testEqualsMapsToIsEqual() {
-        NSString s1 = NSString.stringWithString("string");
-        NSString s2 = NSString.stringWithString("STRING").lowercaseString();
+        NSString s1 = NSString.CLASS.stringWithString("string");
+        NSString s2 = NSString.CLASS.stringWithString(NSString.CLASS.stringWithString("STRING").lowercaseString());
         assertNotSame(s1, s2);
         assertNotEquals(s1.id(), s2.id());
         assertEquals(s1, s2);
@@ -67,9 +68,9 @@ public class RococoaTest extends RococoaTestCase {
         NSNumber fortyTwo = NSNumber.CLASS.numberWithInt(42);
         NSNumber e = NSNumber.CLASS.numberWithDouble(Math.E);
 
-        assertEquals(-1, e.compare(fortyTwo));
-        assertEquals(0, e.compare(e));
-        assertEquals(1, fortyTwo.compare(e));
+        assertEquals(-1, e.compare(fortyTwo).intValue());
+        assertEquals(0, e.compare(e).intValue());
+        assertEquals(1, fortyTwo.compare(e).intValue());
     }
 
     @Test
@@ -90,14 +91,14 @@ public class RococoaTest extends RococoaTestCase {
 
     @Test
     public void testVarags() {
-        NSArray array = NSArray.CLASS.arrayWithObjects(
+        NSArray array = TestMappings.nsArrayClass().arrayWithObjects(
                 NSNumber.CLASS.numberWithBool(true),
                 NSNumber.CLASS.numberWithInt(42),
                 NSDate.CLASS.dateWithTimeIntervalSince1970(666)
         );
         assertNotNull(array);
         assertFalse(array.id().isNull());
-        assertEquals(3, array.count());
+        assertEquals(3, array.count().intValue());
     }
 
     @Test
@@ -137,7 +138,7 @@ public class RococoaTest extends RococoaTestCase {
 
     @Test
     public void testGeneratedClassName() {
-        NSString string = NSString.stringWithString("Hello World");
+        NSString string = NSString.CLASS.stringWithString("Hello World");
         Class<? extends NSString> stringClass = string.getClass();
         assertEquals(NSString.class.getPackage().getName(), stringClass.getPackage().getName());
         assertEquals("NSString$$ByRococoa", stringClass.getSimpleName());

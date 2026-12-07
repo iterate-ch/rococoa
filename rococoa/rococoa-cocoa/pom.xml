@@ -4,6 +4,7 @@
     <artifactId>rococoa-cocoa</artifactId>
     <packaging>jar</packaging>
     <name>Rococoa Cocoa Mappings</name>
+    <description>Depends on the Foundation and AppKit mappings</description>
     <url>https://github.com/iterate-ch/rococoa</url>
 
     <parent>
@@ -26,7 +27,11 @@
         </dependency>
         <dependency>
             <groupId>org.rococoa</groupId>
-            <artifactId>rococoa-core</artifactId>
+            <artifactId>rococoa-foundation</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.rococoa</groupId>
+            <artifactId>rococoa-appkit</artifactId>
         </dependency>
         <dependency>
             <groupId>org.rococoa</groupId>

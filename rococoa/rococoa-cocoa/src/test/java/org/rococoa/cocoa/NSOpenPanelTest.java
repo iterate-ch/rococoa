@@ -30,6 +30,7 @@ import org.rococoa.ID;
 import org.rococoa.cocoa.foundation.NSObject;
 import org.rococoa.Rococoa;
 import org.rococoa.ObjCObject;
+import org.rococoa.cocoa.appkit.AppKitConstants;
 import org.rococoa.cocoa.appkit.NSOpenPanel;
 import org.rococoa.cocoa.foundation.NSString;
 import org.rococoa.test.RococoaTestCase;
@@ -53,15 +54,15 @@ public class NSOpenPanelTest extends RococoaTestCase {
         });
         
         panel.setDelegate(ocProxy.id());
-        int button = panel.runModalForTypes(null);
+        int button = panel.runModalForTypes(null).intValue();
 //              or, eg        
-//                NSArray.CLASS.arrayWithObjects(
-//                    NSString.stringWithString("txt"), null));
-        NSString filenameAsNSString = panel.filename();
-        if (button == NSOpenPanel.NSOKButton) {
+//                TestMappings.nsArrayClass().arrayWithObjects(
+//                    NSString.CLASS.stringWithString("txt"), null));
+        String filenameAsNSString = panel.filename();
+        if (button == AppKitConstants.NSModalResponseOK) {
             assertTrue(filenameAsNSString.toString().startsWith("/Users"));
         } else {
-            assertEquals(NSOpenPanel.NSCancelButton, button);
+            assertEquals(AppKitConstants.NSModalResponseCancel, button);
             assertNull(filenameAsNSString);
         }
     }

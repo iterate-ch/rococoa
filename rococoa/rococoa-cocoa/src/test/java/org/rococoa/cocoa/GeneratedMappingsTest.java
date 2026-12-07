@@ -1,0 +1,336 @@
+/*
+ * Copyright 2026 iterate GmbH
+ *
+ * This file is part of Rococoa, a library to allow Java to talk to Cocoa.
+ *
+ * Rococoa is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Lesser General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * Rococoa is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public License
+ * along with Rococoa.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+package org.rococoa.cocoa;
+
+import com.sun.jna.Library;
+import com.sun.jna.Native;
+import com.sun.jna.Pointer;
+import com.sun.jna.ptr.IntByReference;
+import org.junit.Test;
+import org.rococoa.Foundation;
+import org.rococoa.ID;
+import org.rococoa.ObjCObject;
+import org.rococoa.Rococoa;
+import org.rococoa.cocoa.appkit.AppKitConstants;
+import org.rococoa.cocoa.foundation.FoundationConstants;
+import org.rococoa.cocoa.foundation.FoundationLibrary;
+import org.rococoa.cocoa.foundation.NSComparisonResult;
+import org.rococoa.cocoa.foundation.NSRange;
+import org.rococoa.cocoa.foundation.NSString;
+import org.rococoa.cocoa.foundation.NSStringCompareOptions;
+import org.rococoa.cocoa.foundation.NSUInteger;
+import org.rococoa.test.RococoaTestCase;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+
+/**
+ * Verifies the generated Foundation and AppKit mappings against the Objective-C runtime. Classes and selectors
+ * introduced in a later macOS version than running are skipped.
+ */
+public class GeneratedMappingsTest extends RococoaTestCase {
+
+    private static final class Entry {
+        final String javaType;
+        final String objcClass;
+        final String kind;
+        final String selector;
+        final String introduced;
+        /**
+         * Declared in protocol or informal protocol or action method and therefore not necessarily implemented
+         */
+        final boolean optional;
+        /**
+         * Deprecated method or class and therefore possibly removed
+         */
+        final boolean deprecated;
+
+        Entry(final String line) {
+            final String[] fields = line.split(" ");
+            javaType = fields[0];
+            objcClass = fields[1];
+            kind = fields[2];
+            selector = fields[3];
+            introduced = "-".equals(fields[4]) ? null : fields[4];
+            optional = !"-".equals(fields[5]);
+            deprecated = !"-".equals(fields[6]);
+        }
+
+        @Override
+        public String toString() {
+            return String.format("%s %s[%s %s]", javaType, kind, objcClass, selector);
+        }
+    }
+
+    private static List<Entry> entries() throws IOException {
+        final List<Entry> entries = new ArrayList<>();
+        try(InputStream in = GeneratedMappingsTest.class.getResourceAsStream("generated-selectors.txt")) {
+            assertNotNull(in);
+            final BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+            String line;
+            while((line = reader.readLine()) != null) {
+                if(!line.isEmpty() && !line.startsWith("#")) {
+                    entries.add(new Entry(line));
+                }
+            }
+        }
+        return entries;
+    }
+
+    private static int compare(final String a, final String b) {
+        final String[] x = a.split("\\.");
+        final String[] y = b.split("\\.");
+        for(int i = 0; i < Math.max(x.length, y.length); i++) {
+            final int c = Integer.compare(i < x.length ? Integer.parseInt(x[i]) : 0, i < y.length ? Integer.parseInt(y[i]) : 0);
+            if(c != 0) {
+                return c;
+            }
+        }
+        return 0;
+    }
+
+    private static boolean isAvailable(final Entry entry) {
+        return entry.introduced == null || compare(entry.introduced, System.getProperty("os.version")) <= 0;
+    }
+
+    /**
+     * Selector for Java method as resolved by Rococoa
+     */
+    private static String selector(final Method method) {
+        String name = method.getName();
+        if(name.endsWith("_")) {
+            name = name.substring(0, name.length() - 1);
+        }
+        if(method.getParameterTypes().length > 0) {
+            return name.replace('_', ':') + ":";
+        }
+        return name;
+    }
+
+    private static Set<String> selectors(final Class<?> type) {
+        final Set<String> selectors = new HashSet<>();
+        for(Method m : type.getMethods()) {
+            if(Modifier.isAbstract(m.getModifiers())) {
+                selectors.add(selector(m));
+            }
+        }
+        return selectors;
+    }
+
+    @Test
+    public void testFunctionsAndGlobals() {
+        assertEquals("NSString", FoundationLibrary.INSTANCE.NSStringFromClass(NSString.CLASS));
+        assertEquals(System.getProperty("user.home"), FoundationLibrary.INSTANCE.NSHomeDirectory());
+        assertTrue(FoundationConstants.NSFoundationVersionNumber() > 0);
+        assertEquals("NSLocalizedDescription", FoundationConstants.NSLocalizedDescriptionKey().toString());
+        assertTrue(AppKitConstants.NSAppKitVersionNumber() > 0);
+        assertEquals(1L, AppKitConstants.NSModalResponseOK);
+    }
+
+    @Test
+    public void testEnumerations() {
+        final NSString string = NSString.CLASS.stringWithString("Hello World");
+        final NSRange range = string.rangeOfString_options("WORLD", new NSUInteger(NSStringCompareOptions.NSCaseInsensitiveSearch));
+        assertEquals(6, range.getLocation());
+        assertEquals(5, range.getLength());
+        assertEquals(NSComparisonResult.NSOrderedSame, string.caseInsensitiveCompare("hello world").longValue());
+    }
+
+    @Test
+    public void testSelectorsMapped() throws Exception {
+        final Map<Class<?>, Set<String>> cache = new HashMap<>();
+        final List<String> failures = new ArrayList<>();
+        for(Entry e : entries()) {
+            if("class".equals(e.kind)) {
+                continue;
+            }
+            Class<?> type = Class.forName(e.javaType, false, getClass().getClassLoader());
+            if("+".equals(e.kind)) {
+                type = Class.forName(e.javaType + "$_Class", false, getClass().getClassLoader());
+            }
+            if(!cache.computeIfAbsent(type, GeneratedMappingsTest::selectors).contains(e.selector)) {
+                failures.add(e.toString());
+            }
+        }
+        assertEquals(String.join("\n", failures), 0, failures.size());
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    public void testClassesAvailable() throws Exception {
+        final List<String> failures = new ArrayList<>();
+        int count = 0;
+        for(Entry e : entries()) {
+            if(!"class".equals(e.kind) || !isAvailable(e)) {
+                continue;
+            }
+            final ID objcClass = Foundation.getClass(e.objcClass);
+            if(objcClass.isNull()) {
+                failures.add(e.toString());
+                continue;
+            }
+            // Creates proxy implementing all abstract methods
+            final Class<? extends ObjCObject> type = (Class<? extends ObjCObject>) Class.forName(e.javaType);
+            assertNotNull(Rococoa.wrap(objcClass, type, false));
+            count++;
+        }
+        assertTrue(count > 0);
+        assertEquals(String.join("\n", failures), 0, failures.size());
+    }
+
+    /**
+     * Selectors declared in headers but implemented neither by the class nor by any subclass
+     */
+    private static final Set<String> NOT_IMPLEMENTED = new HashSet<>(Arrays.asList(
+            // Hook to be overridden by subclasses
+            "org.rococoa.cocoa.appkit.NSTypesetter -[NSTypesetter willSetLineFragmentRect:forGlyphRange:usedRect:baselineOffset:]",
+            // Declared as readwrite property but only the getter is implemented. Use addTitlebarAccessoryViewController:
+            "org.rococoa.cocoa.appkit.NSWindow -[NSWindow setTitlebarAccessoryViewControllers:]"
+    ));
+
+    /**
+     * Objective-C runtime functions to find the subclasses implementing a selector
+     */
+    private interface ObjCRuntime extends Library {
+        ObjCRuntime INSTANCE = Native.load("objc", ObjCRuntime.class);
+
+        Pointer objc_copyClassList(IntByReference count);
+
+        Pointer class_getSuperclass(Pointer cls);
+
+        Pointer object_getClass(Pointer object);
+
+        Pointer class_copyMethodList(Pointer cls, IntByReference count);
+
+        Pointer method_getName(Pointer method);
+
+        String sel_getName(Pointer selector);
+    }
+
+    /**
+     * Selectors of methods implemented by class itself read without sending any message which could initialize the class
+     */
+    private static Set<String> methods(final Pointer cls) {
+        final ObjCRuntime runtime = ObjCRuntime.INSTANCE;
+        final IntByReference count = new IntByReference();
+        final Pointer list = runtime.class_copyMethodList(cls, count);
+        final Set<String> selectors = new HashSet<>();
+        if(list != null) {
+            try {
+                for(Pointer method : list.getPointerArray(0, count.getValue())) {
+                    selectors.add(runtime.sel_getName(runtime.method_getName(method)));
+                }
+            }
+            finally {
+                Native.free(Pointer.nativeValue(list));
+            }
+        }
+        return selectors;
+    }
+
+    /**
+     * @return Registered subclasses by class
+     */
+    private static Map<Pointer, List<Pointer>> hierarchy() {
+        final ObjCRuntime runtime = ObjCRuntime.INSTANCE;
+        final IntByReference count = new IntByReference();
+        final Pointer list = runtime.objc_copyClassList(count);
+        final Map<Pointer, List<Pointer>> subclasses = new HashMap<>();
+        try {
+            for(Pointer cls : list.getPointerArray(0, count.getValue())) {
+                for(Pointer c = runtime.class_getSuperclass(cls); c != null; c = runtime.class_getSuperclass(c)) {
+                    subclasses.computeIfAbsent(c, k -> new ArrayList<>()).add(cls);
+                }
+            }
+        }
+        finally {
+            Native.free(Pointer.nativeValue(list));
+        }
+        return subclasses;
+    }
+
+    /**
+     * Selectors declared in headers must be implemented by the class mapped or one of its subclasses, as for
+     * initializers of class clusters implemented in private subclasses only. Deprecated selectors, methods of
+     * protocols and action methods are not necessarily implemented. Selectors not available are written to
+     * <code>target/unavailable-selectors.txt</code>.
+     */
+    @Test
+    public void testSelectorsAvailable() throws Exception {
+        final ObjCRuntime runtime = ObjCRuntime.INSTANCE;
+        // Methods added to the class when the first instance is initialized such as safeAreaRect of NSView
+        final ID view = Foundation.send(Foundation.send(Foundation.getClass("NSView"), "alloc", ID.class), "init", ID.class);
+        Foundation.cfRelease(view);
+        final Map<Pointer, List<Pointer>> hierarchy = hierarchy();
+        final Map<Pointer, Set<String>> cache = new HashMap<>();
+        final Set<String> unavailable = new TreeSet<>();
+        int count = 0;
+        for(Entry e : entries()) {
+            if("class".equals(e.kind) || e.optional || e.deprecated || !isAvailable(e)) {
+                continue;
+            }
+            final ID objcClass = Foundation.getClass(e.objcClass);
+            if(objcClass.isNull()) {
+                continue;
+            }
+            count++;
+            boolean responds = Foundation.send(objcClass,
+                    "+".equals(e.kind) ? "respondsToSelector:" : "instancesRespondToSelector:",
+                    boolean.class, Foundation.selector(e.selector));
+            if(!responds) {
+                // Implemented in private subclass such as for class clusters
+                for(Pointer cls : hierarchy.getOrDefault(new Pointer(objcClass.longValue()), Collections.<Pointer>emptyList())) {
+                    // Class methods are instance methods of the metaclass
+                    final Pointer implementation = "+".equals(e.kind) ? runtime.object_getClass(cls) : cls;
+                    if(cache.computeIfAbsent(implementation, GeneratedMappingsTest::methods).contains(e.selector)) {
+                        responds = true;
+                        break;
+                    }
+                }
+            }
+            if(!responds && !NOT_IMPLEMENTED.contains(e.toString())) {
+                unavailable.add(e.toString());
+            }
+        }
+        assertTrue(count > 10000);
+        Files.write(Paths.get("target", "unavailable-selectors.txt"), unavailable, StandardCharsets.UTF_8);
+        assertTrue(String.format("Not available:%n%s", String.join("\n", unavailable)), unavailable.isEmpty());
+    }
+}

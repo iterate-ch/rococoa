@@ -20,6 +20,7 @@
 package org.rococoa.cocoa;
 
 import org.junit.Test;
+import org.rococoa.Rococoa;
 import org.rococoa.cocoa.foundation.NSData;
 import org.rococoa.cocoa.foundation.NSUInteger;
 import org.rococoa.test.RococoaTestCase;
@@ -32,11 +33,11 @@ public class NSDataTest extends RococoaTestCase {
     public void testInitWithBytes() throws Exception {
         byte[] bytes = "Hello".getBytes();
 
-        NSData data = NSData.CLASS.dataWithBytes_length(bytes, bytes.length);
-        assertEquals(bytes.length, data.length());
+        NSData data = TestMappings.nsDataClass().dataWithBytes_length(bytes, new NSUInteger(bytes.length));
+        assertEquals(bytes.length, data.length().intValue());
 
         byte[] resultBytes = new byte[bytes.length];
-        data.getBytes(resultBytes);
+        Rococoa.cast(data, TestMappings.NSDataWithBytes.class).getBytes_length(resultBytes, new NSUInteger(resultBytes.length));
         assertEquals("Hello", new String(resultBytes));
     }
 }

@@ -66,6 +66,11 @@ public final class JnaFoundationFunctions implements FoundationFunctions {
     }
 
     @Override
+    public long object_getClass(final long object) {
+        return library.object_getClass(ID.fromLong(object)).longValue();
+    }
+
+    @Override
     public long sel_registerName(final String name) {
         return library.sel_registerName(name).longValue();
     }

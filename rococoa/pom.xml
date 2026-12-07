@@ -20,11 +20,14 @@
     </properties>
 
     <modules>
+        <module>rococoa-appkit</module>
         <module>rococoa-cocoa</module>
         <module>rococoa-core</module>
         <module>rococoa-core/dylib</module>
         <module>rococoa-direct</module>
         <module>rococoa-ffm</module>
+        <module>rococoa-foundation</module>
+        <module>rococoa-generator</module>
     </modules>
 
     <developers>
@@ -131,6 +134,16 @@
             <dependency>
                 <groupId>org.rococoa</groupId>
                 <artifactId>rococoa-cocoa</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.rococoa</groupId>
+                <artifactId>rococoa-foundation</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.rococoa</groupId>
+                <artifactId>rococoa-appkit</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
