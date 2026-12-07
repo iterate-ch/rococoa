@@ -20,6 +20,7 @@
 package org.rococoa;
 
 import org.junit.Test;
+import org.rococoa.cocoa.TestMappings;
 import org.rococoa.cocoa.foundation.*;
 import org.rococoa.test.RococoaTestCase;
 
@@ -38,7 +39,7 @@ public class RococoaObjectOwnershipTest extends RococoaTestCase {
                 new Factory() {
                     public NSArray create() throws Exception {
                         return Rococoa.create("NSArray", NSArray.class,
-                                NSArray._Class.class.getMethod("arrayWithObjects", NSObject[].class),
+                                org.rococoa.cocoa.TestMappings.NSArrayClass.class.getMethod("arrayWithObjects", NSObject[].class),
                                 "arrayWithObjects:", NSNumber.CLASS.numberWithInt(0));
                     }
                 });
@@ -56,7 +57,7 @@ public class RococoaObjectOwnershipTest extends RococoaTestCase {
         check(shouldBeInPool,
                 new Factory() {
                     public NSArray create() {
-                        return NSArray.CLASS.arrayWithObjects(NSNumber.CLASS.numberWithInt(0));
+                        return TestMappings.nsArrayClass().arrayWithObjects(NSNumber.CLASS.numberWithInt(0));
                     }
                 });
     }
@@ -104,7 +105,7 @@ public class RococoaObjectOwnershipTest extends RococoaTestCase {
         int expectedFinalRetainCount = expectedAutorelease ?
                 expectedInitialRetainCount - 1 : expectedInitialRetainCount;
 
-        NSAutoreleasePool pool = NSAutoreleasePool.new_();
+        NSAutoreleasePool pool = NSAutoreleasePool.CLASS.new_();
 
         NSObject object = factory.create();
         assertRetainCount(expectedInitialRetainCount, object);

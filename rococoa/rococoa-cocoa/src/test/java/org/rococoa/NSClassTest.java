@@ -33,8 +33,8 @@ public class NSClassTest extends RococoaTestCase {
         NSNumber fortyTwo = NSNumber.CLASS.numberWithInt(42);
         ID idOfNSNumber = Foundation.getClass("NSNumber");
         ID idOfNSString = Foundation.getClass("NSString");
-        assertTrue(fortyTwo.isKindOfClass(idOfNSNumber));
-        assertFalse(fortyTwo.isKindOfClass(idOfNSString));
+        assertTrue(fortyTwo.isKindOfClass(Rococoa.wrap(idOfNSNumber, ObjCClass.class, false)));
+        assertFalse(fortyTwo.isKindOfClass(Rococoa.wrap(idOfNSString, ObjCClass.class, false)));
 
         assertTrue(fortyTwo.isKindOfClass(ObjCClass.CLASS.classWithName("NSNumber")));
         assertFalse(fortyTwo.isKindOfClass(ObjCClass.CLASS.classWithName("NSString")));
