@@ -53,10 +53,6 @@ See [Memory Management](Memory.md).
 
 ## See more examples ##
 
-## Use Quicktime ##
-
-See [Quicktime](Quicktime.md).
-
 ## Build Rococoa ##
 
 See [Building](Building.md).

@@ -131,7 +131,6 @@ that must be called on the main thread such as AppKit.
  * [Memory](Memory.md)
  * [NIBLoading](NIBLoading.md)
  * [ObjcMsgSend](ObjcMsgSend.md)
- * [Quicktime](Quicktime.md)
  * [Help Wanted](HelpWanted.md)
  * [How To](HowTo.md)
 
