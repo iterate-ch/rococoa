@@ -16,24 +16,25 @@
  * You should have received a copy of the GNU Lesser General Public License
  * along with Rococoa.  If not, see <http://www.gnu.org/licenses/>.
  */
- 
-package org.rococoa.cocoa.qtkit;
+package org.rococoa.internal;
 
-import com.sun.jna.Structure;
+import org.rococoa.ObjCObject;
+import org.rococoa.ReleaseInFinalize;
+import org.rococoa.Rococoa;
 
-//long   long         timeValue;   long            timeScale;   long            flags;
-public class QTTime extends QTTimeByReference implements Structure.ByValue {
+/**
+ * Minimal mapping of NSAutoreleasePool required by the Rococoa runtime.
+ */
+public @ReleaseInFinalize(false) abstract class NSAutoreleasePool implements ObjCObject {
 
-    public QTTime() {
-        super();
+    public static NSAutoreleasePool new_() {
+        return Rococoa.create("NSAutoreleasePool", NSAutoreleasePool.class);
     }
 
-    public QTTime(long timeValue, int timeScale, int flags) {
-        super(timeValue, timeScale, flags);
-    }
+    public abstract void addObject(ObjCObject object);
 
-    public QTTime(long timeValue, int timeScale) {
-        super(timeValue, timeScale);
-    }
-    
+    public abstract void drain();
+
+    public abstract void release();
+
 }

@@ -24,7 +24,6 @@ import org.rococoa.ID;
 import org.rococoa.Selector;
 
 import com.sun.jna.Library;
-import org.rococoa.cocoa.CFIndex;
 
 /**
  * JNA Library for plain C calls, standard JNA marshalling applies to these
