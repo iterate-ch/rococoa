@@ -50,6 +50,27 @@ public abstract class NSLogicalTest extends NSScriptWhoseTest {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSLogicalTest new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSLogicalTest allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSLogicalTest alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initAndTestWithTests:(NSArray&lt;NSSpecifierTest *&gt; *)subTests</code>
      */
     public abstract NSLogicalTest initAndTestWithTests(NSArray subTests);

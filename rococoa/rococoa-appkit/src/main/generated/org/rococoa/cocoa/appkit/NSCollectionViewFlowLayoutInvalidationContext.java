@@ -52,6 +52,27 @@ public abstract class NSCollectionViewFlowLayoutInvalidationContext extends NSCo
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSCollectionViewFlowLayoutInvalidationContext new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCollectionViewFlowLayoutInvalidationContext allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCollectionViewFlowLayoutInvalidationContext alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property BOOL invalidateFlowLayoutDelegateMetrics</code>
      */
     public abstract boolean invalidateFlowLayoutDelegateMetrics();

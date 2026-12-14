@@ -29,6 +29,7 @@ import org.rococoa.cocoa.foundation.NSCoder;
 import org.rococoa.cocoa.foundation.NSInteger;
 import org.rococoa.cocoa.foundation.NSRange;
 import org.rococoa.cocoa.foundation.NSRect;
+import org.rococoa.cocoa.foundation.NSUInteger;
 
 /**
  * Class <code>NSGridView</code> declared in <code>AppKit/NSGridView.h</code>.
@@ -65,6 +66,98 @@ public abstract class NSGridView extends NSView {
          * <code>+ (instancetype)alloc</code>
          */
         NSGridView alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSGridView new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSGridView allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSGridView alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *restorableStateKeyPaths</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSArray restorableStateKeyPaths() {
+        return CLASS.restorableStateKeyPaths();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;Class&gt; *)allowedClassesForRestorableStateKeyPath:(NSString *)keyPath</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSArray allowedClassesForRestorableStateKeyPath(String keyPath) {
+        return CLASS.allowedClassesForRestorableStateKeyPath(keyPath);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSView *focusView</code>
+     */
+    public static NSView focusView() {
+        return CLASS.focusView();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSMenu *defaultMenu</code>
+     */
+    public static NSMenu defaultMenu() {
+        return CLASS.defaultMenu();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL compatibleWithResponsiveScrolling</code>
+     *
+     * @since macOS 10.9
+     */
+    public static boolean isCompatibleWithResponsiveScrolling() {
+        return CLASS.isCompatibleWithResponsiveScrolling();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSFocusRingType defaultFocusRingType</code>
+     */
+    public static NSUInteger defaultFocusRingType() {
+        return CLASS.defaultFocusRingType();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL requiresConstraintBasedLayout</code>
+     *
+     * @since macOS 10.7
+     */
+    public static boolean requiresConstraintBasedLayout() {
+        return CLASS.requiresConstraintBasedLayout();
+    }
+
+    /**
+     * <code>+ (instancetype)gridViewWithNumberOfColumns:(NSInteger)columnCount rows:(NSInteger)rowCount</code>
+     */
+    public static NSGridView gridViewWithNumberOfColumns_rows(NSInteger columnCount, NSInteger rowCount) {
+        return CLASS.gridViewWithNumberOfColumns_rows(columnCount, rowCount);
+    }
+
+    /**
+     * <code>+ (instancetype)gridViewWithViews:(NSArray&lt;NSArray&lt;NSView *&gt; *&gt; *)rows</code>
+     */
+    public static NSGridView gridViewWithViews(NSArray rows) {
+        return CLASS.gridViewWithViews(rows);
     }
 
     /**

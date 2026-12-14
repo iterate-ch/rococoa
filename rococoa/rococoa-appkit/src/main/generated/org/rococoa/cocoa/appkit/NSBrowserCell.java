@@ -24,6 +24,7 @@ package org.rococoa.cocoa.appkit;
 import com.sun.jna.Pointer;
 import org.rococoa.Rococoa;
 import org.rococoa.cocoa.foundation.NSCoder;
+import org.rococoa.cocoa.foundation.NSUInteger;
 
 /**
  * Class <code>NSBrowserCell</code> declared in <code>AppKit/NSBrowserCell.h</code>.
@@ -58,6 +59,62 @@ public abstract class NSBrowserCell extends NSCell {
          * <code>+ (instancetype)alloc</code>
          */
         NSBrowserCell alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSBrowserCell new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSBrowserCell allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSBrowserCell alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL prefersTrackingUntilMouseUp</code>
+     */
+    public static boolean prefersTrackingUntilMouseUp() {
+        return CLASS.prefersTrackingUntilMouseUp();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSMenu *defaultMenu</code>
+     */
+    public static NSMenu defaultMenu() {
+        return CLASS.defaultMenu();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSFocusRingType defaultFocusRingType</code>
+     */
+    public static NSUInteger defaultFocusRingType() {
+        return CLASS.defaultFocusRingType();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSImage *branchImage</code>
+     */
+    public static NSImage branchImage() {
+        return CLASS.branchImage();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSImage *highlightedBranchImage</code>
+     */
+    public static NSImage highlightedBranchImage() {
+        return CLASS.highlightedBranchImage();
     }
 
     /**

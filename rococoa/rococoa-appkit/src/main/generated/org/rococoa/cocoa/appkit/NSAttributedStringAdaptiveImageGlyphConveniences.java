@@ -43,4 +43,13 @@ public abstract class NSAttributedStringAdaptiveImageGlyphConveniences extends N
          */
         NSAttributedStringAdaptiveImageGlyphConveniences attributedStringWithAdaptiveImageGlyph_attributes(NSAdaptiveImageGlyph adaptiveImageGlyph, NSDictionary attributes);
     }
+
+    /**
+     * <code>+ (instancetype)attributedStringWithAdaptiveImageGlyph:(NSAdaptiveImageGlyph *)adaptiveImageGlyph attributes:(NSDictionary&lt;NSAttributedStringKey,id&gt; *)attributes</code>
+     *
+     * @since macOS 15.0
+     */
+    public static NSAttributedStringAdaptiveImageGlyphConveniences attributedStringWithAdaptiveImageGlyph_attributes(NSAdaptiveImageGlyph adaptiveImageGlyph, NSDictionary attributes) {
+        return CLASS.attributedStringWithAdaptiveImageGlyph_attributes(adaptiveImageGlyph, attributes);
+    }
 }

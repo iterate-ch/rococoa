@@ -53,6 +53,27 @@ public abstract class NSCoder extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSCoder new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCoder allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCoder alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (void)encodeValueOfObjCType:(const char *)type at:(const void *)addr</code>
      */
     public abstract void encodeValueOfObjCType_at(Pointer type, Pointer addr);

@@ -70,6 +70,45 @@ public abstract class NSToolbarItemGroup extends NSToolbarItem {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSToolbarItemGroup new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSToolbarItemGroup allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSToolbarItemGroup alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)groupWithItemIdentifier:(NSToolbarItemIdentifier)itemIdentifier titles:(NSArray&lt;NSString *&gt; *)titles selectionMode:(NSToolbarItemGroupSelectionMode)selectionMode labels:(NSArray&lt;NSString *&gt; *)labels target:(id)target action:(SEL)action</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSToolbarItemGroup groupWithItemIdentifier_titles_selectionMode_labels_target_action(String itemIdentifier, NSArray titles, NSInteger selectionMode, NSArray labels, ID target, Selector action) {
+        return CLASS.groupWithItemIdentifier_titles_selectionMode_labels_target_action(itemIdentifier, titles, selectionMode, labels, target, action);
+    }
+
+    /**
+     * <code>+ (instancetype)groupWithItemIdentifier:(NSToolbarItemIdentifier)itemIdentifier images:(NSArray&lt;NSImage *&gt; *)images selectionMode:(NSToolbarItemGroupSelectionMode)selectionMode labels:(NSArray&lt;NSString *&gt; *)labels target:(id)target action:(SEL)action</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSToolbarItemGroup groupWithItemIdentifier_images_selectionMode_labels_target_action(String itemIdentifier, NSArray images, NSInteger selectionMode, NSArray labels, ID target, Selector action) {
+        return CLASS.groupWithItemIdentifier_images_selectionMode_labels_target_action(itemIdentifier, images, selectionMode, labels, target, action);
+    }
+
+    /**
      * <code>&#64;property NSArray&lt;__kindof NSToolbarItem *&gt; *subitems</code>
      *
      * @since macOS 10.5

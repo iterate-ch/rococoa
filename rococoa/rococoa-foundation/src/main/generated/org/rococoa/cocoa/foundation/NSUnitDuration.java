@@ -108,6 +108,92 @@ public abstract class NSUnitDuration extends NSDimension implements NSSecureCodi
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitDuration allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitDuration alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)baseUnit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitDuration baseUnit() {
+        return CLASS.baseUnit();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitDuration *hours</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitDuration hours() {
+        return CLASS.hours();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitDuration *minutes</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitDuration minutes() {
+        return CLASS.minutes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitDuration *seconds</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitDuration seconds() {
+        return CLASS.seconds();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitDuration *milliseconds</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitDuration milliseconds() {
+        return CLASS.milliseconds();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitDuration *microseconds</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitDuration microseconds() {
+        return CLASS.microseconds();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitDuration *nanoseconds</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitDuration nanoseconds() {
+        return CLASS.nanoseconds();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitDuration *picoseconds</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitDuration picoseconds() {
+        return CLASS.picoseconds();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

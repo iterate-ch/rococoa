@@ -82,6 +82,65 @@ public abstract class NSTermOfAddress extends NSObject implements NSCopying, NSS
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTermOfAddress allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTermOfAddress alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)neutral</code>
+     *
+     * @since macOS 14.0
+     */
+    public static NSTermOfAddress neutral() {
+        return CLASS.neutral();
+    }
+
+    /**
+     * <code>+ (instancetype)feminine</code>
+     *
+     * @since macOS 14.0
+     */
+    public static NSTermOfAddress feminine() {
+        return CLASS.feminine();
+    }
+
+    /**
+     * <code>+ (instancetype)masculine</code>
+     *
+     * @since macOS 14.0
+     */
+    public static NSTermOfAddress masculine() {
+        return CLASS.masculine();
+    }
+
+    /**
+     * <code>+ (instancetype)currentUser</code>
+     *
+     * @since macOS 15.0
+     */
+    public static NSTermOfAddress currentUser() {
+        return CLASS.currentUser();
+    }
+
+    /**
+     * <code>+ (instancetype)localizedForLanguageIdentifier:(NSString *)language withPronouns:(NSArray&lt;NSMorphologyPronoun *&gt; *)pronouns</code>
+     *
+     * @since macOS 14.0
+     */
+    public static NSTermOfAddress localizedForLanguageIdentifier_withPronouns(String language, NSArray pronouns) {
+        return CLASS.localizedForLanguageIdentifier_withPronouns(language, pronouns);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSString *languageIdentifier</code>
      *
      * @since macOS 14.0

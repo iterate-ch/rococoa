@@ -56,6 +56,34 @@ public abstract class NSAffineTransform extends NSObject implements NSCopying, N
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSAffineTransform new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSAffineTransform allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSAffineTransform alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSAffineTransform *)transform</code>
+     */
+    public static NSAffineTransform transform() {
+        return CLASS.transform();
+    }
+
+    /**
      * <code>- (instancetype)initWithTransform:(NSAffineTransform *)transform</code>
      */
     public abstract NSAffineTransform initWithTransform(NSAffineTransform transform);

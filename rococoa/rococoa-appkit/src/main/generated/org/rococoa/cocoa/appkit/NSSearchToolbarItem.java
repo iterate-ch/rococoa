@@ -53,6 +53,27 @@ public abstract class NSSearchToolbarItem extends NSToolbarItem {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSSearchToolbarItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSSearchToolbarItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSSearchToolbarItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSSearchField *searchField</code>
      */
     public abstract NSSearchField searchField();

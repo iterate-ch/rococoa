@@ -24,6 +24,7 @@ package org.rococoa.cocoa.appkit;
 import com.sun.jna.Pointer;
 import com.sun.jna.ptr.FloatByReference;
 import org.rococoa.ID;
+import org.rococoa.ObjCClass;
 import org.rococoa.Rococoa;
 import org.rococoa.Selector;
 import org.rococoa.cocoa.foundation.NSArray;
@@ -92,6 +93,143 @@ public abstract class NSButton extends NSControl implements NSUserInterfaceValid
          * <code>+ (instancetype)alloc</code>
          */
         NSButton alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSButton new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSButton allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSButton alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *restorableStateKeyPaths</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSArray restorableStateKeyPaths() {
+        return CLASS.restorableStateKeyPaths();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;Class&gt; *)allowedClassesForRestorableStateKeyPath:(NSString *)keyPath</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSArray allowedClassesForRestorableStateKeyPath(String keyPath) {
+        return CLASS.allowedClassesForRestorableStateKeyPath(keyPath);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSView *focusView</code>
+     */
+    public static NSView focusView() {
+        return CLASS.focusView();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSMenu *defaultMenu</code>
+     */
+    public static NSMenu defaultMenu() {
+        return CLASS.defaultMenu();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL compatibleWithResponsiveScrolling</code>
+     *
+     * @since macOS 10.9
+     */
+    public static boolean isCompatibleWithResponsiveScrolling() {
+        return CLASS.isCompatibleWithResponsiveScrolling();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSFocusRingType defaultFocusRingType</code>
+     */
+    public static NSUInteger defaultFocusRingType() {
+        return CLASS.defaultFocusRingType();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL requiresConstraintBasedLayout</code>
+     *
+     * @since macOS 10.7
+     */
+    public static boolean requiresConstraintBasedLayout() {
+        return CLASS.requiresConstraintBasedLayout();
+    }
+
+    /**
+     * <code>&#64;property (class) Class cellClass</code>
+     */
+    public static ObjCClass cellClass() {
+        return CLASS.cellClass();
+    }
+
+    /**
+     * <code>&#64;property (class) Class cellClass</code>
+     */
+    public static void setCellClass(ObjCClass cellClass) {
+        CLASS.setCellClass(cellClass);
+    }
+
+    /**
+     * <code>+ (instancetype)buttonWithTitle:(NSString *)title image:(NSImage *)image target:(id)target action:(SEL)action</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSButton buttonWithTitle_image_target_action(String title, NSImage image, ID target, Selector action) {
+        return CLASS.buttonWithTitle_image_target_action(title, image, target, action);
+    }
+
+    /**
+     * <code>+ (instancetype)buttonWithTitle:(NSString *)title target:(id)target action:(SEL)action</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSButton buttonWithTitle_target_action(String title, ID target, Selector action) {
+        return CLASS.buttonWithTitle_target_action(title, target, action);
+    }
+
+    /**
+     * <code>+ (instancetype)buttonWithImage:(NSImage *)image target:(id)target action:(SEL)action</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSButton buttonWithImage_target_action(NSImage image, ID target, Selector action) {
+        return CLASS.buttonWithImage_target_action(image, target, action);
+    }
+
+    /**
+     * <code>+ (instancetype)checkboxWithTitle:(NSString *)title target:(id)target action:(SEL)action</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSButton checkboxWithTitle_target_action(String title, ID target, Selector action) {
+        return CLASS.checkboxWithTitle_target_action(title, target, action);
+    }
+
+    /**
+     * <code>+ (instancetype)radioButtonWithTitle:(NSString *)title target:(id)target action:(SEL)action</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSButton radioButtonWithTitle_target_action(String title, ID target, Selector action) {
+        return CLASS.radioButtonWithTitle_target_action(title, target, action);
     }
 
     /**

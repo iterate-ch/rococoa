@@ -74,6 +74,48 @@ public abstract class NSFontManager extends NSObject implements NSMenuItemValida
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSFontManager new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSFontManager allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSFontManager alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (void)setFontPanelFactory:(Class)factoryId</code>
+     */
+    public static void setFontPanelFactory(ObjCClass factoryId) {
+        CLASS.setFontPanelFactory(factoryId);
+    }
+
+    /**
+     * <code>+ (void)setFontManagerFactory:(Class)factoryId</code>
+     */
+    public static void setFontManagerFactory(ObjCClass factoryId) {
+        CLASS.setFontManagerFactory(factoryId);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSFontManager *sharedFontManager</code>
+     */
+    public static NSFontManager sharedFontManager() {
+        return CLASS.sharedFontManager();
+    }
+
+    /**
      * <code>&#64;property (readonly) BOOL multiple</code>
      */
     public abstract boolean isMultiple();

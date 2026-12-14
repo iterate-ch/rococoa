@@ -65,6 +65,34 @@ public abstract class NSScrubberLayout extends NSObject implements NSCoding {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSScrubberLayout new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSScrubberLayout allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSScrubberLayout alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) Class layoutAttributesClass</code>
+     */
+    public static ObjCClass layoutAttributesClass() {
+        return CLASS.layoutAttributesClass();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSScrubber *scrubber</code>
      */
     public abstract NSScrubber scrubber();

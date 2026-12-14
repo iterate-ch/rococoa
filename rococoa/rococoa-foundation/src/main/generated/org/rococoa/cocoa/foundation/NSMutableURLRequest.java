@@ -66,6 +66,54 @@ public abstract class NSMutableURLRequest extends NSURLRequest {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMutableURLRequest new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMutableURLRequest allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMutableURLRequest alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)requestWithURL:(NSURL *)URL</code>
+     *
+     * @since macOS 10.2
+     */
+    public static NSMutableURLRequest requestWithURL(NSURL URL) {
+        return CLASS.requestWithURL(URL);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL supportsSecureCoding</code>
+     *
+     * @since macOS 10.2
+     */
+    public static boolean supportsSecureCoding() {
+        return CLASS.supportsSecureCoding();
+    }
+
+    /**
+     * <code>+ (instancetype)requestWithURL:(NSURL *)URL cachePolicy:(NSURLRequestCachePolicy)cachePolicy timeoutInterval:(NSTimeInterval)timeoutInterval</code>
+     *
+     * @since macOS 10.2
+     */
+    public static NSMutableURLRequest requestWithURL_cachePolicy_timeoutInterval(NSURL URL, NSUInteger cachePolicy, double timeoutInterval) {
+        return CLASS.requestWithURL_cachePolicy_timeoutInterval(URL, cachePolicy, timeoutInterval);
+    }
+
+    /**
      * <code>&#64;property NSURL *URL</code>
      *
      * @since macOS 10.2

@@ -50,4 +50,22 @@ public abstract class NSAttributedStringAttachmentConveniences extends NSAttribu
          */
         NSAttributedStringAttachmentConveniences attributedStringWithAttachment_attributes(NSTextAttachment attachment, NSDictionary attributes);
     }
+
+    /**
+     * <code>+ (NSAttributedString *)attributedStringWithAttachment:(NSTextAttachment *)attachment</code>
+     *
+     * @since macOS 10.0
+     */
+    public static NSAttributedString attributedStringWithAttachment(NSTextAttachment attachment) {
+        return CLASS.attributedStringWithAttachment(attachment);
+    }
+
+    /**
+     * <code>+ (instancetype)attributedStringWithAttachment:(NSTextAttachment *)attachment attributes:(NSDictionary&lt;NSAttributedStringKey,id&gt; *)attributes</code>
+     *
+     * @since macOS 15.0
+     */
+    public static NSAttributedStringAttachmentConveniences attributedStringWithAttachment_attributes(NSTextAttachment attachment, NSDictionary attributes) {
+        return CLASS.attributedStringWithAttachment_attributes(attachment, attributes);
+    }
 }

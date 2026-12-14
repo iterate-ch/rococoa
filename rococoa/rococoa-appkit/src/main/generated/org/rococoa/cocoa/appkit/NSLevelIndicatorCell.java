@@ -54,6 +54,48 @@ public abstract class NSLevelIndicatorCell extends NSActionCell {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSLevelIndicatorCell new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSLevelIndicatorCell allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSLevelIndicatorCell alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL prefersTrackingUntilMouseUp</code>
+     */
+    public static boolean prefersTrackingUntilMouseUp() {
+        return CLASS.prefersTrackingUntilMouseUp();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSMenu *defaultMenu</code>
+     */
+    public static NSMenu defaultMenu() {
+        return CLASS.defaultMenu();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSFocusRingType defaultFocusRingType</code>
+     */
+    public static NSUInteger defaultFocusRingType() {
+        return CLASS.defaultFocusRingType();
+    }
+
+    /**
      * <code>- (instancetype)initWithLevelIndicatorStyle:(NSLevelIndicatorStyle)levelIndicatorStyle</code>
      */
     public abstract NSLevelIndicatorCell initWithLevelIndicatorStyle(NSUInteger levelIndicatorStyle);

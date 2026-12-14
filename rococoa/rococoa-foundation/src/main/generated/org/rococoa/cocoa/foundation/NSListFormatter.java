@@ -59,6 +59,36 @@ public abstract class NSListFormatter extends NSFormatter {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSListFormatter new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSListFormatter allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSListFormatter alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSString *)localizedStringByJoiningStrings:(NSArray&lt;NSString *&gt; *)strings</code>
+     *
+     * @since macOS 10.15
+     */
+    public static String localizedStringByJoiningStrings(NSArray strings) {
+        return CLASS.localizedStringByJoiningStrings(strings);
+    }
+
+    /**
      * <code>&#64;property NSLocale *locale</code>
      *
      * @since macOS 10.15

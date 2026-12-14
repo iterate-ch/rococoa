@@ -60,6 +60,36 @@ public abstract class NSMorphology extends NSObject implements NSCopying, NSSecu
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMorphology new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMorphology allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMorphology alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSMorphology *userMorphology</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSMorphology userMorphology() {
+        return CLASS.userMorphology();
+    }
+
+    /**
      * <code>&#64;property NSGrammaticalGender grammaticalGender</code>
      *
      * @since macOS 12.0

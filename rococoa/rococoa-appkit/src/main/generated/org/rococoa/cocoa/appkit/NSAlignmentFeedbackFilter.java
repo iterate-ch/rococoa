@@ -62,6 +62,34 @@ public abstract class NSAlignmentFeedbackFilter extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSAlignmentFeedbackFilter new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSAlignmentFeedbackFilter allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSAlignmentFeedbackFilter alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSEventMask inputEventMask</code>
+     */
+    public static long inputEventMask() {
+        return CLASS.inputEventMask();
+    }
+
+    /**
      * <code>- (void)updateWithEvent:(NSEvent *)event</code>
      */
     public abstract void updateWithEvent(NSEvent event);

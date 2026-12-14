@@ -122,6 +122,110 @@ public abstract class NSUnitFrequency extends NSDimension implements NSSecureCod
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitFrequency allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitFrequency alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)baseUnit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitFrequency baseUnit() {
+        return CLASS.baseUnit();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitFrequency *terahertz</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitFrequency terahertz() {
+        return CLASS.terahertz();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitFrequency *gigahertz</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitFrequency gigahertz() {
+        return CLASS.gigahertz();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitFrequency *megahertz</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitFrequency megahertz() {
+        return CLASS.megahertz();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitFrequency *kilohertz</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitFrequency kilohertz() {
+        return CLASS.kilohertz();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitFrequency *hertz</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitFrequency hertz() {
+        return CLASS.hertz();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitFrequency *millihertz</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitFrequency millihertz() {
+        return CLASS.millihertz();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitFrequency *microhertz</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitFrequency microhertz() {
+        return CLASS.microhertz();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitFrequency *nanohertz</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitFrequency nanohertz() {
+        return CLASS.nanohertz();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitFrequency *framesPerSecond</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitFrequency framesPerSecond() {
+        return CLASS.framesPerSecond();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

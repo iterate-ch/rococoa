@@ -62,6 +62,34 @@ public abstract class NSScrubberLayoutAttributes extends NSObject implements NSC
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSScrubberLayoutAttributes new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSScrubberLayoutAttributes allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSScrubberLayoutAttributes alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)layoutAttributesForItemAtIndex:(NSInteger)index</code>
+     */
+    public static NSScrubberLayoutAttributes layoutAttributesForItemAtIndex(NSInteger index) {
+        return CLASS.layoutAttributesForItemAtIndex(index);
+    }
+
+    /**
      * <code>&#64;property NSInteger itemIndex</code>
      */
     public abstract NSInteger itemIndex();

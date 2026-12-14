@@ -73,6 +73,54 @@ public abstract class NSURLRequest extends NSObject implements NSSecureCoding, N
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSURLRequest new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURLRequest allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURLRequest alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)requestWithURL:(NSURL *)URL</code>
+     *
+     * @since macOS 10.2
+     */
+    public static NSURLRequest requestWithURL(NSURL URL) {
+        return CLASS.requestWithURL(URL);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL supportsSecureCoding</code>
+     *
+     * @since macOS 10.2
+     */
+    public static boolean supportsSecureCoding() {
+        return CLASS.supportsSecureCoding();
+    }
+
+    /**
+     * <code>+ (instancetype)requestWithURL:(NSURL *)URL cachePolicy:(NSURLRequestCachePolicy)cachePolicy timeoutInterval:(NSTimeInterval)timeoutInterval</code>
+     *
+     * @since macOS 10.2
+     */
+    public static NSURLRequest requestWithURL_cachePolicy_timeoutInterval(NSURL URL, NSUInteger cachePolicy, double timeoutInterval) {
+        return CLASS.requestWithURL_cachePolicy_timeoutInterval(URL, cachePolicy, timeoutInterval);
+    }
+
+    /**
      * <code>- (instancetype)initWithURL:(NSURL *)URL</code>
      *
      * @since macOS 10.2

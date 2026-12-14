@@ -89,6 +89,72 @@ public abstract class NSValueTransformer extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSValueTransformer new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSValueTransformer allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSValueTransformer alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (void)setValueTransformer:(NSValueTransformer *)transformer forName:(NSValueTransformerName)name</code>
+     *
+     * @since macOS 10.3
+     */
+    public static void setValueTransformer_forName(NSValueTransformer transformer, String name) {
+        CLASS.setValueTransformer_forName(transformer, name);
+    }
+
+    /**
+     * <code>+ (NSValueTransformer *)valueTransformerForName:(NSValueTransformerName)name</code>
+     *
+     * @since macOS 10.3
+     */
+    public static NSValueTransformer valueTransformerForName(String name) {
+        return CLASS.valueTransformerForName(name);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSValueTransformerName&gt; *)valueTransformerNames</code>
+     *
+     * @since macOS 10.3
+     */
+    public static NSArray valueTransformerNames() {
+        return CLASS.valueTransformerNames();
+    }
+
+    /**
+     * <code>+ (Class)transformedValueClass</code>
+     *
+     * @since macOS 10.3
+     */
+    public static ObjCClass transformedValueClass() {
+        return CLASS.transformedValueClass();
+    }
+
+    /**
+     * <code>+ (BOOL)allowsReverseTransformation</code>
+     *
+     * @since macOS 10.3
+     */
+    public static boolean allowsReverseTransformation() {
+        return CLASS.allowsReverseTransformation();
+    }
+
+    /**
      * <code>- (id)transformedValue:(id)value</code>
      *
      * @since macOS 10.3

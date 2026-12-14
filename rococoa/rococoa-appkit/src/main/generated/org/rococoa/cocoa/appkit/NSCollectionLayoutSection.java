@@ -58,6 +58,27 @@ public abstract class NSCollectionLayoutSection extends NSObject implements NSCo
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCollectionLayoutSection allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCollectionLayoutSection alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)sectionWithGroup:(NSCollectionLayoutGroup *)group</code>
+     */
+    public static NSCollectionLayoutSection sectionWithGroup(NSCollectionLayoutGroup group) {
+        return CLASS.sectionWithGroup(group);
+    }
+
+    /**
      * <code>&#64;property NSDirectionalEdgeInsets contentInsets</code>
      */
     public abstract NSDirectionalEdgeInsets contentInsets();

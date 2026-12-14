@@ -57,6 +57,48 @@ public abstract class NSScriptClassDescription extends NSClassDescription {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSScriptClassDescription new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSScriptClassDescription allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSScriptClassDescription alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (void)registerClassDescription:(NSClassDescription *)description forClass:(Class)aClass</code>
+     */
+    public static void registerClassDescription_forClass(NSClassDescription description, ObjCClass aClass) {
+        CLASS.registerClassDescription_forClass(description, aClass);
+    }
+
+    /**
+     * <code>+ (void)invalidateClassDescriptionCache</code>
+     */
+    public static void invalidateClassDescriptionCache() {
+        CLASS.invalidateClassDescriptionCache();
+    }
+
+    /**
+     * <code>+ (NSScriptClassDescription *)classDescriptionForClass:(Class)aClass</code>
+     */
+    public static NSScriptClassDescription classDescriptionForClass(ObjCClass aClass) {
+        return CLASS.classDescriptionForClass(aClass);
+    }
+
+    /**
      * <code>- (instancetype)initWithSuiteName:(NSString *)suiteName className:(NSString *)className dictionary:(NSDictionary *)classDeclaration</code>
      */
     public abstract NSScriptClassDescription initWithSuiteName_className_dictionary(String suiteName, String className, NSDictionary classDeclaration);

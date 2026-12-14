@@ -60,6 +60,27 @@ public abstract class NSTextSelection extends NSObject implements NSSecureCoding
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTextSelection new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextSelection allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextSelection alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithRanges:(NSArray&lt;NSTextRange *&gt; *)textRanges affinity:(NSTextSelectionAffinity)affinity granularity:(NSTextSelectionGranularity)granularity</code>
      *
      * @since macOS 12.0

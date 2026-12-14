@@ -141,6 +141,133 @@ public abstract class NSConnection extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSConnection new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSConnection allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSConnection alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSConnection *&gt; *)allConnections</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.13. Use NSXPCConnection instead
+     */
+    @Deprecated
+    public static NSArray allConnections() {
+        return CLASS.allConnections();
+    }
+
+    /**
+     * <code>+ (NSConnection *)defaultConnection</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.6.
+     */
+    @Deprecated
+    public static NSConnection defaultConnection() {
+        return CLASS.defaultConnection();
+    }
+
+    /**
+     * <code>+ (instancetype)connectionWithRegisteredName:(NSString *)name host:(NSString *)hostName</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.13. Use NSXPCConnection instead
+     */
+    @Deprecated
+    public static NSConnection connectionWithRegisteredName_host(String name, String hostName) {
+        return CLASS.connectionWithRegisteredName_host(name, hostName);
+    }
+
+    /**
+     * <code>+ (instancetype)connectionWithRegisteredName:(NSString *)name host:(NSString *)hostName usingNameServer:(NSPortNameServer *)server</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.13. Use NSXPCConnection instead
+     */
+    @Deprecated
+    public static NSConnection connectionWithRegisteredName_host_usingNameServer(String name, String hostName, NSPortNameServer server) {
+        return CLASS.connectionWithRegisteredName_host_usingNameServer(name, hostName, server);
+    }
+
+    /**
+     * <code>+ (NSDistantObject *)rootProxyForConnectionWithRegisteredName:(NSString *)name host:(NSString *)hostName</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.13. Use NSXPCConnection instead
+     */
+    @Deprecated
+    public static NSDistantObject rootProxyForConnectionWithRegisteredName_host(String name, String hostName) {
+        return CLASS.rootProxyForConnectionWithRegisteredName_host(name, hostName);
+    }
+
+    /**
+     * <code>+ (NSDistantObject *)rootProxyForConnectionWithRegisteredName:(NSString *)name host:(NSString *)hostName usingNameServer:(NSPortNameServer *)server</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.13. Use NSXPCConnection instead
+     */
+    @Deprecated
+    public static NSDistantObject rootProxyForConnectionWithRegisteredName_host_usingNameServer(String name, String hostName, NSPortNameServer server) {
+        return CLASS.rootProxyForConnectionWithRegisteredName_host_usingNameServer(name, hostName, server);
+    }
+
+    /**
+     * <code>+ (instancetype)serviceConnectionWithName:(NSString *)name rootObject:(id)root usingNameServer:(NSPortNameServer *)server</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSConnection serviceConnectionWithName_rootObject_usingNameServer(String name, ID root, NSPortNameServer server) {
+        return CLASS.serviceConnectionWithName_rootObject_usingNameServer(name, root, server);
+    }
+
+    /**
+     * <code>+ (instancetype)serviceConnectionWithName:(NSString *)name rootObject:(id)root</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSConnection serviceConnectionWithName_rootObject(String name, ID root) {
+        return CLASS.serviceConnectionWithName_rootObject(name, root);
+    }
+
+    /**
+     * <code>+ (instancetype)connectionWithReceivePort:(NSPort *)receivePort sendPort:(NSPort *)sendPort</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.13. Use NSXPCConnection instead
+     */
+    @Deprecated
+    public static NSConnection connectionWithReceivePort_sendPort(NSPort receivePort, NSPort sendPort) {
+        return CLASS.connectionWithReceivePort_sendPort(receivePort, sendPort);
+    }
+
+    /**
+     * <code>+ (id)currentConversation</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.13. Use NSXPCConnection instead
+     */
+    @Deprecated
+    public static NSObject currentConversation() {
+        return CLASS.currentConversation();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSDictionary&lt;NSString *,NSNumber *&gt; *statistics</code>
      *
      * @since macOS 10.0

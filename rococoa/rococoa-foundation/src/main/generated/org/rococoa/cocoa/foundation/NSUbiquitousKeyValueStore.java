@@ -60,6 +60,36 @@ public abstract class NSUbiquitousKeyValueStore extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSUbiquitousKeyValueStore new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUbiquitousKeyValueStore allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUbiquitousKeyValueStore alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUbiquitousKeyValueStore *defaultStore</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSUbiquitousKeyValueStore defaultStore() {
+        return CLASS.defaultStore();
+    }
+
+    /**
      * <code>- (id)objectForKey:(NSString *)aKey</code>
      *
      * @since macOS 10.7

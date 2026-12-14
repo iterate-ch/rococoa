@@ -73,6 +73,47 @@ public abstract class NSUnitAcceleration extends NSDimension implements NSSecure
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitAcceleration allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitAcceleration alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)baseUnit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitAcceleration baseUnit() {
+        return CLASS.baseUnit();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitAcceleration *metersPerSecondSquared</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitAcceleration metersPerSecondSquared() {
+        return CLASS.metersPerSecondSquared();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitAcceleration *gravity</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitAcceleration gravity() {
+        return CLASS.gravity();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

@@ -50,6 +50,27 @@ public abstract class NSScriptWhoseTest extends NSObject implements NSCoding {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSScriptWhoseTest new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSScriptWhoseTest allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSScriptWhoseTest alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (BOOL)isTrue</code>
      */
     public abstract boolean isTrue();

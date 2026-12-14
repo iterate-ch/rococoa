@@ -53,6 +53,24 @@ public abstract class NSSetCollectionViewAdditions extends NSSet {
     }
 
     /**
+     * <code>+ (instancetype)setWithCollectionViewIndexPath:(NSIndexPath *)indexPath</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSSetCollectionViewAdditions setWithCollectionViewIndexPath(NSIndexPath indexPath) {
+        return CLASS.setWithCollectionViewIndexPath(indexPath);
+    }
+
+    /**
+     * <code>+ (instancetype)setWithCollectionViewIndexPaths:(NSArray&lt;NSIndexPath *&gt; *)indexPaths</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSSetCollectionViewAdditions setWithCollectionViewIndexPaths(NSArray indexPaths) {
+        return CLASS.setWithCollectionViewIndexPaths(indexPaths);
+    }
+
+    /**
      * <code>- (void)enumerateIndexPathsWithOptions:(NSEnumerationOptions)opts usingBlock:(void (^)(NSIndexPath * _Nonnull, BOOL * _Nonnull))block</code>
      *
      * @since macOS 10.11

@@ -48,6 +48,20 @@ public abstract class NSKeyValueSharedObservers extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSKeyValueSharedObservers allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSKeyValueSharedObservers alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (id)initWithObservableClass:(Class)observableClass</code>
      *
      * @since macOS 15.0

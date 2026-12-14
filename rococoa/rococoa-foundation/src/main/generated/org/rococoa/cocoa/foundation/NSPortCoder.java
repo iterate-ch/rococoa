@@ -63,6 +63,38 @@ public abstract class NSPortCoder extends NSCoder {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPortCoder new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPortCoder allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPortCoder alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (id)portCoderWithReceivePort:(NSPort *)rcvPort sendPort:(NSPort *)sndPort components:(NSArray *)comps</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.7.
+     */
+    @Deprecated
+    public static NSObject portCoderWithReceivePort_sendPort_components(NSPort rcvPort, NSPort sndPort, NSArray comps) {
+        return CLASS.portCoderWithReceivePort_sendPort_components(rcvPort, sndPort, comps);
+    }
+
+    /**
      * <code>- (BOOL)isBycopy</code>
      *
      * @since macOS 10.0

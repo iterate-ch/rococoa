@@ -55,6 +55,34 @@ public abstract class NSDistributedLock extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSDistributedLock new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSDistributedLock allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSDistributedLock alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSDistributedLock *)lockWithPath:(NSString *)path</code>
+     */
+    public static NSDistributedLock lockWithPath(String path) {
+        return CLASS.lockWithPath(path);
+    }
+
+    /**
      * <code>- (instancetype)initWithPath:(NSString *)path</code>
      */
     public abstract NSDistributedLock initWithPath(String path);

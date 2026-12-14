@@ -75,6 +75,55 @@ public abstract class NSTintConfiguration extends NSObject implements NSCopying,
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTintConfiguration new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTintConfiguration allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTintConfiguration alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSTintConfiguration *defaultTintConfiguration</code>
+     */
+    public static NSTintConfiguration defaultTintConfiguration() {
+        return CLASS.defaultTintConfiguration();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSTintConfiguration *monochromeTintConfiguration</code>
+     */
+    public static NSTintConfiguration monochromeTintConfiguration() {
+        return CLASS.monochromeTintConfiguration();
+    }
+
+    /**
+     * <code>+ (instancetype)tintConfigurationWithPreferredColor:(NSColor *)color</code>
+     */
+    public static NSTintConfiguration tintConfigurationWithPreferredColor(NSColor color) {
+        return CLASS.tintConfigurationWithPreferredColor(color);
+    }
+
+    /**
+     * <code>+ (instancetype)tintConfigurationWithFixedColor:(NSColor *)color</code>
+     */
+    public static NSTintConfiguration tintConfigurationWithFixedColor(NSColor color) {
+        return CLASS.tintConfigurationWithFixedColor(color);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSColor *baseTintColor</code>
      */
     public abstract NSColor baseTintColor();

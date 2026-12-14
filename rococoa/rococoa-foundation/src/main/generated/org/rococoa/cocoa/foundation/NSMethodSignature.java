@@ -55,6 +55,34 @@ public abstract class NSMethodSignature extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMethodSignature new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMethodSignature allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMethodSignature alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSMethodSignature *)signatureWithObjCTypes:(const char *)types</code>
+     */
+    public static NSMethodSignature signatureWithObjCTypes(Pointer types) {
+        return CLASS.signatureWithObjCTypes(types);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSUInteger numberOfArguments</code>
      */
     public abstract NSUInteger numberOfArguments();

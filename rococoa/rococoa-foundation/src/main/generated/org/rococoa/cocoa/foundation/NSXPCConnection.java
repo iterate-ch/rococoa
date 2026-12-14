@@ -60,6 +60,36 @@ public abstract class NSXPCConnection extends NSObject implements NSXPCProxyCrea
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSXPCConnection new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSXPCConnection allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSXPCConnection alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSXPCConnection *)currentConnection</code>
+     *
+     * @since macOS 10.8
+     */
+    public static NSXPCConnection currentConnection() {
+        return CLASS.currentConnection();
+    }
+
+    /**
      * <code>- (instancetype)initWithServiceName:(NSString *)serviceName</code>
      */
     public abstract NSXPCConnection initWithServiceName(String serviceName);

@@ -54,6 +54,20 @@ public abstract class NSTextSelectionNavigation extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextSelectionNavigation allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextSelectionNavigation alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithDataSource:(id&lt;NSTextSelectionDataSource&gt;)dataSource</code>
      *
      * @since macOS 12.0

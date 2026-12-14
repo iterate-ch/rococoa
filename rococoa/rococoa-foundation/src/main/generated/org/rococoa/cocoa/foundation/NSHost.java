@@ -108,6 +108,93 @@ public abstract class NSHost extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSHost new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSHost allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSHost alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)currentHost</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 100000. Use Network framework instead, see deprecation notice in &lt;Foundation/NSHost.h&gt;
+     */
+    @Deprecated
+    public static NSHost currentHost() {
+        return CLASS.currentHost();
+    }
+
+    /**
+     * <code>+ (instancetype)hostWithName:(NSString *)name</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 100000. Use Network framework instead, see deprecation notice in &lt;Foundation/NSHost.h&gt;
+     */
+    @Deprecated
+    public static NSHost hostWithName(String name) {
+        return CLASS.hostWithName(name);
+    }
+
+    /**
+     * <code>+ (instancetype)hostWithAddress:(NSString *)address</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 100000. Use Network framework instead, see deprecation notice in &lt;Foundation/NSHost.h&gt;
+     */
+    @Deprecated
+    public static NSHost hostWithAddress(String address) {
+        return CLASS.hostWithAddress(address);
+    }
+
+    /**
+     * <code>+ (void)setHostCacheEnabled:(BOOL)flag</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.7. Caching no longer supported
+     */
+    @Deprecated
+    public static void setHostCacheEnabled(boolean flag) {
+        CLASS.setHostCacheEnabled(flag);
+    }
+
+    /**
+     * <code>+ (BOOL)isHostCacheEnabled</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.7. Caching no longer supported
+     */
+    @Deprecated
+    public static boolean isHostCacheEnabled() {
+        return CLASS.isHostCacheEnabled();
+    }
+
+    /**
+     * <code>+ (void)flushHostCache</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.7. Caching no longer supported
+     */
+    @Deprecated
+    public static void flushHostCache() {
+        CLASS.flushHostCache();
+    }
+
+    /**
      * <code>- (BOOL)isEqualToHost:(NSHost *)aHost</code>
      *
      * @since macOS 10.0

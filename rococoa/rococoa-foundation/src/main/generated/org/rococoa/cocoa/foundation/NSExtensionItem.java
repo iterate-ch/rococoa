@@ -52,6 +52,27 @@ public abstract class NSExtensionItem extends NSObject implements NSCopying, NSS
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSExtensionItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSExtensionItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSExtensionItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSAttributedString *attributedTitle</code>
      *
      * @since macOS 10.10

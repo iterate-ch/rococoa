@@ -56,6 +56,17 @@ public abstract class NSBundleNibLoadingDeprecated extends NSBundle {
     }
 
     /**
+     * <code>+ (BOOL)loadNibNamed:(NSString *)nibName owner:(id)owner</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.8.
+     */
+    @Deprecated
+    public static boolean loadNibNamed_owner(String nibName, ID owner) {
+        return CLASS.loadNibNamed_owner(nibName, owner);
+    }
+
+    /**
      * <code>- (BOOL)loadNibFile:(NSString *)fileName externalNameTable:(NSDictionary *)context withZone:(NSZone *)zone</code>
      *
      * @since macOS 10.0

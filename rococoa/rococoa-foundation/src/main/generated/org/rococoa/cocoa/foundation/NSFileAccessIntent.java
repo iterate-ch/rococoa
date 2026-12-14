@@ -66,6 +66,45 @@ public abstract class NSFileAccessIntent extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSFileAccessIntent new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSFileAccessIntent allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSFileAccessIntent alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)readingIntentWithURL:(NSURL *)url options:(NSFileCoordinatorReadingOptions)options</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSFileAccessIntent readingIntentWithURL_options(NSURL url, NSUInteger options) {
+        return CLASS.readingIntentWithURL_options(url, options);
+    }
+
+    /**
+     * <code>+ (instancetype)writingIntentWithURL:(NSURL *)url options:(NSFileCoordinatorWritingOptions)options</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSFileAccessIntent writingIntentWithURL_options(NSURL url, NSUInteger options) {
+        return CLASS.writingIntentWithURL_options(url, options);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSURL *URL</code>
      *
      * @since macOS 10.10

@@ -50,6 +50,34 @@ public abstract class NSSetCommand extends NSScriptCommand {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSSetCommand new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSSetCommand allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSSetCommand alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSScriptCommand *)currentCommand</code>
+     */
+    public static NSScriptCommand currentCommand() {
+        return CLASS.currentCommand();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSScriptObjectSpecifier *keySpecifier</code>
      */
     public abstract NSScriptObjectSpecifier keySpecifier();

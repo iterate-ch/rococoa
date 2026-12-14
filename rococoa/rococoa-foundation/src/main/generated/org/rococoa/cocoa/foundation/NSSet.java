@@ -78,6 +78,62 @@ public abstract class NSSet extends NSObject implements NSCopying, NSMutableCopy
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSSet new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSSet allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSSet alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)set</code>
+     */
+    public static NSSet set() {
+        return CLASS.set();
+    }
+
+    /**
+     * <code>+ (instancetype)setWithObject:(ObjectType)object</code>
+     */
+    public static NSSet setWithObject(ID object) {
+        return CLASS.setWithObject(object);
+    }
+
+    /**
+     * <code>+ (instancetype)setWithObjects:(ObjectType  _Nonnull const *)objects count:(NSUInteger)cnt</code>
+     */
+    public static NSSet setWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt) {
+        return CLASS.setWithObjects_count(objects, cnt);
+    }
+
+    /**
+     * <code>+ (instancetype)setWithSet:(NSSet&lt;ObjectType&gt; *)set</code>
+     */
+    public static NSSet setWithSet(NSSet set) {
+        return CLASS.setWithSet(set);
+    }
+
+    /**
+     * <code>+ (instancetype)setWithArray:(NSArray&lt;ObjectType&gt; *)array</code>
+     */
+    public static NSSet setWithArray(NSArray array) {
+        return CLASS.setWithArray(array);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSUInteger count</code>
      */
     public abstract NSUInteger count();

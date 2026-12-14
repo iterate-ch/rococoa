@@ -56,6 +56,31 @@ public abstract class NSURLSessionTaskTransactionMetrics extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     *
+     * @since macOS 10.12
+     * @deprecated Deprecated in macOS 10.15. Not supported
+     */
+    @Deprecated
+    public static NSURLSessionTaskTransactionMetrics new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURLSessionTaskTransactionMetrics allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURLSessionTaskTransactionMetrics alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSURLRequest *request</code>
      *
      * @since macOS 10.12

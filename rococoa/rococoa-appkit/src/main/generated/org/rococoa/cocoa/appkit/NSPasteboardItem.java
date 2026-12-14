@@ -57,6 +57,27 @@ public abstract class NSPasteboardItem extends NSObject implements NSPasteboardW
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPasteboardItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPasteboardItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPasteboardItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSArray&lt;NSPasteboardType&gt; *types</code>
      */
     public abstract NSArray types();

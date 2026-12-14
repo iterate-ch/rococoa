@@ -58,6 +58,34 @@ public abstract class NSScriptCoercionHandler extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSScriptCoercionHandler new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSScriptCoercionHandler allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSScriptCoercionHandler alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSScriptCoercionHandler *)sharedCoercionHandler</code>
+     */
+    public static NSScriptCoercionHandler sharedCoercionHandler() {
+        return CLASS.sharedCoercionHandler();
+    }
+
+    /**
      * <code>- (id)coerceValue:(id)value toClass:(Class)toClass</code>
      */
     public abstract NSObject coerceValue_toClass(ID value, ObjCClass toClass);

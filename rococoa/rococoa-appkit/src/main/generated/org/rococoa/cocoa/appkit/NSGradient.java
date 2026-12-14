@@ -63,6 +63,27 @@ public abstract class NSGradient extends NSObject implements NSCopying, NSSecure
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSGradient new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSGradient allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSGradient alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithStartingColor:(NSColor *)startingColor endingColor:(NSColor *)endingColor</code>
      */
     public abstract NSGradient initWithStartingColor_endingColor(NSColor startingColor, NSColor endingColor);

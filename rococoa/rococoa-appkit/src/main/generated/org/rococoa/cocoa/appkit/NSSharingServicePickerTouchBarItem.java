@@ -55,6 +55,27 @@ public abstract class NSSharingServicePickerTouchBarItem extends NSTouchBarItem 
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSSharingServicePickerTouchBarItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSSharingServicePickerTouchBarItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSSharingServicePickerTouchBarItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property id&lt;NSSharingServicePickerTouchBarItemDelegate&gt; delegate</code>
      */
     public abstract NSObject delegate();

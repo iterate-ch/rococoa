@@ -54,6 +54,27 @@ public abstract class NSAttributedString extends NSObject implements NSCopying, 
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSAttributedString new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSAttributedString allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSAttributedString alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSString *string</code>
      *
      * @since macOS 10.0

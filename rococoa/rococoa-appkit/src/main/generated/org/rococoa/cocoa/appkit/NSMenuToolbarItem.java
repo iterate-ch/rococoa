@@ -52,6 +52,27 @@ public abstract class NSMenuToolbarItem extends NSToolbarItem {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMenuToolbarItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMenuToolbarItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMenuToolbarItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSMenu *menu</code>
      */
     public abstract NSMenu menu();

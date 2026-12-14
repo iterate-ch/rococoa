@@ -71,6 +71,59 @@ public abstract class NSApplication extends NSResponder implements NSUserInterfa
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSApplication new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSApplication allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSApplication alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *restorableStateKeyPaths</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSArray restorableStateKeyPaths() {
+        return CLASS.restorableStateKeyPaths();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;Class&gt; *)allowedClassesForRestorableStateKeyPath:(NSString *)keyPath</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSArray allowedClassesForRestorableStateKeyPath(String keyPath) {
+        return CLASS.allowedClassesForRestorableStateKeyPath(keyPath);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) __kindof NSApplication *sharedApplication</code>
+     */
+    public static NSApplication sharedApplication() {
+        return CLASS.sharedApplication();
+    }
+
+    /**
+     * <code>+ (void)detachDrawingThread:(SEL)selector toTarget:(id)target withObject:(id)argument</code>
+     */
+    public static void detachDrawingThread_toTarget_withObject(Selector selector, ID target, ID argument) {
+        CLASS.detachDrawingThread_toTarget_withObject(selector, target, argument);
+    }
+
+    /**
      * <code>&#64;property id&lt;NSApplicationDelegate&gt; delegate</code>
      */
     public abstract NSObject delegate();

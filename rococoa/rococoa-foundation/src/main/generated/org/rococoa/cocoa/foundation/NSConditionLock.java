@@ -50,6 +50,27 @@ public abstract class NSConditionLock extends NSObject implements NSLocking {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSConditionLock new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSConditionLock allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSConditionLock alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithCondition:(NSInteger)condition</code>
      */
     public abstract NSConditionLock initWithCondition(NSInteger condition);

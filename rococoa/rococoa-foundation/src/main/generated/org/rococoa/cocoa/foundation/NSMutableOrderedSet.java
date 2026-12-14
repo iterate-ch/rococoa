@@ -124,6 +124,117 @@ public abstract class NSMutableOrderedSet extends NSOrderedSet {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMutableOrderedSet new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMutableOrderedSet allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMutableOrderedSet alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)orderedSet</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSMutableOrderedSet orderedSet() {
+        return CLASS.orderedSet();
+    }
+
+    /**
+     * <code>+ (instancetype)orderedSetWithObject:(ObjectType)object</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSMutableOrderedSet orderedSetWithObject(ID object) {
+        return CLASS.orderedSetWithObject(object);
+    }
+
+    /**
+     * <code>+ (instancetype)orderedSetWithObjects:(ObjectType  _Nonnull const *)objects count:(NSUInteger)cnt</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSMutableOrderedSet orderedSetWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt) {
+        return CLASS.orderedSetWithObjects_count(objects, cnt);
+    }
+
+    /**
+     * <code>+ (instancetype)orderedSetWithOrderedSet:(NSOrderedSet&lt;ObjectType&gt; *)set</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSMutableOrderedSet orderedSetWithOrderedSet(NSOrderedSet set) {
+        return CLASS.orderedSetWithOrderedSet(set);
+    }
+
+    /**
+     * <code>+ (instancetype)orderedSetWithOrderedSet:(NSOrderedSet&lt;ObjectType&gt; *)set range:(NSRange)range copyItems:(BOOL)flag</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSMutableOrderedSet orderedSetWithOrderedSet_range_copyItems(NSOrderedSet set, NSRange range, boolean flag) {
+        return CLASS.orderedSetWithOrderedSet_range_copyItems(set, range, flag);
+    }
+
+    /**
+     * <code>+ (instancetype)orderedSetWithArray:(NSArray&lt;ObjectType&gt; *)array</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSMutableOrderedSet orderedSetWithArray(NSArray array) {
+        return CLASS.orderedSetWithArray(array);
+    }
+
+    /**
+     * <code>+ (instancetype)orderedSetWithArray:(NSArray&lt;ObjectType&gt; *)array range:(NSRange)range copyItems:(BOOL)flag</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSMutableOrderedSet orderedSetWithArray_range_copyItems(NSArray array, NSRange range, boolean flag) {
+        return CLASS.orderedSetWithArray_range_copyItems(array, range, flag);
+    }
+
+    /**
+     * <code>+ (instancetype)orderedSetWithSet:(NSSet&lt;ObjectType&gt; *)set</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSMutableOrderedSet orderedSetWithSet(NSSet set) {
+        return CLASS.orderedSetWithSet(set);
+    }
+
+    /**
+     * <code>+ (instancetype)orderedSetWithSet:(NSSet&lt;ObjectType&gt; *)set copyItems:(BOOL)flag</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSMutableOrderedSet orderedSetWithSet_copyItems(NSSet set, boolean flag) {
+        return CLASS.orderedSetWithSet_copyItems(set, flag);
+    }
+
+    /**
+     * <code>+ (instancetype)orderedSetWithCapacity:(NSUInteger)numItems</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSMutableOrderedSet orderedSetWithCapacity(NSUInteger numItems) {
+        return CLASS.orderedSetWithCapacity(numItems);
+    }
+
+    /**
      * <code>- (void)insertObject:(ObjectType)object atIndex:(NSUInteger)idx</code>
      *
      * @since macOS 10.7

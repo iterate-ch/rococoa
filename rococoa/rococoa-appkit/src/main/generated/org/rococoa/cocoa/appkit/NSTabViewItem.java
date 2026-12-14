@@ -63,6 +63,36 @@ public abstract class NSTabViewItem extends NSObject implements NSCoding {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTabViewItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTabViewItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTabViewItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)tabViewItemWithViewController:(NSViewController *)viewController</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSTabViewItem tabViewItemWithViewController(NSViewController viewController) {
+        return CLASS.tabViewItemWithViewController(viewController);
+    }
+
+    /**
      * <code>- (instancetype)initWithIdentifier:(id)identifier</code>
      */
     public abstract NSTabViewItem initWithIdentifier(ID identifier);

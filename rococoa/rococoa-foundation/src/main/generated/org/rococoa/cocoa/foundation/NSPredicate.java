@@ -88,6 +88,72 @@ public abstract class NSPredicate extends NSObject implements NSSecureCoding, NS
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPredicate new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPredicate allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPredicate alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSPredicate *)predicateWithFormat:(NSString *)predicateFormat argumentArray:(NSArray *)arguments</code>
+     *
+     * @since macOS 10.4
+     */
+    public static NSPredicate predicateWithFormat_argumentArray(String predicateFormat, NSArray arguments) {
+        return CLASS.predicateWithFormat_argumentArray(predicateFormat, arguments);
+    }
+
+    /**
+     * <code>+ (NSPredicate *)predicateWithFormat:(NSString *)predicateFormat arguments:(va_list)argList</code>
+     *
+     * @since macOS 10.4
+     */
+    public static NSPredicate predicateWithFormat_arguments(String predicateFormat, Pointer argList) {
+        return CLASS.predicateWithFormat_arguments(predicateFormat, argList);
+    }
+
+    /**
+     * <code>+ (NSPredicate *)predicateFromMetadataQueryString:(NSString *)queryString</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSPredicate predicateFromMetadataQueryString(String queryString) {
+        return CLASS.predicateFromMetadataQueryString(queryString);
+    }
+
+    /**
+     * <code>+ (NSPredicate *)predicateWithValue:(BOOL)value</code>
+     *
+     * @since macOS 10.4
+     */
+    public static NSPredicate predicateWithValue(boolean value) {
+        return CLASS.predicateWithValue(value);
+    }
+
+    /**
+     * <code>+ (NSPredicate *)predicateWithBlock:(BOOL (^)(id _Nullable, NSDictionary&lt;NSString *,id&gt; * _Nullable))block</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSPredicate predicateWithBlock(ID block) {
+        return CLASS.predicateWithBlock(block);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSString *predicateFormat</code>
      *
      * @since macOS 10.4

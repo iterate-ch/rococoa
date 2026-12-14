@@ -59,6 +59,27 @@ public abstract class NSPanGestureRecognizer extends NSGestureRecognizer impleme
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPanGestureRecognizer new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPanGestureRecognizer allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPanGestureRecognizer alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSUInteger buttonMask</code>
      */
     public abstract NSUInteger buttonMask();

@@ -107,6 +107,115 @@ public abstract class NSMutableData extends NSData {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMutableData new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMutableData allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMutableData alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)data</code>
+     */
+    public static NSMutableData data() {
+        return CLASS.data();
+    }
+
+    /**
+     * <code>+ (instancetype)dataWithBytes:(const void *)bytes length:(NSUInteger)length</code>
+     */
+    public static NSMutableData dataWithBytes_length(Pointer bytes, NSUInteger length) {
+        return CLASS.dataWithBytes_length(bytes, length);
+    }
+
+    /**
+     * <code>+ (instancetype)dataWithBytesNoCopy:(void *)bytes length:(NSUInteger)length</code>
+     */
+    public static NSMutableData dataWithBytesNoCopy_length(Pointer bytes, NSUInteger length) {
+        return CLASS.dataWithBytesNoCopy_length(bytes, length);
+    }
+
+    /**
+     * <code>+ (instancetype)dataWithBytesNoCopy:(void *)bytes length:(NSUInteger)length freeWhenDone:(BOOL)b</code>
+     */
+    public static NSMutableData dataWithBytesNoCopy_length_freeWhenDone(Pointer bytes, NSUInteger length, boolean b) {
+        return CLASS.dataWithBytesNoCopy_length_freeWhenDone(bytes, length, b);
+    }
+
+    /**
+     * <code>+ (instancetype)dataWithContentsOfFile:(NSString *)path options:(NSDataReadingOptions)readOptionsMask error:(NSError * _Nullable *)errorPtr</code>
+     */
+    public static NSMutableData dataWithContentsOfFile_options_error(String path, NSUInteger readOptionsMask, ObjCObjectByReference errorPtr) {
+        return CLASS.dataWithContentsOfFile_options_error(path, readOptionsMask, errorPtr);
+    }
+
+    /**
+     * <code>+ (instancetype)dataWithContentsOfURL:(NSURL *)url options:(NSDataReadingOptions)readOptionsMask error:(NSError * _Nullable *)errorPtr</code>
+     */
+    public static NSMutableData dataWithContentsOfURL_options_error(NSURL url, NSUInteger readOptionsMask, ObjCObjectByReference errorPtr) {
+        return CLASS.dataWithContentsOfURL_options_error(url, readOptionsMask, errorPtr);
+    }
+
+    /**
+     * <code>+ (instancetype)dataWithContentsOfFile:(NSString *)path</code>
+     */
+    public static NSMutableData dataWithContentsOfFile(String path) {
+        return CLASS.dataWithContentsOfFile(path);
+    }
+
+    /**
+     * <code>+ (instancetype)dataWithContentsOfURL:(NSURL *)url</code>
+     */
+    public static NSMutableData dataWithContentsOfURL(NSURL url) {
+        return CLASS.dataWithContentsOfURL(url);
+    }
+
+    /**
+     * <code>+ (instancetype)dataWithData:(NSData *)data</code>
+     */
+    public static NSMutableData dataWithData(NSData data) {
+        return CLASS.dataWithData(data);
+    }
+
+    /**
+     * <code>+ (id)dataWithContentsOfMappedFile:(NSString *)path</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.10. Use +dataWithContentsOfURL:options:error: and NSDataReadingMappedIfSafe or NSDataReadingMappedAlways instead.
+     */
+    @Deprecated
+    public static NSObject dataWithContentsOfMappedFile(String path) {
+        return CLASS.dataWithContentsOfMappedFile(path);
+    }
+
+    /**
+     * <code>+ (instancetype)dataWithCapacity:(NSUInteger)aNumItems</code>
+     */
+    public static NSMutableData dataWithCapacity(NSUInteger aNumItems) {
+        return CLASS.dataWithCapacity(aNumItems);
+    }
+
+    /**
+     * <code>+ (instancetype)dataWithLength:(NSUInteger)length</code>
+     */
+    public static NSMutableData dataWithLength(NSUInteger length) {
+        return CLASS.dataWithLength(length);
+    }
+
+    /**
      * <code>&#64;property (readonly) void *mutableBytes</code>
      */
     public abstract Pointer mutableBytes();

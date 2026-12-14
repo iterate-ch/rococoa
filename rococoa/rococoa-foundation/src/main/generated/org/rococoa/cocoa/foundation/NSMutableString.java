@@ -22,6 +22,7 @@
 package org.rococoa.cocoa.foundation;
 
 import com.sun.jna.Pointer;
+import com.sun.jna.ptr.ByteByReference;
 import com.sun.jna.ptr.LongByReference;
 import com.sun.jna.ptr.ShortByReference;
 import org.rococoa.ID;
@@ -101,6 +102,178 @@ public abstract class NSMutableString extends NSString {
          * <code>+ (instancetype)stringWithContentsOfFile:(NSString *)path usedEncoding:(NSStringEncoding *)enc error:(NSError * _Nullable *)error</code>
          */
         NSMutableString stringWithContentsOfFile_usedEncoding_error(String path, LongByReference enc, ObjCObjectByReference error);
+    }
+
+    /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMutableString new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMutableString allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMutableString alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) const NSStringEncoding *availableStringEncodings</code>
+     */
+    public static Pointer availableStringEncodings() {
+        return CLASS.availableStringEncodings();
+    }
+
+    /**
+     * <code>+ (NSString *)localizedNameOfStringEncoding:(NSStringEncoding)encoding</code>
+     */
+    public static String localizedNameOfStringEncoding(NSUInteger encoding) {
+        return CLASS.localizedNameOfStringEncoding(encoding);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSStringEncoding defaultCStringEncoding</code>
+     */
+    public static NSUInteger defaultCStringEncoding() {
+        return CLASS.defaultCStringEncoding();
+    }
+
+    /**
+     * <code>+ (instancetype)string</code>
+     */
+    public static NSMutableString string() {
+        return CLASS.string();
+    }
+
+    /**
+     * <code>+ (instancetype)stringWithString:(NSString *)string</code>
+     */
+    public static NSMutableString stringWithString(String string) {
+        return CLASS.stringWithString(string);
+    }
+
+    /**
+     * <code>+ (instancetype)stringWithCharacters:(const unichar *)characters length:(NSUInteger)length</code>
+     */
+    public static NSMutableString stringWithCharacters_length(ShortByReference characters, NSUInteger length) {
+        return CLASS.stringWithCharacters_length(characters, length);
+    }
+
+    /**
+     * <code>+ (instancetype)stringWithUTF8String:(const char *)nullTerminatedCString</code>
+     */
+    public static NSMutableString stringWithUTF8String(Pointer nullTerminatedCString) {
+        return CLASS.stringWithUTF8String(nullTerminatedCString);
+    }
+
+    /**
+     * <code>+ (instancetype)stringWithCString:(const char *)cString encoding:(NSStringEncoding)enc</code>
+     */
+    public static NSMutableString stringWithCString_encoding(Pointer cString, NSUInteger enc) {
+        return CLASS.stringWithCString_encoding(cString, enc);
+    }
+
+    /**
+     * <code>+ (instancetype)stringWithContentsOfURL:(NSURL *)url encoding:(NSStringEncoding)enc error:(NSError * _Nullable *)error</code>
+     */
+    public static NSMutableString stringWithContentsOfURL_encoding_error(NSURL url, NSUInteger enc, ObjCObjectByReference error) {
+        return CLASS.stringWithContentsOfURL_encoding_error(url, enc, error);
+    }
+
+    /**
+     * <code>+ (instancetype)stringWithContentsOfFile:(NSString *)path encoding:(NSStringEncoding)enc error:(NSError * _Nullable *)error</code>
+     */
+    public static NSMutableString stringWithContentsOfFile_encoding_error(String path, NSUInteger enc, ObjCObjectByReference error) {
+        return CLASS.stringWithContentsOfFile_encoding_error(path, enc, error);
+    }
+
+    /**
+     * <code>+ (instancetype)stringWithContentsOfURL:(NSURL *)url usedEncoding:(NSStringEncoding *)enc error:(NSError * _Nullable *)error</code>
+     */
+    public static NSMutableString stringWithContentsOfURL_usedEncoding_error(NSURL url, LongByReference enc, ObjCObjectByReference error) {
+        return CLASS.stringWithContentsOfURL_usedEncoding_error(url, enc, error);
+    }
+
+    /**
+     * <code>+ (instancetype)stringWithContentsOfFile:(NSString *)path usedEncoding:(NSStringEncoding *)enc error:(NSError * _Nullable *)error</code>
+     */
+    public static NSMutableString stringWithContentsOfFile_usedEncoding_error(String path, LongByReference enc, ObjCObjectByReference error) {
+        return CLASS.stringWithContentsOfFile_usedEncoding_error(path, enc, error);
+    }
+
+    /**
+     * <code>+ (NSStringEncoding)stringEncodingForData:(NSData *)data encodingOptions:(NSDictionary&lt;NSStringEncodingDetectionOptionsKey,id&gt; *)opts convertedString:(NSString * _Nullable *)string usedLossyConversion:(BOOL *)usedLossyConversion</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSUInteger stringEncodingForData_encodingOptions_convertedString_usedLossyConversion(NSData data, NSDictionary opts, ObjCObjectByReference string, ByteByReference usedLossyConversion) {
+        return CLASS.stringEncodingForData_encodingOptions_convertedString_usedLossyConversion(data, opts, string, usedLossyConversion);
+    }
+
+    /**
+     * <code>+ (id)stringWithContentsOfFile:(NSString *)path</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.4. Use +stringWithContentsOfFile:encoding:error: instead
+     */
+    @Deprecated
+    public static NSObject stringWithContentsOfFile(String path) {
+        return CLASS.stringWithContentsOfFile(path);
+    }
+
+    /**
+     * <code>+ (id)stringWithContentsOfURL:(NSURL *)url</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.4. Use +stringWithContentsOfURL:encoding:error: instead
+     */
+    @Deprecated
+    public static NSObject stringWithContentsOfURL(NSURL url) {
+        return CLASS.stringWithContentsOfURL(url);
+    }
+
+    /**
+     * <code>+ (id)stringWithCString:(const char *)bytes length:(NSUInteger)length</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.4. Use +stringWithCString:encoding:
+     */
+    @Deprecated
+    public static NSObject stringWithCString_length(Pointer bytes, NSUInteger length) {
+        return CLASS.stringWithCString_length(bytes, length);
+    }
+
+    /**
+     * <code>+ (id)stringWithCString:(const char *)bytes</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.4. Use +stringWithCString:encoding: instead
+     */
+    @Deprecated
+    public static NSObject stringWithCString(Pointer bytes) {
+        return CLASS.stringWithCString(bytes);
+    }
+
+    /**
+     * <code>+ (NSString *)pathWithComponents:(NSArray&lt;NSString *&gt; *)components</code>
+     */
+    public static String pathWithComponents(NSArray components) {
+        return CLASS.pathWithComponents(components);
+    }
+
+    /**
+     * <code>+ (NSMutableString *)stringWithCapacity:(NSUInteger)capacity</code>
+     */
+    public static NSMutableString stringWithCapacity(NSUInteger capacity) {
+        return CLASS.stringWithCapacity(capacity);
     }
 
     /**

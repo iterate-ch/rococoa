@@ -40,6 +40,13 @@ public abstract class NSURLPasteboardSupport extends NSURL implements NSPasteboa
     }
 
     /**
+     * <code>+ (NSURL *)URLFromPasteboard:(NSPasteboard *)pasteBoard</code>
+     */
+    public static NSURL URLFromPasteboard(NSPasteboard pasteBoard) {
+        return CLASS.URLFromPasteboard(pasteBoard);
+    }
+
+    /**
      * <code>- (void)writeToPasteboard:(NSPasteboard *)pasteBoard</code>
      */
     public abstract void writeToPasteboard(NSPasteboard pasteBoard);

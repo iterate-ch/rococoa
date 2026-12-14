@@ -72,6 +72,45 @@ public abstract class NSTouchBar extends NSObject implements NSCoding {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTouchBar new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTouchBar allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTouchBar alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class) BOOL automaticCustomizeTouchBarMenuItemEnabled</code>
+     *
+     * @since macOS 10.15
+     */
+    public static boolean isAutomaticCustomizeTouchBarMenuItemEnabled() {
+        return CLASS.isAutomaticCustomizeTouchBarMenuItemEnabled();
+    }
+
+    /**
+     * <code>&#64;property (class) BOOL automaticCustomizeTouchBarMenuItemEnabled</code>
+     *
+     * @since macOS 10.15
+     */
+    public static void setAutomaticCustomizeTouchBarMenuItemEnabled(boolean automaticCustomizeTouchBarMenuItemEnabled) {
+        CLASS.setAutomaticCustomizeTouchBarMenuItemEnabled(automaticCustomizeTouchBarMenuItemEnabled);
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.12.2

@@ -57,6 +57,27 @@ public abstract class NSCollectionViewCompositionalLayoutConfiguration extends N
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSCollectionViewCompositionalLayoutConfiguration new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCollectionViewCompositionalLayoutConfiguration allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCollectionViewCompositionalLayoutConfiguration alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSCollectionViewScrollDirection scrollDirection</code>
      */
     public abstract NSInteger scrollDirection();

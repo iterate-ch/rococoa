@@ -59,6 +59,27 @@ public abstract class NSTrackingArea extends NSObject implements NSCopying, NSCo
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTrackingArea new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTrackingArea allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTrackingArea alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithRect:(NSRect)rect options:(NSTrackingAreaOptions)options owner:(id)owner userInfo:(NSDictionary&lt;id,id&gt; *)userInfo</code>
      */
     public abstract NSTrackingArea initWithRect_options_owner_userInfo(NSRect rect, NSUInteger options, ID owner, NSDictionary userInfo);

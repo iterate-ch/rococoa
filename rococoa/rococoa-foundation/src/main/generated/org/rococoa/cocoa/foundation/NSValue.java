@@ -98,6 +98,92 @@ public abstract class NSValue extends NSObject implements NSCopying, NSSecureCod
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSValue new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSValue allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSValue alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSValue *)valueWithBytes:(const void *)value objCType:(const char *)type</code>
+     */
+    public static NSValue valueWithBytes_objCType(Pointer value, Pointer type) {
+        return CLASS.valueWithBytes_objCType(value, type);
+    }
+
+    /**
+     * <code>+ (NSValue *)value:(const void *)value withObjCType:(const char *)type</code>
+     */
+    public static NSValue value_withObjCType(Pointer value, Pointer type) {
+        return CLASS.value_withObjCType(value, type);
+    }
+
+    /**
+     * <code>+ (NSValue *)valueWithNonretainedObject:(id)anObject</code>
+     */
+    public static NSValue valueWithNonretainedObject(ID anObject) {
+        return CLASS.valueWithNonretainedObject(anObject);
+    }
+
+    /**
+     * <code>+ (NSValue *)valueWithPointer:(const void *)pointer</code>
+     */
+    public static NSValue valueWithPointer(Pointer pointer) {
+        return CLASS.valueWithPointer(pointer);
+    }
+
+    /**
+     * <code>+ (NSValue *)valueWithRange:(NSRange)range</code>
+     */
+    public static NSValue valueWithRange(NSRange range) {
+        return CLASS.valueWithRange(range);
+    }
+
+    /**
+     * <code>+ (NSValue *)valueWithPoint:(NSPoint)point</code>
+     */
+    public static NSValue valueWithPoint(NSPoint point) {
+        return CLASS.valueWithPoint(point);
+    }
+
+    /**
+     * <code>+ (NSValue *)valueWithSize:(NSSize)size</code>
+     */
+    public static NSValue valueWithSize(NSSize size) {
+        return CLASS.valueWithSize(size);
+    }
+
+    /**
+     * <code>+ (NSValue *)valueWithRect:(NSRect)rect</code>
+     */
+    public static NSValue valueWithRect(NSRect rect) {
+        return CLASS.valueWithRect(rect);
+    }
+
+    /**
+     * <code>+ (NSValue *)valueWithEdgeInsets:(NSEdgeInsets)insets</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSValue valueWithEdgeInsets(NSEdgeInsets insets) {
+        return CLASS.valueWithEdgeInsets(insets);
+    }
+
+    /**
      * <code>- (void)getValue:(void *)value size:(NSUInteger)size</code>
      *
      * @since macOS 10.13

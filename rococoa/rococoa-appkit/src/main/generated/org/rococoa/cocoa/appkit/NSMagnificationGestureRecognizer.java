@@ -56,6 +56,27 @@ public abstract class NSMagnificationGestureRecognizer extends NSGestureRecogniz
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMagnificationGestureRecognizer new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMagnificationGestureRecognizer allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMagnificationGestureRecognizer alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property CGFloat magnification</code>
      */
     public abstract CGFloat magnification();

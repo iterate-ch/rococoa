@@ -62,6 +62,50 @@ public abstract class NSMachPort extends NSPort {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMachPort new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMachPort allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMachPort alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSPort *)port</code>
+     */
+    public static NSPort port() {
+        return CLASS.port();
+    }
+
+    /**
+     * <code>+ (NSPort *)portWithMachPort:(uint32_t)machPort</code>
+     */
+    public static NSPort portWithMachPort(int machPort) {
+        return CLASS.portWithMachPort(machPort);
+    }
+
+    /**
+     * <code>+ (NSPort *)portWithMachPort:(uint32_t)machPort options:(NSMachPortOptions)f</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSPort portWithMachPort_options(int machPort, NSUInteger f) {
+        return CLASS.portWithMachPort_options(machPort, f);
+    }
+
+    /**
      * <code>- (instancetype)initWithMachPort:(uint32_t)machPort</code>
      */
     public abstract NSMachPort initWithMachPort(int machPort);

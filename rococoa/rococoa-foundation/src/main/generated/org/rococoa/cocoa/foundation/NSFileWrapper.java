@@ -53,6 +53,27 @@ public abstract class NSFileWrapper extends NSObject implements NSSecureCoding {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSFileWrapper new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSFileWrapper allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSFileWrapper alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithURL:(NSURL *)url options:(NSFileWrapperReadingOptions)options error:(NSError * _Nullable *)outError</code>
      *
      * @since macOS 10.6

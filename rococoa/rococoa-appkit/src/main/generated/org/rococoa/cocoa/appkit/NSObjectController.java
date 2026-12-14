@@ -57,6 +57,27 @@ public abstract class NSObjectController extends NSController {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSObjectController new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSObjectController allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSObjectController alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithContent:(id)content</code>
      */
     public abstract NSObjectController initWithContent(ID content);

@@ -74,6 +74,49 @@ public abstract class NSNetService extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSNetService new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSNetService allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSNetService alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSDictionary&lt;NSString *,NSData *&gt; *)dictionaryFromTXTRecordData:(NSData *)txtData</code>
+     *
+     * @since macOS 10.2
+     * @deprecated Deprecated in macOS 100000. Use nw_connection_t or nw_listener_t in Network framework instead
+     */
+    @Deprecated
+    public static NSDictionary dictionaryFromTXTRecordData(NSData txtData) {
+        return CLASS.dictionaryFromTXTRecordData(txtData);
+    }
+
+    /**
+     * <code>+ (NSData *)dataFromTXTRecordDictionary:(NSDictionary&lt;NSString *,NSData *&gt; *)txtDictionary</code>
+     *
+     * @since macOS 10.2
+     * @deprecated Deprecated in macOS 100000. Use nw_connection_t or nw_listener_t in Network framework instead
+     */
+    @Deprecated
+    public static NSData dataFromTXTRecordDictionary(NSDictionary txtDictionary) {
+        return CLASS.dataFromTXTRecordDictionary(txtDictionary);
+    }
+
+    /**
      * <code>- (instancetype)initWithDomain:(NSString *)domain type:(NSString *)type name:(NSString *)name port:(int)port</code>
      *
      * @since macOS 10.2

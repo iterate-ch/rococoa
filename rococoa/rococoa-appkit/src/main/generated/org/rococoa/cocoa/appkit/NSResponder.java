@@ -76,6 +76,45 @@ public abstract class NSResponder extends NSObject implements NSCoding, NSStanda
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSResponder new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSResponder allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSResponder alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *restorableStateKeyPaths</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSArray restorableStateKeyPaths() {
+        return CLASS.restorableStateKeyPaths();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;Class&gt; *)allowedClassesForRestorableStateKeyPath:(NSString *)keyPath</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSArray allowedClassesForRestorableStateKeyPath(String keyPath) {
+        return CLASS.allowedClassesForRestorableStateKeyPath(keyPath);
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      */
     public abstract NSResponder init();

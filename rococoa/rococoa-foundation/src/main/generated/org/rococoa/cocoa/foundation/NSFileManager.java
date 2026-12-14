@@ -58,6 +58,34 @@ public abstract class NSFileManager extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSFileManager new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSFileManager allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSFileManager alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSFileManager *defaultManager</code>
+     */
+    public static NSFileManager defaultManager() {
+        return CLASS.defaultManager();
+    }
+
+    /**
      * <code>- (NSArray&lt;NSURL *&gt; *)mountedVolumeURLsIncludingResourceValuesForKeys:(NSArray&lt;NSURLResourceKey&gt; *)propertyKeys options:(NSVolumeEnumerationOptions)options</code>
      *
      * @since macOS 10.6

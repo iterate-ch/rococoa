@@ -134,6 +134,132 @@ public abstract class NSColorSpace extends NSObject implements NSSecureCoding {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSColorSpace new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSColorSpace allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSColorSpace alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColorSpace *sRGBColorSpace</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSColorSpace sRGBColorSpace() {
+        return CLASS.sRGBColorSpace();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColorSpace *genericGamma22GrayColorSpace</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSColorSpace genericGamma22GrayColorSpace() {
+        return CLASS.genericGamma22GrayColorSpace();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColorSpace *extendedSRGBColorSpace</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSColorSpace extendedSRGBColorSpace() {
+        return CLASS.extendedSRGBColorSpace();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColorSpace *extendedGenericGamma22GrayColorSpace</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSColorSpace extendedGenericGamma22GrayColorSpace() {
+        return CLASS.extendedGenericGamma22GrayColorSpace();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColorSpace *displayP3ColorSpace</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSColorSpace displayP3ColorSpace() {
+        return CLASS.displayP3ColorSpace();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColorSpace *adobeRGB1998ColorSpace</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSColorSpace adobeRGB1998ColorSpace() {
+        return CLASS.adobeRGB1998ColorSpace();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColorSpace *genericRGBColorSpace</code>
+     */
+    public static NSColorSpace genericRGBColorSpace() {
+        return CLASS.genericRGBColorSpace();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColorSpace *genericGrayColorSpace</code>
+     */
+    public static NSColorSpace genericGrayColorSpace() {
+        return CLASS.genericGrayColorSpace();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColorSpace *genericCMYKColorSpace</code>
+     */
+    public static NSColorSpace genericCMYKColorSpace() {
+        return CLASS.genericCMYKColorSpace();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColorSpace *deviceRGBColorSpace</code>
+     */
+    public static NSColorSpace deviceRGBColorSpace() {
+        return CLASS.deviceRGBColorSpace();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColorSpace *deviceGrayColorSpace</code>
+     */
+    public static NSColorSpace deviceGrayColorSpace() {
+        return CLASS.deviceGrayColorSpace();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColorSpace *deviceCMYKColorSpace</code>
+     */
+    public static NSColorSpace deviceCMYKColorSpace() {
+        return CLASS.deviceCMYKColorSpace();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSColorSpace *&gt; *)availableColorSpacesWithModel:(NSColorSpaceModel)model</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSArray availableColorSpacesWithModel(NSInteger model) {
+        return CLASS.availableColorSpacesWithModel(model);
+    }
+
+    /**
      * <code>- (instancetype)initWithICCProfileData:(NSData *)iccData</code>
      */
     public abstract NSColorSpace initWithICCProfileData(NSData iccData);

@@ -117,6 +117,108 @@ public abstract class NSOrderedSet extends NSObject implements NSCopying, NSMuta
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSOrderedSet new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSOrderedSet allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSOrderedSet alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)orderedSet</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSOrderedSet orderedSet() {
+        return CLASS.orderedSet();
+    }
+
+    /**
+     * <code>+ (instancetype)orderedSetWithObject:(ObjectType)object</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSOrderedSet orderedSetWithObject(ID object) {
+        return CLASS.orderedSetWithObject(object);
+    }
+
+    /**
+     * <code>+ (instancetype)orderedSetWithObjects:(ObjectType  _Nonnull const *)objects count:(NSUInteger)cnt</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSOrderedSet orderedSetWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt) {
+        return CLASS.orderedSetWithObjects_count(objects, cnt);
+    }
+
+    /**
+     * <code>+ (instancetype)orderedSetWithOrderedSet:(NSOrderedSet&lt;ObjectType&gt; *)set</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSOrderedSet orderedSetWithOrderedSet(NSOrderedSet set) {
+        return CLASS.orderedSetWithOrderedSet(set);
+    }
+
+    /**
+     * <code>+ (instancetype)orderedSetWithOrderedSet:(NSOrderedSet&lt;ObjectType&gt; *)set range:(NSRange)range copyItems:(BOOL)flag</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSOrderedSet orderedSetWithOrderedSet_range_copyItems(NSOrderedSet set, NSRange range, boolean flag) {
+        return CLASS.orderedSetWithOrderedSet_range_copyItems(set, range, flag);
+    }
+
+    /**
+     * <code>+ (instancetype)orderedSetWithArray:(NSArray&lt;ObjectType&gt; *)array</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSOrderedSet orderedSetWithArray(NSArray array) {
+        return CLASS.orderedSetWithArray(array);
+    }
+
+    /**
+     * <code>+ (instancetype)orderedSetWithArray:(NSArray&lt;ObjectType&gt; *)array range:(NSRange)range copyItems:(BOOL)flag</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSOrderedSet orderedSetWithArray_range_copyItems(NSArray array, NSRange range, boolean flag) {
+        return CLASS.orderedSetWithArray_range_copyItems(array, range, flag);
+    }
+
+    /**
+     * <code>+ (instancetype)orderedSetWithSet:(NSSet&lt;ObjectType&gt; *)set</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSOrderedSet orderedSetWithSet(NSSet set) {
+        return CLASS.orderedSetWithSet(set);
+    }
+
+    /**
+     * <code>+ (instancetype)orderedSetWithSet:(NSSet&lt;ObjectType&gt; *)set copyItems:(BOOL)flag</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSOrderedSet orderedSetWithSet_copyItems(NSSet set, boolean flag) {
+        return CLASS.orderedSetWithSet_copyItems(set, flag);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSUInteger count</code>
      *
      * @since macOS 10.7

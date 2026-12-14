@@ -64,6 +64,43 @@ public abstract class NSRunLoop extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSRunLoop new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSRunLoop allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSRunLoop alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSRunLoop *currentRunLoop</code>
+     */
+    public static NSRunLoop currentRunLoop() {
+        return CLASS.currentRunLoop();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSRunLoop *mainRunLoop</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSRunLoop mainRunLoop() {
+        return CLASS.mainRunLoop();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSRunLoopMode currentMode</code>
      */
     public abstract String currentMode();

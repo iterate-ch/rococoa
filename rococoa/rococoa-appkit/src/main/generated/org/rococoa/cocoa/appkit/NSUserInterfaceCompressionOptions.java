@@ -82,6 +82,62 @@ public abstract class NSUserInterfaceCompressionOptions extends NSObject impleme
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSUserInterfaceCompressionOptions new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUserInterfaceCompressionOptions allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUserInterfaceCompressionOptions alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUserInterfaceCompressionOptions *hideImagesOption</code>
+     */
+    public static NSUserInterfaceCompressionOptions hideImagesOption() {
+        return CLASS.hideImagesOption();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUserInterfaceCompressionOptions *hideTextOption</code>
+     */
+    public static NSUserInterfaceCompressionOptions hideTextOption() {
+        return CLASS.hideTextOption();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUserInterfaceCompressionOptions *reduceMetricsOption</code>
+     */
+    public static NSUserInterfaceCompressionOptions reduceMetricsOption() {
+        return CLASS.reduceMetricsOption();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUserInterfaceCompressionOptions *breakEqualWidthsOption</code>
+     */
+    public static NSUserInterfaceCompressionOptions breakEqualWidthsOption() {
+        return CLASS.breakEqualWidthsOption();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUserInterfaceCompressionOptions *standardOptions</code>
+     */
+    public static NSUserInterfaceCompressionOptions standardOptions() {
+        return CLASS.standardOptions();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      */
     public abstract NSUserInterfaceCompressionOptions init();

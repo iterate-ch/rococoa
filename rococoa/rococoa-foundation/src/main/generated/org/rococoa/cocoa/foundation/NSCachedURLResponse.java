@@ -52,6 +52,27 @@ public abstract class NSCachedURLResponse extends NSObject implements NSSecureCo
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSCachedURLResponse new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCachedURLResponse allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCachedURLResponse alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithResponse:(NSURLResponse *)response data:(NSData *)data</code>
      *
      * @since macOS 10.2

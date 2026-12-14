@@ -50,6 +50,27 @@ public abstract class NSScriptCommandDescription extends NSObject implements NSC
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSScriptCommandDescription new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSScriptCommandDescription allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSScriptCommandDescription alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithSuiteName:(NSString *)suiteName commandName:(NSString *)commandName dictionary:(NSDictionary *)commandDeclaration</code>
      */
     public abstract NSScriptCommandDescription initWithSuiteName_commandName_dictionary(String suiteName, String commandName, NSDictionary commandDeclaration);

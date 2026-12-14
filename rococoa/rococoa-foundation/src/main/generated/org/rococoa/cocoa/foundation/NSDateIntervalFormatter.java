@@ -52,6 +52,27 @@ public abstract class NSDateIntervalFormatter extends NSFormatter {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSDateIntervalFormatter new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSDateIntervalFormatter allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSDateIntervalFormatter alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSLocale *locale</code>
      *
      * @since macOS 10.10

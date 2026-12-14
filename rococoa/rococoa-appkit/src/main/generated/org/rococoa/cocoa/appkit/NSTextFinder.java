@@ -64,6 +64,34 @@ public abstract class NSTextFinder extends NSObject implements NSCoding {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTextFinder new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextFinder allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextFinder alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (void)drawIncrementalMatchHighlightInRect:(NSRect)rect</code>
+     */
+    public static void drawIncrementalMatchHighlightInRect(NSRect rect) {
+        CLASS.drawIncrementalMatchHighlightInRect(rect);
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      */
     public abstract NSTextFinder init();

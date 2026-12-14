@@ -56,6 +56,27 @@ public abstract class NSRotationGestureRecognizer extends NSGestureRecognizer {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSRotationGestureRecognizer new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSRotationGestureRecognizer allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSRotationGestureRecognizer alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property CGFloat rotation</code>
      */
     public abstract CGFloat rotation();

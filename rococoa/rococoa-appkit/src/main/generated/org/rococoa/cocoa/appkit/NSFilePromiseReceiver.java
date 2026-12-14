@@ -63,6 +63,34 @@ public abstract class NSFilePromiseReceiver extends NSObject implements NSPasteb
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSFilePromiseReceiver new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSFilePromiseReceiver allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSFilePromiseReceiver alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *readableDraggedTypes</code>
+     */
+    public static NSArray readableDraggedTypes() {
+        return CLASS.readableDraggedTypes();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSArray&lt;NSString *&gt; *fileTypes</code>
      */
     public abstract NSArray fileTypes();

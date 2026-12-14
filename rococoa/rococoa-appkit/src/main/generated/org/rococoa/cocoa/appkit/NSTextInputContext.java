@@ -65,6 +65,41 @@ public abstract class NSTextInputContext extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTextInputContext new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextInputContext allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextInputContext alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSTextInputContext *currentInputContext</code>
+     */
+    public static NSTextInputContext currentInputContext() {
+        return CLASS.currentInputContext();
+    }
+
+    /**
+     * <code>+ (NSString *)localizedNameForInputSource:(NSTextInputSourceIdentifier)inputSourceIdentifier</code>
+     */
+    public static String localizedNameForInputSource(String inputSourceIdentifier) {
+        return CLASS.localizedNameForInputSource(inputSourceIdentifier);
+    }
+
+    /**
      * <code>- (instancetype)initWithClient:(id&lt;NSTextInputClient&gt;)client</code>
      */
     public abstract NSTextInputContext initWithClient(ID client);

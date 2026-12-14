@@ -53,6 +53,27 @@ public abstract class NSCustomTouchBarItem extends NSTouchBarItem {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSCustomTouchBarItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCustomTouchBarItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCustomTouchBarItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property __kindof NSView *view</code>
      */
     public abstract void setView(NSView view);

@@ -22,6 +22,7 @@
 package org.rococoa.cocoa.appkit;
 
 import com.sun.jna.Pointer;
+import org.rococoa.ObjCClass;
 import org.rococoa.Rococoa;
 import org.rococoa.cocoa.foundation.NSCoder;
 import org.rococoa.cocoa.foundation.NSInteger;
@@ -51,6 +52,34 @@ public abstract class NSScrubberProportionalLayout extends NSScrubberLayout {
          * <code>+ (instancetype)alloc</code>
          */
         NSScrubberProportionalLayout alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSScrubberProportionalLayout new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSScrubberProportionalLayout allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSScrubberProportionalLayout alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) Class layoutAttributesClass</code>
+     */
+    public static ObjCClass layoutAttributesClass() {
+        return CLASS.layoutAttributesClass();
     }
 
     /**

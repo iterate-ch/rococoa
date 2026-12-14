@@ -68,6 +68,47 @@ public abstract class NSTask extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTask new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTask allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTask alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSTask *)launchedTaskWithExecutableURL:(NSURL *)url arguments:(NSArray&lt;NSString *&gt; *)arguments error:(NSError * _Nullable *)error terminationHandler:(void (^)(NSTask * _Nonnull))terminationHandler</code>
+     *
+     * @since macOS 10.13
+     */
+    public static NSTask launchedTaskWithExecutableURL_arguments_error_terminationHandler(NSURL url, NSArray arguments, ObjCObjectByReference error, ID terminationHandler) {
+        return CLASS.launchedTaskWithExecutableURL_arguments_error_terminationHandler(url, arguments, error, terminationHandler);
+    }
+
+    /**
+     * <code>+ (NSTask *)launchedTaskWithLaunchPath:(NSString *)path arguments:(NSArray&lt;NSString *&gt; *)arguments</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 100000.
+     */
+    @Deprecated
+    public static NSTask launchedTaskWithLaunchPath_arguments(String path, NSArray arguments) {
+        return CLASS.launchedTaskWithLaunchPath_arguments(path, arguments);
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      */
     public abstract NSTask init();

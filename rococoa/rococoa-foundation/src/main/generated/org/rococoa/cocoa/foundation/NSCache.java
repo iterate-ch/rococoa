@@ -53,6 +53,27 @@ public abstract class NSCache extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSCache new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCache allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCache alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSString *name</code>
      *
      * @since macOS 10.6

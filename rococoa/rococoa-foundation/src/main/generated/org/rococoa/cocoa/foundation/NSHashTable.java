@@ -76,6 +76,56 @@ public abstract class NSHashTable extends NSObject implements NSCopying, NSSecur
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSHashTable new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSHashTable allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSHashTable alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSHashTable&lt;ObjectType&gt; *)hashTableWithOptions:(NSPointerFunctionsOptions)options</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSHashTable hashTableWithOptions(NSUInteger options) {
+        return CLASS.hashTableWithOptions(options);
+    }
+
+    /**
+     * <code>+ (id)hashTableWithWeakObjects</code>
+     *
+     * @since macOS 10.5
+     * @deprecated Deprecated in macOS 10.8. GC no longer supported
+     */
+    @Deprecated
+    public static NSObject hashTableWithWeakObjects() {
+        return CLASS.hashTableWithWeakObjects();
+    }
+
+    /**
+     * <code>+ (NSHashTable&lt;ObjectType&gt; *)weakObjectsHashTable</code>
+     *
+     * @since macOS 10.8
+     */
+    public static NSHashTable weakObjectsHashTable() {
+        return CLASS.weakObjectsHashTable();
+    }
+
+    /**
      * <code>- (instancetype)initWithOptions:(NSPointerFunctionsOptions)options capacity:(NSUInteger)initialCapacity</code>
      *
      * @since macOS 10.5

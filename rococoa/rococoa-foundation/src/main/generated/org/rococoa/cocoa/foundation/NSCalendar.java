@@ -72,6 +72,52 @@ public abstract class NSCalendar extends NSObject implements NSCopying, NSSecure
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSCalendar new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCalendar allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCalendar alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCalendar *currentCalendar</code>
+     */
+    public static NSCalendar currentCalendar() {
+        return CLASS.currentCalendar();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCalendar *autoupdatingCurrentCalendar</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSCalendar autoupdatingCurrentCalendar() {
+        return CLASS.autoupdatingCurrentCalendar();
+    }
+
+    /**
+     * <code>+ (NSCalendar *)calendarWithIdentifier:(NSCalendarIdentifier)calendarIdentifierConstant</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSCalendar calendarWithIdentifier(String calendarIdentifierConstant) {
+        return CLASS.calendarWithIdentifier(calendarIdentifierConstant);
+    }
+
+    /**
      * <code>- (id)initWithCalendarIdentifier:(NSCalendarIdentifier)ident</code>
      */
     public abstract NSObject initWithCalendarIdentifier(String ident);

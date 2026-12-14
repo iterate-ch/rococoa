@@ -57,6 +57,27 @@ public abstract class NSSharingServicePicker extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSSharingServicePicker new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSSharingServicePicker allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSSharingServicePicker alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property id&lt;NSSharingServicePickerDelegate&gt; delegate</code>
      */
     public abstract NSObject delegate();

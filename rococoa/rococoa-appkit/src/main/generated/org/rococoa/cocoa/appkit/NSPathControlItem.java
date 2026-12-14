@@ -55,6 +55,27 @@ public abstract class NSPathControlItem extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPathControlItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPathControlItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPathControlItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSString *title</code>
      */
     public abstract String title();

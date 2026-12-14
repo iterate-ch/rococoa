@@ -88,6 +88,71 @@ public abstract class NSURLHandle extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSURLHandle new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURLHandle allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURLHandle alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (void)registerURLHandleClass:(Class)anURLHandleSubclass</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.4.
+     */
+    @Deprecated
+    public static void registerURLHandleClass(ObjCClass anURLHandleSubclass) {
+        CLASS.registerURLHandleClass(anURLHandleSubclass);
+    }
+
+    /**
+     * <code>+ (Class)URLHandleClassForURL:(NSURL *)anURL</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.4.
+     */
+    @Deprecated
+    public static ObjCClass URLHandleClassForURL(NSURL anURL) {
+        return CLASS.URLHandleClassForURL(anURL);
+    }
+
+    /**
+     * <code>+ (BOOL)canInitWithURL:(NSURL *)anURL</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.4.
+     */
+    @Deprecated
+    public static boolean canInitWithURL(NSURL anURL) {
+        return CLASS.canInitWithURL(anURL);
+    }
+
+    /**
+     * <code>+ (NSURLHandle *)cachedHandleForURL:(NSURL *)anURL</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.4.
+     */
+    @Deprecated
+    public static NSURLHandle cachedHandleForURL(NSURL anURL) {
+        return CLASS.cachedHandleForURL(anURL);
+    }
+
+    /**
      * <code>- (NSURLHandleStatus)status</code>
      *
      * @since macOS 10.0

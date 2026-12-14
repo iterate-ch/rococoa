@@ -207,6 +207,226 @@ public abstract class NSFont extends NSObject implements NSCopying, NSSecureCodi
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSFont new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSFont allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSFont alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSFont *)fontWithName:(NSString *)fontName size:(CGFloat)fontSize</code>
+     */
+    public static NSFont fontWithName_size(String fontName, CGFloat fontSize) {
+        return CLASS.fontWithName_size(fontName, fontSize);
+    }
+
+    /**
+     * <code>+ (NSFont *)fontWithName:(NSString *)fontName matrix:(const CGFloat *)fontMatrix</code>
+     */
+    public static NSFont fontWithName_matrix(String fontName, Pointer fontMatrix) {
+        return CLASS.fontWithName_matrix(fontName, fontMatrix);
+    }
+
+    /**
+     * <code>+ (NSFont *)fontWithDescriptor:(NSFontDescriptor *)fontDescriptor size:(CGFloat)fontSize</code>
+     */
+    public static NSFont fontWithDescriptor_size(NSFontDescriptor fontDescriptor, CGFloat fontSize) {
+        return CLASS.fontWithDescriptor_size(fontDescriptor, fontSize);
+    }
+
+    /**
+     * <code>+ (NSFont *)fontWithDescriptor:(NSFontDescriptor *)fontDescriptor textTransform:(NSAffineTransform *)textTransform</code>
+     */
+    public static NSFont fontWithDescriptor_textTransform(NSFontDescriptor fontDescriptor, NSAffineTransform textTransform) {
+        return CLASS.fontWithDescriptor_textTransform(fontDescriptor, textTransform);
+    }
+
+    /**
+     * <code>+ (NSFont *)userFontOfSize:(CGFloat)fontSize</code>
+     */
+    public static NSFont userFontOfSize(CGFloat fontSize) {
+        return CLASS.userFontOfSize(fontSize);
+    }
+
+    /**
+     * <code>+ (NSFont *)userFixedPitchFontOfSize:(CGFloat)fontSize</code>
+     */
+    public static NSFont userFixedPitchFontOfSize(CGFloat fontSize) {
+        return CLASS.userFixedPitchFontOfSize(fontSize);
+    }
+
+    /**
+     * <code>+ (void)setUserFont:(NSFont *)font</code>
+     */
+    public static void setUserFont(NSFont font) {
+        CLASS.setUserFont(font);
+    }
+
+    /**
+     * <code>+ (void)setUserFixedPitchFont:(NSFont *)font</code>
+     */
+    public static void setUserFixedPitchFont(NSFont font) {
+        CLASS.setUserFixedPitchFont(font);
+    }
+
+    /**
+     * <code>+ (NSFont *)systemFontOfSize:(CGFloat)fontSize</code>
+     */
+    public static NSFont systemFontOfSize(CGFloat fontSize) {
+        return CLASS.systemFontOfSize(fontSize);
+    }
+
+    /**
+     * <code>+ (NSFont *)boldSystemFontOfSize:(CGFloat)fontSize</code>
+     */
+    public static NSFont boldSystemFontOfSize(CGFloat fontSize) {
+        return CLASS.boldSystemFontOfSize(fontSize);
+    }
+
+    /**
+     * <code>+ (NSFont *)labelFontOfSize:(CGFloat)fontSize</code>
+     */
+    public static NSFont labelFontOfSize(CGFloat fontSize) {
+        return CLASS.labelFontOfSize(fontSize);
+    }
+
+    /**
+     * <code>+ (NSFont *)titleBarFontOfSize:(CGFloat)fontSize</code>
+     */
+    public static NSFont titleBarFontOfSize(CGFloat fontSize) {
+        return CLASS.titleBarFontOfSize(fontSize);
+    }
+
+    /**
+     * <code>+ (NSFont *)menuFontOfSize:(CGFloat)fontSize</code>
+     */
+    public static NSFont menuFontOfSize(CGFloat fontSize) {
+        return CLASS.menuFontOfSize(fontSize);
+    }
+
+    /**
+     * <code>+ (NSFont *)menuBarFontOfSize:(CGFloat)fontSize</code>
+     */
+    public static NSFont menuBarFontOfSize(CGFloat fontSize) {
+        return CLASS.menuBarFontOfSize(fontSize);
+    }
+
+    /**
+     * <code>+ (NSFont *)messageFontOfSize:(CGFloat)fontSize</code>
+     */
+    public static NSFont messageFontOfSize(CGFloat fontSize) {
+        return CLASS.messageFontOfSize(fontSize);
+    }
+
+    /**
+     * <code>+ (NSFont *)paletteFontOfSize:(CGFloat)fontSize</code>
+     */
+    public static NSFont paletteFontOfSize(CGFloat fontSize) {
+        return CLASS.paletteFontOfSize(fontSize);
+    }
+
+    /**
+     * <code>+ (NSFont *)toolTipsFontOfSize:(CGFloat)fontSize</code>
+     */
+    public static NSFont toolTipsFontOfSize(CGFloat fontSize) {
+        return CLASS.toolTipsFontOfSize(fontSize);
+    }
+
+    /**
+     * <code>+ (NSFont *)controlContentFontOfSize:(CGFloat)fontSize</code>
+     */
+    public static NSFont controlContentFontOfSize(CGFloat fontSize) {
+        return CLASS.controlContentFontOfSize(fontSize);
+    }
+
+    /**
+     * <code>+ (NSFont *)systemFontOfSize:(CGFloat)fontSize weight:(NSFontWeight)weight</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSFont systemFontOfSize_weight(CGFloat fontSize, CGFloat weight) {
+        return CLASS.systemFontOfSize_weight(fontSize, weight);
+    }
+
+    /**
+     * <code>+ (NSFont *)monospacedDigitSystemFontOfSize:(CGFloat)fontSize weight:(NSFontWeight)weight</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSFont monospacedDigitSystemFontOfSize_weight(CGFloat fontSize, CGFloat weight) {
+        return CLASS.monospacedDigitSystemFontOfSize_weight(fontSize, weight);
+    }
+
+    /**
+     * <code>+ (NSFont *)systemFontOfSize:(CGFloat)fontSize weight:(NSFontWeight)weight width:(NSFontWidth)width</code>
+     *
+     * @since macOS 13.0
+     */
+    public static NSFont systemFontOfSize_weight_width(CGFloat fontSize, CGFloat weight, CGFloat width) {
+        return CLASS.systemFontOfSize_weight_width(fontSize, weight, width);
+    }
+
+    /**
+     * <code>+ (NSFont *)monospacedSystemFontOfSize:(CGFloat)fontSize weight:(NSFontWeight)weight</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSFont monospacedSystemFontOfSize_weight(CGFloat fontSize, CGFloat weight) {
+        return CLASS.monospacedSystemFontOfSize_weight(fontSize, weight);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) CGFloat systemFontSize</code>
+     */
+    public static CGFloat systemFontSize() {
+        return CLASS.systemFontSize();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) CGFloat smallSystemFontSize</code>
+     */
+    public static CGFloat smallSystemFontSize() {
+        return CLASS.smallSystemFontSize();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) CGFloat labelFontSize</code>
+     */
+    public static CGFloat labelFontSize() {
+        return CLASS.labelFontSize();
+    }
+
+    /**
+     * <code>+ (CGFloat)systemFontSizeForControlSize:(NSControlSize)controlSize</code>
+     */
+    public static CGFloat systemFontSizeForControlSize(NSUInteger controlSize) {
+        return CLASS.systemFontSizeForControlSize(controlSize);
+    }
+
+    /**
+     * <code>+ (NSFont *)preferredFontForTextStyle:(NSFontTextStyle)style options:(NSDictionary&lt;NSFontTextStyleOptionKey,id&gt; *)options</code>
+     *
+     * @since macOS 11.0
+     */
+    public static NSFont preferredFontForTextStyle_options(String style, NSDictionary options) {
+        return CLASS.preferredFontForTextStyle_options(style, options);
+    }
+
+    /**
      * <code>- (NSFont *)fontWithSize:(CGFloat)fontSize</code>
      *
      * @since macOS 10.15

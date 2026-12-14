@@ -59,6 +59,20 @@ public abstract class NSProxy implements ObjCObject {
     }
 
     /**
+     * <code>+ (id)alloc</code>
+     */
+    public static NSObject alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (id)allocWithZone:(NSZone *)zone</code>
+     */
+    public static NSObject allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
      * <code>- (void)forwardInvocation:(NSInvocation *)invocation</code>
      */
     public abstract void forwardInvocation(NSInvocation invocation);

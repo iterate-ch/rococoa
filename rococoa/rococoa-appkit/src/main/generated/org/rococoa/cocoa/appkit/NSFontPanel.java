@@ -23,7 +23,11 @@ package org.rococoa.cocoa.appkit;
 
 import com.sun.jna.Pointer;
 import org.rococoa.Rococoa;
+import org.rococoa.cocoa.CGFloat;
+import org.rococoa.cocoa.foundation.NSArray;
 import org.rococoa.cocoa.foundation.NSCoder;
+import org.rococoa.cocoa.foundation.NSInteger;
+import org.rococoa.cocoa.foundation.NSPoint;
 import org.rococoa.cocoa.foundation.NSRect;
 import org.rococoa.cocoa.foundation.NSUInteger;
 
@@ -67,6 +71,166 @@ public abstract class NSFontPanel extends NSPanel {
          * @since macOS 10.10
          */
         NSFontPanel windowWithContentViewController(NSViewController contentViewController);
+    }
+
+    /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSFontPanel new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSFontPanel allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSFontPanel alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *restorableStateKeyPaths</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSArray restorableStateKeyPaths() {
+        return CLASS.restorableStateKeyPaths();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;Class&gt; *)allowedClassesForRestorableStateKeyPath:(NSString *)keyPath</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSArray allowedClassesForRestorableStateKeyPath(String keyPath) {
+        return CLASS.allowedClassesForRestorableStateKeyPath(keyPath);
+    }
+
+    /**
+     * <code>+ (NSRect)frameRectForContentRect:(NSRect)cRect styleMask:(NSWindowStyleMask)style</code>
+     */
+    public static NSRect frameRectForContentRect_styleMask(NSRect cRect, NSUInteger style) {
+        return CLASS.frameRectForContentRect_styleMask(cRect, style);
+    }
+
+    /**
+     * <code>+ (NSRect)contentRectForFrameRect:(NSRect)fRect styleMask:(NSWindowStyleMask)style</code>
+     */
+    public static NSRect contentRectForFrameRect_styleMask(NSRect fRect, NSUInteger style) {
+        return CLASS.contentRectForFrameRect_styleMask(fRect, style);
+    }
+
+    /**
+     * <code>+ (CGFloat)minFrameWidthWithTitle:(NSString *)title styleMask:(NSWindowStyleMask)style</code>
+     */
+    public static CGFloat minFrameWidthWithTitle_styleMask(String title, NSUInteger style) {
+        return CLASS.minFrameWidthWithTitle_styleMask(title, style);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSWindowDepth defaultDepthLimit</code>
+     */
+    public static int defaultDepthLimit() {
+        return CLASS.defaultDepthLimit();
+    }
+
+    /**
+     * <code>+ (void)removeFrameUsingName:(NSWindowFrameAutosaveName)name</code>
+     */
+    public static void removeFrameUsingName(String name) {
+        CLASS.removeFrameUsingName(name);
+    }
+
+    /**
+     * <code>+ (NSButton *)standardWindowButton:(NSWindowButton)b forStyleMask:(NSWindowStyleMask)styleMask</code>
+     */
+    public static NSButton standardWindowButton_forStyleMask(NSUInteger b, NSUInteger styleMask) {
+        return CLASS.standardWindowButton_forStyleMask(b, styleMask);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSNumber *&gt; *)windowNumbersWithOptions:(NSWindowNumberListOptions)options</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSArray windowNumbersWithOptions(NSUInteger options) {
+        return CLASS.windowNumbersWithOptions(options);
+    }
+
+    /**
+     * <code>+ (NSInteger)windowNumberAtPoint:(NSPoint)point belowWindowWithWindowNumber:(NSInteger)windowNumber</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSInteger windowNumberAtPoint_belowWindowWithWindowNumber(NSPoint point, NSInteger windowNumber) {
+        return CLASS.windowNumberAtPoint_belowWindowWithWindowNumber(point, windowNumber);
+    }
+
+    /**
+     * <code>+ (instancetype)windowWithContentViewController:(NSViewController *)contentViewController</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSFontPanel windowWithContentViewController(NSViewController contentViewController) {
+        return CLASS.windowWithContentViewController(contentViewController);
+    }
+
+    /**
+     * <code>&#64;property (class) BOOL allowsAutomaticWindowTabbing</code>
+     *
+     * @since macOS 10.12
+     */
+    public static boolean allowsAutomaticWindowTabbing() {
+        return CLASS.allowsAutomaticWindowTabbing();
+    }
+
+    /**
+     * <code>&#64;property (class) BOOL allowsAutomaticWindowTabbing</code>
+     *
+     * @since macOS 10.12
+     */
+    public static void setAllowsAutomaticWindowTabbing(boolean allowsAutomaticWindowTabbing) {
+        CLASS.setAllowsAutomaticWindowTabbing(allowsAutomaticWindowTabbing);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSWindowUserTabbingPreference userTabbingPreference</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSInteger userTabbingPreference() {
+        return CLASS.userTabbingPreference();
+    }
+
+    /**
+     * <code>+ (void)menuChanged:(NSMenu *)menu</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.11. This method does not do anything and should not be called.
+     */
+    @Deprecated
+    public static void menuChanged(NSMenu menu) {
+        CLASS.menuChanged(menu);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSFontPanel *sharedFontPanel</code>
+     */
+    public static NSFontPanel sharedFontPanel() {
+        return CLASS.sharedFontPanel();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL sharedFontPanelExists</code>
+     */
+    public static boolean sharedFontPanelExists() {
+        return CLASS.sharedFontPanelExists();
     }
 
     /**

@@ -213,6 +213,227 @@ public abstract class NSUnitLength extends NSDimension implements NSSecureCoding
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitLength allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitLength alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)baseUnit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength baseUnit() {
+        return CLASS.baseUnit();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *megameters</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength megameters() {
+        return CLASS.megameters();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *kilometers</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength kilometers() {
+        return CLASS.kilometers();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *hectometers</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength hectometers() {
+        return CLASS.hectometers();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *decameters</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength decameters() {
+        return CLASS.decameters();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *meters</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength meters() {
+        return CLASS.meters();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *decimeters</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength decimeters() {
+        return CLASS.decimeters();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *centimeters</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength centimeters() {
+        return CLASS.centimeters();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *millimeters</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength millimeters() {
+        return CLASS.millimeters();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *micrometers</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength micrometers() {
+        return CLASS.micrometers();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *nanometers</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength nanometers() {
+        return CLASS.nanometers();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *picometers</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength picometers() {
+        return CLASS.picometers();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *inches</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength inches() {
+        return CLASS.inches();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *feet</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength feet() {
+        return CLASS.feet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *yards</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength yards() {
+        return CLASS.yards();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *miles</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength miles() {
+        return CLASS.miles();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *scandinavianMiles</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength scandinavianMiles() {
+        return CLASS.scandinavianMiles();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *lightyears</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength lightyears() {
+        return CLASS.lightyears();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *nauticalMiles</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength nauticalMiles() {
+        return CLASS.nauticalMiles();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *fathoms</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength fathoms() {
+        return CLASS.fathoms();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *furlongs</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength furlongs() {
+        return CLASS.furlongs();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *astronomicalUnits</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength astronomicalUnits() {
+        return CLASS.astronomicalUnits();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitLength *parsecs</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitLength parsecs() {
+        return CLASS.parsecs();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

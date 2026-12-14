@@ -56,6 +56,31 @@ public abstract class NSURLSessionDataTask extends NSURLSessionTask {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     *
+     * @since macOS 10.9
+     * @deprecated Deprecated in macOS 10.15. Please use -[NSURLSession dataTaskWithRequest:] or other NSURLSession methods to create instances
+     */
+    @Deprecated
+    public static NSURLSessionDataTask new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURLSessionDataTask allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURLSessionDataTask alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.9

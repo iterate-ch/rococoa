@@ -75,6 +75,54 @@ public abstract class NSRegularExpression extends NSObject implements NSCopying,
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSRegularExpression new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSRegularExpression allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSRegularExpression alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSRegularExpression *)regularExpressionWithPattern:(NSString *)pattern options:(NSRegularExpressionOptions)options error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSRegularExpression regularExpressionWithPattern_options_error(String pattern, NSUInteger options, ObjCObjectByReference error) {
+        return CLASS.regularExpressionWithPattern_options_error(pattern, options, error);
+    }
+
+    /**
+     * <code>+ (NSString *)escapedPatternForString:(NSString *)string</code>
+     *
+     * @since macOS 10.7
+     */
+    public static String escapedPatternForString(String string) {
+        return CLASS.escapedPatternForString(string);
+    }
+
+    /**
+     * <code>+ (NSString *)escapedTemplateForString:(NSString *)string</code>
+     *
+     * @since macOS 10.7
+     */
+    public static String escapedTemplateForString(String string) {
+        return CLASS.escapedTemplateForString(string);
+    }
+
+    /**
      * <code>- (instancetype)initWithPattern:(NSString *)pattern options:(NSRegularExpressionOptions)options error:(NSError * _Nullable *)error</code>
      *
      * @since macOS 10.7

@@ -74,6 +74,45 @@ public abstract class NSParagraphStyle extends NSObject implements NSCopying, NS
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSParagraphStyle new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSParagraphStyle allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSParagraphStyle alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSParagraphStyle *defaultParagraphStyle</code>
+     *
+     * @since macOS 10.0
+     */
+    public static NSParagraphStyle defaultParagraphStyle() {
+        return CLASS.defaultParagraphStyle();
+    }
+
+    /**
+     * <code>+ (NSWritingDirection)defaultWritingDirectionForLanguage:(NSString *)languageName</code>
+     *
+     * @since macOS 10.0
+     */
+    public static NSInteger defaultWritingDirectionForLanguage(String languageName) {
+        return CLASS.defaultWritingDirectionForLanguage(languageName);
+    }
+
+    /**
      * <code>&#64;property (readonly) CGFloat lineSpacing</code>
      *
      * @since macOS 10.0

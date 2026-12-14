@@ -86,6 +86,69 @@ public abstract class NSCollectionLayoutGroup extends NSCollectionLayoutItem imp
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCollectionLayoutGroup allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCollectionLayoutGroup alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)itemWithLayoutSize:(NSCollectionLayoutSize *)layoutSize</code>
+     */
+    public static NSCollectionLayoutGroup itemWithLayoutSize(NSCollectionLayoutSize layoutSize) {
+        return CLASS.itemWithLayoutSize(layoutSize);
+    }
+
+    /**
+     * <code>+ (instancetype)itemWithLayoutSize:(NSCollectionLayoutSize *)layoutSize supplementaryItems:(NSArray&lt;NSCollectionLayoutSupplementaryItem *&gt; *)supplementaryItems</code>
+     */
+    public static NSCollectionLayoutGroup itemWithLayoutSize_supplementaryItems(NSCollectionLayoutSize layoutSize, NSArray supplementaryItems) {
+        return CLASS.itemWithLayoutSize_supplementaryItems(layoutSize, supplementaryItems);
+    }
+
+    /**
+     * <code>+ (instancetype)horizontalGroupWithLayoutSize:(NSCollectionLayoutSize *)layoutSize subitem:(NSCollectionLayoutItem *)subitem count:(NSInteger)count</code>
+     */
+    public static NSCollectionLayoutGroup horizontalGroupWithLayoutSize_subitem_count(NSCollectionLayoutSize layoutSize, NSCollectionLayoutItem subitem, NSInteger count) {
+        return CLASS.horizontalGroupWithLayoutSize_subitem_count(layoutSize, subitem, count);
+    }
+
+    /**
+     * <code>+ (instancetype)horizontalGroupWithLayoutSize:(NSCollectionLayoutSize *)layoutSize subitems:(NSArray&lt;NSCollectionLayoutItem *&gt; *)subitems</code>
+     */
+    public static NSCollectionLayoutGroup horizontalGroupWithLayoutSize_subitems(NSCollectionLayoutSize layoutSize, NSArray subitems) {
+        return CLASS.horizontalGroupWithLayoutSize_subitems(layoutSize, subitems);
+    }
+
+    /**
+     * <code>+ (instancetype)verticalGroupWithLayoutSize:(NSCollectionLayoutSize *)layoutSize subitem:(NSCollectionLayoutItem *)subitem count:(NSInteger)count</code>
+     */
+    public static NSCollectionLayoutGroup verticalGroupWithLayoutSize_subitem_count(NSCollectionLayoutSize layoutSize, NSCollectionLayoutItem subitem, NSInteger count) {
+        return CLASS.verticalGroupWithLayoutSize_subitem_count(layoutSize, subitem, count);
+    }
+
+    /**
+     * <code>+ (instancetype)verticalGroupWithLayoutSize:(NSCollectionLayoutSize *)layoutSize subitems:(NSArray&lt;NSCollectionLayoutItem *&gt; *)subitems</code>
+     */
+    public static NSCollectionLayoutGroup verticalGroupWithLayoutSize_subitems(NSCollectionLayoutSize layoutSize, NSArray subitems) {
+        return CLASS.verticalGroupWithLayoutSize_subitems(layoutSize, subitems);
+    }
+
+    /**
+     * <code>+ (instancetype)customGroupWithLayoutSize:(NSCollectionLayoutSize *)layoutSize itemProvider:(NSCollectionLayoutGroupCustomItemProvider)itemProvider</code>
+     */
+    public static NSCollectionLayoutGroup customGroupWithLayoutSize_itemProvider(NSCollectionLayoutSize layoutSize, ID itemProvider) {
+        return CLASS.customGroupWithLayoutSize_itemProvider(layoutSize, itemProvider);
+    }
+
+    /**
      * <code>&#64;property NSArray&lt;NSCollectionLayoutSupplementaryItem *&gt; *supplementaryItems</code>
      */
     public abstract void setSupplementaryItems(NSArray supplementaryItems);

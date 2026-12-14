@@ -54,6 +54,27 @@ public abstract class NSTextTable extends NSTextBlock {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTextTable new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextTable allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextTable alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSUInteger numberOfColumns</code>
      */
     public abstract NSUInteger numberOfColumns();

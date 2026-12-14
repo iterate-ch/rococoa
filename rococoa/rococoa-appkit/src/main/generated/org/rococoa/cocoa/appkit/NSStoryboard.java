@@ -67,6 +67,43 @@ public abstract class NSStoryboard extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSStoryboard new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSStoryboard allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSStoryboard alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSStoryboard *mainStoryboard</code>
+     *
+     * @since macOS 10.13
+     */
+    public static NSStoryboard mainStoryboard() {
+        return CLASS.mainStoryboard();
+    }
+
+    /**
+     * <code>+ (instancetype)storyboardWithName:(NSStoryboardName)name bundle:(NSBundle *)storyboardBundleOrNil</code>
+     */
+    public static NSStoryboard storyboardWithName_bundle(String name, NSBundle storyboardBundleOrNil) {
+        return CLASS.storyboardWithName_bundle(name, storyboardBundleOrNil);
+    }
+
+    /**
      * <code>- (id)instantiateInitialController</code>
      */
     public abstract NSObject instantiateInitialController();

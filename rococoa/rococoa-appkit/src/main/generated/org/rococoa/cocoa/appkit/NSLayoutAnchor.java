@@ -57,6 +57,27 @@ public abstract class NSLayoutAnchor extends NSObject implements NSCopying, NSCo
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSLayoutAnchor new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSLayoutAnchor allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSLayoutAnchor alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (NSLayoutConstraint *)constraintEqualToAnchor:(NSLayoutAnchor&lt;AnchorType&gt; *)anchor</code>
      *
      * @since macOS 10.11

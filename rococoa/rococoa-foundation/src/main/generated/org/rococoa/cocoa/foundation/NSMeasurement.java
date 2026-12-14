@@ -52,6 +52,27 @@ public abstract class NSMeasurement extends NSObject implements NSCopying, NSSec
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMeasurement new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMeasurement allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMeasurement alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property (readonly) UnitType unit</code>
      *
      * @since macOS 10.12

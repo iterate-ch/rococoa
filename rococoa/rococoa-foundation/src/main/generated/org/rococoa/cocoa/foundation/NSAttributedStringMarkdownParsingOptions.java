@@ -52,6 +52,27 @@ public abstract class NSAttributedStringMarkdownParsingOptions extends NSObject 
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSAttributedStringMarkdownParsingOptions new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSAttributedStringMarkdownParsingOptions allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSAttributedStringMarkdownParsingOptions alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 12.0

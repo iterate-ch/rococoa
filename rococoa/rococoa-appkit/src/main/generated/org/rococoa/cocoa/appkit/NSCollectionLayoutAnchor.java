@@ -66,6 +66,41 @@ public abstract class NSCollectionLayoutAnchor extends NSObject implements NSCop
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCollectionLayoutAnchor allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCollectionLayoutAnchor alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)layoutAnchorWithEdges:(NSDirectionalRectEdge)edges</code>
+     */
+    public static NSCollectionLayoutAnchor layoutAnchorWithEdges(NSUInteger edges) {
+        return CLASS.layoutAnchorWithEdges(edges);
+    }
+
+    /**
+     * <code>+ (instancetype)layoutAnchorWithEdges:(NSDirectionalRectEdge)edges absoluteOffset:(NSPoint)absoluteOffset</code>
+     */
+    public static NSCollectionLayoutAnchor layoutAnchorWithEdges_absoluteOffset(NSUInteger edges, NSPoint absoluteOffset) {
+        return CLASS.layoutAnchorWithEdges_absoluteOffset(edges, absoluteOffset);
+    }
+
+    /**
+     * <code>+ (instancetype)layoutAnchorWithEdges:(NSDirectionalRectEdge)edges fractionalOffset:(NSPoint)fractionalOffset</code>
+     */
+    public static NSCollectionLayoutAnchor layoutAnchorWithEdges_fractionalOffset(NSUInteger edges, NSPoint fractionalOffset) {
+        return CLASS.layoutAnchorWithEdges_fractionalOffset(edges, fractionalOffset);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSDirectionalRectEdge edges</code>
      */
     public abstract NSUInteger edges();

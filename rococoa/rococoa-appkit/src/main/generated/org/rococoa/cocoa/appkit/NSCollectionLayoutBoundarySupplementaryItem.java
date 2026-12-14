@@ -81,6 +81,62 @@ public abstract class NSCollectionLayoutBoundarySupplementaryItem extends NSColl
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCollectionLayoutBoundarySupplementaryItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCollectionLayoutBoundarySupplementaryItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)itemWithLayoutSize:(NSCollectionLayoutSize *)layoutSize</code>
+     */
+    public static NSCollectionLayoutBoundarySupplementaryItem itemWithLayoutSize(NSCollectionLayoutSize layoutSize) {
+        return CLASS.itemWithLayoutSize(layoutSize);
+    }
+
+    /**
+     * <code>+ (instancetype)itemWithLayoutSize:(NSCollectionLayoutSize *)layoutSize supplementaryItems:(NSArray&lt;NSCollectionLayoutSupplementaryItem *&gt; *)supplementaryItems</code>
+     */
+    public static NSCollectionLayoutBoundarySupplementaryItem itemWithLayoutSize_supplementaryItems(NSCollectionLayoutSize layoutSize, NSArray supplementaryItems) {
+        return CLASS.itemWithLayoutSize_supplementaryItems(layoutSize, supplementaryItems);
+    }
+
+    /**
+     * <code>+ (instancetype)supplementaryItemWithLayoutSize:(NSCollectionLayoutSize *)layoutSize elementKind:(NSString *)elementKind containerAnchor:(NSCollectionLayoutAnchor *)containerAnchor</code>
+     */
+    public static NSCollectionLayoutBoundarySupplementaryItem supplementaryItemWithLayoutSize_elementKind_containerAnchor(NSCollectionLayoutSize layoutSize, String elementKind, NSCollectionLayoutAnchor containerAnchor) {
+        return CLASS.supplementaryItemWithLayoutSize_elementKind_containerAnchor(layoutSize, elementKind, containerAnchor);
+    }
+
+    /**
+     * <code>+ (instancetype)supplementaryItemWithLayoutSize:(NSCollectionLayoutSize *)layoutSize elementKind:(NSString *)elementKind containerAnchor:(NSCollectionLayoutAnchor *)containerAnchor itemAnchor:(NSCollectionLayoutAnchor *)itemAnchor</code>
+     */
+    public static NSCollectionLayoutBoundarySupplementaryItem supplementaryItemWithLayoutSize_elementKind_containerAnchor_itemAnchor(NSCollectionLayoutSize layoutSize, String elementKind, NSCollectionLayoutAnchor containerAnchor, NSCollectionLayoutAnchor itemAnchor) {
+        return CLASS.supplementaryItemWithLayoutSize_elementKind_containerAnchor_itemAnchor(layoutSize, elementKind, containerAnchor, itemAnchor);
+    }
+
+    /**
+     * <code>+ (instancetype)boundarySupplementaryItemWithLayoutSize:(NSCollectionLayoutSize *)layoutSize elementKind:(NSString *)elementKind alignment:(NSRectAlignment)alignment</code>
+     */
+    public static NSCollectionLayoutBoundarySupplementaryItem boundarySupplementaryItemWithLayoutSize_elementKind_alignment(NSCollectionLayoutSize layoutSize, String elementKind, NSInteger alignment) {
+        return CLASS.boundarySupplementaryItemWithLayoutSize_elementKind_alignment(layoutSize, elementKind, alignment);
+    }
+
+    /**
+     * <code>+ (instancetype)boundarySupplementaryItemWithLayoutSize:(NSCollectionLayoutSize *)layoutSize elementKind:(NSString *)elementKind alignment:(NSRectAlignment)alignment absoluteOffset:(NSPoint)absoluteOffset</code>
+     */
+    public static NSCollectionLayoutBoundarySupplementaryItem boundarySupplementaryItemWithLayoutSize_elementKind_alignment_absoluteOffset(NSCollectionLayoutSize layoutSize, String elementKind, NSInteger alignment, NSPoint absoluteOffset) {
+        return CLASS.boundarySupplementaryItemWithLayoutSize_elementKind_alignment_absoluteOffset(layoutSize, elementKind, alignment, absoluteOffset);
+    }
+
+    /**
      * <code>&#64;property BOOL extendsBoundary</code>
      */
     public abstract boolean extendsBoundary();

@@ -76,6 +76,57 @@ public abstract class NSGlyphInfo extends NSObject implements NSCopying, NSSecur
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSGlyphInfo new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSGlyphInfo allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSGlyphInfo alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSGlyphInfo *)glyphInfoWithCGGlyph:(CGGlyph)glyph forFont:(NSFont *)font baseString:(NSString *)string</code>
+     *
+     * @since macOS 10.13
+     */
+    public static NSGlyphInfo glyphInfoWithCGGlyph_forFont_baseString(short glyph, NSFont font, String string) {
+        return CLASS.glyphInfoWithCGGlyph_forFont_baseString(glyph, font, string);
+    }
+
+    /**
+     * <code>+ (NSGlyphInfo *)glyphInfoWithGlyphName:(NSString *)glyphName forFont:(NSFont *)font baseString:(NSString *)string</code>
+     */
+    public static NSGlyphInfo glyphInfoWithGlyphName_forFont_baseString(String glyphName, NSFont font, String string) {
+        return CLASS.glyphInfoWithGlyphName_forFont_baseString(glyphName, font, string);
+    }
+
+    /**
+     * <code>+ (NSGlyphInfo *)glyphInfoWithGlyph:(NSGlyph)glyph forFont:(NSFont *)font baseString:(NSString *)string</code>
+     */
+    public static NSGlyphInfo glyphInfoWithGlyph_forFont_baseString(int glyph, NSFont font, String string) {
+        return CLASS.glyphInfoWithGlyph_forFont_baseString(glyph, font, string);
+    }
+
+    /**
+     * <code>+ (NSGlyphInfo *)glyphInfoWithCharacterIdentifier:(NSUInteger)cid collection:(NSCharacterCollection)characterCollection baseString:(NSString *)string</code>
+     */
+    public static NSGlyphInfo glyphInfoWithCharacterIdentifier_collection_baseString(NSUInteger cid, NSUInteger characterCollection, String string) {
+        return CLASS.glyphInfoWithCharacterIdentifier_collection_baseString(cid, characterCollection, string);
+    }
+
+    /**
      * <code>&#64;property (readonly) CGGlyph glyphID</code>
      *
      * @since macOS 10.13

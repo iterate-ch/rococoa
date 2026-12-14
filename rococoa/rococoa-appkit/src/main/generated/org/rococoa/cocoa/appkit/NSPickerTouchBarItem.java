@@ -72,6 +72,45 @@ public abstract class NSPickerTouchBarItem extends NSTouchBarItem {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPickerTouchBarItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPickerTouchBarItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPickerTouchBarItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)pickerTouchBarItemWithIdentifier:(NSTouchBarItemIdentifier)identifier labels:(NSArray&lt;NSString *&gt; *)labels selectionMode:(NSPickerTouchBarItemSelectionMode)selectionMode target:(id)target action:(SEL)action</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSPickerTouchBarItem pickerTouchBarItemWithIdentifier_labels_selectionMode_target_action(String identifier, NSArray labels, NSInteger selectionMode, ID target, Selector action) {
+        return CLASS.pickerTouchBarItemWithIdentifier_labels_selectionMode_target_action(identifier, labels, selectionMode, target, action);
+    }
+
+    /**
+     * <code>+ (instancetype)pickerTouchBarItemWithIdentifier:(NSTouchBarItemIdentifier)identifier images:(NSArray&lt;NSImage *&gt; *)images selectionMode:(NSPickerTouchBarItemSelectionMode)selectionMode target:(id)target action:(SEL)action</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSPickerTouchBarItem pickerTouchBarItemWithIdentifier_images_selectionMode_target_action(String identifier, NSArray images, NSInteger selectionMode, ID target, Selector action) {
+        return CLASS.pickerTouchBarItemWithIdentifier_images_selectionMode_target_action(identifier, images, selectionMode, target, action);
+    }
+
+    /**
      * <code>&#64;property NSPickerTouchBarItemControlRepresentation controlRepresentation</code>
      *
      * @since macOS 10.15

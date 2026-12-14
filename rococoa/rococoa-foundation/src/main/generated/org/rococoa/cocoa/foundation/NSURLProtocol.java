@@ -117,6 +117,108 @@ public abstract class NSURLProtocol extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSURLProtocol new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURLProtocol allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURLProtocol alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (BOOL)canInitWithRequest:(NSURLRequest *)request</code>
+     *
+     * @since macOS 10.2
+     */
+    public static boolean canInitWithRequest(NSURLRequest request) {
+        return CLASS.canInitWithRequest(request);
+    }
+
+    /**
+     * <code>+ (NSURLRequest *)canonicalRequestForRequest:(NSURLRequest *)request</code>
+     *
+     * @since macOS 10.2
+     */
+    public static NSURLRequest canonicalRequestForRequest(NSURLRequest request) {
+        return CLASS.canonicalRequestForRequest(request);
+    }
+
+    /**
+     * <code>+ (BOOL)requestIsCacheEquivalent:(NSURLRequest *)a toRequest:(NSURLRequest *)b</code>
+     *
+     * @since macOS 10.2
+     */
+    public static boolean requestIsCacheEquivalent_toRequest(NSURLRequest a, NSURLRequest b) {
+        return CLASS.requestIsCacheEquivalent_toRequest(a, b);
+    }
+
+    /**
+     * <code>+ (id)propertyForKey:(NSString *)key inRequest:(NSURLRequest *)request</code>
+     *
+     * @since macOS 10.2
+     */
+    public static NSObject propertyForKey_inRequest(String key, NSURLRequest request) {
+        return CLASS.propertyForKey_inRequest(key, request);
+    }
+
+    /**
+     * <code>+ (void)setProperty:(id)value forKey:(NSString *)key inRequest:(NSMutableURLRequest *)request</code>
+     *
+     * @since macOS 10.2
+     */
+    public static void setProperty_forKey_inRequest(ID value, String key, NSMutableURLRequest request) {
+        CLASS.setProperty_forKey_inRequest(value, key, request);
+    }
+
+    /**
+     * <code>+ (void)removePropertyForKey:(NSString *)key inRequest:(NSMutableURLRequest *)request</code>
+     *
+     * @since macOS 10.2
+     */
+    public static void removePropertyForKey_inRequest(String key, NSMutableURLRequest request) {
+        CLASS.removePropertyForKey_inRequest(key, request);
+    }
+
+    /**
+     * <code>+ (BOOL)registerClass:(Class)protocolClass</code>
+     *
+     * @since macOS 10.2
+     */
+    public static boolean registerClass(ObjCClass protocolClass) {
+        return CLASS.registerClass(protocolClass);
+    }
+
+    /**
+     * <code>+ (void)unregisterClass:(Class)protocolClass</code>
+     *
+     * @since macOS 10.2
+     */
+    public static void unregisterClass(ObjCClass protocolClass) {
+        CLASS.unregisterClass(protocolClass);
+    }
+
+    /**
+     * <code>+ (BOOL)canInitWithTask:(NSURLSessionTask *)task</code>
+     *
+     * @since macOS 10.10
+     */
+    public static boolean canInitWithTask(NSURLSessionTask task) {
+        return CLASS.canInitWithTask(task);
+    }
+
+    /**
      * <code>- (instancetype)initWithRequest:(NSURLRequest *)request cachedResponse:(NSCachedURLResponse *)cachedResponse client:(id&lt;NSURLProtocolClient&gt;)client</code>
      *
      * @since macOS 10.2

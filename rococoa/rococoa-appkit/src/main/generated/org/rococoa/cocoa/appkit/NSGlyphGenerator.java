@@ -59,6 +59,34 @@ public abstract class NSGlyphGenerator extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSGlyphGenerator new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSGlyphGenerator allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSGlyphGenerator alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSGlyphGenerator *sharedGlyphGenerator</code>
+     */
+    public static NSGlyphGenerator sharedGlyphGenerator() {
+        return CLASS.sharedGlyphGenerator();
+    }
+
+    /**
      * <code>- (void)generateGlyphsForGlyphStorage:(id&lt;NSGlyphStorage&gt;)glyphStorage desiredNumberOfCharacters:(NSUInteger)nChars glyphIndex:(NSUInteger *)glyphIndex characterIndex:(NSUInteger *)charIndex</code>
      */
     public abstract void generateGlyphsForGlyphStorage_desiredNumberOfCharacters_glyphIndex_characterIndex(ID glyphStorage, NSUInteger nChars, NSUIntegerByReference glyphIndex, NSUIntegerByReference charIndex);

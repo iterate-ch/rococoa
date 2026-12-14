@@ -60,6 +60,36 @@ public abstract class NSURLCredentialStorage extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSURLCredentialStorage new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURLCredentialStorage allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURLCredentialStorage alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSURLCredentialStorage *sharedCredentialStorage</code>
+     *
+     * @since macOS 10.2
+     */
+    public static NSURLCredentialStorage sharedCredentialStorage() {
+        return CLASS.sharedCredentialStorage();
+    }
+
+    /**
      * <code>- (NSDictionary&lt;NSString *,NSURLCredential *&gt; *)credentialsForProtectionSpace:(NSURLProtectionSpace *)space</code>
      *
      * @since macOS 10.2

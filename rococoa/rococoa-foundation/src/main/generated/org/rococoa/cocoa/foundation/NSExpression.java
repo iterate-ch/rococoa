@@ -165,6 +165,171 @@ public abstract class NSExpression extends NSObject implements NSSecureCoding, N
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSExpression new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSExpression allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSExpression alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSExpression *)expressionWithFormat:(NSString *)expressionFormat argumentArray:(NSArray *)arguments</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSExpression expressionWithFormat_argumentArray(String expressionFormat, NSArray arguments) {
+        return CLASS.expressionWithFormat_argumentArray(expressionFormat, arguments);
+    }
+
+    /**
+     * <code>+ (NSExpression *)expressionWithFormat:(NSString *)expressionFormat arguments:(va_list)argList</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSExpression expressionWithFormat_arguments(String expressionFormat, Pointer argList) {
+        return CLASS.expressionWithFormat_arguments(expressionFormat, argList);
+    }
+
+    /**
+     * <code>+ (NSExpression *)expressionForConstantValue:(id)obj</code>
+     *
+     * @since macOS 10.4
+     */
+    public static NSExpression expressionForConstantValue(ID obj) {
+        return CLASS.expressionForConstantValue(obj);
+    }
+
+    /**
+     * <code>+ (NSExpression *)expressionForEvaluatedObject</code>
+     *
+     * @since macOS 10.4
+     */
+    public static NSExpression expressionForEvaluatedObject() {
+        return CLASS.expressionForEvaluatedObject();
+    }
+
+    /**
+     * <code>+ (NSExpression *)expressionForVariable:(NSString *)string</code>
+     *
+     * @since macOS 10.4
+     */
+    public static NSExpression expressionForVariable(String string) {
+        return CLASS.expressionForVariable(string);
+    }
+
+    /**
+     * <code>+ (NSExpression *)expressionForKeyPath:(NSString *)keyPath</code>
+     *
+     * @since macOS 10.4
+     */
+    public static NSExpression expressionForKeyPath(String keyPath) {
+        return CLASS.expressionForKeyPath(keyPath);
+    }
+
+    /**
+     * <code>+ (NSExpression *)expressionForFunction:(NSString *)name arguments:(NSArray *)parameters</code>
+     *
+     * @since macOS 10.4
+     */
+    public static NSExpression expressionForFunction_arguments(String name, NSArray parameters) {
+        return CLASS.expressionForFunction_arguments(name, parameters);
+    }
+
+    /**
+     * <code>+ (NSExpression *)expressionForAggregate:(NSArray&lt;NSExpression *&gt; *)subexpressions</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSExpression expressionForAggregate(NSArray subexpressions) {
+        return CLASS.expressionForAggregate(subexpressions);
+    }
+
+    /**
+     * <code>+ (NSExpression *)expressionForUnionSet:(NSExpression *)left with:(NSExpression *)right</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSExpression expressionForUnionSet_with(NSExpression left, NSExpression right) {
+        return CLASS.expressionForUnionSet_with(left, right);
+    }
+
+    /**
+     * <code>+ (NSExpression *)expressionForIntersectSet:(NSExpression *)left with:(NSExpression *)right</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSExpression expressionForIntersectSet_with(NSExpression left, NSExpression right) {
+        return CLASS.expressionForIntersectSet_with(left, right);
+    }
+
+    /**
+     * <code>+ (NSExpression *)expressionForMinusSet:(NSExpression *)left with:(NSExpression *)right</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSExpression expressionForMinusSet_with(NSExpression left, NSExpression right) {
+        return CLASS.expressionForMinusSet_with(left, right);
+    }
+
+    /**
+     * <code>+ (NSExpression *)expressionForSubquery:(NSExpression *)expression usingIteratorVariable:(NSString *)variable predicate:(NSPredicate *)predicate</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSExpression expressionForSubquery_usingIteratorVariable_predicate(NSExpression expression, String variable, NSPredicate predicate) {
+        return CLASS.expressionForSubquery_usingIteratorVariable_predicate(expression, variable, predicate);
+    }
+
+    /**
+     * <code>+ (NSExpression *)expressionForFunction:(NSExpression *)target selectorName:(NSString *)name arguments:(NSArray *)parameters</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSExpression expressionForFunction_selectorName_arguments(NSExpression target, String name, NSArray parameters) {
+        return CLASS.expressionForFunction_selectorName_arguments(target, name, parameters);
+    }
+
+    /**
+     * <code>+ (NSExpression *)expressionForAnyKey</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSExpression expressionForAnyKey() {
+        return CLASS.expressionForAnyKey();
+    }
+
+    /**
+     * <code>+ (NSExpression *)expressionForBlock:(id  _Nonnull (^)(id _Nullable, NSArray&lt;NSExpression *&gt; * _Nonnull, NSMutableDictionary * _Nullable))block arguments:(NSArray&lt;NSExpression *&gt; *)arguments</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSExpression expressionForBlock_arguments(ID block, NSArray arguments) {
+        return CLASS.expressionForBlock_arguments(block, arguments);
+    }
+
+    /**
+     * <code>+ (NSExpression *)expressionForConditional:(NSPredicate *)predicate trueExpression:(NSExpression *)trueExpression falseExpression:(NSExpression *)falseExpression</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSExpression expressionForConditional_trueExpression_falseExpression(NSPredicate predicate, NSExpression trueExpression, NSExpression falseExpression) {
+        return CLASS.expressionForConditional_trueExpression_falseExpression(predicate, trueExpression, falseExpression);
+    }
+
+    /**
      * <code>- (instancetype)initWithExpressionType:(NSExpressionType)type</code>
      *
      * @since macOS 10.4

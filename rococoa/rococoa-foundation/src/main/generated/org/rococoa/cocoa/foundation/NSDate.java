@@ -125,6 +125,118 @@ public abstract class NSDate extends NSObject implements NSCopying, NSSecureCodi
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSDate new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSDate allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSDate alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)date</code>
+     */
+    public static NSDate date() {
+        return CLASS.date();
+    }
+
+    /**
+     * <code>+ (instancetype)dateWithTimeIntervalSinceNow:(NSTimeInterval)secs</code>
+     */
+    public static NSDate dateWithTimeIntervalSinceNow(double secs) {
+        return CLASS.dateWithTimeIntervalSinceNow(secs);
+    }
+
+    /**
+     * <code>+ (instancetype)dateWithTimeIntervalSinceReferenceDate:(NSTimeInterval)ti</code>
+     */
+    public static NSDate dateWithTimeIntervalSinceReferenceDate(double ti) {
+        return CLASS.dateWithTimeIntervalSinceReferenceDate(ti);
+    }
+
+    /**
+     * <code>+ (instancetype)dateWithTimeIntervalSince1970:(NSTimeInterval)secs</code>
+     */
+    public static NSDate dateWithTimeIntervalSince1970(double secs) {
+        return CLASS.dateWithTimeIntervalSince1970(secs);
+    }
+
+    /**
+     * <code>+ (instancetype)dateWithTimeInterval:(NSTimeInterval)secsToBeAdded sinceDate:(NSDate *)date</code>
+     */
+    public static NSDate dateWithTimeInterval_sinceDate(double secsToBeAdded, NSDate date) {
+        return CLASS.dateWithTimeInterval_sinceDate(secsToBeAdded, date);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSDate *distantFuture</code>
+     */
+    public static NSDate distantFuture() {
+        return CLASS.distantFuture();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSDate *distantPast</code>
+     */
+    public static NSDate distantPast() {
+        return CLASS.distantPast();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSDate *now</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSDate now() {
+        return CLASS.now();
+    }
+
+    /**
+     * <code>+ (id)dateWithNaturalLanguageString:(NSString *)string locale:(id)locale</code>
+     *
+     * @since macOS 10.4
+     * @deprecated Deprecated in macOS 10.10. Create an NSDateFormatter with `init` and set the dateFormat property instead.
+     */
+    @Deprecated
+    public static NSObject dateWithNaturalLanguageString_locale(String string, ID locale) {
+        return CLASS.dateWithNaturalLanguageString_locale(string, locale);
+    }
+
+    /**
+     * <code>+ (id)dateWithNaturalLanguageString:(NSString *)string</code>
+     *
+     * @since macOS 10.4
+     * @deprecated Deprecated in macOS 10.10. Create an NSDateFormatter with `init` and set the dateFormat property instead.
+     */
+    @Deprecated
+    public static NSObject dateWithNaturalLanguageString(String string) {
+        return CLASS.dateWithNaturalLanguageString(string);
+    }
+
+    /**
+     * <code>+ (id)dateWithString:(NSString *)aString</code>
+     *
+     * @since macOS 10.4
+     * @deprecated Deprecated in macOS 10.10. Use NSDateFormatter instead
+     */
+    @Deprecated
+    public static NSObject dateWithString(String aString) {
+        return CLASS.dateWithString(aString);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSTimeInterval timeIntervalSinceReferenceDate</code>
      */
     public abstract double timeIntervalSinceReferenceDate();

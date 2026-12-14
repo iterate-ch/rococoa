@@ -55,6 +55,27 @@ public abstract class NSTextPreview extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTextPreview new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextPreview allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextPreview alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithSnapshotImage:(CGImageRef)snapshotImage presentationFrame:(NSRect)presentationFrame candidateRects:(NSArray&lt;NSValue *&gt; *)candidateRects</code>
      */
     public abstract NSTextPreview initWithSnapshotImage_presentationFrame_candidateRects(Pointer snapshotImage, NSRect presentationFrame, NSArray candidateRects);

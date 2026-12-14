@@ -62,6 +62,27 @@ public abstract class NSTextLineFragment extends NSObject implements NSSecureCod
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTextLineFragment new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextLineFragment allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextLineFragment alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithAttributedString:(NSAttributedString *)attributedString range:(NSRange)range</code>
      *
      * @since macOS 12.0

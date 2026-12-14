@@ -22,8 +22,10 @@
 package org.rococoa.cocoa.appkit;
 
 import com.sun.jna.Pointer;
+import org.rococoa.ObjCClass;
 import org.rococoa.Rococoa;
 import org.rococoa.cocoa.CGFloat;
+import org.rococoa.cocoa.foundation.NSArray;
 import org.rococoa.cocoa.foundation.NSCoder;
 import org.rococoa.cocoa.foundation.NSInteger;
 import org.rococoa.cocoa.foundation.NSPoint;
@@ -92,6 +94,147 @@ public abstract class NSScroller extends NSControl {
          * <code>+ (instancetype)alloc</code>
          */
         NSScroller alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSScroller new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSScroller allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSScroller alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *restorableStateKeyPaths</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSArray restorableStateKeyPaths() {
+        return CLASS.restorableStateKeyPaths();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;Class&gt; *)allowedClassesForRestorableStateKeyPath:(NSString *)keyPath</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSArray allowedClassesForRestorableStateKeyPath(String keyPath) {
+        return CLASS.allowedClassesForRestorableStateKeyPath(keyPath);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSView *focusView</code>
+     */
+    public static NSView focusView() {
+        return CLASS.focusView();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSMenu *defaultMenu</code>
+     */
+    public static NSMenu defaultMenu() {
+        return CLASS.defaultMenu();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL compatibleWithResponsiveScrolling</code>
+     *
+     * @since macOS 10.9
+     */
+    public static boolean isCompatibleWithResponsiveScrolling() {
+        return CLASS.isCompatibleWithResponsiveScrolling();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSFocusRingType defaultFocusRingType</code>
+     */
+    public static NSUInteger defaultFocusRingType() {
+        return CLASS.defaultFocusRingType();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL requiresConstraintBasedLayout</code>
+     *
+     * @since macOS 10.7
+     */
+    public static boolean requiresConstraintBasedLayout() {
+        return CLASS.requiresConstraintBasedLayout();
+    }
+
+    /**
+     * <code>&#64;property (class) Class cellClass</code>
+     */
+    public static ObjCClass cellClass() {
+        return CLASS.cellClass();
+    }
+
+    /**
+     * <code>&#64;property (class) Class cellClass</code>
+     */
+    public static void setCellClass(ObjCClass cellClass) {
+        CLASS.setCellClass(cellClass);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL compatibleWithOverlayScrollers</code>
+     *
+     * @since macOS 10.7
+     */
+    public static boolean isCompatibleWithOverlayScrollers() {
+        return CLASS.isCompatibleWithOverlayScrollers();
+    }
+
+    /**
+     * <code>+ (CGFloat)scrollerWidthForControlSize:(NSControlSize)controlSize scrollerStyle:(NSScrollerStyle)scrollerStyle</code>
+     *
+     * @since macOS 10.7
+     */
+    public static CGFloat scrollerWidthForControlSize_scrollerStyle(NSUInteger controlSize, NSInteger scrollerStyle) {
+        return CLASS.scrollerWidthForControlSize_scrollerStyle(controlSize, scrollerStyle);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSScrollerStyle preferredScrollerStyle</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSInteger preferredScrollerStyle() {
+        return CLASS.preferredScrollerStyle();
+    }
+
+    /**
+     * <code>+ (CGFloat)scrollerWidthForControlSize:(NSControlSize)controlSize</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.7. Use +scrollerWidthForControlSize:scrollerStyle: instead
+     */
+    @Deprecated
+    public static CGFloat scrollerWidthForControlSize(NSUInteger controlSize) {
+        return CLASS.scrollerWidthForControlSize(controlSize);
+    }
+
+    /**
+     * <code>+ (CGFloat)scrollerWidth</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.7. Use +scrollerWidthForControlSize:scrollerStyle: instead
+     */
+    @Deprecated
+    public static CGFloat scrollerWidth() {
+        return CLASS.scrollerWidth();
     }
 
     /**

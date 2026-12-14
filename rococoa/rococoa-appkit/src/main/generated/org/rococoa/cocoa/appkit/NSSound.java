@@ -92,6 +92,72 @@ public abstract class NSSound extends NSObject implements NSCopying, NSSecureCod
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSSound new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSSound allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSSound alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSSound *)soundNamed:(NSSoundName)name</code>
+     */
+    public static NSSound soundNamed(String name) {
+        return CLASS.soundNamed(name);
+    }
+
+    /**
+     * <code>+ (BOOL)canInitWithPasteboard:(NSPasteboard *)pasteboard</code>
+     */
+    public static boolean canInitWithPasteboard(NSPasteboard pasteboard) {
+        return CLASS.canInitWithPasteboard(pasteboard);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *soundUnfilteredTypes</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSArray soundUnfilteredTypes() {
+        return CLASS.soundUnfilteredTypes();
+    }
+
+    /**
+     * <code>+ (NSArray *)soundUnfilteredFileTypes</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.5.
+     */
+    @Deprecated
+    public static NSArray soundUnfilteredFileTypes() {
+        return CLASS.soundUnfilteredFileTypes();
+    }
+
+    /**
+     * <code>+ (NSArray *)soundUnfilteredPasteboardTypes</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.5.
+     */
+    @Deprecated
+    public static NSArray soundUnfilteredPasteboardTypes() {
+        return CLASS.soundUnfilteredPasteboardTypes();
+    }
+
+    /**
      * <code>- (instancetype)initWithContentsOfURL:(NSURL *)url byReference:(BOOL)byRef</code>
      */
     public abstract NSSound initWithContentsOfURL_byReference(NSURL url, boolean byRef);

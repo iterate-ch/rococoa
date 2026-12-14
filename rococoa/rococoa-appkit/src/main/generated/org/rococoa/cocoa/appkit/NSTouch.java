@@ -58,6 +58,27 @@ public abstract class NSTouch extends NSObject implements NSCopying {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTouch new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTouch allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTouch alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property (readonly) id&lt;NSObject,NSCopying&gt; identity</code>
      */
     public abstract NSObject identity();

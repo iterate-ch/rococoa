@@ -60,6 +60,34 @@ public abstract class NSPageLayout extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPageLayout new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPageLayout allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPageLayout alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSPageLayout *)pageLayout</code>
+     */
+    public static NSPageLayout pageLayout() {
+        return CLASS.pageLayout();
+    }
+
+    /**
      * <code>- (void)addAccessoryController:(NSViewController *)accessoryController</code>
      *
      * @since macOS 10.5

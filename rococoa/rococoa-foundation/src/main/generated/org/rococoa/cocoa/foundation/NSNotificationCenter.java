@@ -57,6 +57,34 @@ public abstract class NSNotificationCenter extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSNotificationCenter new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSNotificationCenter allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSNotificationCenter alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSNotificationCenter *defaultCenter</code>
+     */
+    public static NSNotificationCenter defaultCenter() {
+        return CLASS.defaultCenter();
+    }
+
+    /**
      * <code>- (void)addObserver:(id)observer selector:(SEL)aSelector name:(NSNotificationName)aName object:(id)anObject</code>
      */
     public abstract void addObserver_selector_name_object(ID observer, Selector aSelector, String aName, ID anObject);

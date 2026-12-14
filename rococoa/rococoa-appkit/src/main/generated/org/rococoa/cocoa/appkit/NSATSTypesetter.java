@@ -25,8 +25,11 @@ import com.sun.jna.Pointer;
 import com.sun.jna.ptr.ByteByReference;
 import com.sun.jna.ptr.IntByReference;
 import org.rococoa.Rococoa;
+import org.rococoa.cocoa.foundation.NSInteger;
+import org.rococoa.cocoa.foundation.NSObject;
 import org.rococoa.cocoa.foundation.NSRange;
 import org.rococoa.cocoa.foundation.NSRect;
+import org.rococoa.cocoa.foundation.NSSize;
 import org.rococoa.cocoa.foundation.NSUInteger;
 import org.rococoa.cocoa.foundation.NSUIntegerByReference;
 
@@ -58,6 +61,62 @@ public abstract class NSATSTypesetter extends NSTypesetter {
          * <code>+ (instancetype)alloc</code>
          */
         NSATSTypesetter alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSATSTypesetter new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSATSTypesetter allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSATSTypesetter alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSSize)printingAdjustmentInLayoutManager:(NSLayoutManager *)layoutMgr forNominallySpacedGlyphRange:(NSRange)nominallySpacedGlyphsRange packedGlyphs:(const unsigned char *)packedGlyphs count:(NSUInteger)packedGlyphsCount</code>
+     */
+    public static NSSize printingAdjustmentInLayoutManager_forNominallySpacedGlyphRange_packedGlyphs_count(NSLayoutManager layoutMgr, NSRange nominallySpacedGlyphsRange, Pointer packedGlyphs, NSUInteger packedGlyphsCount) {
+        return CLASS.printingAdjustmentInLayoutManager_forNominallySpacedGlyphRange_packedGlyphs_count(layoutMgr, nominallySpacedGlyphsRange, packedGlyphs, packedGlyphsCount);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) __kindof NSTypesetter *sharedSystemTypesetter</code>
+     */
+    public static NSTypesetter sharedSystemTypesetter() {
+        return CLASS.sharedSystemTypesetter();
+    }
+
+    /**
+     * <code>+ (id)sharedSystemTypesetterForBehavior:(NSTypesetterBehavior)behavior</code>
+     */
+    public static NSObject sharedSystemTypesetterForBehavior(NSInteger behavior) {
+        return CLASS.sharedSystemTypesetterForBehavior(behavior);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSTypesetterBehavior defaultTypesetterBehavior</code>
+     */
+    public static NSInteger defaultTypesetterBehavior() {
+        return CLASS.defaultTypesetterBehavior();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSATSTypesetter *sharedTypesetter</code>
+     */
+    public static NSATSTypesetter sharedTypesetter() {
+        return CLASS.sharedTypesetter();
     }
 
     /**

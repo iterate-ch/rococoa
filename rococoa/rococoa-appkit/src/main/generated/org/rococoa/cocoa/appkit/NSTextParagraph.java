@@ -53,6 +53,27 @@ public abstract class NSTextParagraph extends NSTextElement {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTextParagraph new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextParagraph allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextParagraph alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithAttributedString:(NSAttributedString *)attributedString</code>
      *
      * @since macOS 12.0

@@ -88,6 +88,85 @@ public abstract class NSMutableArray extends NSArray {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMutableArray new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMutableArray allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMutableArray alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)array</code>
+     */
+    public static NSMutableArray array() {
+        return CLASS.array();
+    }
+
+    /**
+     * <code>+ (instancetype)arrayWithObject:(ObjectType)anObject</code>
+     */
+    public static NSMutableArray arrayWithObject(ID anObject) {
+        return CLASS.arrayWithObject(anObject);
+    }
+
+    /**
+     * <code>+ (instancetype)arrayWithObjects:(ObjectType  _Nonnull const *)objects count:(NSUInteger)cnt</code>
+     */
+    public static NSMutableArray arrayWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt) {
+        return CLASS.arrayWithObjects_count(objects, cnt);
+    }
+
+    /**
+     * <code>+ (instancetype)arrayWithArray:(NSArray&lt;ObjectType&gt; *)array</code>
+     */
+    public static NSMutableArray arrayWithArray(NSArray array) {
+        return CLASS.arrayWithArray(array);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;ObjectType&gt; *)arrayWithContentsOfURL:(NSURL *)url error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.13
+     */
+    public static NSArray arrayWithContentsOfURL_error(NSURL url, ObjCObjectByReference error) {
+        return CLASS.arrayWithContentsOfURL_error(url, error);
+    }
+
+    /**
+     * <code>+ (NSMutableArray&lt;ObjectType&gt; *)arrayWithContentsOfFile:(NSString *)path</code>
+     */
+    public static NSMutableArray arrayWithContentsOfFile(String path) {
+        return CLASS.arrayWithContentsOfFile(path);
+    }
+
+    /**
+     * <code>+ (NSMutableArray&lt;ObjectType&gt; *)arrayWithContentsOfURL:(NSURL *)url</code>
+     */
+    public static NSMutableArray arrayWithContentsOfURL(NSURL url) {
+        return CLASS.arrayWithContentsOfURL(url);
+    }
+
+    /**
+     * <code>+ (instancetype)arrayWithCapacity:(NSUInteger)numItems</code>
+     */
+    public static NSMutableArray arrayWithCapacity(NSUInteger numItems) {
+        return CLASS.arrayWithCapacity(numItems);
+    }
+
+    /**
      * <code>- (void)addObject:(ObjectType)anObject</code>
      */
     public abstract void addObject(ID anObject);

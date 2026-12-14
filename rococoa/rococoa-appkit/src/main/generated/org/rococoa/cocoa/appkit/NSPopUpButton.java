@@ -23,6 +23,7 @@ package org.rococoa.cocoa.appkit;
 
 import com.sun.jna.Pointer;
 import org.rococoa.ID;
+import org.rococoa.ObjCClass;
 import org.rococoa.Rococoa;
 import org.rococoa.Selector;
 import org.rococoa.cocoa.foundation.NSArray;
@@ -117,6 +118,179 @@ public abstract class NSPopUpButton extends NSButton {
          * @since macOS 10.12
          */
         NSPopUpButton radioButtonWithTitle_target_action(String title, ID target, Selector action);
+    }
+
+    /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPopUpButton new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPopUpButton allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPopUpButton alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *restorableStateKeyPaths</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSArray restorableStateKeyPaths() {
+        return CLASS.restorableStateKeyPaths();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;Class&gt; *)allowedClassesForRestorableStateKeyPath:(NSString *)keyPath</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSArray allowedClassesForRestorableStateKeyPath(String keyPath) {
+        return CLASS.allowedClassesForRestorableStateKeyPath(keyPath);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSView *focusView</code>
+     */
+    public static NSView focusView() {
+        return CLASS.focusView();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSMenu *defaultMenu</code>
+     */
+    public static NSMenu defaultMenu() {
+        return CLASS.defaultMenu();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL compatibleWithResponsiveScrolling</code>
+     *
+     * @since macOS 10.9
+     */
+    public static boolean isCompatibleWithResponsiveScrolling() {
+        return CLASS.isCompatibleWithResponsiveScrolling();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSFocusRingType defaultFocusRingType</code>
+     */
+    public static NSUInteger defaultFocusRingType() {
+        return CLASS.defaultFocusRingType();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL requiresConstraintBasedLayout</code>
+     *
+     * @since macOS 10.7
+     */
+    public static boolean requiresConstraintBasedLayout() {
+        return CLASS.requiresConstraintBasedLayout();
+    }
+
+    /**
+     * <code>&#64;property (class) Class cellClass</code>
+     */
+    public static ObjCClass cellClass() {
+        return CLASS.cellClass();
+    }
+
+    /**
+     * <code>&#64;property (class) Class cellClass</code>
+     */
+    public static void setCellClass(ObjCClass cellClass) {
+        CLASS.setCellClass(cellClass);
+    }
+
+    /**
+     * <code>+ (instancetype)buttonWithTitle:(NSString *)title image:(NSImage *)image target:(id)target action:(SEL)action</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSPopUpButton buttonWithTitle_image_target_action(String title, NSImage image, ID target, Selector action) {
+        return CLASS.buttonWithTitle_image_target_action(title, image, target, action);
+    }
+
+    /**
+     * <code>+ (instancetype)buttonWithTitle:(NSString *)title target:(id)target action:(SEL)action</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSPopUpButton buttonWithTitle_target_action(String title, ID target, Selector action) {
+        return CLASS.buttonWithTitle_target_action(title, target, action);
+    }
+
+    /**
+     * <code>+ (instancetype)buttonWithImage:(NSImage *)image target:(id)target action:(SEL)action</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSPopUpButton buttonWithImage_target_action(NSImage image, ID target, Selector action) {
+        return CLASS.buttonWithImage_target_action(image, target, action);
+    }
+
+    /**
+     * <code>+ (instancetype)checkboxWithTitle:(NSString *)title target:(id)target action:(SEL)action</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSPopUpButton checkboxWithTitle_target_action(String title, ID target, Selector action) {
+        return CLASS.checkboxWithTitle_target_action(title, target, action);
+    }
+
+    /**
+     * <code>+ (instancetype)radioButtonWithTitle:(NSString *)title target:(id)target action:(SEL)action</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSPopUpButton radioButtonWithTitle_target_action(String title, ID target, Selector action) {
+        return CLASS.radioButtonWithTitle_target_action(title, target, action);
+    }
+
+    /**
+     * <code>+ (instancetype)popUpButtonWithMenu:(NSMenu *)menu target:(id)target action:(SEL)action</code>
+     *
+     * @since macOS 15.0
+     */
+    public static NSPopUpButton popUpButtonWithMenu_target_action(NSMenu menu, ID target, Selector action) {
+        return CLASS.popUpButtonWithMenu_target_action(menu, target, action);
+    }
+
+    /**
+     * <code>+ (instancetype)pullDownButtonWithTitle:(NSString *)title menu:(NSMenu *)menu</code>
+     *
+     * @since macOS 15.0
+     */
+    public static NSPopUpButton pullDownButtonWithTitle_menu(String title, NSMenu menu) {
+        return CLASS.pullDownButtonWithTitle_menu(title, menu);
+    }
+
+    /**
+     * <code>+ (instancetype)pullDownButtonWithImage:(NSImage *)image menu:(NSMenu *)menu</code>
+     *
+     * @since macOS 15.0
+     */
+    public static NSPopUpButton pullDownButtonWithImage_menu(NSImage image, NSMenu menu) {
+        return CLASS.pullDownButtonWithImage_menu(image, menu);
+    }
+
+    /**
+     * <code>+ (instancetype)pullDownButtonWithTitle:(NSString *)title image:(NSImage *)image menu:(NSMenu *)menu</code>
+     *
+     * @since macOS 15.0
+     */
+    public static NSPopUpButton pullDownButtonWithTitle_image_menu(String title, NSImage image, NSMenu menu) {
+        return CLASS.pullDownButtonWithTitle_image_menu(title, image, menu);
     }
 
     /**

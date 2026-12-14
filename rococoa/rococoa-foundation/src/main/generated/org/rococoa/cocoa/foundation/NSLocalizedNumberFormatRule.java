@@ -54,6 +54,29 @@ public abstract class NSLocalizedNumberFormatRule extends NSObject implements NS
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSLocalizedNumberFormatRule allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSLocalizedNumberFormatRule alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSLocalizedNumberFormatRule *)automatic</code>
+     *
+     * @since macOS 15.0
+     */
+    public static NSLocalizedNumberFormatRule automatic() {
+        return CLASS.automatic();
+    }
+
+    /**
      * <code>- (instancetype)self</code>
      */
     public abstract NSLocalizedNumberFormatRule self();

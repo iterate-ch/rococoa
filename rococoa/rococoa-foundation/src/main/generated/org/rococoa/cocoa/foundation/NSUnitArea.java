@@ -157,6 +157,155 @@ public abstract class NSUnitArea extends NSDimension implements NSSecureCoding {
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitArea allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitArea alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)baseUnit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitArea baseUnit() {
+        return CLASS.baseUnit();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitArea *squareMegameters</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitArea squareMegameters() {
+        return CLASS.squareMegameters();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitArea *squareKilometers</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitArea squareKilometers() {
+        return CLASS.squareKilometers();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitArea *squareMeters</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitArea squareMeters() {
+        return CLASS.squareMeters();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitArea *squareCentimeters</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitArea squareCentimeters() {
+        return CLASS.squareCentimeters();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitArea *squareMillimeters</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitArea squareMillimeters() {
+        return CLASS.squareMillimeters();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitArea *squareMicrometers</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitArea squareMicrometers() {
+        return CLASS.squareMicrometers();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitArea *squareNanometers</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitArea squareNanometers() {
+        return CLASS.squareNanometers();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitArea *squareInches</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitArea squareInches() {
+        return CLASS.squareInches();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitArea *squareFeet</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitArea squareFeet() {
+        return CLASS.squareFeet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitArea *squareYards</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitArea squareYards() {
+        return CLASS.squareYards();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitArea *squareMiles</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitArea squareMiles() {
+        return CLASS.squareMiles();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitArea *acres</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitArea acres() {
+        return CLASS.acres();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitArea *ares</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitArea ares() {
+        return CLASS.ares();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitArea *hectares</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitArea hectares() {
+        return CLASS.hectares();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

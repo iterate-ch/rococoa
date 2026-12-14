@@ -54,6 +54,27 @@ public abstract class NSMutableAttributedString extends NSAttributedString {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMutableAttributedString new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMutableAttributedString allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMutableAttributedString alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (void)replaceCharactersInRange:(NSRange)range withString:(NSString *)str</code>
      *
      * @since macOS 10.0

@@ -91,6 +91,49 @@ public abstract class NSUnarchiver extends NSCoder {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSUnarchiver new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnarchiver allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnarchiver alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (id)unarchiveObjectWithData:(NSData *)data</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.13. Use NSKeyedUnarchiver instead
+     */
+    @Deprecated
+    public static NSObject unarchiveObjectWithData(NSData data) {
+        return CLASS.unarchiveObjectWithData(data);
+    }
+
+    /**
+     * <code>+ (id)unarchiveObjectWithFile:(NSString *)path</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.13. Use NSKeyedUnarchiver instead
+     */
+    @Deprecated
+    public static NSObject unarchiveObjectWithFile(String path) {
+        return CLASS.unarchiveObjectWithFile(path);
+    }
+
+    /**
      * <code>- (instancetype)initForReadingWithData:(NSData *)data</code>
      *
      * @since macOS 10.0

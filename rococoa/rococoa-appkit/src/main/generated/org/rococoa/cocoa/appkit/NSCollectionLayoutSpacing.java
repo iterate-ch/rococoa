@@ -60,6 +60,34 @@ public abstract class NSCollectionLayoutSpacing extends NSObject implements NSCo
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCollectionLayoutSpacing allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCollectionLayoutSpacing alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)flexibleSpacing:(CGFloat)flexibleSpacing</code>
+     */
+    public static NSCollectionLayoutSpacing flexibleSpacing(CGFloat flexibleSpacing) {
+        return CLASS.flexibleSpacing(flexibleSpacing);
+    }
+
+    /**
+     * <code>+ (instancetype)fixedSpacing:(CGFloat)fixedSpacing</code>
+     */
+    public static NSCollectionLayoutSpacing fixedSpacing(CGFloat fixedSpacing) {
+        return CLASS.fixedSpacing(fixedSpacing);
+    }
+
+    /**
      * <code>&#64;property (readonly) CGFloat spacing</code>
      */
     public abstract CGFloat spacing();

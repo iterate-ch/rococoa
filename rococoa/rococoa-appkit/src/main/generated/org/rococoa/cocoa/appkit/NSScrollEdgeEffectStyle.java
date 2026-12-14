@@ -63,6 +63,41 @@ public abstract class NSScrollEdgeEffectStyle extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSScrollEdgeEffectStyle allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSScrollEdgeEffectStyle alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSScrollEdgeEffectStyle *automaticStyle</code>
+     */
+    public static NSScrollEdgeEffectStyle automaticStyle() {
+        return CLASS.automaticStyle();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSScrollEdgeEffectStyle *softStyle</code>
+     */
+    public static NSScrollEdgeEffectStyle softStyle() {
+        return CLASS.softStyle();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSScrollEdgeEffectStyle *hardStyle</code>
+     */
+    public static NSScrollEdgeEffectStyle hardStyle() {
+        return CLASS.hardStyle();
+    }
+
+    /**
      * <code>- (instancetype)self</code>
      */
     public abstract NSScrollEdgeEffectStyle self();

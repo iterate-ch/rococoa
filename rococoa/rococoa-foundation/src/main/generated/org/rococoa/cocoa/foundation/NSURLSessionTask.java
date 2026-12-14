@@ -57,6 +57,31 @@ public abstract class NSURLSessionTask extends NSObject implements NSCopying, NS
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     *
+     * @since macOS 10.9
+     * @deprecated Deprecated in macOS 10.15. Not supported
+     */
+    @Deprecated
+    public static NSURLSessionTask new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURLSessionTask allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURLSessionTask alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSUInteger taskIdentifier</code>
      *
      * @since macOS 10.9

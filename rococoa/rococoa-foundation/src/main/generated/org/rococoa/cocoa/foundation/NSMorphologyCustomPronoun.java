@@ -72,6 +72,49 @@ public abstract class NSMorphologyCustomPronoun extends NSObject implements NSCo
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMorphologyCustomPronoun new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMorphologyCustomPronoun allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMorphologyCustomPronoun alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (BOOL)isSupportedForLanguage:(NSString *)language</code>
+     *
+     * @since macOS 12.0
+     * @deprecated Deprecated in macOS 14.0. Use NSTermOfAddress instead
+     */
+    @Deprecated
+    public static boolean isSupportedForLanguage(String language) {
+        return CLASS.isSupportedForLanguage(language);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSString *&gt; *)requiredKeysForLanguage:(NSString *)language</code>
+     *
+     * @since macOS 12.0
+     * @deprecated Deprecated in macOS 14.0. Use NSTermOfAddress instead
+     */
+    @Deprecated
+    public static NSArray requiredKeysForLanguage(String language) {
+        return CLASS.requiredKeysForLanguage(language);
+    }
+
+    /**
      * <code>&#64;property NSString *subjectForm</code>
      *
      * @since macOS 12.0

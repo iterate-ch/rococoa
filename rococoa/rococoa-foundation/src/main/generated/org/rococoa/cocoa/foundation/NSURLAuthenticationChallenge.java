@@ -53,6 +53,27 @@ public abstract class NSURLAuthenticationChallenge extends NSObject implements N
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSURLAuthenticationChallenge new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURLAuthenticationChallenge allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURLAuthenticationChallenge alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithProtectionSpace:(NSURLProtectionSpace *)space proposedCredential:(NSURLCredential *)credential previousFailureCount:(NSInteger)previousFailureCount failureResponse:(NSURLResponse *)response error:(NSError *)error sender:(id&lt;NSURLAuthenticationChallengeSender&gt;)sender</code>
      *
      * @since macOS 10.2

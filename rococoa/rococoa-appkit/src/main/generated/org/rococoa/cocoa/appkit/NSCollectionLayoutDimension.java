@@ -70,6 +70,48 @@ public abstract class NSCollectionLayoutDimension extends NSObject implements NS
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCollectionLayoutDimension allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCollectionLayoutDimension alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)fractionalWidthDimension:(CGFloat)fractionalWidth</code>
+     */
+    public static NSCollectionLayoutDimension fractionalWidthDimension(CGFloat fractionalWidth) {
+        return CLASS.fractionalWidthDimension(fractionalWidth);
+    }
+
+    /**
+     * <code>+ (instancetype)fractionalHeightDimension:(CGFloat)fractionalHeight</code>
+     */
+    public static NSCollectionLayoutDimension fractionalHeightDimension(CGFloat fractionalHeight) {
+        return CLASS.fractionalHeightDimension(fractionalHeight);
+    }
+
+    /**
+     * <code>+ (instancetype)absoluteDimension:(CGFloat)absoluteDimension</code>
+     */
+    public static NSCollectionLayoutDimension absoluteDimension(CGFloat absoluteDimension) {
+        return CLASS.absoluteDimension(absoluteDimension);
+    }
+
+    /**
+     * <code>+ (instancetype)estimatedDimension:(CGFloat)estimatedDimension</code>
+     */
+    public static NSCollectionLayoutDimension estimatedDimension(CGFloat estimatedDimension) {
+        return CLASS.estimatedDimension(estimatedDimension);
+    }
+
+    /**
      * <code>&#64;property (readonly) BOOL isFractionalWidth</code>
      */
     public abstract boolean isFractionalWidth();

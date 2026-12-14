@@ -60,6 +60,36 @@ public abstract class NSURLDownload extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSURLDownload new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURLDownload allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURLDownload alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (BOOL)canResumeDownloadDecodedWithEncodingMIMEType:(NSString *)MIMEType</code>
+     *
+     * @since macOS 10.2
+     */
+    public static boolean canResumeDownloadDecodedWithEncodingMIMEType(String MIMEType) {
+        return CLASS.canResumeDownloadDecodedWithEncodingMIMEType(MIMEType);
+    }
+
+    /**
      * <code>- (instancetype)initWithRequest:(NSURLRequest *)request delegate:(id&lt;NSURLDownloadDelegate&gt;)delegate</code>
      *
      * @since macOS 10.3

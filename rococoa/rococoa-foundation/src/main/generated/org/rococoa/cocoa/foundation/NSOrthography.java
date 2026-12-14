@@ -66,6 +66,45 @@ public abstract class NSOrthography extends NSObject implements NSCopying, NSSec
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSOrthography new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSOrthography allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSOrthography alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)defaultOrthographyForLanguage:(NSString *)language</code>
+     *
+     * @since macOS 10.13
+     */
+    public static NSOrthography defaultOrthographyForLanguage(String language) {
+        return CLASS.defaultOrthographyForLanguage(language);
+    }
+
+    /**
+     * <code>+ (instancetype)orthographyWithDominantScript:(NSString *)script languageMap:(NSDictionary&lt;NSString *,NSArray&lt;NSString *&gt; *&gt; *)map</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSOrthography orthographyWithDominantScript_languageMap(String script, NSDictionary map) {
+        return CLASS.orthographyWithDominantScript_languageMap(script, map);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSString *dominantScript</code>
      *
      * @since macOS 10.6

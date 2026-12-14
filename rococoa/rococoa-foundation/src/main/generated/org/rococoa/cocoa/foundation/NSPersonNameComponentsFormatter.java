@@ -59,6 +59,36 @@ public abstract class NSPersonNameComponentsFormatter extends NSFormatter {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPersonNameComponentsFormatter new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPersonNameComponentsFormatter allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPersonNameComponentsFormatter alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSString *)localizedStringFromPersonNameComponents:(NSPersonNameComponents *)components style:(NSPersonNameComponentsFormatterStyle)nameFormatStyle options:(NSPersonNameComponentsFormatterOptions)nameOptions</code>
+     *
+     * @since macOS 10.11
+     */
+    public static String localizedStringFromPersonNameComponents_style_options(NSPersonNameComponents components, NSInteger nameFormatStyle, NSUInteger nameOptions) {
+        return CLASS.localizedStringFromPersonNameComponents_style_options(components, nameFormatStyle, nameOptions);
+    }
+
+    /**
      * <code>&#64;property NSPersonNameComponentsFormatterStyle style</code>
      *
      * @since macOS 10.11

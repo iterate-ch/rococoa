@@ -110,6 +110,93 @@ public abstract class NSLinguisticTagger extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSLinguisticTagger new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSLinguisticTagger allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSLinguisticTagger alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSLinguisticTagScheme&gt; *)availableTagSchemesForUnit:(NSLinguisticTaggerUnit)unit language:(NSString *)language</code>
+     *
+     * @since macOS 10.13
+     * @deprecated Deprecated in macOS 100000. All NSLinguisticTagger API should be replaced with NaturalLanguage.framework API
+     */
+    @Deprecated
+    public static NSArray availableTagSchemesForUnit_language(NSInteger unit, String language) {
+        return CLASS.availableTagSchemesForUnit_language(unit, language);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSLinguisticTagScheme&gt; *)availableTagSchemesForLanguage:(NSString *)language</code>
+     *
+     * @since macOS 10.7
+     * @deprecated Deprecated in macOS 100000. All NSLinguisticTagger API should be replaced with NaturalLanguage.framework API
+     */
+    @Deprecated
+    public static NSArray availableTagSchemesForLanguage(String language) {
+        return CLASS.availableTagSchemesForLanguage(language);
+    }
+
+    /**
+     * <code>+ (NSString *)dominantLanguageForString:(NSString *)string</code>
+     *
+     * @since macOS 10.13
+     * @deprecated Deprecated in macOS 100000. All NSLinguisticTagger API should be replaced with NaturalLanguage.framework API
+     */
+    @Deprecated
+    public static String dominantLanguageForString(String string) {
+        return CLASS.dominantLanguageForString(string);
+    }
+
+    /**
+     * <code>+ (NSLinguisticTag)tagForString:(NSString *)string atIndex:(NSUInteger)charIndex unit:(NSLinguisticTaggerUnit)unit scheme:(NSLinguisticTagScheme)scheme orthography:(NSOrthography *)orthography tokenRange:(NSRangePointer)tokenRange</code>
+     *
+     * @since macOS 10.13
+     * @deprecated Deprecated in macOS 100000. All NSLinguisticTagger API should be replaced with NaturalLanguage.framework API
+     */
+    @Deprecated
+    public static String tagForString_atIndex_unit_scheme_orthography_tokenRange(String string, NSUInteger charIndex, NSInteger unit, String scheme, NSOrthography orthography, Pointer tokenRange) {
+        return CLASS.tagForString_atIndex_unit_scheme_orthography_tokenRange(string, charIndex, unit, scheme, orthography, tokenRange);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSLinguisticTag&gt; *)tagsForString:(NSString *)string range:(NSRange)range unit:(NSLinguisticTaggerUnit)unit scheme:(NSLinguisticTagScheme)scheme options:(NSLinguisticTaggerOptions)options orthography:(NSOrthography *)orthography tokenRanges:(NSArray&lt;NSValue *&gt; * _Nullable *)tokenRanges</code>
+     *
+     * @since macOS 10.13
+     * @deprecated Deprecated in macOS 100000. All NSLinguisticTagger API should be replaced with NaturalLanguage.framework API
+     */
+    @Deprecated
+    public static NSArray tagsForString_range_unit_scheme_options_orthography_tokenRanges(String string, NSRange range, NSInteger unit, String scheme, NSUInteger options, NSOrthography orthography, ObjCObjectByReference tokenRanges) {
+        return CLASS.tagsForString_range_unit_scheme_options_orthography_tokenRanges(string, range, unit, scheme, options, orthography, tokenRanges);
+    }
+
+    /**
+     * <code>+ (void)enumerateTagsForString:(NSString *)string range:(NSRange)range unit:(NSLinguisticTaggerUnit)unit scheme:(NSLinguisticTagScheme)scheme options:(NSLinguisticTaggerOptions)options orthography:(NSOrthography *)orthography usingBlock:(void (^)(NSLinguisticTag _Nullable, NSRange, BOOL * _Nonnull))block</code>
+     *
+     * @since macOS 10.13
+     * @deprecated Deprecated in macOS 100000. All NSLinguisticTagger API should be replaced with NaturalLanguage.framework API
+     */
+    @Deprecated
+    public static void enumerateTagsForString_range_unit_scheme_options_orthography_usingBlock(String string, NSRange range, NSInteger unit, String scheme, NSUInteger options, NSOrthography orthography, ID block) {
+        CLASS.enumerateTagsForString_range_unit_scheme_options_orthography_usingBlock(string, range, unit, scheme, options, orthography, block);
+    }
+
+    /**
      * <code>- (instancetype)initWithTagSchemes:(NSArray&lt;NSLinguisticTagScheme&gt; *)tagSchemes options:(NSUInteger)opts</code>
      *
      * @since macOS 10.7

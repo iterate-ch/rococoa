@@ -95,6 +95,81 @@ public abstract class NSProgress extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSProgress new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSProgress allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSProgress alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSProgress *)currentProgress</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSProgress currentProgress() {
+        return CLASS.currentProgress();
+    }
+
+    /**
+     * <code>+ (NSProgress *)progressWithTotalUnitCount:(int64_t)unitCount</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSProgress progressWithTotalUnitCount(long unitCount) {
+        return CLASS.progressWithTotalUnitCount(unitCount);
+    }
+
+    /**
+     * <code>+ (NSProgress *)discreteProgressWithTotalUnitCount:(int64_t)unitCount</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSProgress discreteProgressWithTotalUnitCount(long unitCount) {
+        return CLASS.discreteProgressWithTotalUnitCount(unitCount);
+    }
+
+    /**
+     * <code>+ (NSProgress *)progressWithTotalUnitCount:(int64_t)unitCount parent:(NSProgress *)parent pendingUnitCount:(int64_t)portionOfParentTotalUnitCount</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSProgress progressWithTotalUnitCount_parent_pendingUnitCount(long unitCount, NSProgress parent, long portionOfParentTotalUnitCount) {
+        return CLASS.progressWithTotalUnitCount_parent_pendingUnitCount(unitCount, parent, portionOfParentTotalUnitCount);
+    }
+
+    /**
+     * <code>+ (id)addSubscriberForFileURL:(NSURL *)url withPublishingHandler:(NSProgressPublishingHandler)publishingHandler</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSObject addSubscriberForFileURL_withPublishingHandler(NSURL url, ID publishingHandler) {
+        return CLASS.addSubscriberForFileURL_withPublishingHandler(url, publishingHandler);
+    }
+
+    /**
+     * <code>+ (void)removeSubscriber:(id)subscriber</code>
+     *
+     * @since macOS 10.9
+     */
+    public static void removeSubscriber(ID subscriber) {
+        CLASS.removeSubscriber(subscriber);
+    }
+
+    /**
      * <code>- (instancetype)initWithParent:(NSProgress *)parentProgressOrNil userInfo:(NSDictionary&lt;NSProgressUserInfoKey,id&gt; *)userInfoOrNil</code>
      *
      * @since macOS 10.9

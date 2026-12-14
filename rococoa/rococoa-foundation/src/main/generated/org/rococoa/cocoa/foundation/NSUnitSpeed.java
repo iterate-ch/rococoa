@@ -87,6 +87,65 @@ public abstract class NSUnitSpeed extends NSDimension implements NSSecureCoding 
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitSpeed allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitSpeed alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)baseUnit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitSpeed baseUnit() {
+        return CLASS.baseUnit();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitSpeed *metersPerSecond</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitSpeed metersPerSecond() {
+        return CLASS.metersPerSecond();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitSpeed *kilometersPerHour</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitSpeed kilometersPerHour() {
+        return CLASS.kilometersPerHour();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitSpeed *milesPerHour</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitSpeed milesPerHour() {
+        return CLASS.milesPerHour();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitSpeed *knots</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitSpeed knots() {
+        return CLASS.knots();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

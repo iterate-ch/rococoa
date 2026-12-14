@@ -50,6 +50,27 @@ public abstract class NSDateComponents extends NSObject implements NSCopying, NS
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSDateComponents new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSDateComponents allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSDateComponents alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSCalendar *calendar</code>
      *
      * @since macOS 10.7

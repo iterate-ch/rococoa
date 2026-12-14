@@ -52,6 +52,27 @@ public abstract class NSFileSecurity extends NSObject implements NSCopying, NSSe
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSFileSecurity new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSFileSecurity allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSFileSecurity alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithCoder:(NSCoder *)coder</code>
      *
      * @since macOS 10.7

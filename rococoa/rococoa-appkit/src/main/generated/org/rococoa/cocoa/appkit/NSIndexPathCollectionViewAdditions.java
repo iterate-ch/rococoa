@@ -43,6 +43,15 @@ public abstract class NSIndexPathCollectionViewAdditions extends NSIndexPath {
     }
 
     /**
+     * <code>+ (NSIndexPath *)indexPathForItem:(NSInteger)item inSection:(NSInteger)section</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSIndexPath indexPathForItem_inSection(NSInteger item, NSInteger section) {
+        return CLASS.indexPathForItem_inSection(item, section);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSInteger item</code>
      *
      * @since macOS 10.11

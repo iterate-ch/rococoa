@@ -50,6 +50,34 @@ public abstract class NSSocketPort extends NSPort {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSSocketPort new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSSocketPort allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSSocketPort alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSPort *)port</code>
+     */
+    public static NSPort port() {
+        return CLASS.port();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      */
     public abstract NSSocketPort init();

@@ -55,6 +55,27 @@ public abstract class NSAccessibilityCustomRotor extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSAccessibilityCustomRotor new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSAccessibilityCustomRotor allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSAccessibilityCustomRotor alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithLabel:(NSString *)label itemSearchDelegate:(id&lt;NSAccessibilityCustomRotorItemSearchDelegate&gt;)itemSearchDelegate</code>
      */
     public abstract NSAccessibilityCustomRotor initWithLabel_itemSearchDelegate(String label, ID itemSearchDelegate);

@@ -52,6 +52,27 @@ public abstract class NSXPCListenerEndpoint extends NSObject implements NSSecure
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSXPCListenerEndpoint new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSXPCListenerEndpoint allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSXPCListenerEndpoint alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

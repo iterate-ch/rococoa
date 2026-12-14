@@ -103,6 +103,92 @@ public abstract class NSPropertyListSerialization extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPropertyListSerialization new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPropertyListSerialization allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPropertyListSerialization alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (BOOL)propertyList:(id)plist isValidForFormat:(NSPropertyListFormat)format</code>
+     */
+    public static boolean propertyList_isValidForFormat(ID plist, NSUInteger format) {
+        return CLASS.propertyList_isValidForFormat(plist, format);
+    }
+
+    /**
+     * <code>+ (NSData *)dataWithPropertyList:(id)plist format:(NSPropertyListFormat)format options:(NSPropertyListWriteOptions)opt error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSData dataWithPropertyList_format_options_error(ID plist, NSUInteger format, NSUInteger opt, ObjCObjectByReference error) {
+        return CLASS.dataWithPropertyList_format_options_error(plist, format, opt, error);
+    }
+
+    /**
+     * <code>+ (NSInteger)writePropertyList:(id)plist toStream:(NSOutputStream *)stream format:(NSPropertyListFormat)format options:(NSPropertyListWriteOptions)opt error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSInteger writePropertyList_toStream_format_options_error(ID plist, NSOutputStream stream, NSUInteger format, NSUInteger opt, ObjCObjectByReference error) {
+        return CLASS.writePropertyList_toStream_format_options_error(plist, stream, format, opt, error);
+    }
+
+    /**
+     * <code>+ (id)propertyListWithData:(NSData *)data options:(NSPropertyListReadOptions)opt format:(NSPropertyListFormat *)format error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSObject propertyListWithData_options_format_error(NSData data, NSUInteger opt, Pointer format, ObjCObjectByReference error) {
+        return CLASS.propertyListWithData_options_format_error(data, opt, format, error);
+    }
+
+    /**
+     * <code>+ (id)propertyListWithStream:(NSInputStream *)stream options:(NSPropertyListReadOptions)opt format:(NSPropertyListFormat *)format error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSObject propertyListWithStream_options_format_error(NSInputStream stream, NSUInteger opt, Pointer format, ObjCObjectByReference error) {
+        return CLASS.propertyListWithStream_options_format_error(stream, opt, format, error);
+    }
+
+    /**
+     * <code>+ (NSData *)dataFromPropertyList:(id)plist format:(NSPropertyListFormat)format errorDescription:(NSString * _Nullable *)errorString</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.10. Use dataWithPropertyList:format:options:error: instead.
+     */
+    @Deprecated
+    public static NSData dataFromPropertyList_format_errorDescription(ID plist, NSUInteger format, ObjCObjectByReference errorString) {
+        return CLASS.dataFromPropertyList_format_errorDescription(plist, format, errorString);
+    }
+
+    /**
+     * <code>+ (id)propertyListFromData:(NSData *)data mutabilityOption:(NSPropertyListMutabilityOptions)opt format:(NSPropertyListFormat *)format errorDescription:(NSString * _Nullable *)errorString</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.10. Use propertyListWithData:options:format:error: instead.
+     */
+    @Deprecated
+    public static NSObject propertyListFromData_mutabilityOption_format_errorDescription(NSData data, NSUInteger opt, Pointer format, ObjCObjectByReference errorString) {
+        return CLASS.propertyListFromData_mutabilityOption_format_errorDescription(data, opt, format, errorString);
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

@@ -61,6 +61,41 @@ public abstract class NSUserDefaults extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSUserDefaults new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUserDefaults allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUserDefaults alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUserDefaults *standardUserDefaults</code>
+     */
+    public static NSUserDefaults standardUserDefaults() {
+        return CLASS.standardUserDefaults();
+    }
+
+    /**
+     * <code>+ (void)resetStandardUserDefaults</code>
+     */
+    public static void resetStandardUserDefaults() {
+        CLASS.resetStandardUserDefaults();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      */
     public abstract NSUserDefaults init();

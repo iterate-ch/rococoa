@@ -57,6 +57,34 @@ public abstract class NSInvocation extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSInvocation new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSInvocation allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSInvocation alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSInvocation *)invocationWithMethodSignature:(NSMethodSignature *)sig</code>
+     */
+    public static NSInvocation invocationWithMethodSignature(NSMethodSignature sig) {
+        return CLASS.invocationWithMethodSignature(sig);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSMethodSignature *methodSignature</code>
      */
     public abstract NSMethodSignature methodSignature();

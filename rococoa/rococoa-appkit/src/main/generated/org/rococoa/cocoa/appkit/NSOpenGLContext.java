@@ -68,6 +68,41 @@ public abstract class NSOpenGLContext extends NSObject implements NSLocking {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSOpenGLContext new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSOpenGLContext allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSOpenGLContext alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (void)clearCurrentContext</code>
+     */
+    public static void clearCurrentContext() {
+        CLASS.clearCurrentContext();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSOpenGLContext *currentContext</code>
+     */
+    public static NSOpenGLContext currentContext() {
+        return CLASS.currentContext();
+    }
+
+    /**
      * <code>- (instancetype)initWithFormat:(NSOpenGLPixelFormat *)format shareContext:(NSOpenGLContext *)share</code>
      */
     public abstract NSOpenGLContext initWithFormat_shareContext(NSOpenGLPixelFormat format, NSOpenGLContext share);

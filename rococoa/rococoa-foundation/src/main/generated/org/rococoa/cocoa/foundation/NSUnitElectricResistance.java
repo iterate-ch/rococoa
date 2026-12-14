@@ -94,6 +94,74 @@ public abstract class NSUnitElectricResistance extends NSDimension implements NS
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitElectricResistance allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitElectricResistance alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)baseUnit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricResistance baseUnit() {
+        return CLASS.baseUnit();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitElectricResistance *megaohms</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricResistance megaohms() {
+        return CLASS.megaohms();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitElectricResistance *kiloohms</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricResistance kiloohms() {
+        return CLASS.kiloohms();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitElectricResistance *ohms</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricResistance ohms() {
+        return CLASS.ohms();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitElectricResistance *milliohms</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricResistance milliohms() {
+        return CLASS.milliohms();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitElectricResistance *microohms</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricResistance microohms() {
+        return CLASS.microohms();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

@@ -81,6 +81,57 @@ public abstract class NSScreen extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSScreen new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSScreen allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSScreen alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSScreen *&gt; *screens</code>
+     */
+    public static NSArray screens() {
+        return CLASS.screens();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSScreen *mainScreen</code>
+     */
+    public static NSScreen mainScreen() {
+        return CLASS.mainScreen();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSScreen *deepestScreen</code>
+     */
+    public static NSScreen deepestScreen() {
+        return CLASS.deepestScreen();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL screensHaveSeparateSpaces</code>
+     *
+     * @since macOS 10.9
+     */
+    public static boolean screensHaveSeparateSpaces() {
+        return CLASS.screensHaveSeparateSpaces();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSWindowDepth depth</code>
      */
     public abstract int depth();

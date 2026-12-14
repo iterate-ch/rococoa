@@ -64,6 +64,36 @@ public abstract class NSAdaptiveImageGlyph extends NSObject implements NSCopying
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSAdaptiveImageGlyph new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSAdaptiveImageGlyph allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSAdaptiveImageGlyph alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) UTType *contentType</code>
+     *
+     * @since macOS 15.0
+     */
+    public static NSObject contentType() {
+        return CLASS.contentType();
+    }
+
+    /**
      * <code>- (instancetype)initWithImageContent:(NSData *)imageContent</code>
      *
      * @since macOS 15.0

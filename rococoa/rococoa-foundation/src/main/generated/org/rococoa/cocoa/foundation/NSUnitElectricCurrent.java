@@ -94,6 +94,74 @@ public abstract class NSUnitElectricCurrent extends NSDimension implements NSSec
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitElectricCurrent allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitElectricCurrent alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)baseUnit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricCurrent baseUnit() {
+        return CLASS.baseUnit();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitElectricCurrent *megaamperes</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricCurrent megaamperes() {
+        return CLASS.megaamperes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitElectricCurrent *kiloamperes</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricCurrent kiloamperes() {
+        return CLASS.kiloamperes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitElectricCurrent *amperes</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricCurrent amperes() {
+        return CLASS.amperes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitElectricCurrent *milliamperes</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricCurrent milliamperes() {
+        return CLASS.milliamperes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitElectricCurrent *microamperes</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricCurrent microamperes() {
+        return CLASS.microamperes();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

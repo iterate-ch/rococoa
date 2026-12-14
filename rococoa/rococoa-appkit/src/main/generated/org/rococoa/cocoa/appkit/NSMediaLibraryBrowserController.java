@@ -61,6 +61,34 @@ public abstract class NSMediaLibraryBrowserController extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMediaLibraryBrowserController new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMediaLibraryBrowserController allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMediaLibraryBrowserController alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSMediaLibraryBrowserController *sharedMediaLibraryBrowserController</code>
+     */
+    public static NSMediaLibraryBrowserController sharedMediaLibraryBrowserController() {
+        return CLASS.sharedMediaLibraryBrowserController();
+    }
+
+    /**
      * <code>&#64;property BOOL visible</code>
      */
     public abstract boolean isVisible();

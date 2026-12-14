@@ -246,6 +246,182 @@ public abstract class NSObject implements ObjCObject {
     }
 
     /**
+     * <code>+ (void)initialize</code>
+     *
+     * @since macOS 10.0
+     */
+    public static void initialize() {
+        CLASS.initialize();
+    }
+
+    /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSObject new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSObject allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSObject alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (BOOL)instancesRespondToSelector:(SEL)aSelector</code>
+     *
+     * @since macOS 10.0
+     */
+    public static boolean instancesRespondToSelector(Selector aSelector) {
+        return CLASS.instancesRespondToSelector(aSelector);
+    }
+
+    /**
+     * <code>+ (IMP)instanceMethodForSelector:(SEL)aSelector</code>
+     *
+     * @since macOS 10.0
+     */
+    public static Pointer instanceMethodForSelector(Selector aSelector) {
+        return CLASS.instanceMethodForSelector(aSelector);
+    }
+
+    /**
+     * <code>+ (NSMethodSignature *)instanceMethodSignatureForSelector:(SEL)aSelector</code>
+     */
+    public static NSMethodSignature instanceMethodSignatureForSelector(Selector aSelector) {
+        return CLASS.instanceMethodSignatureForSelector(aSelector);
+    }
+
+    /**
+     * <code>+ (BOOL)isSubclassOfClass:(Class)aClass</code>
+     *
+     * @since macOS 10.0
+     */
+    public static boolean isSubclassOfClass(ObjCClass aClass) {
+        return CLASS.isSubclassOfClass(aClass);
+    }
+
+    /**
+     * <code>+ (BOOL)resolveClassMethod:(SEL)sel</code>
+     *
+     * @since macOS 10.5
+     */
+    public static boolean resolveClassMethod(Selector sel) {
+        return CLASS.resolveClassMethod(sel);
+    }
+
+    /**
+     * <code>+ (BOOL)resolveInstanceMethod:(SEL)sel</code>
+     *
+     * @since macOS 10.5
+     */
+    public static boolean resolveInstanceMethod(Selector sel) {
+        return CLASS.resolveInstanceMethod(sel);
+    }
+
+    /**
+     * <code>+ (void)setVersion:(NSInteger)aVersion</code>
+     *
+     * @since macOS 10.0
+     */
+    public static void setVersion(NSInteger aVersion) {
+        CLASS.setVersion(aVersion);
+    }
+
+    /**
+     * <code>+ (void)cancelPreviousPerformRequestsWithTarget:(id)aTarget selector:(SEL)aSelector object:(id)anArgument</code>
+     *
+     * @since macOS 10.0
+     */
+    public static void cancelPreviousPerformRequestsWithTarget_selector_object(ID aTarget, Selector aSelector, ID anArgument) {
+        CLASS.cancelPreviousPerformRequestsWithTarget_selector_object(aTarget, aSelector, anArgument);
+    }
+
+    /**
+     * <code>+ (void)cancelPreviousPerformRequestsWithTarget:(id)aTarget</code>
+     *
+     * @since macOS 10.0
+     */
+    public static void cancelPreviousPerformRequestsWithTarget(ID aTarget) {
+        CLASS.cancelPreviousPerformRequestsWithTarget(aTarget);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL accessInstanceVariablesDirectly</code>
+     *
+     * @since macOS 10.0
+     */
+    public static boolean accessInstanceVariablesDirectly() {
+        return CLASS.accessInstanceVariablesDirectly();
+    }
+
+    /**
+     * <code>+ (BOOL)useStoredAccessor</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.4. Legacy KVC API
+     */
+    @Deprecated
+    public static boolean useStoredAccessor() {
+        return CLASS.useStoredAccessor();
+    }
+
+    /**
+     * <code>+ (NSSet&lt;NSString *&gt; *)keyPathsForValuesAffectingValueForKey:(NSString *)key</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSSet keyPathsForValuesAffectingValueForKey(String key) {
+        return CLASS.keyPathsForValuesAffectingValueForKey(key);
+    }
+
+    /**
+     * <code>+ (BOOL)automaticallyNotifiesObserversForKey:(NSString *)key</code>
+     *
+     * @since macOS 10.0
+     */
+    public static boolean automaticallyNotifiesObserversForKey(String key) {
+        return CLASS.automaticallyNotifiesObserversForKey(key);
+    }
+
+    /**
+     * <code>+ (void)setKeys:(NSArray *)keys triggerChangeNotificationsForDependentKey:(NSString *)dependentKey</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.5. Use +keyPathsForValuesAffectingValueForKey instead
+     */
+    @Deprecated
+    public static void setKeys_triggerChangeNotificationsForDependentKey(NSArray keys, String dependentKey) {
+        CLASS.setKeys_triggerChangeNotificationsForDependentKey(keys, dependentKey);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSString *&gt; *)classFallbacksForKeyedArchiver</code>
+     *
+     * @since macOS 10.0
+     */
+    public static NSArray classFallbacksForKeyedArchiver() {
+        return CLASS.classFallbacksForKeyedArchiver();
+    }
+
+    /**
+     * <code>+ (Class)classForKeyedUnarchiver</code>
+     *
+     * @since macOS 10.0
+     */
+    public static ObjCClass classForKeyedUnarchiver() {
+        return CLASS.classForKeyedUnarchiver();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

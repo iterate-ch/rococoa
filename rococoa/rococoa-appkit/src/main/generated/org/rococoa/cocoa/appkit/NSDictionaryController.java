@@ -57,6 +57,27 @@ public abstract class NSDictionaryController extends NSArrayController {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSDictionaryController new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSDictionaryController allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSDictionaryController alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (NSDictionaryControllerKeyValuePair *)newObject</code>
      */
     public abstract NSDictionaryControllerKeyValuePair newObject();

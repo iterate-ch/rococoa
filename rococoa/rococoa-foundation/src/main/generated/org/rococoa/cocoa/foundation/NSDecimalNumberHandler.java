@@ -60,6 +60,41 @@ public abstract class NSDecimalNumberHandler extends NSObject implements NSDecim
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSDecimalNumberHandler new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSDecimalNumberHandler allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSDecimalNumberHandler alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSDecimalNumberHandler *defaultDecimalNumberHandler</code>
+     */
+    public static NSDecimalNumberHandler defaultDecimalNumberHandler() {
+        return CLASS.defaultDecimalNumberHandler();
+    }
+
+    /**
+     * <code>+ (instancetype)decimalNumberHandlerWithRoundingMode:(NSRoundingMode)roundingMode scale:(short)scale raiseOnExactness:(BOOL)exact raiseOnOverflow:(BOOL)overflow raiseOnUnderflow:(BOOL)underflow raiseOnDivideByZero:(BOOL)divideByZero</code>
+     */
+    public static NSDecimalNumberHandler decimalNumberHandlerWithRoundingMode_scale_raiseOnExactness_raiseOnOverflow_raiseOnUnderflow_raiseOnDivideByZero(NSUInteger roundingMode, short scale, boolean exact, boolean overflow, boolean underflow, boolean divideByZero) {
+        return CLASS.decimalNumberHandlerWithRoundingMode_scale_raiseOnExactness_raiseOnOverflow_raiseOnUnderflow_raiseOnDivideByZero(roundingMode, scale, exact, overflow, underflow, divideByZero);
+    }
+
+    /**
      * <code>- (instancetype)initWithRoundingMode:(NSRoundingMode)roundingMode scale:(short)scale raiseOnExactness:(BOOL)exact raiseOnOverflow:(BOOL)overflow raiseOnUnderflow:(BOOL)underflow raiseOnDivideByZero:(BOOL)divideByZero</code>
      */
     public abstract NSDecimalNumberHandler initWithRoundingMode_scale_raiseOnExactness_raiseOnOverflow_raiseOnUnderflow_raiseOnDivideByZero(NSUInteger roundingMode, short scale, boolean exact, boolean overflow, boolean underflow, boolean divideByZero);

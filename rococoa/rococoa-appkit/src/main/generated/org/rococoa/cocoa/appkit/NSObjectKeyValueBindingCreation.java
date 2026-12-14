@@ -44,6 +44,13 @@ public abstract class NSObjectKeyValueBindingCreation extends NSObject {
     }
 
     /**
+     * <code>+ (void)exposeBinding:(NSBindingName)binding</code>
+     */
+    public static void exposeBinding(String binding) {
+        CLASS.exposeBinding(binding);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSArray&lt;NSBindingName&gt; *exposedBindings</code>
      */
     public abstract NSArray exposedBindings();

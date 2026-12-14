@@ -109,6 +109,103 @@ public abstract class NSFileHandle extends NSObject implements NSSecureCoding {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSFileHandle new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSFileHandle allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSFileHandle alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSFileHandle *fileHandleWithStandardInput</code>
+     */
+    public static NSFileHandle fileHandleWithStandardInput() {
+        return CLASS.fileHandleWithStandardInput();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSFileHandle *fileHandleWithStandardOutput</code>
+     */
+    public static NSFileHandle fileHandleWithStandardOutput() {
+        return CLASS.fileHandleWithStandardOutput();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSFileHandle *fileHandleWithStandardError</code>
+     */
+    public static NSFileHandle fileHandleWithStandardError() {
+        return CLASS.fileHandleWithStandardError();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSFileHandle *fileHandleWithNullDevice</code>
+     */
+    public static NSFileHandle fileHandleWithNullDevice() {
+        return CLASS.fileHandleWithNullDevice();
+    }
+
+    /**
+     * <code>+ (instancetype)fileHandleForReadingAtPath:(NSString *)path</code>
+     */
+    public static NSFileHandle fileHandleForReadingAtPath(String path) {
+        return CLASS.fileHandleForReadingAtPath(path);
+    }
+
+    /**
+     * <code>+ (instancetype)fileHandleForWritingAtPath:(NSString *)path</code>
+     */
+    public static NSFileHandle fileHandleForWritingAtPath(String path) {
+        return CLASS.fileHandleForWritingAtPath(path);
+    }
+
+    /**
+     * <code>+ (instancetype)fileHandleForUpdatingAtPath:(NSString *)path</code>
+     */
+    public static NSFileHandle fileHandleForUpdatingAtPath(String path) {
+        return CLASS.fileHandleForUpdatingAtPath(path);
+    }
+
+    /**
+     * <code>+ (instancetype)fileHandleForReadingFromURL:(NSURL *)url error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSFileHandle fileHandleForReadingFromURL_error(NSURL url, ObjCObjectByReference error) {
+        return CLASS.fileHandleForReadingFromURL_error(url, error);
+    }
+
+    /**
+     * <code>+ (instancetype)fileHandleForWritingToURL:(NSURL *)url error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSFileHandle fileHandleForWritingToURL_error(NSURL url, ObjCObjectByReference error) {
+        return CLASS.fileHandleForWritingToURL_error(url, error);
+    }
+
+    /**
+     * <code>+ (instancetype)fileHandleForUpdatingURL:(NSURL *)url error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSFileHandle fileHandleForUpdatingURL_error(NSURL url, ObjCObjectByReference error) {
+        return CLASS.fileHandleForUpdatingURL_error(url, error);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSData *availableData</code>
      */
     public abstract NSData availableData();

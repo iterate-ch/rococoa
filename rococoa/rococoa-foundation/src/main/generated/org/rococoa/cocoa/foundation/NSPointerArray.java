@@ -98,6 +98,85 @@ public abstract class NSPointerArray extends NSObject implements NSFastEnumerati
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPointerArray new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPointerArray allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPointerArray alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSPointerArray *)pointerArrayWithOptions:(NSPointerFunctionsOptions)options</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSPointerArray pointerArrayWithOptions(NSUInteger options) {
+        return CLASS.pointerArrayWithOptions(options);
+    }
+
+    /**
+     * <code>+ (NSPointerArray *)pointerArrayWithPointerFunctions:(NSPointerFunctions *)functions</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSPointerArray pointerArrayWithPointerFunctions(NSPointerFunctions functions) {
+        return CLASS.pointerArrayWithPointerFunctions(functions);
+    }
+
+    /**
+     * <code>+ (id)pointerArrayWithStrongObjects</code>
+     *
+     * @since macOS 10.5
+     * @deprecated Deprecated in macOS 10.8. GC no longer supported
+     */
+    @Deprecated
+    public static NSObject pointerArrayWithStrongObjects() {
+        return CLASS.pointerArrayWithStrongObjects();
+    }
+
+    /**
+     * <code>+ (id)pointerArrayWithWeakObjects</code>
+     *
+     * @since macOS 10.5
+     * @deprecated Deprecated in macOS 10.8. GC no longer supported
+     */
+    @Deprecated
+    public static NSObject pointerArrayWithWeakObjects() {
+        return CLASS.pointerArrayWithWeakObjects();
+    }
+
+    /**
+     * <code>+ (NSPointerArray *)strongObjectsPointerArray</code>
+     *
+     * @since macOS 10.8
+     */
+    public static NSPointerArray strongObjectsPointerArray() {
+        return CLASS.strongObjectsPointerArray();
+    }
+
+    /**
+     * <code>+ (NSPointerArray *)weakObjectsPointerArray</code>
+     *
+     * @since macOS 10.8
+     */
+    public static NSPointerArray weakObjectsPointerArray() {
+        return CLASS.weakObjectsPointerArray();
+    }
+
+    /**
      * <code>- (instancetype)initWithOptions:(NSPointerFunctionsOptions)options</code>
      *
      * @since macOS 10.5

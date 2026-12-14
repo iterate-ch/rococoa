@@ -66,6 +66,41 @@ public abstract class NSColorList extends NSObject implements NSSecureCoding {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSColorList new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSColorList allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSColorList alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSColorList *&gt; *availableColorLists</code>
+     */
+    public static NSArray availableColorLists() {
+        return CLASS.availableColorLists();
+    }
+
+    /**
+     * <code>+ (NSColorList *)colorListNamed:(NSColorListName)name</code>
+     */
+    public static NSColorList colorListNamed(String name) {
+        return CLASS.colorListNamed(name);
+    }
+
+    /**
      * <code>- (instancetype)initWithName:(NSColorListName)name</code>
      */
     public abstract NSColorList initWithName(String name);

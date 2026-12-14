@@ -57,6 +57,27 @@ public abstract class NSSliderTouchBarItem extends NSTouchBarItem {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSSliderTouchBarItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSSliderTouchBarItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSSliderTouchBarItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSSlider *slider</code>
      */
     public abstract NSSlider slider();

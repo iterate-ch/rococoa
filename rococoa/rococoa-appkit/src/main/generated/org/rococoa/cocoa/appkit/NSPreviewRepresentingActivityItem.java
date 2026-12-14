@@ -50,6 +50,20 @@ public abstract class NSPreviewRepresentingActivityItem extends NSObject impleme
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPreviewRepresentingActivityItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPreviewRepresentingActivityItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithItem:(id)item title:(NSString *)title image:(NSImage *)image icon:(NSImage *)icon</code>
      */
     public abstract NSPreviewRepresentingActivityItem initWithItem_title_image_icon(ID item, String title, NSImage image, NSImage icon);

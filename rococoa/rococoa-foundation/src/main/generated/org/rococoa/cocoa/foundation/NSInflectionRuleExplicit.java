@@ -52,6 +52,54 @@ public abstract class NSInflectionRuleExplicit extends NSInflectionRule {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSInflectionRuleExplicit new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSInflectionRuleExplicit allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSInflectionRuleExplicit alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSInflectionRule *automaticRule</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSInflectionRule automaticRule() {
+        return CLASS.automaticRule();
+    }
+
+    /**
+     * <code>+ (BOOL)canInflectLanguage:(NSString *)language</code>
+     *
+     * @since macOS 12.0
+     */
+    public static boolean canInflectLanguage(String language) {
+        return CLASS.canInflectLanguage(language);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL canInflectPreferredLocalization</code>
+     *
+     * @since macOS 12.0
+     */
+    public static boolean canInflectPreferredLocalization() {
+        return CLASS.canInflectPreferredLocalization();
+    }
+
+    /**
      * <code>- (instancetype)initWithMorphology:(NSMorphology *)morphology</code>
      *
      * @since macOS 12.0

@@ -94,6 +94,74 @@ public abstract class NSUnitEnergy extends NSDimension implements NSSecureCoding
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitEnergy allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitEnergy alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)baseUnit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitEnergy baseUnit() {
+        return CLASS.baseUnit();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitEnergy *kilojoules</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitEnergy kilojoules() {
+        return CLASS.kilojoules();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitEnergy *joules</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitEnergy joules() {
+        return CLASS.joules();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitEnergy *kilocalories</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitEnergy kilocalories() {
+        return CLASS.kilocalories();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitEnergy *calories</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitEnergy calories() {
+        return CLASS.calories();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitEnergy *kilowattHours</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitEnergy kilowattHours() {
+        return CLASS.kilowattHours();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

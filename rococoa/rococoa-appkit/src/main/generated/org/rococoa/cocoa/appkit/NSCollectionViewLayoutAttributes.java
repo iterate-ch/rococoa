@@ -79,6 +79,55 @@ public abstract class NSCollectionViewLayoutAttributes extends NSObject implemen
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSCollectionViewLayoutAttributes new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCollectionViewLayoutAttributes allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCollectionViewLayoutAttributes alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)layoutAttributesForItemWithIndexPath:(NSIndexPath *)indexPath</code>
+     */
+    public static NSCollectionViewLayoutAttributes layoutAttributesForItemWithIndexPath(NSIndexPath indexPath) {
+        return CLASS.layoutAttributesForItemWithIndexPath(indexPath);
+    }
+
+    /**
+     * <code>+ (instancetype)layoutAttributesForInterItemGapBeforeIndexPath:(NSIndexPath *)indexPath</code>
+     */
+    public static NSCollectionViewLayoutAttributes layoutAttributesForInterItemGapBeforeIndexPath(NSIndexPath indexPath) {
+        return CLASS.layoutAttributesForInterItemGapBeforeIndexPath(indexPath);
+    }
+
+    /**
+     * <code>+ (instancetype)layoutAttributesForSupplementaryViewOfKind:(NSCollectionViewSupplementaryElementKind)elementKind withIndexPath:(NSIndexPath *)indexPath</code>
+     */
+    public static NSCollectionViewLayoutAttributes layoutAttributesForSupplementaryViewOfKind_withIndexPath(String elementKind, NSIndexPath indexPath) {
+        return CLASS.layoutAttributesForSupplementaryViewOfKind_withIndexPath(elementKind, indexPath);
+    }
+
+    /**
+     * <code>+ (instancetype)layoutAttributesForDecorationViewOfKind:(NSCollectionViewDecorationElementKind)decorationViewKind withIndexPath:(NSIndexPath *)indexPath</code>
+     */
+    public static NSCollectionViewLayoutAttributes layoutAttributesForDecorationViewOfKind_withIndexPath(String decorationViewKind, NSIndexPath indexPath) {
+        return CLASS.layoutAttributesForDecorationViewOfKind_withIndexPath(decorationViewKind, indexPath);
+    }
+
+    /**
      * <code>&#64;property NSRect frame</code>
      */
     public abstract NSRect frame();

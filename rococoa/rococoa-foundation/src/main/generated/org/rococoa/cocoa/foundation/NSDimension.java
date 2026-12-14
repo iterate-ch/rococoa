@@ -59,6 +59,29 @@ public abstract class NSDimension extends NSUnit implements NSSecureCoding {
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSDimension allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSDimension alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)baseUnit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSDimension baseUnit() {
+        return CLASS.baseUnit();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSUnitConverter *converter</code>
      *
      * @since macOS 10.12

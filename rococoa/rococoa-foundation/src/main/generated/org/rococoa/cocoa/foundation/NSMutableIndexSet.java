@@ -65,6 +65,48 @@ public abstract class NSMutableIndexSet extends NSIndexSet {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMutableIndexSet new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMutableIndexSet allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMutableIndexSet alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)indexSet</code>
+     */
+    public static NSMutableIndexSet indexSet() {
+        return CLASS.indexSet();
+    }
+
+    /**
+     * <code>+ (instancetype)indexSetWithIndex:(NSUInteger)value</code>
+     */
+    public static NSMutableIndexSet indexSetWithIndex(NSUInteger value) {
+        return CLASS.indexSetWithIndex(value);
+    }
+
+    /**
+     * <code>+ (instancetype)indexSetWithIndexesInRange:(NSRange)range</code>
+     */
+    public static NSMutableIndexSet indexSetWithIndexesInRange(NSRange range) {
+        return CLASS.indexSetWithIndexesInRange(range);
+    }
+
+    /**
      * <code>- (void)addIndexes:(NSIndexSet *)indexSet</code>
      */
     public abstract void addIndexes(NSIndexSet indexSet);

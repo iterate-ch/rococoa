@@ -57,6 +57,27 @@ public abstract class NSAnimation extends NSObject implements NSCopying, NSCodin
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSAnimation new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSAnimation allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSAnimation alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithDuration:(NSTimeInterval)duration animationCurve:(NSAnimationCurve)animationCurve</code>
      */
     public abstract NSAnimation initWithDuration_animationCurve(double duration, NSUInteger animationCurve);

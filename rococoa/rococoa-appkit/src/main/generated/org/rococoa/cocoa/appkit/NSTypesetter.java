@@ -84,6 +84,55 @@ public abstract class NSTypesetter extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTypesetter new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTypesetter allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTypesetter alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSSize)printingAdjustmentInLayoutManager:(NSLayoutManager *)layoutMgr forNominallySpacedGlyphRange:(NSRange)nominallySpacedGlyphsRange packedGlyphs:(const unsigned char *)packedGlyphs count:(NSUInteger)packedGlyphsCount</code>
+     */
+    public static NSSize printingAdjustmentInLayoutManager_forNominallySpacedGlyphRange_packedGlyphs_count(NSLayoutManager layoutMgr, NSRange nominallySpacedGlyphsRange, Pointer packedGlyphs, NSUInteger packedGlyphsCount) {
+        return CLASS.printingAdjustmentInLayoutManager_forNominallySpacedGlyphRange_packedGlyphs_count(layoutMgr, nominallySpacedGlyphsRange, packedGlyphs, packedGlyphsCount);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) __kindof NSTypesetter *sharedSystemTypesetter</code>
+     */
+    public static NSTypesetter sharedSystemTypesetter() {
+        return CLASS.sharedSystemTypesetter();
+    }
+
+    /**
+     * <code>+ (id)sharedSystemTypesetterForBehavior:(NSTypesetterBehavior)behavior</code>
+     */
+    public static NSObject sharedSystemTypesetterForBehavior(NSInteger behavior) {
+        return CLASS.sharedSystemTypesetterForBehavior(behavior);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSTypesetterBehavior defaultTypesetterBehavior</code>
+     */
+    public static NSInteger defaultTypesetterBehavior() {
+        return CLASS.defaultTypesetterBehavior();
+    }
+
+    /**
      * <code>&#64;property BOOL usesFontLeading</code>
      */
     public abstract boolean usesFontLeading();

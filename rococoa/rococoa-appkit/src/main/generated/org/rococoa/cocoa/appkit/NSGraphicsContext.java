@@ -125,6 +125,104 @@ public abstract class NSGraphicsContext extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSGraphicsContext new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSGraphicsContext allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSGraphicsContext alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSGraphicsContext *)graphicsContextWithAttributes:(NSDictionary&lt;NSGraphicsContextAttributeKey,id&gt; *)attributes</code>
+     */
+    public static NSGraphicsContext graphicsContextWithAttributes(NSDictionary attributes) {
+        return CLASS.graphicsContextWithAttributes(attributes);
+    }
+
+    /**
+     * <code>+ (NSGraphicsContext *)graphicsContextWithBitmapImageRep:(NSBitmapImageRep *)bitmapRep</code>
+     */
+    public static NSGraphicsContext graphicsContextWithBitmapImageRep(NSBitmapImageRep bitmapRep) {
+        return CLASS.graphicsContextWithBitmapImageRep(bitmapRep);
+    }
+
+    /**
+     * <code>+ (NSGraphicsContext *)graphicsContextWithCGContext:(CGContextRef)graphicsPort flipped:(BOOL)initialFlippedState</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSGraphicsContext graphicsContextWithCGContext_flipped(Pointer graphicsPort, boolean initialFlippedState) {
+        return CLASS.graphicsContextWithCGContext_flipped(graphicsPort, initialFlippedState);
+    }
+
+    /**
+     * <code>&#64;property (class) NSGraphicsContext *currentContext</code>
+     */
+    public static NSGraphicsContext currentContext() {
+        return CLASS.currentContext();
+    }
+
+    /**
+     * <code>&#64;property (class) NSGraphicsContext *currentContext</code>
+     */
+    public static void setCurrentContext(NSGraphicsContext currentContext) {
+        CLASS.setCurrentContext(currentContext);
+    }
+
+    /**
+     * <code>+ (BOOL)currentContextDrawingToScreen</code>
+     */
+    public static boolean currentContextDrawingToScreen() {
+        return CLASS.currentContextDrawingToScreen();
+    }
+
+    /**
+     * <code>+ (void)setGraphicsState:(NSInteger)gState</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.10. This method has no effect
+     */
+    @Deprecated
+    public static void setGraphicsState(NSInteger gState) {
+        CLASS.setGraphicsState(gState);
+    }
+
+    /**
+     * <code>+ (NSGraphicsContext *)graphicsContextWithGraphicsPort:(void *)graphicsPort flipped:(BOOL)initialFlippedState</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.14.
+     */
+    @Deprecated
+    public static NSGraphicsContext graphicsContextWithGraphicsPort_flipped(Pointer graphicsPort, boolean initialFlippedState) {
+        return CLASS.graphicsContextWithGraphicsPort_flipped(graphicsPort, initialFlippedState);
+    }
+
+    /**
+     * <code>+ (NSGraphicsContext *)graphicsContextWithWindow:(NSWindow *)window</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.14. Add instances of NSView to display content in a window
+     */
+    @Deprecated
+    public static NSGraphicsContext graphicsContextWithWindow(NSWindow window) {
+        return CLASS.graphicsContextWithWindow(window);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSDictionary&lt;NSGraphicsContextAttributeKey,id&gt; *attributes</code>
      */
     public abstract NSDictionary attributes();

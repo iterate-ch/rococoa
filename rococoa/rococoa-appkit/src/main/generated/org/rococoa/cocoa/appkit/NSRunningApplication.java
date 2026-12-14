@@ -78,6 +78,55 @@ public abstract class NSRunningApplication extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSRunningApplication new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSRunningApplication allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSRunningApplication alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSRunningApplication *&gt; *)runningApplicationsWithBundleIdentifier:(NSString *)bundleIdentifier</code>
+     */
+    public static NSArray runningApplicationsWithBundleIdentifier(String bundleIdentifier) {
+        return CLASS.runningApplicationsWithBundleIdentifier(bundleIdentifier);
+    }
+
+    /**
+     * <code>+ (instancetype)runningApplicationWithProcessIdentifier:(pid_t)pid</code>
+     */
+    public static NSRunningApplication runningApplicationWithProcessIdentifier(int pid) {
+        return CLASS.runningApplicationWithProcessIdentifier(pid);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) __kindof NSRunningApplication *currentApplication</code>
+     */
+    public static NSRunningApplication currentApplication() {
+        return CLASS.currentApplication();
+    }
+
+    /**
+     * <code>+ (void)terminateAutomaticallyTerminableApplications</code>
+     */
+    public static void terminateAutomaticallyTerminableApplications() {
+        CLASS.terminateAutomaticallyTerminableApplications();
+    }
+
+    /**
      * <code>&#64;property (readonly) BOOL terminated</code>
      */
     public abstract boolean isTerminated();

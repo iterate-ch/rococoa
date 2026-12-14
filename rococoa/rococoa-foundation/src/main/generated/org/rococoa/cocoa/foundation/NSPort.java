@@ -56,6 +56,34 @@ public abstract class NSPort extends NSObject implements NSCopying, NSCoding {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPort new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPort allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPort alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSPort *)port</code>
+     */
+    public static NSPort port() {
+        return CLASS.port();
+    }
+
+    /**
      * <code>- (void)invalidate</code>
      */
     public abstract void invalidate();

@@ -50,6 +50,34 @@ public abstract class NSMessagePort extends NSPort {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMessagePort new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMessagePort allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMessagePort alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSPort *)port</code>
+     */
+    public static NSPort port() {
+        return CLASS.port();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

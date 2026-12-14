@@ -134,6 +134,170 @@ public abstract class NSCalendarDate extends NSDate {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSCalendarDate new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCalendarDate allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCalendarDate alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)date</code>
+     */
+    public static NSCalendarDate date() {
+        return CLASS.date();
+    }
+
+    /**
+     * <code>+ (instancetype)dateWithTimeIntervalSinceNow:(NSTimeInterval)secs</code>
+     */
+    public static NSCalendarDate dateWithTimeIntervalSinceNow(double secs) {
+        return CLASS.dateWithTimeIntervalSinceNow(secs);
+    }
+
+    /**
+     * <code>+ (instancetype)dateWithTimeIntervalSinceReferenceDate:(NSTimeInterval)ti</code>
+     */
+    public static NSCalendarDate dateWithTimeIntervalSinceReferenceDate(double ti) {
+        return CLASS.dateWithTimeIntervalSinceReferenceDate(ti);
+    }
+
+    /**
+     * <code>+ (instancetype)dateWithTimeIntervalSince1970:(NSTimeInterval)secs</code>
+     */
+    public static NSCalendarDate dateWithTimeIntervalSince1970(double secs) {
+        return CLASS.dateWithTimeIntervalSince1970(secs);
+    }
+
+    /**
+     * <code>+ (instancetype)dateWithTimeInterval:(NSTimeInterval)secsToBeAdded sinceDate:(NSDate *)date</code>
+     */
+    public static NSCalendarDate dateWithTimeInterval_sinceDate(double secsToBeAdded, NSDate date) {
+        return CLASS.dateWithTimeInterval_sinceDate(secsToBeAdded, date);
+    }
+
+    /**
+     * <code>+ (instancetype)distantFuture</code>
+     *
+     * @since macOS 10.4
+     * @deprecated Deprecated in macOS 10.10.
+     */
+    @Deprecated
+    public static NSCalendarDate distantFuture() {
+        return CLASS.distantFuture();
+    }
+
+    /**
+     * <code>+ (instancetype)distantPast</code>
+     *
+     * @since macOS 10.4
+     * @deprecated Deprecated in macOS 10.10.
+     */
+    @Deprecated
+    public static NSCalendarDate distantPast() {
+        return CLASS.distantPast();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSDate *now</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSDate now() {
+        return CLASS.now();
+    }
+
+    /**
+     * <code>+ (id)dateWithNaturalLanguageString:(NSString *)string locale:(id)locale</code>
+     *
+     * @since macOS 10.4
+     * @deprecated Deprecated in macOS 10.10. Create an NSDateFormatter with `init` and set the dateFormat property instead.
+     */
+    @Deprecated
+    public static NSObject dateWithNaturalLanguageString_locale(String string, ID locale) {
+        return CLASS.dateWithNaturalLanguageString_locale(string, locale);
+    }
+
+    /**
+     * <code>+ (id)dateWithNaturalLanguageString:(NSString *)string</code>
+     *
+     * @since macOS 10.4
+     * @deprecated Deprecated in macOS 10.10. Create an NSDateFormatter with `init` and set the dateFormat property instead.
+     */
+    @Deprecated
+    public static NSObject dateWithNaturalLanguageString(String string) {
+        return CLASS.dateWithNaturalLanguageString(string);
+    }
+
+    /**
+     * <code>+ (id)dateWithString:(NSString *)aString</code>
+     *
+     * @since macOS 10.4
+     * @deprecated Deprecated in macOS 10.10. Use NSDateFormatter instead
+     */
+    @Deprecated
+    public static NSObject dateWithString(String aString) {
+        return CLASS.dateWithString(aString);
+    }
+
+    /**
+     * <code>+ (id)calendarDate</code>
+     *
+     * @since macOS 10.4
+     * @deprecated Deprecated in macOS 10.10. Use NSCalendar instead
+     */
+    @Deprecated
+    public static NSObject calendarDate() {
+        return CLASS.calendarDate();
+    }
+
+    /**
+     * <code>+ (id)dateWithString:(NSString *)description calendarFormat:(NSString *)format locale:(id)locale</code>
+     *
+     * @since macOS 10.4
+     * @deprecated Deprecated in macOS 10.10. Use NSDateFormatter instead
+     */
+    @Deprecated
+    public static NSObject dateWithString_calendarFormat_locale(String description, String format, ID locale) {
+        return CLASS.dateWithString_calendarFormat_locale(description, format, locale);
+    }
+
+    /**
+     * <code>+ (id)dateWithString:(NSString *)description calendarFormat:(NSString *)format</code>
+     *
+     * @since macOS 10.4
+     * @deprecated Deprecated in macOS 10.10. Use NSDateFormatter instead
+     */
+    @Deprecated
+    public static NSObject dateWithString_calendarFormat(String description, String format) {
+        return CLASS.dateWithString_calendarFormat(description, format);
+    }
+
+    /**
+     * <code>+ (id)dateWithYear:(NSInteger)year month:(NSUInteger)month day:(NSUInteger)day hour:(NSUInteger)hour minute:(NSUInteger)minute second:(NSUInteger)second timeZone:(NSTimeZone *)aTimeZone</code>
+     *
+     * @since macOS 10.4
+     * @deprecated Deprecated in macOS 10.10. Use NSCalendar and NSDateComponents instead
+     */
+    @Deprecated
+    public static NSObject dateWithYear_month_day_hour_minute_second_timeZone(NSInteger year, NSUInteger month, NSUInteger day, NSUInteger hour, NSUInteger minute, NSUInteger second, NSTimeZone aTimeZone) {
+        return CLASS.dateWithYear_month_day_hour_minute_second_timeZone(year, month, day, hour, minute, second, aTimeZone);
+    }
+
+    /**
      * <code>- (NSCalendarDate *)dateByAddingYears:(NSInteger)year months:(NSInteger)month days:(NSInteger)day hours:(NSInteger)hour minutes:(NSInteger)minute seconds:(NSInteger)second</code>
      *
      * @since macOS 10.4

@@ -109,6 +109,115 @@ public abstract class NSPurgeableData extends NSMutableData implements NSDiscard
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPurgeableData new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPurgeableData allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPurgeableData alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)data</code>
+     */
+    public static NSPurgeableData data() {
+        return CLASS.data();
+    }
+
+    /**
+     * <code>+ (instancetype)dataWithBytes:(const void *)bytes length:(NSUInteger)length</code>
+     */
+    public static NSPurgeableData dataWithBytes_length(Pointer bytes, NSUInteger length) {
+        return CLASS.dataWithBytes_length(bytes, length);
+    }
+
+    /**
+     * <code>+ (instancetype)dataWithBytesNoCopy:(void *)bytes length:(NSUInteger)length</code>
+     */
+    public static NSPurgeableData dataWithBytesNoCopy_length(Pointer bytes, NSUInteger length) {
+        return CLASS.dataWithBytesNoCopy_length(bytes, length);
+    }
+
+    /**
+     * <code>+ (instancetype)dataWithBytesNoCopy:(void *)bytes length:(NSUInteger)length freeWhenDone:(BOOL)b</code>
+     */
+    public static NSPurgeableData dataWithBytesNoCopy_length_freeWhenDone(Pointer bytes, NSUInteger length, boolean b) {
+        return CLASS.dataWithBytesNoCopy_length_freeWhenDone(bytes, length, b);
+    }
+
+    /**
+     * <code>+ (instancetype)dataWithContentsOfFile:(NSString *)path options:(NSDataReadingOptions)readOptionsMask error:(NSError * _Nullable *)errorPtr</code>
+     */
+    public static NSPurgeableData dataWithContentsOfFile_options_error(String path, NSUInteger readOptionsMask, ObjCObjectByReference errorPtr) {
+        return CLASS.dataWithContentsOfFile_options_error(path, readOptionsMask, errorPtr);
+    }
+
+    /**
+     * <code>+ (instancetype)dataWithContentsOfURL:(NSURL *)url options:(NSDataReadingOptions)readOptionsMask error:(NSError * _Nullable *)errorPtr</code>
+     */
+    public static NSPurgeableData dataWithContentsOfURL_options_error(NSURL url, NSUInteger readOptionsMask, ObjCObjectByReference errorPtr) {
+        return CLASS.dataWithContentsOfURL_options_error(url, readOptionsMask, errorPtr);
+    }
+
+    /**
+     * <code>+ (instancetype)dataWithContentsOfFile:(NSString *)path</code>
+     */
+    public static NSPurgeableData dataWithContentsOfFile(String path) {
+        return CLASS.dataWithContentsOfFile(path);
+    }
+
+    /**
+     * <code>+ (instancetype)dataWithContentsOfURL:(NSURL *)url</code>
+     */
+    public static NSPurgeableData dataWithContentsOfURL(NSURL url) {
+        return CLASS.dataWithContentsOfURL(url);
+    }
+
+    /**
+     * <code>+ (instancetype)dataWithData:(NSData *)data</code>
+     */
+    public static NSPurgeableData dataWithData(NSData data) {
+        return CLASS.dataWithData(data);
+    }
+
+    /**
+     * <code>+ (id)dataWithContentsOfMappedFile:(NSString *)path</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.10. Use +dataWithContentsOfURL:options:error: and NSDataReadingMappedIfSafe or NSDataReadingMappedAlways instead.
+     */
+    @Deprecated
+    public static NSObject dataWithContentsOfMappedFile(String path) {
+        return CLASS.dataWithContentsOfMappedFile(path);
+    }
+
+    /**
+     * <code>+ (instancetype)dataWithCapacity:(NSUInteger)aNumItems</code>
+     */
+    public static NSPurgeableData dataWithCapacity(NSUInteger aNumItems) {
+        return CLASS.dataWithCapacity(aNumItems);
+    }
+
+    /**
+     * <code>+ (instancetype)dataWithLength:(NSUInteger)length</code>
+     */
+    public static NSPurgeableData dataWithLength(NSUInteger length) {
+        return CLASS.dataWithLength(length);
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

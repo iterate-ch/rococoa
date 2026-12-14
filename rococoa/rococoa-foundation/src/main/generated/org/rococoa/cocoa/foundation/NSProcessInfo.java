@@ -56,6 +56,34 @@ public abstract class NSProcessInfo extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSProcessInfo new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSProcessInfo allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSProcessInfo alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSProcessInfo *processInfo</code>
+     */
+    public static NSProcessInfo processInfo() {
+        return CLASS.processInfo();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSDictionary&lt;NSString *,NSString *&gt; *environment</code>
      */
     public abstract NSDictionary environment();

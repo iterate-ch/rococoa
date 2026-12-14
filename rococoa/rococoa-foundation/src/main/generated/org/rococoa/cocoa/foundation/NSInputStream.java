@@ -22,6 +22,7 @@
 package org.rococoa.cocoa.foundation;
 
 import com.sun.jna.Pointer;
+import org.rococoa.ObjCObjectByReference;
 import org.rococoa.Rococoa;
 
 /**
@@ -64,6 +65,81 @@ public abstract class NSInputStream extends NSStream {
          * <code>+ (instancetype)alloc</code>
          */
         NSInputStream alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSInputStream new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSInputStream allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSInputStream alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (void)getStreamsToHostWithName:(NSString *)hostname port:(NSInteger)port inputStream:(NSInputStream * _Nullable *)inputStream outputStream:(NSOutputStream * _Nullable *)outputStream</code>
+     *
+     * @since macOS 10.10
+     * @deprecated Deprecated in macOS 100000. Use nw_connection_t in Network framework instead
+     */
+    @Deprecated
+    public static void getStreamsToHostWithName_port_inputStream_outputStream(String hostname, NSInteger port, ObjCObjectByReference inputStream, ObjCObjectByReference outputStream) {
+        CLASS.getStreamsToHostWithName_port_inputStream_outputStream(hostname, port, inputStream, outputStream);
+    }
+
+    /**
+     * <code>+ (void)getStreamsToHost:(NSHost *)host port:(NSInteger)port inputStream:(NSInputStream * _Nullable *)inputStream outputStream:(NSOutputStream * _Nullable *)outputStream</code>
+     *
+     * @since macOS 10.3
+     * @deprecated Deprecated in macOS 10.10. Use nw_connection_t in Network framework instead
+     */
+    @Deprecated
+    public static void getStreamsToHost_port_inputStream_outputStream(NSHost host, NSInteger port, ObjCObjectByReference inputStream, ObjCObjectByReference outputStream) {
+        CLASS.getStreamsToHost_port_inputStream_outputStream(host, port, inputStream, outputStream);
+    }
+
+    /**
+     * <code>+ (void)getBoundStreamsWithBufferSize:(NSUInteger)bufferSize inputStream:(NSInputStream * _Nullable *)inputStream outputStream:(NSOutputStream * _Nullable *)outputStream</code>
+     *
+     * @since macOS 10.10
+     */
+    public static void getBoundStreamsWithBufferSize_inputStream_outputStream(NSUInteger bufferSize, ObjCObjectByReference inputStream, ObjCObjectByReference outputStream) {
+        CLASS.getBoundStreamsWithBufferSize_inputStream_outputStream(bufferSize, inputStream, outputStream);
+    }
+
+    /**
+     * <code>+ (instancetype)inputStreamWithData:(NSData *)data</code>
+     */
+    public static NSInputStream inputStreamWithData(NSData data) {
+        return CLASS.inputStreamWithData(data);
+    }
+
+    /**
+     * <code>+ (instancetype)inputStreamWithFileAtPath:(NSString *)path</code>
+     */
+    public static NSInputStream inputStreamWithFileAtPath(String path) {
+        return CLASS.inputStreamWithFileAtPath(path);
+    }
+
+    /**
+     * <code>+ (instancetype)inputStreamWithURL:(NSURL *)url</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSInputStream inputStreamWithURL(NSURL url) {
+        return CLASS.inputStreamWithURL(url);
     }
 
     /**

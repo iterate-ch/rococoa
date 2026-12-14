@@ -54,6 +54,27 @@ public abstract class NSPopoverTouchBarItem extends NSTouchBarItem {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPopoverTouchBarItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPopoverTouchBarItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPopoverTouchBarItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSTouchBar *popoverTouchBar</code>
      *
      * @since macOS 10.12.2

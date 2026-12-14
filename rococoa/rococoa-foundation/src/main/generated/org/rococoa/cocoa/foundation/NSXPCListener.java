@@ -67,6 +67,45 @@ public abstract class NSXPCListener extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSXPCListener new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSXPCListener allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSXPCListener alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSXPCListener *)serviceListener</code>
+     *
+     * @since macOS 10.8
+     */
+    public static NSXPCListener serviceListener() {
+        return CLASS.serviceListener();
+    }
+
+    /**
+     * <code>+ (NSXPCListener *)anonymousListener</code>
+     *
+     * @since macOS 10.8
+     */
+    public static NSXPCListener anonymousListener() {
+        return CLASS.anonymousListener();
+    }
+
+    /**
      * <code>- (instancetype)initWithMachServiceName:(NSString *)name</code>
      */
     public abstract NSXPCListener initWithMachServiceName(String name);

@@ -78,6 +78,58 @@ public abstract class NSURLSession extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     *
+     * @since macOS 10.9
+     * @deprecated Deprecated in macOS 10.15. Please use +[NSURLSession sessionWithConfiguration:] or other class methods to create instances
+     */
+    @Deprecated
+    public static NSURLSession new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURLSession allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURLSession alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSURLSession *sharedSession</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSURLSession sharedSession() {
+        return CLASS.sharedSession();
+    }
+
+    /**
+     * <code>+ (NSURLSession *)sessionWithConfiguration:(NSURLSessionConfiguration *)configuration</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSURLSession sessionWithConfiguration(NSURLSessionConfiguration configuration) {
+        return CLASS.sessionWithConfiguration(configuration);
+    }
+
+    /**
+     * <code>+ (NSURLSession *)sessionWithConfiguration:(NSURLSessionConfiguration *)configuration delegate:(id&lt;NSURLSessionDelegate&gt;)delegate delegateQueue:(NSOperationQueue *)queue</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSURLSession sessionWithConfiguration_delegate_delegateQueue(NSURLSessionConfiguration configuration, ID delegate, NSOperationQueue queue) {
+        return CLASS.sessionWithConfiguration_delegate_delegateQueue(configuration, delegate, queue);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSOperationQueue *delegateQueue</code>
      *
      * @since macOS 10.9

@@ -66,6 +66,48 @@ public abstract class NSClassDescription extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSClassDescription new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSClassDescription allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSClassDescription alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (void)registerClassDescription:(NSClassDescription *)description forClass:(Class)aClass</code>
+     */
+    public static void registerClassDescription_forClass(NSClassDescription description, ObjCClass aClass) {
+        CLASS.registerClassDescription_forClass(description, aClass);
+    }
+
+    /**
+     * <code>+ (void)invalidateClassDescriptionCache</code>
+     */
+    public static void invalidateClassDescriptionCache() {
+        CLASS.invalidateClassDescriptionCache();
+    }
+
+    /**
+     * <code>+ (NSClassDescription *)classDescriptionForClass:(Class)aClass</code>
+     */
+    public static NSClassDescription classDescriptionForClass(ObjCClass aClass) {
+        return CLASS.classDescriptionForClass(aClass);
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

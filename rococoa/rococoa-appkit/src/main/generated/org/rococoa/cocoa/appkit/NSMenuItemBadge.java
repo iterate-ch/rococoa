@@ -70,6 +70,48 @@ public abstract class NSMenuItemBadge extends NSObject implements NSCopying {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMenuItemBadge new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMenuItemBadge allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMenuItemBadge alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)updatesWithCount:(NSInteger)itemCount</code>
+     */
+    public static NSMenuItemBadge updatesWithCount(NSInteger itemCount) {
+        return CLASS.updatesWithCount(itemCount);
+    }
+
+    /**
+     * <code>+ (instancetype)newItemsWithCount:(NSInteger)itemCount</code>
+     */
+    public static NSMenuItemBadge newItemsWithCount(NSInteger itemCount) {
+        return CLASS.newItemsWithCount(itemCount);
+    }
+
+    /**
+     * <code>+ (instancetype)alertsWithCount:(NSInteger)itemCount</code>
+     */
+    public static NSMenuItemBadge alertsWithCount(NSInteger itemCount) {
+        return CLASS.alertsWithCount(itemCount);
+    }
+
+    /**
      * <code>- (instancetype)initWithCount:(NSInteger)itemCount type:(NSMenuItemBadgeType)type</code>
      */
     public abstract NSMenuItemBadge initWithCount_type(NSInteger itemCount, NSInteger type);

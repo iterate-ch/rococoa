@@ -50,4 +50,22 @@ public abstract class NSAttributedStringPasteboardAdditions extends NSAttributed
          */
         NSArray textUnfilteredTypes();
     }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *textTypes</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSArray textTypes() {
+        return CLASS.textTypes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *textUnfilteredTypes</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSArray textUnfilteredTypes() {
+        return CLASS.textUnfilteredTypes();
+    }
 }

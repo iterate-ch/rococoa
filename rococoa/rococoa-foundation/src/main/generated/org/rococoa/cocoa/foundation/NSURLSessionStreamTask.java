@@ -57,6 +57,31 @@ public abstract class NSURLSessionStreamTask extends NSURLSessionTask {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     *
+     * @since macOS 10.9
+     * @deprecated Deprecated in macOS 10.15. Please use -[NSURLSession streamTaskWithHostName:port:] or other NSURLSession methods to create instances
+     */
+    @Deprecated
+    public static NSURLSessionStreamTask new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURLSessionStreamTask allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURLSessionStreamTask alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (void)readDataOfMinLength:(NSUInteger)minBytes maxLength:(NSUInteger)maxBytes timeout:(NSTimeInterval)timeout completionHandler:(void (^)(NSData * _Nullable_result, BOOL, NSError * _Nullable))completionHandler</code>
      *
      * @since macOS 10.11

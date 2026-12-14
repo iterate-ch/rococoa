@@ -75,6 +75,54 @@ public abstract class NSFileCoordinator extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSFileCoordinator new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSFileCoordinator allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSFileCoordinator alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (void)addFilePresenter:(id&lt;NSFilePresenter&gt;)filePresenter</code>
+     *
+     * @since macOS 10.7
+     */
+    public static void addFilePresenter(ID filePresenter) {
+        CLASS.addFilePresenter(filePresenter);
+    }
+
+    /**
+     * <code>+ (void)removeFilePresenter:(id&lt;NSFilePresenter&gt;)filePresenter</code>
+     *
+     * @since macOS 10.7
+     */
+    public static void removeFilePresenter(ID filePresenter) {
+        CLASS.removeFilePresenter(filePresenter);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;id&lt;NSFilePresenter&gt;&gt; *filePresenters</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSArray filePresenters() {
+        return CLASS.filePresenters();
+    }
+
+    /**
      * <code>- (instancetype)initWithFilePresenter:(id&lt;NSFilePresenter&gt;)filePresenterOrNil</code>
      *
      * @since macOS 10.7

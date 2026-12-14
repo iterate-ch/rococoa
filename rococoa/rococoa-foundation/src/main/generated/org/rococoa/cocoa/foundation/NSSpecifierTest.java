@@ -51,6 +51,27 @@ public abstract class NSSpecifierTest extends NSScriptWhoseTest {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSSpecifierTest new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSSpecifierTest allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSSpecifierTest alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithCoder:(NSCoder *)inCoder</code>
      */
     public abstract NSSpecifierTest initWithCoder(NSCoder inCoder);

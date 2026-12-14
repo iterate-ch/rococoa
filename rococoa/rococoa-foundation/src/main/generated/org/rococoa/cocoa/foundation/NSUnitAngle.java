@@ -101,6 +101,83 @@ public abstract class NSUnitAngle extends NSDimension implements NSSecureCoding 
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitAngle allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitAngle alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)baseUnit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitAngle baseUnit() {
+        return CLASS.baseUnit();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitAngle *degrees</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitAngle degrees() {
+        return CLASS.degrees();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitAngle *arcMinutes</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitAngle arcMinutes() {
+        return CLASS.arcMinutes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitAngle *arcSeconds</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitAngle arcSeconds() {
+        return CLASS.arcSeconds();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitAngle *radians</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitAngle radians() {
+        return CLASS.radians();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitAngle *gradians</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitAngle gradians() {
+        return CLASS.gradians();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitAngle *revolutions</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitAngle revolutions() {
+        return CLASS.revolutions();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

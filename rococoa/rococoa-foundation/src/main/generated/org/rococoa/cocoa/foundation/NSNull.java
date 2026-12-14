@@ -55,6 +55,34 @@ public abstract class NSNull extends NSObject implements NSCopying, NSSecureCodi
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSNull new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSNull allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSNull alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSNull *)null</code>
+     */
+    public static NSNull null_() {
+        return CLASS.null_();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

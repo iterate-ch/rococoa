@@ -70,6 +70,45 @@ public abstract class NSTextListElement extends NSTextParagraph {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTextListElement new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextListElement allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextListElement alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)textListElementWithContents:(NSAttributedString *)contents markerAttributes:(NSDictionary&lt;NSAttributedStringKey,id&gt; *)markerAttributes textList:(NSTextList *)textList childElements:(NSArray&lt;NSTextListElement *&gt; *)children</code>
+     *
+     * @since macOS 13.0
+     */
+    public static NSTextListElement textListElementWithContents_markerAttributes_textList_childElements(NSAttributedString contents, NSDictionary markerAttributes, NSTextList textList, NSArray children) {
+        return CLASS.textListElementWithContents_markerAttributes_textList_childElements(contents, markerAttributes, textList, children);
+    }
+
+    /**
+     * <code>+ (instancetype)textListElementWithChildElements:(NSArray&lt;NSTextListElement *&gt; *)children textList:(NSTextList *)textList nestingLevel:(NSInteger)nestingLevel</code>
+     *
+     * @since macOS 13.0
+     */
+    public static NSTextListElement textListElementWithChildElements_textList_nestingLevel(NSArray children, NSTextList textList, NSInteger nestingLevel) {
+        return CLASS.textListElementWithChildElements_textList_nestingLevel(children, textList, nestingLevel);
+    }
+
+    /**
      * <code>- (instancetype)initWithParentElement:(NSTextListElement *)parent textList:(NSTextList *)textList contents:(NSAttributedString *)contents markerAttributes:(NSDictionary&lt;NSAttributedStringKey,id&gt; *)markerAttributes childElements:(NSArray&lt;NSTextListElement *&gt; *)children</code>
      *
      * @since macOS 13.0

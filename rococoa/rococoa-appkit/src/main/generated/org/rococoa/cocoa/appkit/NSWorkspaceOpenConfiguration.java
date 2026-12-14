@@ -62,6 +62,34 @@ public abstract class NSWorkspaceOpenConfiguration extends NSObject implements N
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSWorkspaceOpenConfiguration new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSWorkspaceOpenConfiguration allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSWorkspaceOpenConfiguration alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)configuration</code>
+     */
+    public static NSWorkspaceOpenConfiguration configuration() {
+        return CLASS.configuration();
+    }
+
+    /**
      * <code>&#64;property BOOL promptsUserIfNeeded</code>
      */
     public abstract boolean promptsUserIfNeeded();

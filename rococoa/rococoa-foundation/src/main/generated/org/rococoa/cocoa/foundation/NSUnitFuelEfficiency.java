@@ -80,6 +80,56 @@ public abstract class NSUnitFuelEfficiency extends NSDimension implements NSSecu
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitFuelEfficiency allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitFuelEfficiency alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)baseUnit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitFuelEfficiency baseUnit() {
+        return CLASS.baseUnit();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitFuelEfficiency *litersPer100Kilometers</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitFuelEfficiency litersPer100Kilometers() {
+        return CLASS.litersPer100Kilometers();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitFuelEfficiency *milesPerImperialGallon</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitFuelEfficiency milesPerImperialGallon() {
+        return CLASS.milesPerImperialGallon();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitFuelEfficiency *milesPerGallon</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitFuelEfficiency milesPerGallon() {
+        return CLASS.milesPerGallon();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

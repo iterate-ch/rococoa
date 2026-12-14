@@ -67,6 +67,45 @@ public abstract class NSURLCache extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSURLCache new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURLCache allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURLCache alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class) NSURLCache *sharedURLCache</code>
+     *
+     * @since macOS 10.2
+     */
+    public static NSURLCache sharedURLCache() {
+        return CLASS.sharedURLCache();
+    }
+
+    /**
+     * <code>&#64;property (class) NSURLCache *sharedURLCache</code>
+     *
+     * @since macOS 10.2
+     */
+    public static void setSharedURLCache(NSURLCache sharedURLCache) {
+        CLASS.setSharedURLCache(sharedURLCache);
+    }
+
+    /**
      * <code>- (instancetype)initWithMemoryCapacity:(NSUInteger)memoryCapacity diskCapacity:(NSUInteger)diskCapacity diskPath:(NSString *)path</code>
      *
      * @since macOS 10.2

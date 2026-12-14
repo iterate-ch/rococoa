@@ -77,6 +77,58 @@ public abstract class NSStream extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSStream new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSStream allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSStream alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (void)getStreamsToHostWithName:(NSString *)hostname port:(NSInteger)port inputStream:(NSInputStream * _Nullable *)inputStream outputStream:(NSOutputStream * _Nullable *)outputStream</code>
+     *
+     * @since macOS 10.10
+     * @deprecated Deprecated in macOS 100000. Use nw_connection_t in Network framework instead
+     */
+    @Deprecated
+    public static void getStreamsToHostWithName_port_inputStream_outputStream(String hostname, NSInteger port, ObjCObjectByReference inputStream, ObjCObjectByReference outputStream) {
+        CLASS.getStreamsToHostWithName_port_inputStream_outputStream(hostname, port, inputStream, outputStream);
+    }
+
+    /**
+     * <code>+ (void)getStreamsToHost:(NSHost *)host port:(NSInteger)port inputStream:(NSInputStream * _Nullable *)inputStream outputStream:(NSOutputStream * _Nullable *)outputStream</code>
+     *
+     * @since macOS 10.3
+     * @deprecated Deprecated in macOS 10.10. Use nw_connection_t in Network framework instead
+     */
+    @Deprecated
+    public static void getStreamsToHost_port_inputStream_outputStream(NSHost host, NSInteger port, ObjCObjectByReference inputStream, ObjCObjectByReference outputStream) {
+        CLASS.getStreamsToHost_port_inputStream_outputStream(host, port, inputStream, outputStream);
+    }
+
+    /**
+     * <code>+ (void)getBoundStreamsWithBufferSize:(NSUInteger)bufferSize inputStream:(NSInputStream * _Nullable *)inputStream outputStream:(NSOutputStream * _Nullable *)outputStream</code>
+     *
+     * @since macOS 10.10
+     */
+    public static void getBoundStreamsWithBufferSize_inputStream_outputStream(NSUInteger bufferSize, ObjCObjectByReference inputStream, ObjCObjectByReference outputStream) {
+        CLASS.getBoundStreamsWithBufferSize_inputStream_outputStream(bufferSize, inputStream, outputStream);
+    }
+
+    /**
      * <code>- (void)open</code>
      */
     public abstract void open();

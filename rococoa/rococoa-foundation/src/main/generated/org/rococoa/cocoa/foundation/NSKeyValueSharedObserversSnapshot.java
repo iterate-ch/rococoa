@@ -47,6 +47,20 @@ public abstract class NSKeyValueSharedObserversSnapshot extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSKeyValueSharedObserversSnapshot allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSKeyValueSharedObserversSnapshot alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)self</code>
      */
     public abstract NSKeyValueSharedObserversSnapshot self();

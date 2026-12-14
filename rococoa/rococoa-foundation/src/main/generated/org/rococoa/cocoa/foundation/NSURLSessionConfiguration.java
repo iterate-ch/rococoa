@@ -86,6 +86,69 @@ public abstract class NSURLSessionConfiguration extends NSObject implements NSCo
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     *
+     * @since macOS 10.9
+     * @deprecated Deprecated in macOS 10.15. Please use NSURLSessionConfiguration.defaultSessionConfiguration or other class methods to create instances
+     */
+    @Deprecated
+    public static NSURLSessionConfiguration new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURLSessionConfiguration allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURLSessionConfiguration alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSURLSessionConfiguration *defaultSessionConfiguration</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSURLSessionConfiguration defaultSessionConfiguration() {
+        return CLASS.defaultSessionConfiguration();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSURLSessionConfiguration *ephemeralSessionConfiguration</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSURLSessionConfiguration ephemeralSessionConfiguration() {
+        return CLASS.ephemeralSessionConfiguration();
+    }
+
+    /**
+     * <code>+ (NSURLSessionConfiguration *)backgroundSessionConfigurationWithIdentifier:(NSString *)identifier</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSURLSessionConfiguration backgroundSessionConfigurationWithIdentifier(String identifier) {
+        return CLASS.backgroundSessionConfigurationWithIdentifier(identifier);
+    }
+
+    /**
+     * <code>+ (NSURLSessionConfiguration *)backgroundSessionConfiguration:(NSString *)identifier</code>
+     *
+     * @since macOS 10.9
+     * @deprecated Deprecated in macOS 10.10.
+     */
+    @Deprecated
+    public static NSURLSessionConfiguration backgroundSessionConfiguration(String identifier) {
+        return CLASS.backgroundSessionConfiguration(identifier);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSString *identifier</code>
      *
      * @since macOS 10.9

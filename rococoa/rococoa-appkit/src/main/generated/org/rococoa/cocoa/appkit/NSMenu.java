@@ -114,6 +114,95 @@ public abstract class NSMenu extends NSObject implements NSCopying, NSCoding, NS
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMenu new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMenu allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMenu alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (void)popUpContextMenu:(NSMenu *)menu withEvent:(NSEvent *)event forView:(NSView *)view</code>
+     */
+    public static void popUpContextMenu_withEvent_forView(NSMenu menu, NSEvent event, NSView view) {
+        CLASS.popUpContextMenu_withEvent_forView(menu, event, view);
+    }
+
+    /**
+     * <code>+ (void)popUpContextMenu:(NSMenu *)menu withEvent:(NSEvent *)event forView:(NSView *)view withFont:(NSFont *)font</code>
+     */
+    public static void popUpContextMenu_withEvent_forView_withFont(NSMenu menu, NSEvent event, NSView view, NSFont font) {
+        CLASS.popUpContextMenu_withEvent_forView_withFont(menu, event, view, font);
+    }
+
+    /**
+     * <code>+ (void)setMenuBarVisible:(BOOL)visible</code>
+     */
+    public static void setMenuBarVisible(boolean visible) {
+        CLASS.setMenuBarVisible(visible);
+    }
+
+    /**
+     * <code>+ (BOOL)menuBarVisible</code>
+     */
+    public static boolean menuBarVisible() {
+        return CLASS.menuBarVisible();
+    }
+
+    /**
+     * <code>+ (instancetype)paletteMenuWithColors:(NSArray&lt;NSColor *&gt; *)colors titles:(NSArray&lt;NSString *&gt; *)itemTitles selectionHandler:(void (^)(NSMenu * _Nonnull))onSelectionChange</code>
+     *
+     * @since macOS 14.0
+     */
+    public static NSMenu paletteMenuWithColors_titles_selectionHandler(NSArray colors, NSArray itemTitles, ID onSelectionChange) {
+        return CLASS.paletteMenuWithColors_titles_selectionHandler(colors, itemTitles, onSelectionChange);
+    }
+
+    /**
+     * <code>+ (instancetype)paletteMenuWithColors:(NSArray&lt;NSColor *&gt; *)colors titles:(NSArray&lt;NSString *&gt; *)itemTitles templateImage:(NSImage *)image selectionHandler:(void (^)(NSMenu * _Nonnull))onSelectionChange</code>
+     *
+     * @since macOS 14.0
+     */
+    public static NSMenu paletteMenuWithColors_titles_templateImage_selectionHandler(NSArray colors, NSArray itemTitles, NSImage image, ID onSelectionChange) {
+        return CLASS.paletteMenuWithColors_titles_templateImage_selectionHandler(colors, itemTitles, image, onSelectionChange);
+    }
+
+    /**
+     * <code>+ (NSZone *)menuZone</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.11.
+     */
+    @Deprecated
+    public static Pointer menuZone() {
+        return CLASS.menuZone();
+    }
+
+    /**
+     * <code>+ (void)setMenuZone:(NSZone *)zone</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.2.
+     */
+    @Deprecated
+    public static void setMenuZone(Pointer zone) {
+        CLASS.setMenuZone(zone);
+    }
+
+    /**
      * <code>- (instancetype)initWithTitle:(NSString *)title</code>
      */
     public abstract NSMenu initWithTitle(String title);

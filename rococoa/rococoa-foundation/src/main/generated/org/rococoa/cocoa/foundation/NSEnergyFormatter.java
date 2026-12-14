@@ -52,6 +52,27 @@ public abstract class NSEnergyFormatter extends NSFormatter {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSEnergyFormatter new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSEnergyFormatter allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSEnergyFormatter alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSNumberFormatter *numberFormatter</code>
      *
      * @since macOS 10.10

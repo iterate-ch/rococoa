@@ -67,6 +67,45 @@ public abstract class NSUserActivity extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSUserActivity new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUserActivity allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUserActivity alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (void)deleteSavedUserActivitiesWithPersistentIdentifiers:(NSArray&lt;NSUserActivityPersistentIdentifier&gt; *)persistentIdentifiers completionHandler:(void (^)(void))handler</code>
+     *
+     * @since macOS 10.15
+     */
+    public static void deleteSavedUserActivitiesWithPersistentIdentifiers_completionHandler(NSArray persistentIdentifiers, ID handler) {
+        CLASS.deleteSavedUserActivitiesWithPersistentIdentifiers_completionHandler(persistentIdentifiers, handler);
+    }
+
+    /**
+     * <code>+ (void)deleteAllSavedUserActivitiesWithCompletionHandler:(void (^)(void))handler</code>
+     *
+     * @since macOS 10.15
+     */
+    public static void deleteAllSavedUserActivitiesWithCompletionHandler(ID handler) {
+        CLASS.deleteAllSavedUserActivitiesWithCompletionHandler(handler);
+    }
+
+    /**
      * <code>- (instancetype)initWithActivityType:(NSString *)activityType</code>
      *
      * @since macOS 10.10

@@ -288,6 +288,311 @@ public abstract class NSCursor extends NSObject implements NSSecureCoding {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSCursor new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCursor allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCursor alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (void)hide</code>
+     *
+     * @since macOS 10.0
+     */
+    public static void hide() {
+        CLASS.hide();
+    }
+
+    /**
+     * <code>+ (void)unhide</code>
+     *
+     * @since macOS 10.0
+     */
+    public static void unhide() {
+        CLASS.unhide();
+    }
+
+    /**
+     * <code>+ (void)setHiddenUntilMouseMoves:(BOOL)flag</code>
+     *
+     * @since macOS 10.0
+     */
+    public static void setHiddenUntilMouseMoves(boolean flag) {
+        CLASS.setHiddenUntilMouseMoves(flag);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *currentCursor</code>
+     *
+     * @since macOS 10.0
+     */
+    public static NSCursor currentCursor() {
+        return CLASS.currentCursor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *arrowCursor</code>
+     *
+     * @since macOS 10.0
+     */
+    public static NSCursor arrowCursor() {
+        return CLASS.arrowCursor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *crosshairCursor</code>
+     *
+     * @since macOS 10.0
+     */
+    public static NSCursor crosshairCursor() {
+        return CLASS.crosshairCursor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *disappearingItemCursor</code>
+     *
+     * @since macOS 10.0
+     */
+    public static NSCursor disappearingItemCursor() {
+        return CLASS.disappearingItemCursor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *operationNotAllowedCursor</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSCursor operationNotAllowedCursor() {
+        return CLASS.operationNotAllowedCursor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *dragLinkCursor</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSCursor dragLinkCursor() {
+        return CLASS.dragLinkCursor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *dragCopyCursor</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSCursor dragCopyCursor() {
+        return CLASS.dragCopyCursor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *contextualMenuCursor</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSCursor contextualMenuCursor() {
+        return CLASS.contextualMenuCursor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *pointingHandCursor</code>
+     *
+     * @since macOS 10.0
+     */
+    public static NSCursor pointingHandCursor() {
+        return CLASS.pointingHandCursor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *closedHandCursor</code>
+     *
+     * @since macOS 10.0
+     */
+    public static NSCursor closedHandCursor() {
+        return CLASS.closedHandCursor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *openHandCursor</code>
+     *
+     * @since macOS 10.0
+     */
+    public static NSCursor openHandCursor() {
+        return CLASS.openHandCursor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *IBeamCursor</code>
+     *
+     * @since macOS 10.0
+     */
+    public static NSCursor IBeamCursor() {
+        return CLASS.IBeamCursor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *IBeamCursorForVerticalLayout</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSCursor IBeamCursorForVerticalLayout() {
+        return CLASS.IBeamCursorForVerticalLayout();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *zoomInCursor</code>
+     *
+     * @since macOS 15.0
+     */
+    public static NSCursor zoomInCursor() {
+        return CLASS.zoomInCursor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *zoomOutCursor</code>
+     *
+     * @since macOS 15.0
+     */
+    public static NSCursor zoomOutCursor() {
+        return CLASS.zoomOutCursor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *columnResizeCursor</code>
+     *
+     * @since macOS 15.0
+     */
+    public static NSCursor columnResizeCursor() {
+        return CLASS.columnResizeCursor();
+    }
+
+    /**
+     * <code>+ (NSCursor *)columnResizeCursorInDirections:(NSHorizontalDirections)directions</code>
+     *
+     * @since macOS 15.0
+     */
+    public static NSCursor columnResizeCursorInDirections(NSUInteger directions) {
+        return CLASS.columnResizeCursorInDirections(directions);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *rowResizeCursor</code>
+     *
+     * @since macOS 15.0
+     */
+    public static NSCursor rowResizeCursor() {
+        return CLASS.rowResizeCursor();
+    }
+
+    /**
+     * <code>+ (NSCursor *)rowResizeCursorInDirections:(NSVerticalDirections)directions</code>
+     *
+     * @since macOS 15.0
+     */
+    public static NSCursor rowResizeCursorInDirections(NSUInteger directions) {
+        return CLASS.rowResizeCursorInDirections(directions);
+    }
+
+    /**
+     * <code>+ (NSCursor *)frameResizeCursorFromPosition:(NSCursorFrameResizePosition)position inDirections:(NSCursorFrameResizeDirections)directions</code>
+     *
+     * @since macOS 15.0
+     */
+    public static NSCursor frameResizeCursorFromPosition_inDirections(NSUInteger position, NSUInteger directions) {
+        return CLASS.frameResizeCursorFromPosition_inDirections(position, directions);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *currentSystemCursor</code>
+     *
+     * @since macOS 10.6
+     * @deprecated Deprecated in macOS 100000. No longer recommended. Use ScreenCaptureKit to capture the screen. Use the `showsCursor` property on `SCStreamConfiguration` to control whether or not to include the cursor in the capture. Or, use `NSCursor.currentCursor` if needing to just get the current cursor for this application.
+     */
+    @Deprecated
+    public static NSCursor currentSystemCursor() {
+        return CLASS.currentSystemCursor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *resizeLeftCursor</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 100000. Use either `+[NSCursor columnResizeCursorInDirections:]` or `+[NSCursor frameResizeCursorFromPosition:inDirections:]` instead, depending on whether a divider is being re-positioned or a rectangular frame is being resized.
+     */
+    @Deprecated
+    public static NSCursor resizeLeftCursor() {
+        return CLASS.resizeLeftCursor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *resizeRightCursor</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 100000. Use either `+[NSCursor columnResizeCursorInDirections:]` or `+[NSCursor frameResizeCursorFromPosition:inDirections:]` instead, depending on whether a divider is being re-positioned or a rectangular frame is being resized.
+     */
+    @Deprecated
+    public static NSCursor resizeRightCursor() {
+        return CLASS.resizeRightCursor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *resizeLeftRightCursor</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 100000. Use either `+[NSCursor columnResizeCursorInDirections:]` or `+[NSCursor frameResizeCursorFromPosition:inDirections:]` instead, depending on whether a divider is being re-positioned or a rectangular frame is being resized.
+     */
+    @Deprecated
+    public static NSCursor resizeLeftRightCursor() {
+        return CLASS.resizeLeftRightCursor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *resizeUpCursor</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 100000. Use either `+[NSCursor rowResizeCursorInDirections:]` or `+[NSCursor frameResizeCursorFromPosition:inDirections:]` instead, depending on whether a divider is being re-positioned or a rectangular frame is being resized.
+     */
+    @Deprecated
+    public static NSCursor resizeUpCursor() {
+        return CLASS.resizeUpCursor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *resizeDownCursor</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 100000. Use either `+[NSCursor rowResizeCursorInDirections:]` or `+[NSCursor frameResizeCursorFromPosition:inDirections:]` instead, depending on whether a divider is being re-positioned or a rectangular frame is being resized.
+     */
+    @Deprecated
+    public static NSCursor resizeDownCursor() {
+        return CLASS.resizeDownCursor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCursor *resizeUpDownCursor</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 100000. Use either `+[NSCursor rowResizeCursorInDirections:]` or `+[NSCursor frameResizeCursorFromPosition:inDirections:]` instead, depending on whether a divider is being re-positioned or a rectangular frame is being resized.
+     */
+    @Deprecated
+    public static NSCursor resizeUpDownCursor() {
+        return CLASS.resizeUpDownCursor();
+    }
+
+    /**
      * <code>- (instancetype)initWithImage:(NSImage *)newImage hotSpot:(NSPoint)point</code>
      *
      * @since macOS 10.0

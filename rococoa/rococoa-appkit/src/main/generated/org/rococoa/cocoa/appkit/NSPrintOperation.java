@@ -107,6 +107,97 @@ public abstract class NSPrintOperation extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPrintOperation new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPrintOperation allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPrintOperation alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSPrintOperation *)printOperationWithView:(NSView *)view printInfo:(NSPrintInfo *)printInfo</code>
+     */
+    public static NSPrintOperation printOperationWithView_printInfo(NSView view, NSPrintInfo printInfo) {
+        return CLASS.printOperationWithView_printInfo(view, printInfo);
+    }
+
+    /**
+     * <code>+ (NSPrintOperation *)PDFOperationWithView:(NSView *)view insideRect:(NSRect)rect toData:(NSMutableData *)data printInfo:(NSPrintInfo *)printInfo</code>
+     */
+    public static NSPrintOperation PDFOperationWithView_insideRect_toData_printInfo(NSView view, NSRect rect, NSMutableData data, NSPrintInfo printInfo) {
+        return CLASS.PDFOperationWithView_insideRect_toData_printInfo(view, rect, data, printInfo);
+    }
+
+    /**
+     * <code>+ (NSPrintOperation *)PDFOperationWithView:(NSView *)view insideRect:(NSRect)rect toPath:(NSString *)path printInfo:(NSPrintInfo *)printInfo</code>
+     */
+    public static NSPrintOperation PDFOperationWithView_insideRect_toPath_printInfo(NSView view, NSRect rect, String path, NSPrintInfo printInfo) {
+        return CLASS.PDFOperationWithView_insideRect_toPath_printInfo(view, rect, path, printInfo);
+    }
+
+    /**
+     * <code>+ (NSPrintOperation *)EPSOperationWithView:(NSView *)view insideRect:(NSRect)rect toData:(NSMutableData *)data printInfo:(NSPrintInfo *)printInfo</code>
+     */
+    public static NSPrintOperation EPSOperationWithView_insideRect_toData_printInfo(NSView view, NSRect rect, NSMutableData data, NSPrintInfo printInfo) {
+        return CLASS.EPSOperationWithView_insideRect_toData_printInfo(view, rect, data, printInfo);
+    }
+
+    /**
+     * <code>+ (NSPrintOperation *)EPSOperationWithView:(NSView *)view insideRect:(NSRect)rect toPath:(NSString *)path printInfo:(NSPrintInfo *)printInfo</code>
+     */
+    public static NSPrintOperation EPSOperationWithView_insideRect_toPath_printInfo(NSView view, NSRect rect, String path, NSPrintInfo printInfo) {
+        return CLASS.EPSOperationWithView_insideRect_toPath_printInfo(view, rect, path, printInfo);
+    }
+
+    /**
+     * <code>+ (NSPrintOperation *)printOperationWithView:(NSView *)view</code>
+     */
+    public static NSPrintOperation printOperationWithView(NSView view) {
+        return CLASS.printOperationWithView(view);
+    }
+
+    /**
+     * <code>+ (NSPrintOperation *)PDFOperationWithView:(NSView *)view insideRect:(NSRect)rect toData:(NSMutableData *)data</code>
+     */
+    public static NSPrintOperation PDFOperationWithView_insideRect_toData(NSView view, NSRect rect, NSMutableData data) {
+        return CLASS.PDFOperationWithView_insideRect_toData(view, rect, data);
+    }
+
+    /**
+     * <code>+ (NSPrintOperation *)EPSOperationWithView:(NSView *)view insideRect:(NSRect)rect toData:(NSMutableData *)data</code>
+     */
+    public static NSPrintOperation EPSOperationWithView_insideRect_toData(NSView view, NSRect rect, NSMutableData data) {
+        return CLASS.EPSOperationWithView_insideRect_toData(view, rect, data);
+    }
+
+    /**
+     * <code>&#64;property (class) NSPrintOperation *currentOperation</code>
+     */
+    public static NSPrintOperation currentOperation() {
+        return CLASS.currentOperation();
+    }
+
+    /**
+     * <code>&#64;property (class) NSPrintOperation *currentOperation</code>
+     */
+    public static void setCurrentOperation(NSPrintOperation currentOperation) {
+        CLASS.setCurrentOperation(currentOperation);
+    }
+
+    /**
      * <code>&#64;property (readonly) BOOL copyingOperation</code>
      */
     public abstract boolean isCopyingOperation();

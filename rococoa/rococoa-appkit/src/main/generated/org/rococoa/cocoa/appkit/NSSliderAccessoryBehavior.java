@@ -92,6 +92,72 @@ public abstract class NSSliderAccessoryBehavior extends NSObject implements NSCo
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSSliderAccessoryBehavior new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSSliderAccessoryBehavior allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSSliderAccessoryBehavior alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSSliderAccessoryBehavior *automaticBehavior</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSSliderAccessoryBehavior automaticBehavior() {
+        return CLASS.automaticBehavior();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSSliderAccessoryBehavior *valueStepBehavior</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSSliderAccessoryBehavior valueStepBehavior() {
+        return CLASS.valueStepBehavior();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSSliderAccessoryBehavior *valueResetBehavior</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSSliderAccessoryBehavior valueResetBehavior() {
+        return CLASS.valueResetBehavior();
+    }
+
+    /**
+     * <code>+ (NSSliderAccessoryBehavior *)behaviorWithTarget:(id)target action:(SEL)action</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSSliderAccessoryBehavior behaviorWithTarget_action(ID target, Selector action) {
+        return CLASS.behaviorWithTarget_action(target, action);
+    }
+
+    /**
+     * <code>+ (NSSliderAccessoryBehavior *)behaviorWithHandler:(void (^)(NSSliderAccessory * _Nonnull))handler</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSSliderAccessoryBehavior behaviorWithHandler(ID handler) {
+        return CLASS.behaviorWithHandler(handler);
+    }
+
+    /**
      * <code>- (void)handleAction:(NSSliderAccessory *)sender</code>
      *
      * @since macOS 10.12

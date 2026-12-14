@@ -55,6 +55,34 @@ public abstract class NSPipe extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPipe new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPipe allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPipe alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSPipe *)pipe</code>
+     */
+    public static NSPipe pipe() {
+        return CLASS.pipe();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSFileHandle *fileHandleForReading</code>
      */
     public abstract NSFileHandle fileHandleForReading();

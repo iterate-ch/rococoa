@@ -132,6 +132,125 @@ public abstract class NSImageSymbolConfiguration extends NSObject implements NSC
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSImageSymbolConfiguration new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSImageSymbolConfiguration allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSImageSymbolConfiguration alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)configurationWithPointSize:(CGFloat)pointSize weight:(NSFontWeight)weight scale:(NSImageSymbolScale)scale</code>
+     */
+    public static NSImageSymbolConfiguration configurationWithPointSize_weight_scale(CGFloat pointSize, CGFloat weight, NSInteger scale) {
+        return CLASS.configurationWithPointSize_weight_scale(pointSize, weight, scale);
+    }
+
+    /**
+     * <code>+ (instancetype)configurationWithPointSize:(CGFloat)pointSize weight:(NSFontWeight)weight</code>
+     */
+    public static NSImageSymbolConfiguration configurationWithPointSize_weight(CGFloat pointSize, CGFloat weight) {
+        return CLASS.configurationWithPointSize_weight(pointSize, weight);
+    }
+
+    /**
+     * <code>+ (instancetype)configurationWithTextStyle:(NSFontTextStyle)style scale:(NSImageSymbolScale)scale</code>
+     */
+    public static NSImageSymbolConfiguration configurationWithTextStyle_scale(String style, NSInteger scale) {
+        return CLASS.configurationWithTextStyle_scale(style, scale);
+    }
+
+    /**
+     * <code>+ (instancetype)configurationWithTextStyle:(NSFontTextStyle)style</code>
+     */
+    public static NSImageSymbolConfiguration configurationWithTextStyle(String style) {
+        return CLASS.configurationWithTextStyle(style);
+    }
+
+    /**
+     * <code>+ (instancetype)configurationWithScale:(NSImageSymbolScale)scale</code>
+     */
+    public static NSImageSymbolConfiguration configurationWithScale(NSInteger scale) {
+        return CLASS.configurationWithScale(scale);
+    }
+
+    /**
+     * <code>+ (instancetype)configurationPreferringMonochrome</code>
+     *
+     * @since macOS 13.0
+     */
+    public static NSImageSymbolConfiguration configurationPreferringMonochrome() {
+        return CLASS.configurationPreferringMonochrome();
+    }
+
+    /**
+     * <code>+ (instancetype)configurationPreferringHierarchical</code>
+     *
+     * @since macOS 13.0
+     */
+    public static NSImageSymbolConfiguration configurationPreferringHierarchical() {
+        return CLASS.configurationPreferringHierarchical();
+    }
+
+    /**
+     * <code>+ (instancetype)configurationWithHierarchicalColor:(NSColor *)hierarchicalColor</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSImageSymbolConfiguration configurationWithHierarchicalColor(NSColor hierarchicalColor) {
+        return CLASS.configurationWithHierarchicalColor(hierarchicalColor);
+    }
+
+    /**
+     * <code>+ (instancetype)configurationWithPaletteColors:(NSArray&lt;NSColor *&gt; *)paletteColors</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSImageSymbolConfiguration configurationWithPaletteColors(NSArray paletteColors) {
+        return CLASS.configurationWithPaletteColors(paletteColors);
+    }
+
+    /**
+     * <code>+ (instancetype)configurationPreferringMulticolor</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSImageSymbolConfiguration configurationPreferringMulticolor() {
+        return CLASS.configurationPreferringMulticolor();
+    }
+
+    /**
+     * <code>+ (instancetype)configurationWithVariableValueMode:(NSImageSymbolVariableValueMode)variableValueMode</code>
+     *
+     * @since macOS 26.0
+     */
+    public static NSImageSymbolConfiguration configurationWithVariableValueMode(NSInteger variableValueMode) {
+        return CLASS.configurationWithVariableValueMode(variableValueMode);
+    }
+
+    /**
+     * <code>+ (instancetype)configurationWithColorRenderingMode:(NSImageSymbolColorRenderingMode)mode</code>
+     *
+     * @since macOS 26.0
+     */
+    public static NSImageSymbolConfiguration configurationWithColorRenderingMode(NSInteger mode) {
+        return CLASS.configurationWithColorRenderingMode(mode);
+    }
+
+    /**
      * <code>- (instancetype)configurationByApplyingConfiguration:(NSImageSymbolConfiguration *)configuration</code>
      *
      * @since macOS 12.0

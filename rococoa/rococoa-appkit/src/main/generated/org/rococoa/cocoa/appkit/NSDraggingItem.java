@@ -56,6 +56,27 @@ public abstract class NSDraggingItem extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSDraggingItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSDraggingItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSDraggingItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithPasteboardWriter:(id&lt;NSPasteboardWriting&gt;)pasteboardWriter</code>
      */
     public abstract NSDraggingItem initWithPasteboardWriter(ID pasteboardWriter);

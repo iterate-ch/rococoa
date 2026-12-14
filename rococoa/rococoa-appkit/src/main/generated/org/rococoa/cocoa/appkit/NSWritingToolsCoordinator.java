@@ -64,6 +64,34 @@ public abstract class NSWritingToolsCoordinator extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSWritingToolsCoordinator new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSWritingToolsCoordinator allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSWritingToolsCoordinator alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL isWritingToolsAvailable</code>
+     */
+    public static boolean isWritingToolsAvailable() {
+        return CLASS.isWritingToolsAvailable();
+    }
+
+    /**
      * <code>- (instancetype)initWithDelegate:(id&lt;NSWritingToolsCoordinatorDelegate&gt;)delegate</code>
      */
     public abstract NSWritingToolsCoordinator initWithDelegate(ID delegate);

@@ -57,6 +57,27 @@ public abstract class NSDiffableDataSourceSnapshot extends NSObject implements N
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSDiffableDataSourceSnapshot new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSDiffableDataSourceSnapshot allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSDiffableDataSourceSnapshot alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSInteger numberOfItems</code>
      */
     public abstract NSInteger numberOfItems();

@@ -54,6 +54,27 @@ public abstract class NSCollectionLayoutSize extends NSObject implements NSCopyi
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCollectionLayoutSize allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCollectionLayoutSize alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)sizeWithWidthDimension:(NSCollectionLayoutDimension *)width heightDimension:(NSCollectionLayoutDimension *)height</code>
+     */
+    public static NSCollectionLayoutSize sizeWithWidthDimension_heightDimension(NSCollectionLayoutDimension width, NSCollectionLayoutDimension height) {
+        return CLASS.sizeWithWidthDimension_heightDimension(width, height);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSCollectionLayoutDimension *widthDimension</code>
      */
     public abstract NSCollectionLayoutDimension widthDimension();

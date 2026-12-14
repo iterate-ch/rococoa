@@ -61,6 +61,36 @@ public abstract class NSXPCInterface extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSXPCInterface new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSXPCInterface allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSXPCInterface alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSXPCInterface *)interfaceWithProtocol:(Protocol *)protocol</code>
+     *
+     * @since macOS 10.8
+     */
+    public static NSXPCInterface interfaceWithProtocol(ID protocol) {
+        return CLASS.interfaceWithProtocol(protocol);
+    }
+
+    /**
      * <code>&#64;property Protocol *protocol</code>
      *
      * @since macOS 10.8

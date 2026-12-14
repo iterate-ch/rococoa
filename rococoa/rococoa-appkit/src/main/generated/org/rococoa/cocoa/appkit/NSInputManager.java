@@ -84,6 +84,60 @@ public abstract class NSInputManager extends NSObject implements NSTextInput {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSInputManager new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSInputManager allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSInputManager alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSInputManager *)currentInputManager</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.6.
+     */
+    @Deprecated
+    public static NSInputManager currentInputManager() {
+        return CLASS.currentInputManager();
+    }
+
+    /**
+     * <code>+ (void)cycleToNextInputLanguage:(id)sender</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.6.
+     */
+    @Deprecated
+    public static void cycleToNextInputLanguage(ID sender) {
+        CLASS.cycleToNextInputLanguage(sender);
+    }
+
+    /**
+     * <code>+ (void)cycleToNextInputServerInLanguage:(id)sender</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.6.
+     */
+    @Deprecated
+    public static void cycleToNextInputServerInLanguage(ID sender) {
+        CLASS.cycleToNextInputServerInLanguage(sender);
+    }
+
+    /**
      * <code>- (NSInputManager *)initWithName:(NSString *)inputServerName host:(NSString *)hostName</code>
      *
      * @since macOS 10.0

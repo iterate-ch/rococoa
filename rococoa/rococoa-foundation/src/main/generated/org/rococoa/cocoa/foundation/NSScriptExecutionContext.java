@@ -56,6 +56,34 @@ public abstract class NSScriptExecutionContext extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSScriptExecutionContext new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSScriptExecutionContext allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSScriptExecutionContext alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSScriptExecutionContext *)sharedScriptExecutionContext</code>
+     */
+    public static NSScriptExecutionContext sharedScriptExecutionContext() {
+        return CLASS.sharedScriptExecutionContext();
+    }
+
+    /**
      * <code>&#64;property id topLevelObject</code>
      */
     public abstract NSObject topLevelObject();

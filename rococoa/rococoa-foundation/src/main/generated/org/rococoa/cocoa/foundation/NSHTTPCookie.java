@@ -73,6 +73,54 @@ public abstract class NSHTTPCookie extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSHTTPCookie new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSHTTPCookie allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSHTTPCookie alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSHTTPCookie *)cookieWithProperties:(NSDictionary&lt;NSHTTPCookiePropertyKey,id&gt; *)properties</code>
+     *
+     * @since macOS 10.2
+     */
+    public static NSHTTPCookie cookieWithProperties(NSDictionary properties) {
+        return CLASS.cookieWithProperties(properties);
+    }
+
+    /**
+     * <code>+ (NSDictionary&lt;NSString *,NSString *&gt; *)requestHeaderFieldsWithCookies:(NSArray&lt;NSHTTPCookie *&gt; *)cookies</code>
+     *
+     * @since macOS 10.2
+     */
+    public static NSDictionary requestHeaderFieldsWithCookies(NSArray cookies) {
+        return CLASS.requestHeaderFieldsWithCookies(cookies);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSHTTPCookie *&gt; *)cookiesWithResponseHeaderFields:(NSDictionary&lt;NSString *,NSString *&gt; *)headerFields forURL:(NSURL *)URL</code>
+     *
+     * @since macOS 10.2
+     */
+    public static NSArray cookiesWithResponseHeaderFields_forURL(NSDictionary headerFields, NSURL URL) {
+        return CLASS.cookiesWithResponseHeaderFields_forURL(headerFields, URL);
+    }
+
+    /**
      * <code>- (instancetype)initWithProperties:(NSDictionary&lt;NSHTTPCookiePropertyKey,id&gt; *)properties</code>
      *
      * @since macOS 10.2

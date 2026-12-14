@@ -55,6 +55,34 @@ public abstract class NSNotificationQueue extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSNotificationQueue new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSNotificationQueue allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSNotificationQueue alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSNotificationQueue *defaultQueue</code>
+     */
+    public static NSNotificationQueue defaultQueue() {
+        return CLASS.defaultQueue();
+    }
+
+    /**
      * <code>- (instancetype)initWithNotificationCenter:(NSNotificationCenter *)notificationCenter</code>
      */
     public abstract NSNotificationQueue initWithNotificationCenter(NSNotificationCenter notificationCenter);

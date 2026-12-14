@@ -75,6 +75,59 @@ public abstract class NSDateFormatter extends NSFormatter {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSDateFormatter new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSDateFormatter allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSDateFormatter alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSString *)localizedStringFromDate:(NSDate *)date dateStyle:(NSDateFormatterStyle)dstyle timeStyle:(NSDateFormatterStyle)tstyle</code>
+     *
+     * @since macOS 10.6
+     */
+    public static String localizedStringFromDate_dateStyle_timeStyle(NSDate date, NSUInteger dstyle, NSUInteger tstyle) {
+        return CLASS.localizedStringFromDate_dateStyle_timeStyle(date, dstyle, tstyle);
+    }
+
+    /**
+     * <code>+ (NSString *)dateFormatFromTemplate:(NSString *)tmplate options:(NSUInteger)opts locale:(NSLocale *)locale</code>
+     *
+     * @since macOS 10.6
+     */
+    public static String dateFormatFromTemplate_options_locale(String tmplate, NSUInteger opts, NSLocale locale) {
+        return CLASS.dateFormatFromTemplate_options_locale(tmplate, opts, locale);
+    }
+
+    /**
+     * <code>&#64;property (class) NSDateFormatterBehavior defaultFormatterBehavior</code>
+     */
+    public static NSUInteger defaultFormatterBehavior() {
+        return CLASS.defaultFormatterBehavior();
+    }
+
+    /**
+     * <code>&#64;property (class) NSDateFormatterBehavior defaultFormatterBehavior</code>
+     */
+    public static void setDefaultFormatterBehavior(NSUInteger defaultFormatterBehavior) {
+        CLASS.setDefaultFormatterBehavior(defaultFormatterBehavior);
+    }
+
+    /**
      * <code>&#64;property NSFormattingContext formattingContext</code>
      *
      * @since macOS 10.10

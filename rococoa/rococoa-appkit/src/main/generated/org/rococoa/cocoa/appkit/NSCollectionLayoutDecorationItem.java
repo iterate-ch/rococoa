@@ -65,6 +65,41 @@ public abstract class NSCollectionLayoutDecorationItem extends NSCollectionLayou
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCollectionLayoutDecorationItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCollectionLayoutDecorationItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)itemWithLayoutSize:(NSCollectionLayoutSize *)layoutSize</code>
+     */
+    public static NSCollectionLayoutDecorationItem itemWithLayoutSize(NSCollectionLayoutSize layoutSize) {
+        return CLASS.itemWithLayoutSize(layoutSize);
+    }
+
+    /**
+     * <code>+ (instancetype)itemWithLayoutSize:(NSCollectionLayoutSize *)layoutSize supplementaryItems:(NSArray&lt;NSCollectionLayoutSupplementaryItem *&gt; *)supplementaryItems</code>
+     */
+    public static NSCollectionLayoutDecorationItem itemWithLayoutSize_supplementaryItems(NSCollectionLayoutSize layoutSize, NSArray supplementaryItems) {
+        return CLASS.itemWithLayoutSize_supplementaryItems(layoutSize, supplementaryItems);
+    }
+
+    /**
+     * <code>+ (instancetype)backgroundDecorationItemWithElementKind:(NSString *)elementKind</code>
+     */
+    public static NSCollectionLayoutDecorationItem backgroundDecorationItemWithElementKind(String elementKind) {
+        return CLASS.backgroundDecorationItemWithElementKind(elementKind);
+    }
+
+    /**
      * <code>&#64;property NSInteger zIndex</code>
      */
     public abstract NSInteger zIndex();

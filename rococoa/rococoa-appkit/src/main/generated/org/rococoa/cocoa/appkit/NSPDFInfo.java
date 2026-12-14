@@ -60,6 +60,27 @@ public abstract class NSPDFInfo extends NSObject implements NSCopying, NSCoding 
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPDFInfo new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPDFInfo allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPDFInfo alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSURL *URL</code>
      */
     public abstract NSURL URL();

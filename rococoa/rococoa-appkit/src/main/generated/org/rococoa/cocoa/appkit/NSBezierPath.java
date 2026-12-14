@@ -176,6 +176,185 @@ public abstract class NSBezierPath extends NSObject implements NSCopying, NSSecu
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSBezierPath new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSBezierPath allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSBezierPath alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSBezierPath *)bezierPath</code>
+     */
+    public static NSBezierPath bezierPath() {
+        return CLASS.bezierPath();
+    }
+
+    /**
+     * <code>+ (NSBezierPath *)bezierPathWithRect:(NSRect)rect</code>
+     */
+    public static NSBezierPath bezierPathWithRect(NSRect rect) {
+        return CLASS.bezierPathWithRect(rect);
+    }
+
+    /**
+     * <code>+ (NSBezierPath *)bezierPathWithOvalInRect:(NSRect)rect</code>
+     */
+    public static NSBezierPath bezierPathWithOvalInRect(NSRect rect) {
+        return CLASS.bezierPathWithOvalInRect(rect);
+    }
+
+    /**
+     * <code>+ (NSBezierPath *)bezierPathWithRoundedRect:(NSRect)rect xRadius:(CGFloat)xRadius yRadius:(CGFloat)yRadius</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSBezierPath bezierPathWithRoundedRect_xRadius_yRadius(NSRect rect, CGFloat xRadius, CGFloat yRadius) {
+        return CLASS.bezierPathWithRoundedRect_xRadius_yRadius(rect, xRadius, yRadius);
+    }
+
+    /**
+     * <code>+ (NSBezierPath *)bezierPathWithCGPath:(CGPathRef)cgPath</code>
+     *
+     * @since macOS 14.0
+     */
+    public static NSBezierPath bezierPathWithCGPath(Pointer cgPath) {
+        return CLASS.bezierPathWithCGPath(cgPath);
+    }
+
+    /**
+     * <code>+ (void)fillRect:(NSRect)rect</code>
+     */
+    public static void fillRect(NSRect rect) {
+        CLASS.fillRect(rect);
+    }
+
+    /**
+     * <code>+ (void)strokeRect:(NSRect)rect</code>
+     */
+    public static void strokeRect(NSRect rect) {
+        CLASS.strokeRect(rect);
+    }
+
+    /**
+     * <code>+ (void)clipRect:(NSRect)rect</code>
+     */
+    public static void clipRect(NSRect rect) {
+        CLASS.clipRect(rect);
+    }
+
+    /**
+     * <code>+ (void)strokeLineFromPoint:(NSPoint)point1 toPoint:(NSPoint)point2</code>
+     */
+    public static void strokeLineFromPoint_toPoint(NSPoint point1, NSPoint point2) {
+        CLASS.strokeLineFromPoint_toPoint(point1, point2);
+    }
+
+    /**
+     * <code>+ (void)drawPackedGlyphs:(const char *)packedGlyphs atPoint:(NSPoint)point</code>
+     */
+    public static void drawPackedGlyphs_atPoint(Pointer packedGlyphs, NSPoint point) {
+        CLASS.drawPackedGlyphs_atPoint(packedGlyphs, point);
+    }
+
+    /**
+     * <code>&#64;property (class) CGFloat defaultMiterLimit</code>
+     */
+    public static CGFloat defaultMiterLimit() {
+        return CLASS.defaultMiterLimit();
+    }
+
+    /**
+     * <code>&#64;property (class) CGFloat defaultMiterLimit</code>
+     */
+    public static void setDefaultMiterLimit(CGFloat defaultMiterLimit) {
+        CLASS.setDefaultMiterLimit(defaultMiterLimit);
+    }
+
+    /**
+     * <code>&#64;property (class) CGFloat defaultFlatness</code>
+     */
+    public static CGFloat defaultFlatness() {
+        return CLASS.defaultFlatness();
+    }
+
+    /**
+     * <code>&#64;property (class) CGFloat defaultFlatness</code>
+     */
+    public static void setDefaultFlatness(CGFloat defaultFlatness) {
+        CLASS.setDefaultFlatness(defaultFlatness);
+    }
+
+    /**
+     * <code>&#64;property (class) NSWindingRule defaultWindingRule</code>
+     */
+    public static NSUInteger defaultWindingRule() {
+        return CLASS.defaultWindingRule();
+    }
+
+    /**
+     * <code>&#64;property (class) NSWindingRule defaultWindingRule</code>
+     */
+    public static void setDefaultWindingRule(NSUInteger defaultWindingRule) {
+        CLASS.setDefaultWindingRule(defaultWindingRule);
+    }
+
+    /**
+     * <code>&#64;property (class) NSLineCapStyle defaultLineCapStyle</code>
+     */
+    public static NSUInteger defaultLineCapStyle() {
+        return CLASS.defaultLineCapStyle();
+    }
+
+    /**
+     * <code>&#64;property (class) NSLineCapStyle defaultLineCapStyle</code>
+     */
+    public static void setDefaultLineCapStyle(NSUInteger defaultLineCapStyle) {
+        CLASS.setDefaultLineCapStyle(defaultLineCapStyle);
+    }
+
+    /**
+     * <code>&#64;property (class) NSLineJoinStyle defaultLineJoinStyle</code>
+     */
+    public static NSUInteger defaultLineJoinStyle() {
+        return CLASS.defaultLineJoinStyle();
+    }
+
+    /**
+     * <code>&#64;property (class) NSLineJoinStyle defaultLineJoinStyle</code>
+     */
+    public static void setDefaultLineJoinStyle(NSUInteger defaultLineJoinStyle) {
+        CLASS.setDefaultLineJoinStyle(defaultLineJoinStyle);
+    }
+
+    /**
+     * <code>&#64;property (class) CGFloat defaultLineWidth</code>
+     */
+    public static CGFloat defaultLineWidth() {
+        return CLASS.defaultLineWidth();
+    }
+
+    /**
+     * <code>&#64;property (class) CGFloat defaultLineWidth</code>
+     */
+    public static void setDefaultLineWidth(CGFloat defaultLineWidth) {
+        CLASS.setDefaultLineWidth(defaultLineWidth);
+    }
+
+    /**
      * <code>&#64;property CGPathRef CGPath</code>
      *
      * @since macOS 14.0
