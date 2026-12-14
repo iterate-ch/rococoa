@@ -57,6 +57,27 @@ public abstract class NSShadow extends NSObject implements NSCopying, NSSecureCo
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSShadow new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSShadow allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSShadow alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

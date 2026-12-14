@@ -59,6 +59,34 @@ public abstract class NSViewLayoutRegion extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSViewLayoutRegion allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSViewLayoutRegion alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSViewLayoutRegion *)safeAreaLayoutRegionWithCornerAdaptation:(NSViewLayoutRegionAdaptivityAxis)adaptivityAxis</code>
+     */
+    public static NSViewLayoutRegion safeAreaLayoutRegionWithCornerAdaptation(NSInteger adaptivityAxis) {
+        return CLASS.safeAreaLayoutRegionWithCornerAdaptation(adaptivityAxis);
+    }
+
+    /**
+     * <code>+ (NSViewLayoutRegion *)marginsLayoutRegionWithCornerAdaptation:(NSViewLayoutRegionAdaptivityAxis)adaptivityAxis</code>
+     */
+    public static NSViewLayoutRegion marginsLayoutRegionWithCornerAdaptation(NSInteger adaptivityAxis) {
+        return CLASS.marginsLayoutRegionWithCornerAdaptation(adaptivityAxis);
+    }
+
+    /**
      * <code>- (instancetype)self</code>
      */
     public abstract NSViewLayoutRegion self();

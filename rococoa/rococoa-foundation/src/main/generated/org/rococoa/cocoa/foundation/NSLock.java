@@ -50,6 +50,27 @@ public abstract class NSLock extends NSObject implements NSLocking {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSLock new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSLock allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSLock alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (BOOL)tryLock</code>
      */
     public abstract boolean tryLock();

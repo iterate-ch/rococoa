@@ -67,6 +67,45 @@ public abstract class NSOrderedCollectionChange extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSOrderedCollectionChange new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSOrderedCollectionChange allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSOrderedCollectionChange alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSOrderedCollectionChange&lt;ObjectType&gt; *)changeWithObject:(ObjectType)anObject type:(NSCollectionChangeType)type index:(NSUInteger)index</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSOrderedCollectionChange changeWithObject_type_index(ID anObject, NSInteger type, NSUInteger index) {
+        return CLASS.changeWithObject_type_index(anObject, type, index);
+    }
+
+    /**
+     * <code>+ (NSOrderedCollectionChange&lt;ObjectType&gt; *)changeWithObject:(ObjectType)anObject type:(NSCollectionChangeType)type index:(NSUInteger)index associatedIndex:(NSUInteger)associatedIndex</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSOrderedCollectionChange changeWithObject_type_index_associatedIndex(ID anObject, NSInteger type, NSUInteger index, NSUInteger associatedIndex) {
+        return CLASS.changeWithObject_type_index_associatedIndex(anObject, type, index, associatedIndex);
+    }
+
+    /**
      * <code>&#64;property (readonly) ObjectType object</code>
      *
      * @since macOS 10.15

@@ -60,6 +60,34 @@ public abstract class NSPDFPanel extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPDFPanel new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPDFPanel allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPDFPanel alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSPDFPanel *)panel</code>
+     */
+    public static NSPDFPanel panel() {
+        return CLASS.panel();
+    }
+
+    /**
      * <code>&#64;property NSViewController *accessoryController</code>
      */
     public abstract NSViewController accessoryController();

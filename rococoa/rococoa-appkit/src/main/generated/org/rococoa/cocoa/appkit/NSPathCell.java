@@ -33,6 +33,7 @@ import org.rococoa.cocoa.foundation.NSInteger;
 import org.rococoa.cocoa.foundation.NSObject;
 import org.rococoa.cocoa.foundation.NSPoint;
 import org.rococoa.cocoa.foundation.NSRect;
+import org.rococoa.cocoa.foundation.NSUInteger;
 import org.rococoa.cocoa.foundation.NSURL;
 
 /**
@@ -65,6 +66,55 @@ public abstract class NSPathCell extends NSActionCell implements NSMenuItemValid
          * <code>+ (instancetype)alloc</code>
          */
         NSPathCell alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPathCell new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPathCell allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPathCell alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL prefersTrackingUntilMouseUp</code>
+     */
+    public static boolean prefersTrackingUntilMouseUp() {
+        return CLASS.prefersTrackingUntilMouseUp();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSMenu *defaultMenu</code>
+     */
+    public static NSMenu defaultMenu() {
+        return CLASS.defaultMenu();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSFocusRingType defaultFocusRingType</code>
+     */
+    public static NSUInteger defaultFocusRingType() {
+        return CLASS.defaultFocusRingType();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) Class pathComponentCellClass</code>
+     */
+    public static ObjCClass pathComponentCellClass() {
+        return CLASS.pathComponentCellClass();
     }
 
     /**

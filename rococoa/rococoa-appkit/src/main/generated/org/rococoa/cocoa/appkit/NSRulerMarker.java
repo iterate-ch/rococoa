@@ -58,6 +58,27 @@ public abstract class NSRulerMarker extends NSObject implements NSCopying, NSCod
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSRulerMarker new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSRulerMarker allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSRulerMarker alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithRulerView:(NSRulerView *)ruler markerLocation:(CGFloat)location image:(NSImage *)image imageOrigin:(NSPoint)imageOrigin</code>
      */
     public abstract NSRulerMarker initWithRulerView_markerLocation_image_imageOrigin(NSRulerView ruler, CGFloat location, NSImage image, NSPoint imageOrigin);

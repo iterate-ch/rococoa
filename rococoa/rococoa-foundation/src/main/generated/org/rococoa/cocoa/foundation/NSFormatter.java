@@ -52,6 +52,27 @@ public abstract class NSFormatter extends NSObject implements NSCopying, NSCodin
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSFormatter new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSFormatter allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSFormatter alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (NSString *)stringForObjectValue:(id)obj</code>
      */
     public abstract String stringForObjectValue(ID obj);

@@ -22,11 +22,14 @@
 package org.rococoa.cocoa.appkit;
 
 import com.sun.jna.Pointer;
+import org.rococoa.ObjCClass;
 import org.rococoa.Rococoa;
+import org.rococoa.cocoa.foundation.NSArray;
 import org.rococoa.cocoa.foundation.NSCoder;
 import org.rococoa.cocoa.foundation.NSData;
 import org.rococoa.cocoa.foundation.NSInteger;
 import org.rococoa.cocoa.foundation.NSRect;
+import org.rococoa.cocoa.foundation.NSURL;
 
 /**
  * Class <code>NSPDFImageRep</code> declared in <code>AppKit/NSPDFImageRep.h</code>.
@@ -56,6 +59,211 @@ public abstract class NSPDFImageRep extends NSImageRep {
          * <code>+ (instancetype)alloc</code>
          */
         NSPDFImageRep alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPDFImageRep new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPDFImageRep allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPDFImageRep alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (void)registerImageRepClass:(Class)imageRepClass</code>
+     */
+    public static void registerImageRepClass(ObjCClass imageRepClass) {
+        CLASS.registerImageRepClass(imageRepClass);
+    }
+
+    /**
+     * <code>+ (void)unregisterImageRepClass:(Class)imageRepClass</code>
+     */
+    public static void unregisterImageRepClass(ObjCClass imageRepClass) {
+        CLASS.unregisterImageRepClass(imageRepClass);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;Class&gt; *registeredImageRepClasses</code>
+     */
+    public static NSArray registeredImageRepClasses() {
+        return CLASS.registeredImageRepClasses();
+    }
+
+    /**
+     * <code>+ (Class)imageRepClassForFileType:(NSString *)type</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.10. Use +imageRepClassForType: instead
+     */
+    @Deprecated
+    public static ObjCClass imageRepClassForFileType(String type) {
+        return CLASS.imageRepClassForFileType(type);
+    }
+
+    /**
+     * <code>+ (Class)imageRepClassForPasteboardType:(NSPasteboardType)type</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.10. Use +imageRepClassForType: instead
+     */
+    @Deprecated
+    public static ObjCClass imageRepClassForPasteboardType(String type) {
+        return CLASS.imageRepClassForPasteboardType(type);
+    }
+
+    /**
+     * <code>+ (Class)imageRepClassForType:(NSString *)type</code>
+     *
+     * @since macOS 10.5
+     */
+    public static ObjCClass imageRepClassForType(String type) {
+        return CLASS.imageRepClassForType(type);
+    }
+
+    /**
+     * <code>+ (Class)imageRepClassForData:(NSData *)data</code>
+     */
+    public static ObjCClass imageRepClassForData(NSData data) {
+        return CLASS.imageRepClassForData(data);
+    }
+
+    /**
+     * <code>+ (BOOL)canInitWithData:(NSData *)data</code>
+     */
+    public static boolean canInitWithData(NSData data) {
+        return CLASS.canInitWithData(data);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSString *&gt; *)imageUnfilteredFileTypes</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.10. Use +imageUnfilteredTypes instead
+     */
+    @Deprecated
+    public static NSArray imageUnfilteredFileTypes() {
+        return CLASS.imageUnfilteredFileTypes();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSPasteboardType&gt; *)imageUnfilteredPasteboardTypes</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.10. Use +imageUnfilteredTypes instead
+     */
+    @Deprecated
+    public static NSArray imageUnfilteredPasteboardTypes() {
+        return CLASS.imageUnfilteredPasteboardTypes();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSString *&gt; *)imageFileTypes</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.10. Use +imageTypes instead
+     */
+    @Deprecated
+    public static NSArray imageFileTypes() {
+        return CLASS.imageFileTypes();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSPasteboardType&gt; *)imagePasteboardTypes</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.10. Use +imageTypes instead
+     */
+    @Deprecated
+    public static NSArray imagePasteboardTypes() {
+        return CLASS.imagePasteboardTypes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *imageUnfilteredTypes</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSArray imageUnfilteredTypes() {
+        return CLASS.imageUnfilteredTypes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *imageTypes</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSArray imageTypes() {
+        return CLASS.imageTypes();
+    }
+
+    /**
+     * <code>+ (BOOL)canInitWithPasteboard:(NSPasteboard *)pasteboard</code>
+     */
+    public static boolean canInitWithPasteboard(NSPasteboard pasteboard) {
+        return CLASS.canInitWithPasteboard(pasteboard);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSImageRep *&gt; *)imageRepsWithContentsOfFile:(NSString *)filename</code>
+     */
+    public static NSArray imageRepsWithContentsOfFile(String filename) {
+        return CLASS.imageRepsWithContentsOfFile(filename);
+    }
+
+    /**
+     * <code>+ (NSImageRep *)imageRepWithContentsOfFile:(NSString *)filename</code>
+     */
+    public static NSImageRep imageRepWithContentsOfFile(String filename) {
+        return CLASS.imageRepWithContentsOfFile(filename);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSImageRep *&gt; *)imageRepsWithContentsOfURL:(NSURL *)url</code>
+     */
+    public static NSArray imageRepsWithContentsOfURL(NSURL url) {
+        return CLASS.imageRepsWithContentsOfURL(url);
+    }
+
+    /**
+     * <code>+ (NSImageRep *)imageRepWithContentsOfURL:(NSURL *)url</code>
+     */
+    public static NSImageRep imageRepWithContentsOfURL(NSURL url) {
+        return CLASS.imageRepWithContentsOfURL(url);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSImageRep *&gt; *)imageRepsWithPasteboard:(NSPasteboard *)pasteboard</code>
+     */
+    public static NSArray imageRepsWithPasteboard(NSPasteboard pasteboard) {
+        return CLASS.imageRepsWithPasteboard(pasteboard);
+    }
+
+    /**
+     * <code>+ (NSImageRep *)imageRepWithPasteboard:(NSPasteboard *)pasteboard</code>
+     */
+    public static NSImageRep imageRepWithPasteboard(NSPasteboard pasteboard) {
+        return CLASS.imageRepWithPasteboard(pasteboard);
+    }
+
+    /**
+     * <code>+ (instancetype)imageRepWithData:(NSData *)pdfData</code>
+     */
+    public static NSPDFImageRep imageRepWithData(NSData pdfData) {
+        return CLASS.imageRepWithData(pdfData);
     }
 
     /**

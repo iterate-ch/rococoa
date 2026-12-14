@@ -71,6 +71,41 @@ public abstract class NSCollectionViewLayout extends NSObject implements NSCodin
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSCollectionViewLayout new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCollectionViewLayout allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCollectionViewLayout alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) Class layoutAttributesClass</code>
+     */
+    public static ObjCClass layoutAttributesClass() {
+        return CLASS.layoutAttributesClass();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) Class invalidationContextClass</code>
+     */
+    public static ObjCClass invalidationContextClass() {
+        return CLASS.invalidationContextClass();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSCollectionView *collectionView</code>
      */
     public abstract NSCollectionView collectionView();

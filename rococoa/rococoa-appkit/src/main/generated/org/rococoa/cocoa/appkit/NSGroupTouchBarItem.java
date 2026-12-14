@@ -77,6 +77,54 @@ public abstract class NSGroupTouchBarItem extends NSTouchBarItem {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSGroupTouchBarItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSGroupTouchBarItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSGroupTouchBarItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)groupItemWithIdentifier:(NSTouchBarItemIdentifier)identifier items:(NSArray&lt;NSTouchBarItem *&gt; *)items</code>
+     *
+     * @since macOS 10.12.2
+     */
+    public static NSGroupTouchBarItem groupItemWithIdentifier_items(String identifier, NSArray items) {
+        return CLASS.groupItemWithIdentifier_items(identifier, items);
+    }
+
+    /**
+     * <code>+ (instancetype)groupItemWithIdentifier:(NSTouchBarItemIdentifier)identifier items:(NSArray&lt;NSTouchBarItem *&gt; *)items allowedCompressionOptions:(NSUserInterfaceCompressionOptions *)allowedCompressionOptions</code>
+     *
+     * @since macOS 10.13
+     */
+    public static NSGroupTouchBarItem groupItemWithIdentifier_items_allowedCompressionOptions(String identifier, NSArray items, NSUserInterfaceCompressionOptions allowedCompressionOptions) {
+        return CLASS.groupItemWithIdentifier_items_allowedCompressionOptions(identifier, items, allowedCompressionOptions);
+    }
+
+    /**
+     * <code>+ (instancetype)alertStyleGroupItemWithIdentifier:(NSTouchBarItemIdentifier)identifier</code>
+     *
+     * @since macOS 10.13
+     */
+    public static NSGroupTouchBarItem alertStyleGroupItemWithIdentifier(String identifier) {
+        return CLASS.alertStyleGroupItemWithIdentifier(identifier);
+    }
+
+    /**
      * <code>&#64;property NSTouchBar *groupTouchBar</code>
      *
      * @since macOS 10.12.2

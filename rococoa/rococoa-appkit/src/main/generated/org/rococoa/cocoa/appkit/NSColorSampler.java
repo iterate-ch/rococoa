@@ -54,6 +54,27 @@ public abstract class NSColorSampler extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSColorSampler new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSColorSampler allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSColorSampler alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (void)showSamplerWithSelectionHandler:(void (^)(NSColor * _Nullable))selectionHandler</code>
      */
     public abstract void showSamplerWithSelectionHandler(ID selectionHandler);

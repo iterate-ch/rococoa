@@ -51,6 +51,20 @@ public abstract class NSTableViewDiffableDataSource extends NSObject implements 
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTableViewDiffableDataSource allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTableViewDiffableDataSource alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithTableView:(NSTableView *)tableView cellProvider:(NSTableViewDiffableDataSourceCellProvider)cellProvider</code>
      */
     public abstract NSTableViewDiffableDataSource initWithTableView_cellProvider(NSTableView tableView, ID cellProvider);

@@ -57,6 +57,27 @@ public abstract class NSCollectionViewLayoutInvalidationContext extends NSObject
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSCollectionViewLayoutInvalidationContext new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCollectionViewLayoutInvalidationContext allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCollectionViewLayoutInvalidationContext alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property (readonly) BOOL invalidateEverything</code>
      */
     public abstract boolean invalidateEverything();

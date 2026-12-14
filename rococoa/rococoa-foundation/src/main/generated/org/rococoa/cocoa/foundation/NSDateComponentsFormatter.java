@@ -59,6 +59,36 @@ public abstract class NSDateComponentsFormatter extends NSFormatter {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSDateComponentsFormatter new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSDateComponentsFormatter allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSDateComponentsFormatter alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSString *)localizedStringFromDateComponents:(NSDateComponents *)components unitsStyle:(NSDateComponentsFormatterUnitsStyle)unitsStyle</code>
+     *
+     * @since macOS 10.10
+     */
+    public static String localizedStringFromDateComponents_unitsStyle(NSDateComponents components, NSInteger unitsStyle) {
+        return CLASS.localizedStringFromDateComponents_unitsStyle(components, unitsStyle);
+    }
+
+    /**
      * <code>- (NSString *)stringFromDateComponents:(NSDateComponents *)components</code>
      *
      * @since macOS 10.10

@@ -58,6 +58,34 @@ public abstract class NSHapticFeedbackManager extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSHapticFeedbackManager new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSHapticFeedbackManager allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSHapticFeedbackManager alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) id&lt;NSHapticFeedbackPerformer&gt; defaultPerformer</code>
+     */
+    public static NSObject defaultPerformer() {
+        return CLASS.defaultPerformer();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

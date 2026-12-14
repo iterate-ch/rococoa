@@ -55,6 +55,27 @@ public abstract class NSWritingToolsCoordinatorAnimationParameters extends NSObj
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSWritingToolsCoordinatorAnimationParameters new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSWritingToolsCoordinatorAnimationParameters allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSWritingToolsCoordinatorAnimationParameters alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property (readonly) CGFloat duration</code>
      *
      * @since macOS 15.2

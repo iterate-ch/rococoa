@@ -54,6 +54,27 @@ public abstract class NSUndoManager extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSUndoManager new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUndoManager allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUndoManager alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (void)beginUndoGrouping</code>
      *
      * @since macOS 10.0

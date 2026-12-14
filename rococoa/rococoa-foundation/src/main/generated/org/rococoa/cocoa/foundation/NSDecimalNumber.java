@@ -101,6 +101,271 @@ public abstract class NSDecimalNumber extends NSNumber {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSDecimalNumber new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSDecimalNumber allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSDecimalNumber alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSValue *)valueWithBytes:(const void *)value objCType:(const char *)type</code>
+     */
+    public static NSValue valueWithBytes_objCType(Pointer value, Pointer type) {
+        return CLASS.valueWithBytes_objCType(value, type);
+    }
+
+    /**
+     * <code>+ (NSValue *)value:(const void *)value withObjCType:(const char *)type</code>
+     */
+    public static NSValue value_withObjCType(Pointer value, Pointer type) {
+        return CLASS.value_withObjCType(value, type);
+    }
+
+    /**
+     * <code>+ (NSValue *)valueWithNonretainedObject:(id)anObject</code>
+     */
+    public static NSValue valueWithNonretainedObject(ID anObject) {
+        return CLASS.valueWithNonretainedObject(anObject);
+    }
+
+    /**
+     * <code>+ (NSValue *)valueWithPointer:(const void *)pointer</code>
+     */
+    public static NSValue valueWithPointer(Pointer pointer) {
+        return CLASS.valueWithPointer(pointer);
+    }
+
+    /**
+     * <code>+ (NSValue *)valueWithRange:(NSRange)range</code>
+     */
+    public static NSValue valueWithRange(NSRange range) {
+        return CLASS.valueWithRange(range);
+    }
+
+    /**
+     * <code>+ (NSValue *)valueWithPoint:(NSPoint)point</code>
+     */
+    public static NSValue valueWithPoint(NSPoint point) {
+        return CLASS.valueWithPoint(point);
+    }
+
+    /**
+     * <code>+ (NSValue *)valueWithSize:(NSSize)size</code>
+     */
+    public static NSValue valueWithSize(NSSize size) {
+        return CLASS.valueWithSize(size);
+    }
+
+    /**
+     * <code>+ (NSValue *)valueWithRect:(NSRect)rect</code>
+     */
+    public static NSValue valueWithRect(NSRect rect) {
+        return CLASS.valueWithRect(rect);
+    }
+
+    /**
+     * <code>+ (NSValue *)valueWithEdgeInsets:(NSEdgeInsets)insets</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSValue valueWithEdgeInsets(NSEdgeInsets insets) {
+        return CLASS.valueWithEdgeInsets(insets);
+    }
+
+    /**
+     * <code>+ (NSNumber *)numberWithChar:(char)value</code>
+     */
+    public static NSNumber numberWithChar(byte value) {
+        return CLASS.numberWithChar(value);
+    }
+
+    /**
+     * <code>+ (NSNumber *)numberWithUnsignedChar:(unsigned char)value</code>
+     */
+    public static NSNumber numberWithUnsignedChar(byte value) {
+        return CLASS.numberWithUnsignedChar(value);
+    }
+
+    /**
+     * <code>+ (NSNumber *)numberWithShort:(short)value</code>
+     */
+    public static NSNumber numberWithShort(short value) {
+        return CLASS.numberWithShort(value);
+    }
+
+    /**
+     * <code>+ (NSNumber *)numberWithUnsignedShort:(unsigned short)value</code>
+     */
+    public static NSNumber numberWithUnsignedShort(short value) {
+        return CLASS.numberWithUnsignedShort(value);
+    }
+
+    /**
+     * <code>+ (NSNumber *)numberWithInt:(int)value</code>
+     */
+    public static NSNumber numberWithInt(int value) {
+        return CLASS.numberWithInt(value);
+    }
+
+    /**
+     * <code>+ (NSNumber *)numberWithUnsignedInt:(unsigned int)value</code>
+     */
+    public static NSNumber numberWithUnsignedInt(int value) {
+        return CLASS.numberWithUnsignedInt(value);
+    }
+
+    /**
+     * <code>+ (NSNumber *)numberWithLong:(long)value</code>
+     */
+    public static NSNumber numberWithLong(long value) {
+        return CLASS.numberWithLong(value);
+    }
+
+    /**
+     * <code>+ (NSNumber *)numberWithUnsignedLong:(unsigned long)value</code>
+     */
+    public static NSNumber numberWithUnsignedLong(long value) {
+        return CLASS.numberWithUnsignedLong(value);
+    }
+
+    /**
+     * <code>+ (NSNumber *)numberWithLongLong:(long long)value</code>
+     */
+    public static NSNumber numberWithLongLong(long value) {
+        return CLASS.numberWithLongLong(value);
+    }
+
+    /**
+     * <code>+ (NSNumber *)numberWithUnsignedLongLong:(unsigned long long)value</code>
+     */
+    public static NSNumber numberWithUnsignedLongLong(long value) {
+        return CLASS.numberWithUnsignedLongLong(value);
+    }
+
+    /**
+     * <code>+ (NSNumber *)numberWithFloat:(float)value</code>
+     */
+    public static NSNumber numberWithFloat(float value) {
+        return CLASS.numberWithFloat(value);
+    }
+
+    /**
+     * <code>+ (NSNumber *)numberWithDouble:(double)value</code>
+     */
+    public static NSNumber numberWithDouble(double value) {
+        return CLASS.numberWithDouble(value);
+    }
+
+    /**
+     * <code>+ (NSNumber *)numberWithBool:(BOOL)value</code>
+     */
+    public static NSNumber numberWithBool(boolean value) {
+        return CLASS.numberWithBool(value);
+    }
+
+    /**
+     * <code>+ (NSNumber *)numberWithInteger:(NSInteger)value</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSNumber numberWithInteger(NSInteger value) {
+        return CLASS.numberWithInteger(value);
+    }
+
+    /**
+     * <code>+ (NSNumber *)numberWithUnsignedInteger:(NSUInteger)value</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSNumber numberWithUnsignedInteger(NSUInteger value) {
+        return CLASS.numberWithUnsignedInteger(value);
+    }
+
+    /**
+     * <code>+ (NSDecimalNumber *)decimalNumberWithMantissa:(unsigned long long)mantissa exponent:(short)exponent isNegative:(BOOL)flag</code>
+     */
+    public static NSDecimalNumber decimalNumberWithMantissa_exponent_isNegative(long mantissa, short exponent, boolean flag) {
+        return CLASS.decimalNumberWithMantissa_exponent_isNegative(mantissa, exponent, flag);
+    }
+
+    /**
+     * <code>+ (NSDecimalNumber *)decimalNumberWithString:(NSString *)numberValue</code>
+     */
+    public static NSDecimalNumber decimalNumberWithString(String numberValue) {
+        return CLASS.decimalNumberWithString(numberValue);
+    }
+
+    /**
+     * <code>+ (NSDecimalNumber *)decimalNumberWithString:(NSString *)numberValue locale:(id)locale</code>
+     */
+    public static NSDecimalNumber decimalNumberWithString_locale(String numberValue, ID locale) {
+        return CLASS.decimalNumberWithString_locale(numberValue, locale);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSDecimalNumber *zero</code>
+     */
+    public static NSDecimalNumber zero() {
+        return CLASS.zero();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSDecimalNumber *one</code>
+     */
+    public static NSDecimalNumber one() {
+        return CLASS.one();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSDecimalNumber *minimumDecimalNumber</code>
+     */
+    public static NSDecimalNumber minimumDecimalNumber() {
+        return CLASS.minimumDecimalNumber();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSDecimalNumber *maximumDecimalNumber</code>
+     */
+    public static NSDecimalNumber maximumDecimalNumber() {
+        return CLASS.maximumDecimalNumber();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSDecimalNumber *notANumber</code>
+     */
+    public static NSDecimalNumber notANumber() {
+        return CLASS.notANumber();
+    }
+
+    /**
+     * <code>&#64;property (class) id&lt;NSDecimalNumberBehaviors&gt; defaultBehavior</code>
+     */
+    public static NSObject defaultBehavior() {
+        return CLASS.defaultBehavior();
+    }
+
+    /**
+     * <code>&#64;property (class) id&lt;NSDecimalNumberBehaviors&gt; defaultBehavior</code>
+     */
+    public static void setDefaultBehavior(ID defaultBehavior) {
+        CLASS.setDefaultBehavior(defaultBehavior);
+    }
+
+    /**
      * <code>- (instancetype)initWithMantissa:(unsigned long long)mantissa exponent:(short)exponent isNegative:(BOOL)flag</code>
      */
     public abstract NSDecimalNumber initWithMantissa_exponent_isNegative(long mantissa, short exponent, boolean flag);

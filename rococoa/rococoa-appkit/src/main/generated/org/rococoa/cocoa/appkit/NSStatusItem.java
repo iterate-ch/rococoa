@@ -58,6 +58,27 @@ public abstract class NSStatusItem extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSStatusItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSStatusItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSStatusItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSStatusBar *statusBar</code>
      */
     public abstract NSStatusBar statusBar();

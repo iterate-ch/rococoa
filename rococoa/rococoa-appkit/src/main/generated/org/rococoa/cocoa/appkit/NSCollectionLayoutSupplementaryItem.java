@@ -70,6 +70,48 @@ public abstract class NSCollectionLayoutSupplementaryItem extends NSCollectionLa
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCollectionLayoutSupplementaryItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCollectionLayoutSupplementaryItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)itemWithLayoutSize:(NSCollectionLayoutSize *)layoutSize</code>
+     */
+    public static NSCollectionLayoutSupplementaryItem itemWithLayoutSize(NSCollectionLayoutSize layoutSize) {
+        return CLASS.itemWithLayoutSize(layoutSize);
+    }
+
+    /**
+     * <code>+ (instancetype)itemWithLayoutSize:(NSCollectionLayoutSize *)layoutSize supplementaryItems:(NSArray&lt;NSCollectionLayoutSupplementaryItem *&gt; *)supplementaryItems</code>
+     */
+    public static NSCollectionLayoutSupplementaryItem itemWithLayoutSize_supplementaryItems(NSCollectionLayoutSize layoutSize, NSArray supplementaryItems) {
+        return CLASS.itemWithLayoutSize_supplementaryItems(layoutSize, supplementaryItems);
+    }
+
+    /**
+     * <code>+ (instancetype)supplementaryItemWithLayoutSize:(NSCollectionLayoutSize *)layoutSize elementKind:(NSString *)elementKind containerAnchor:(NSCollectionLayoutAnchor *)containerAnchor</code>
+     */
+    public static NSCollectionLayoutSupplementaryItem supplementaryItemWithLayoutSize_elementKind_containerAnchor(NSCollectionLayoutSize layoutSize, String elementKind, NSCollectionLayoutAnchor containerAnchor) {
+        return CLASS.supplementaryItemWithLayoutSize_elementKind_containerAnchor(layoutSize, elementKind, containerAnchor);
+    }
+
+    /**
+     * <code>+ (instancetype)supplementaryItemWithLayoutSize:(NSCollectionLayoutSize *)layoutSize elementKind:(NSString *)elementKind containerAnchor:(NSCollectionLayoutAnchor *)containerAnchor itemAnchor:(NSCollectionLayoutAnchor *)itemAnchor</code>
+     */
+    public static NSCollectionLayoutSupplementaryItem supplementaryItemWithLayoutSize_elementKind_containerAnchor_itemAnchor(NSCollectionLayoutSize layoutSize, String elementKind, NSCollectionLayoutAnchor containerAnchor, NSCollectionLayoutAnchor itemAnchor) {
+        return CLASS.supplementaryItemWithLayoutSize_elementKind_containerAnchor_itemAnchor(layoutSize, elementKind, containerAnchor, itemAnchor);
+    }
+
+    /**
      * <code>&#64;property NSInteger zIndex</code>
      */
     public abstract NSInteger zIndex();

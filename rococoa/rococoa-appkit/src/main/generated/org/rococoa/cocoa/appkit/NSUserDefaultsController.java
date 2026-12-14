@@ -60,6 +60,34 @@ public abstract class NSUserDefaultsController extends NSController {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSUserDefaultsController new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUserDefaultsController allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUserDefaultsController alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUserDefaultsController *sharedUserDefaultsController</code>
+     */
+    public static NSUserDefaultsController sharedUserDefaultsController() {
+        return CLASS.sharedUserDefaultsController();
+    }
+
+    /**
      * <code>- (instancetype)initWithDefaults:(NSUserDefaults *)defaults initialValues:(NSDictionary&lt;NSString *,id&gt; *)initialValues</code>
      */
     public abstract NSUserDefaultsController initWithDefaults_initialValues(NSUserDefaults defaults, NSDictionary initialValues);

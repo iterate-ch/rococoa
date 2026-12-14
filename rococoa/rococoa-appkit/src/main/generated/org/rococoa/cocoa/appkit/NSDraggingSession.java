@@ -59,6 +59,27 @@ public abstract class NSDraggingSession extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSDraggingSession new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSDraggingSession allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSDraggingSession alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSDraggingFormation draggingFormation</code>
      */
     public abstract NSInteger draggingFormation();

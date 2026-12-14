@@ -71,6 +71,36 @@ public abstract class NSTextLayoutManager extends NSObject implements NSSecureCo
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTextLayoutManager new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextLayoutManager allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextLayoutManager alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSDictionary&lt;NSAttributedStringKey,id&gt; *linkRenderingAttributes</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSDictionary linkRenderingAttributes() {
+        return CLASS.linkRenderingAttributes();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 12.0

@@ -73,6 +73,54 @@ public abstract class NSSortDescriptor extends NSObject implements NSSecureCodin
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSSortDescriptor new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSSortDescriptor allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSSortDescriptor alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)sortDescriptorWithKey:(NSString *)key ascending:(BOOL)ascending</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSSortDescriptor sortDescriptorWithKey_ascending(String key, boolean ascending) {
+        return CLASS.sortDescriptorWithKey_ascending(key, ascending);
+    }
+
+    /**
+     * <code>+ (instancetype)sortDescriptorWithKey:(NSString *)key ascending:(BOOL)ascending selector:(SEL)selector</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSSortDescriptor sortDescriptorWithKey_ascending_selector(String key, boolean ascending, Selector selector) {
+        return CLASS.sortDescriptorWithKey_ascending_selector(key, ascending, selector);
+    }
+
+    /**
+     * <code>+ (instancetype)sortDescriptorWithKey:(NSString *)key ascending:(BOOL)ascending comparator:(NSComparator)cmptr</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSSortDescriptor sortDescriptorWithKey_ascending_comparator(String key, boolean ascending, ID cmptr) {
+        return CLASS.sortDescriptorWithKey_ascending_comparator(key, ascending, cmptr);
+    }
+
+    /**
      * <code>- (instancetype)initWithKey:(NSString *)key ascending:(BOOL)ascending</code>
      */
     public abstract NSSortDescriptor initWithKey_ascending(String key, boolean ascending);

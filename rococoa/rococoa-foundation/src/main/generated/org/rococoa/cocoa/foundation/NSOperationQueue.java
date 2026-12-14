@@ -67,6 +67,45 @@ public abstract class NSOperationQueue extends NSObject implements NSProgressRep
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSOperationQueue new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSOperationQueue allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSOperationQueue alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSOperationQueue *currentQueue</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSOperationQueue currentQueue() {
+        return CLASS.currentQueue();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSOperationQueue *mainQueue</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSOperationQueue mainQueue() {
+        return CLASS.mainQueue();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSProgress *progress</code>
      *
      * @since macOS 10.15

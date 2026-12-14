@@ -62,6 +62,34 @@ public abstract class NSTreeNode extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTreeNode new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTreeNode allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTreeNode alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)treeNodeWithRepresentedObject:(id)modelObject</code>
+     */
+    public static NSTreeNode treeNodeWithRepresentedObject(ID modelObject) {
+        return CLASS.treeNodeWithRepresentedObject(modelObject);
+    }
+
+    /**
      * <code>- (instancetype)initWithRepresentedObject:(id)modelObject</code>
      */
     public abstract NSTreeNode initWithRepresentedObject(ID modelObject);

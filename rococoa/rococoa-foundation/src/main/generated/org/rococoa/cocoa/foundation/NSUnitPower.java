@@ -136,6 +136,128 @@ public abstract class NSUnitPower extends NSDimension implements NSSecureCoding 
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitPower allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitPower alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)baseUnit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPower baseUnit() {
+        return CLASS.baseUnit();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitPower *terawatts</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPower terawatts() {
+        return CLASS.terawatts();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitPower *gigawatts</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPower gigawatts() {
+        return CLASS.gigawatts();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitPower *megawatts</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPower megawatts() {
+        return CLASS.megawatts();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitPower *kilowatts</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPower kilowatts() {
+        return CLASS.kilowatts();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitPower *watts</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPower watts() {
+        return CLASS.watts();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitPower *milliwatts</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPower milliwatts() {
+        return CLASS.milliwatts();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitPower *microwatts</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPower microwatts() {
+        return CLASS.microwatts();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitPower *nanowatts</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPower nanowatts() {
+        return CLASS.nanowatts();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitPower *picowatts</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPower picowatts() {
+        return CLASS.picowatts();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitPower *femtowatts</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPower femtowatts() {
+        return CLASS.femtowatts();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitPower *horsepower</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPower horsepower() {
+        return CLASS.horsepower();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

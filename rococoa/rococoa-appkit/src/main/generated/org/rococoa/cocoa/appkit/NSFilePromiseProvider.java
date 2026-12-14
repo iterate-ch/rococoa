@@ -54,6 +54,27 @@ public abstract class NSFilePromiseProvider extends NSObject implements NSPasteb
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSFilePromiseProvider new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSFilePromiseProvider allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSFilePromiseProvider alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSString *fileType</code>
      */
     public abstract String fileType();

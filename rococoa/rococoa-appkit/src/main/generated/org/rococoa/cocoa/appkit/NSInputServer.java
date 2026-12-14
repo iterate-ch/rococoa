@@ -56,6 +56,27 @@ public abstract class NSInputServer extends NSObject implements NSInputServicePr
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSInputServer new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSInputServer allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSInputServer alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithDelegate:(id)delegate name:(NSString *)name</code>
      *
      * @since macOS 10.0

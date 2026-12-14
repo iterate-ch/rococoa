@@ -67,6 +67,27 @@ public abstract class NSTextStorage extends NSMutableAttributedString implements
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTextStorage new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextStorage allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextStorage alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSArray&lt;NSLayoutManager *&gt; *layoutManagers</code>
      *
      * @since macOS 10.0

@@ -49,6 +49,20 @@ public abstract class NSTextRange extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextRange allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextRange alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithLocation:(id&lt;NSTextLocation&gt;)location endLocation:(id&lt;NSTextLocation&gt;)endLocation</code>
      *
      * @since macOS 12.0

@@ -97,6 +97,71 @@ public abstract class NSSpeechSynthesizer extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSSpeechSynthesizer new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSSpeechSynthesizer allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSSpeechSynthesizer alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL anyApplicationSpeaking</code>
+     *
+     * @since macOS 10.3
+     * @deprecated Deprecated in macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead
+     */
+    @Deprecated
+    public static boolean isAnyApplicationSpeaking() {
+        return CLASS.isAnyApplicationSpeaking();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSSpeechSynthesizerVoiceName defaultVoice</code>
+     *
+     * @since macOS 10.3
+     * @deprecated Deprecated in macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead
+     */
+    @Deprecated
+    public static String defaultVoice() {
+        return CLASS.defaultVoice();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSSpeechSynthesizerVoiceName&gt; *availableVoices</code>
+     *
+     * @since macOS 10.3
+     * @deprecated Deprecated in macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead
+     */
+    @Deprecated
+    public static NSArray availableVoices() {
+        return CLASS.availableVoices();
+    }
+
+    /**
+     * <code>+ (NSDictionary&lt;NSVoiceAttributeKey,id&gt; *)attributesForVoice:(NSSpeechSynthesizerVoiceName)voice</code>
+     *
+     * @since macOS 10.3
+     * @deprecated Deprecated in macOS 14.0. Use AVSpeechSynthesizer in AVFoundation instead
+     */
+    @Deprecated
+    public static NSDictionary attributesForVoice(String voice) {
+        return CLASS.attributesForVoice(voice);
+    }
+
+    /**
      * <code>- (instancetype)initWithVoice:(NSSpeechSynthesizerVoiceName)voice</code>
      *
      * @since macOS 10.3

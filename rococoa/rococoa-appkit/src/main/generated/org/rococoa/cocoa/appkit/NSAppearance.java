@@ -88,6 +88,65 @@ public abstract class NSAppearance extends NSObject implements NSSecureCoding {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSAppearance new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSAppearance allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSAppearance alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class) NSAppearance *currentAppearance</code>
+     *
+     * @since macOS 10.9
+     * @deprecated Deprecated in macOS 12.0. Use -performAsCurrentDrawingAppearance: to temporarily set the drawing appearance, or +currentDrawingAppearance to access the currently drawing appearance.
+     */
+    @Deprecated
+    public static NSAppearance currentAppearance() {
+        return CLASS.currentAppearance();
+    }
+
+    /**
+     * <code>&#64;property (class) NSAppearance *currentAppearance</code>
+     *
+     * @since macOS 10.9
+     * @deprecated Deprecated in macOS 12.0. Use -performAsCurrentDrawingAppearance: to temporarily set the drawing appearance, or +currentDrawingAppearance to access the currently drawing appearance.
+     */
+    @Deprecated
+    public static void setCurrentAppearance(NSAppearance currentAppearance) {
+        CLASS.setCurrentAppearance(currentAppearance);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSAppearance *currentDrawingAppearance</code>
+     *
+     * @since macOS 11.0
+     */
+    public static NSAppearance currentDrawingAppearance() {
+        return CLASS.currentDrawingAppearance();
+    }
+
+    /**
+     * <code>+ (NSAppearance *)appearanceNamed:(NSAppearanceName)name</code>
+     */
+    public static NSAppearance appearanceNamed(String name) {
+        return CLASS.appearanceNamed(name);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSAppearanceName name</code>
      *
      * @since macOS 10.9

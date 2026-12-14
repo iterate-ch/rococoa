@@ -70,6 +70,48 @@ public abstract class NSHelpManager extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSHelpManager new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSHelpManager allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSHelpManager alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSHelpManager *sharedHelpManager</code>
+     */
+    public static NSHelpManager sharedHelpManager() {
+        return CLASS.sharedHelpManager();
+    }
+
+    /**
+     * <code>&#64;property (class) BOOL contextHelpModeActive</code>
+     */
+    public static boolean isContextHelpModeActive() {
+        return CLASS.isContextHelpModeActive();
+    }
+
+    /**
+     * <code>&#64;property (class) BOOL contextHelpModeActive</code>
+     */
+    public static void setContextHelpModeActive(boolean contextHelpModeActive) {
+        CLASS.setContextHelpModeActive(contextHelpModeActive);
+    }
+
+    /**
      * <code>- (void)setContextHelp:(NSAttributedString *)attrString forObject:(id)object</code>
      */
     public abstract void setContextHelp_forObject(NSAttributedString attrString, ID object);

@@ -53,6 +53,27 @@ public abstract class NSLayoutYAxisAnchor extends NSLayoutAnchor {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSLayoutYAxisAnchor new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSLayoutYAxisAnchor allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSLayoutYAxisAnchor alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (NSLayoutDimension *)anchorWithOffsetToAnchor:(NSLayoutYAxisAnchor *)otherAnchor</code>
      *
      * @since macOS 10.12

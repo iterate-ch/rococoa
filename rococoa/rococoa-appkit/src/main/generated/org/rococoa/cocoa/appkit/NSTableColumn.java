@@ -58,6 +58,27 @@ public abstract class NSTableColumn extends NSObject implements NSCoding, NSUser
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTableColumn new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTableColumn allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTableColumn alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithIdentifier:(NSUserInterfaceItemIdentifier)identifier</code>
      */
     public abstract NSTableColumn initWithIdentifier(String identifier);

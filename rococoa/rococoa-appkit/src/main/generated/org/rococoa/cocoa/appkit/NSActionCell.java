@@ -24,6 +24,7 @@ package org.rococoa.cocoa.appkit;
 import com.sun.jna.Pointer;
 import org.rococoa.Rococoa;
 import org.rococoa.cocoa.foundation.NSCoder;
+import org.rococoa.cocoa.foundation.NSUInteger;
 
 /**
  * Class <code>NSActionCell</code> declared in <code>AppKit/NSActionCell.h</code>.
@@ -48,6 +49,48 @@ public abstract class NSActionCell extends NSCell {
          * <code>+ (instancetype)alloc</code>
          */
         NSActionCell alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSActionCell new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSActionCell allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSActionCell alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL prefersTrackingUntilMouseUp</code>
+     */
+    public static boolean prefersTrackingUntilMouseUp() {
+        return CLASS.prefersTrackingUntilMouseUp();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSMenu *defaultMenu</code>
+     */
+    public static NSMenu defaultMenu() {
+        return CLASS.defaultMenu();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSFocusRingType defaultFocusRingType</code>
+     */
+    public static NSUInteger defaultFocusRingType() {
+        return CLASS.defaultFocusRingType();
     }
 
     /**

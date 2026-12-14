@@ -132,6 +132,114 @@ public abstract class NSKeyedUnarchiver extends NSCoder {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSKeyedUnarchiver new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSKeyedUnarchiver allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSKeyedUnarchiver alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (id)unarchivedObjectOfClass:(Class)cls fromData:(NSData *)data error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.13
+     */
+    public static NSObject unarchivedObjectOfClass_fromData_error(ObjCClass cls, NSData data, ObjCObjectByReference error) {
+        return CLASS.unarchivedObjectOfClass_fromData_error(cls, data, error);
+    }
+
+    /**
+     * <code>+ (NSArray *)unarchivedArrayOfObjectsOfClass:(Class)cls fromData:(NSData *)data error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 11.0
+     */
+    public static NSArray unarchivedArrayOfObjectsOfClass_fromData_error(ObjCClass cls, NSData data, ObjCObjectByReference error) {
+        return CLASS.unarchivedArrayOfObjectsOfClass_fromData_error(cls, data, error);
+    }
+
+    /**
+     * <code>+ (NSDictionary *)unarchivedDictionaryWithKeysOfClass:(Class)keyCls objectsOfClass:(Class)valueCls fromData:(NSData *)data error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 11.0
+     */
+    public static NSDictionary unarchivedDictionaryWithKeysOfClass_objectsOfClass_fromData_error(ObjCClass keyCls, ObjCClass valueCls, NSData data, ObjCObjectByReference error) {
+        return CLASS.unarchivedDictionaryWithKeysOfClass_objectsOfClass_fromData_error(keyCls, valueCls, data, error);
+    }
+
+    /**
+     * <code>+ (id)unarchivedObjectOfClasses:(NSSet&lt;Class&gt; *)classes fromData:(NSData *)data error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.13
+     */
+    public static NSObject unarchivedObjectOfClasses_fromData_error(NSSet classes, NSData data, ObjCObjectByReference error) {
+        return CLASS.unarchivedObjectOfClasses_fromData_error(classes, data, error);
+    }
+
+    /**
+     * <code>+ (NSArray *)unarchivedArrayOfObjectsOfClasses:(NSSet&lt;Class&gt; *)classes fromData:(NSData *)data error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 11.0
+     */
+    public static NSArray unarchivedArrayOfObjectsOfClasses_fromData_error(NSSet classes, NSData data, ObjCObjectByReference error) {
+        return CLASS.unarchivedArrayOfObjectsOfClasses_fromData_error(classes, data, error);
+    }
+
+    /**
+     * <code>+ (NSDictionary *)unarchivedDictionaryWithKeysOfClasses:(NSSet&lt;Class&gt; *)keyClasses objectsOfClasses:(NSSet&lt;Class&gt; *)valueClasses fromData:(NSData *)data error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 11.0
+     */
+    public static NSDictionary unarchivedDictionaryWithKeysOfClasses_objectsOfClasses_fromData_error(NSSet keyClasses, NSSet valueClasses, NSData data, ObjCObjectByReference error) {
+        return CLASS.unarchivedDictionaryWithKeysOfClasses_objectsOfClasses_fromData_error(keyClasses, valueClasses, data, error);
+    }
+
+    /**
+     * <code>+ (id)unarchiveObjectWithData:(NSData *)data</code>
+     *
+     * @since macOS 10.2
+     * @deprecated Deprecated in macOS 10.14. Use +unarchivedObjectOfClass:fromData:error: instead
+     */
+    @Deprecated
+    public static NSObject unarchiveObjectWithData(NSData data) {
+        return CLASS.unarchiveObjectWithData(data);
+    }
+
+    /**
+     * <code>+ (id)unarchiveTopLevelObjectWithData:(NSData *)data error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.11
+     * @deprecated Deprecated in macOS 10.14. Use +unarchivedObjectOfClass:fromData:error: instead
+     */
+    @Deprecated
+    public static NSObject unarchiveTopLevelObjectWithData_error(NSData data, ObjCObjectByReference error) {
+        return CLASS.unarchiveTopLevelObjectWithData_error(data, error);
+    }
+
+    /**
+     * <code>+ (id)unarchiveObjectWithFile:(NSString *)path</code>
+     *
+     * @since macOS 10.2
+     * @deprecated Deprecated in macOS 10.14. Use +unarchivedObjectOfClass:fromData:error: instead
+     */
+    @Deprecated
+    public static NSObject unarchiveObjectWithFile(String path) {
+        return CLASS.unarchiveObjectWithFile(path);
+    }
+
+    /**
      * <code>- (instancetype)initForReadingFromData:(NSData *)data error:(NSError * _Nullable *)error</code>
      *
      * @since macOS 10.13

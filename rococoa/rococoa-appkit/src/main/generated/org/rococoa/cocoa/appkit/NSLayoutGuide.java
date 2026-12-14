@@ -57,6 +57,27 @@ public abstract class NSLayoutGuide extends NSObject implements NSCoding, NSUser
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSLayoutGuide new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSLayoutGuide allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSLayoutGuide alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSRect frame</code>
      */
     public abstract NSRect frame();

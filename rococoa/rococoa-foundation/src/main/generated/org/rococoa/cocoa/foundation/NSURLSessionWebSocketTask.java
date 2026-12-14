@@ -48,6 +48,20 @@ public abstract class NSURLSessionWebSocketTask extends NSURLSessionTask {
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURLSessionWebSocketTask allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURLSessionWebSocketTask alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (void)sendMessage:(NSURLSessionWebSocketMessage *)message completionHandler:(void (^)(NSError * _Nullable))completionHandler</code>
      *
      * @since macOS 10.15

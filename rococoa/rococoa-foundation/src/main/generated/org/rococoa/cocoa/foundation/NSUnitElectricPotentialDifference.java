@@ -94,6 +94,74 @@ public abstract class NSUnitElectricPotentialDifference extends NSDimension impl
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitElectricPotentialDifference allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitElectricPotentialDifference alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)baseUnit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricPotentialDifference baseUnit() {
+        return CLASS.baseUnit();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitElectricPotentialDifference *megavolts</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricPotentialDifference megavolts() {
+        return CLASS.megavolts();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitElectricPotentialDifference *kilovolts</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricPotentialDifference kilovolts() {
+        return CLASS.kilovolts();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitElectricPotentialDifference *volts</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricPotentialDifference volts() {
+        return CLASS.volts();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitElectricPotentialDifference *millivolts</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricPotentialDifference millivolts() {
+        return CLASS.millivolts();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitElectricPotentialDifference *microvolts</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricPotentialDifference microvolts() {
+        return CLASS.microvolts();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

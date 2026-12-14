@@ -98,6 +98,86 @@ public abstract class NSArray extends NSObject implements NSCopying, NSMutableCo
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSArray new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSArray allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSArray alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)array</code>
+     */
+    public static NSArray array() {
+        return CLASS.array();
+    }
+
+    /**
+     * <code>+ (instancetype)arrayWithObject:(ObjectType)anObject</code>
+     */
+    public static NSArray arrayWithObject(ID anObject) {
+        return CLASS.arrayWithObject(anObject);
+    }
+
+    /**
+     * <code>+ (instancetype)arrayWithObjects:(ObjectType  _Nonnull const *)objects count:(NSUInteger)cnt</code>
+     */
+    public static NSArray arrayWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt) {
+        return CLASS.arrayWithObjects_count(objects, cnt);
+    }
+
+    /**
+     * <code>+ (instancetype)arrayWithArray:(NSArray&lt;ObjectType&gt; *)array</code>
+     */
+    public static NSArray arrayWithArray(NSArray array) {
+        return CLASS.arrayWithArray(array);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;ObjectType&gt; *)arrayWithContentsOfURL:(NSURL *)url error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.13
+     */
+    public static NSArray arrayWithContentsOfURL_error(NSURL url, ObjCObjectByReference error) {
+        return CLASS.arrayWithContentsOfURL_error(url, error);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;ObjectType&gt; *)arrayWithContentsOfFile:(NSString *)path</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 100000.
+     */
+    @Deprecated
+    public static NSArray arrayWithContentsOfFile(String path) {
+        return CLASS.arrayWithContentsOfFile(path);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;ObjectType&gt; *)arrayWithContentsOfURL:(NSURL *)url</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 100000.
+     */
+    @Deprecated
+    public static NSArray arrayWithContentsOfURL(NSURL url) {
+        return CLASS.arrayWithContentsOfURL(url);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSUInteger count</code>
      */
     public abstract NSUInteger count();

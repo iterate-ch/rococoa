@@ -64,6 +64,38 @@ public abstract class NSUserNotificationCenter extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSUserNotificationCenter new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUserNotificationCenter allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUserNotificationCenter alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUserNotificationCenter *defaultUserNotificationCenter</code>
+     *
+     * @since macOS 10.8
+     * @deprecated Deprecated in macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API
+     */
+    @Deprecated
+    public static NSUserNotificationCenter defaultUserNotificationCenter() {
+        return CLASS.defaultUserNotificationCenter();
+    }
+
+    /**
      * <code>&#64;property id&lt;NSUserNotificationCenterDelegate&gt; delegate</code>
      *
      * @since macOS 10.8

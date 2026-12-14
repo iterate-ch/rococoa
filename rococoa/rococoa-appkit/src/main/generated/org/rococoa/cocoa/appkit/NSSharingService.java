@@ -70,6 +70,45 @@ public abstract class NSSharingService extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSSharingService new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSSharingService allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSSharingService alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSSharingService *&gt; *)sharingServicesForItems:(NSArray *)items</code>
+     *
+     * @since macOS 10.8
+     * @deprecated Deprecated in macOS 13.0. Use -[NSSharingServicePicker standardShareMenuItem] instead.
+     */
+    @Deprecated
+    public static NSArray sharingServicesForItems(NSArray items) {
+        return CLASS.sharingServicesForItems(items);
+    }
+
+    /**
+     * <code>+ (NSSharingService *)sharingServiceNamed:(NSSharingServiceName)serviceName</code>
+     */
+    public static NSSharingService sharingServiceNamed(String serviceName) {
+        return CLASS.sharingServiceNamed(serviceName);
+    }
+
+    /**
      * <code>&#64;property id&lt;NSSharingServiceDelegate&gt; delegate</code>
      */
     public abstract NSObject delegate();

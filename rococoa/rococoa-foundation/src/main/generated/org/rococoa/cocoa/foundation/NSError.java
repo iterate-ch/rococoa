@@ -70,6 +70,52 @@ public abstract class NSError extends NSObject implements NSCopying, NSSecureCod
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSError new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSError allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSError alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)errorWithDomain:(NSErrorDomain)domain code:(NSInteger)code userInfo:(NSDictionary&lt;NSErrorUserInfoKey,id&gt; *)dict</code>
+     */
+    public static NSError errorWithDomain_code_userInfo(String domain, NSInteger code, NSDictionary dict) {
+        return CLASS.errorWithDomain_code_userInfo(domain, code, dict);
+    }
+
+    /**
+     * <code>+ (void)setUserInfoValueProviderForDomain:(NSErrorDomain)errorDomain provider:(id  _Nullable (^)(NSError * _Nonnull, NSErrorUserInfoKey _Nonnull))provider</code>
+     *
+     * @since macOS 10.11
+     */
+    public static void setUserInfoValueProviderForDomain_provider(String errorDomain, ID provider) {
+        CLASS.setUserInfoValueProviderForDomain_provider(errorDomain, provider);
+    }
+
+    /**
+     * <code>+ (id  _Nullable (^)(NSError * _Nonnull, NSErrorUserInfoKey _Nonnull))userInfoValueProviderForDomain:(NSErrorDomain)errorDomain</code>
+     *
+     * @since macOS 10.11
+     */
+    public static ID userInfoValueProviderForDomain(String errorDomain) {
+        return CLASS.userInfoValueProviderForDomain(errorDomain);
+    }
+
+    /**
      * <code>- (instancetype)initWithDomain:(NSErrorDomain)domain code:(NSInteger)code userInfo:(NSDictionary&lt;NSErrorUserInfoKey,id&gt; *)dict</code>
      */
     public abstract NSError initWithDomain_code_userInfo(String domain, NSInteger code, NSDictionary dict);

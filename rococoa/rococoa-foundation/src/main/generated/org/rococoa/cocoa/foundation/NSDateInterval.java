@@ -52,6 +52,27 @@ public abstract class NSDateInterval extends NSObject implements NSCopying, NSSe
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSDateInterval new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSDateInterval allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSDateInterval alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSDate *startDate</code>
      *
      * @since macOS 10.12

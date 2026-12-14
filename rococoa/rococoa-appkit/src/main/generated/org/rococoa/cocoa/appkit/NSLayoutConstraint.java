@@ -87,6 +87,63 @@ public abstract class NSLayoutConstraint extends NSObject implements NSAnimatabl
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSLayoutConstraint new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSLayoutConstraint allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSLayoutConstraint alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSLayoutConstraint *&gt; *)constraintsWithVisualFormat:(NSString *)format options:(NSLayoutFormatOptions)opts metrics:(NSDictionary&lt;NSString *,id&gt; *)metrics views:(NSDictionary&lt;NSString *,id&gt; *)views</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSArray constraintsWithVisualFormat_options_metrics_views(String format, NSUInteger opts, NSDictionary metrics, NSDictionary views) {
+        return CLASS.constraintsWithVisualFormat_options_metrics_views(format, opts, metrics, views);
+    }
+
+    /**
+     * <code>+ (instancetype)constraintWithItem:(id)view1 attribute:(NSLayoutAttribute)attr1 relatedBy:(NSLayoutRelation)relation toItem:(id)view2 attribute:(NSLayoutAttribute)attr2 multiplier:(CGFloat)multiplier constant:(CGFloat)c</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSLayoutConstraint constraintWithItem_attribute_relatedBy_toItem_attribute_multiplier_constant(ID view1, NSInteger attr1, NSInteger relation, ID view2, NSInteger attr2, CGFloat multiplier, CGFloat c) {
+        return CLASS.constraintWithItem_attribute_relatedBy_toItem_attribute_multiplier_constant(view1, attr1, relation, view2, attr2, multiplier, c);
+    }
+
+    /**
+     * <code>+ (void)activateConstraints:(NSArray&lt;NSLayoutConstraint *&gt; *)constraints</code>
+     *
+     * @since macOS 10.10
+     */
+    public static void activateConstraints(NSArray constraints) {
+        CLASS.activateConstraints(constraints);
+    }
+
+    /**
+     * <code>+ (void)deactivateConstraints:(NSArray&lt;NSLayoutConstraint *&gt; *)constraints</code>
+     *
+     * @since macOS 10.10
+     */
+    public static void deactivateConstraints(NSArray constraints) {
+        CLASS.deactivateConstraints(constraints);
+    }
+
+    /**
      * <code>&#64;property NSLayoutPriority priority</code>
      */
     public abstract float priority();

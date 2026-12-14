@@ -23,6 +23,7 @@ package org.rococoa.cocoa.appkit;
 
 import com.sun.jna.Pointer;
 import org.rococoa.ID;
+import org.rococoa.ObjCClass;
 import org.rococoa.Rococoa;
 
 /**
@@ -45,6 +46,34 @@ public abstract class NSCollectionViewCompositionalLayout extends NSCollectionVi
          * <code>+ (instancetype)alloc</code>
          */
         NSCollectionViewCompositionalLayout alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCollectionViewCompositionalLayout allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCollectionViewCompositionalLayout alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) Class layoutAttributesClass</code>
+     */
+    public static ObjCClass layoutAttributesClass() {
+        return CLASS.layoutAttributesClass();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) Class invalidationContextClass</code>
+     */
+    public static ObjCClass invalidationContextClass() {
+        return CLASS.invalidationContextClass();
     }
 
     /**

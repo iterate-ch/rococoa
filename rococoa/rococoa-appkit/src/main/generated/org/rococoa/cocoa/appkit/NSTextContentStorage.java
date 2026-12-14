@@ -57,6 +57,27 @@ public abstract class NSTextContentStorage extends NSTextContentManager implemen
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTextContentStorage new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextContentStorage allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextContentStorage alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property BOOL includesTextListMarkers</code>
      *
      * @since macOS 26.0

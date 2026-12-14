@@ -124,6 +124,116 @@ public abstract class NSMapTable extends NSObject implements NSCopying, NSSecure
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMapTable new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMapTable allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMapTable alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSMapTable&lt;KeyType,ObjectType&gt; *)mapTableWithKeyOptions:(NSPointerFunctionsOptions)keyOptions valueOptions:(NSPointerFunctionsOptions)valueOptions</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSMapTable mapTableWithKeyOptions_valueOptions(NSUInteger keyOptions, NSUInteger valueOptions) {
+        return CLASS.mapTableWithKeyOptions_valueOptions(keyOptions, valueOptions);
+    }
+
+    /**
+     * <code>+ (id)mapTableWithStrongToStrongObjects</code>
+     *
+     * @since macOS 10.5
+     * @deprecated Deprecated in macOS 10.8. GC no longer supported
+     */
+    @Deprecated
+    public static NSObject mapTableWithStrongToStrongObjects() {
+        return CLASS.mapTableWithStrongToStrongObjects();
+    }
+
+    /**
+     * <code>+ (id)mapTableWithWeakToStrongObjects</code>
+     *
+     * @since macOS 10.5
+     * @deprecated Deprecated in macOS 10.8. GC no longer supported
+     */
+    @Deprecated
+    public static NSObject mapTableWithWeakToStrongObjects() {
+        return CLASS.mapTableWithWeakToStrongObjects();
+    }
+
+    /**
+     * <code>+ (id)mapTableWithStrongToWeakObjects</code>
+     *
+     * @since macOS 10.5
+     * @deprecated Deprecated in macOS 10.8. GC no longer supported
+     */
+    @Deprecated
+    public static NSObject mapTableWithStrongToWeakObjects() {
+        return CLASS.mapTableWithStrongToWeakObjects();
+    }
+
+    /**
+     * <code>+ (id)mapTableWithWeakToWeakObjects</code>
+     *
+     * @since macOS 10.5
+     * @deprecated Deprecated in macOS 10.8. GC no longer supported
+     */
+    @Deprecated
+    public static NSObject mapTableWithWeakToWeakObjects() {
+        return CLASS.mapTableWithWeakToWeakObjects();
+    }
+
+    /**
+     * <code>+ (NSMapTable&lt;KeyType,ObjectType&gt; *)strongToStrongObjectsMapTable</code>
+     *
+     * @since macOS 10.8
+     */
+    public static NSMapTable strongToStrongObjectsMapTable() {
+        return CLASS.strongToStrongObjectsMapTable();
+    }
+
+    /**
+     * <code>+ (NSMapTable&lt;KeyType,ObjectType&gt; *)weakToStrongObjectsMapTable</code>
+     *
+     * @since macOS 10.8
+     */
+    public static NSMapTable weakToStrongObjectsMapTable() {
+        return CLASS.weakToStrongObjectsMapTable();
+    }
+
+    /**
+     * <code>+ (NSMapTable&lt;KeyType,ObjectType&gt; *)strongToWeakObjectsMapTable</code>
+     *
+     * @since macOS 10.8
+     */
+    public static NSMapTable strongToWeakObjectsMapTable() {
+        return CLASS.strongToWeakObjectsMapTable();
+    }
+
+    /**
+     * <code>+ (NSMapTable&lt;KeyType,ObjectType&gt; *)weakToWeakObjectsMapTable</code>
+     *
+     * @since macOS 10.8
+     */
+    public static NSMapTable weakToWeakObjectsMapTable() {
+        return CLASS.weakToWeakObjectsMapTable();
+    }
+
+    /**
      * <code>- (instancetype)initWithKeyOptions:(NSPointerFunctionsOptions)keyOptions valueOptions:(NSPointerFunctionsOptions)valueOptions capacity:(NSUInteger)initialCapacity</code>
      *
      * @since macOS 10.5

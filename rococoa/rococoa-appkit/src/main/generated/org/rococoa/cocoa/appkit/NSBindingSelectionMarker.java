@@ -91,6 +91,72 @@ public abstract class NSBindingSelectionMarker extends NSObject implements NSCop
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSBindingSelectionMarker new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSBindingSelectionMarker allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSBindingSelectionMarker alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSBindingSelectionMarker *multipleValuesSelectionMarker</code>
+     *
+     * @since macOS 10.14
+     */
+    public static NSBindingSelectionMarker multipleValuesSelectionMarker() {
+        return CLASS.multipleValuesSelectionMarker();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSBindingSelectionMarker *noSelectionMarker</code>
+     *
+     * @since macOS 10.14
+     */
+    public static NSBindingSelectionMarker noSelectionMarker() {
+        return CLASS.noSelectionMarker();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSBindingSelectionMarker *notApplicableSelectionMarker</code>
+     *
+     * @since macOS 10.14
+     */
+    public static NSBindingSelectionMarker notApplicableSelectionMarker() {
+        return CLASS.notApplicableSelectionMarker();
+    }
+
+    /**
+     * <code>+ (void)setDefaultPlaceholder:(id)placeholder forMarker:(NSBindingSelectionMarker *)marker onClass:(Class)objectClass withBinding:(NSBindingName)binding</code>
+     *
+     * @since macOS 10.15
+     */
+    public static void setDefaultPlaceholder_forMarker_onClass_withBinding(ID placeholder, NSBindingSelectionMarker marker, ObjCClass objectClass, String binding) {
+        CLASS.setDefaultPlaceholder_forMarker_onClass_withBinding(placeholder, marker, objectClass, binding);
+    }
+
+    /**
+     * <code>+ (id)defaultPlaceholderForMarker:(NSBindingSelectionMarker *)marker onClass:(Class)objectClass withBinding:(NSBindingName)binding</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSObject defaultPlaceholderForMarker_onClass_withBinding(NSBindingSelectionMarker marker, ObjCClass objectClass, String binding) {
+        return CLASS.defaultPlaceholderForMarker_onClass_withBinding(marker, objectClass, binding);
+    }
+
+    /**
      * <code>- (instancetype)self</code>
      */
     public abstract NSBindingSelectionMarker self();

@@ -66,6 +66,41 @@ public abstract class NSScanner extends NSObject implements NSCopying {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSScanner new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSScanner allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSScanner alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)scannerWithString:(NSString *)string</code>
+     */
+    public static NSScanner scannerWithString(String string) {
+        return CLASS.scannerWithString(string);
+    }
+
+    /**
+     * <code>+ (id)localizedScannerWithString:(NSString *)string</code>
+     */
+    public static NSObject localizedScannerWithString(String string) {
+        return CLASS.localizedScannerWithString(string);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSString *string</code>
      */
     public abstract String string();

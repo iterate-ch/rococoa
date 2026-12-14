@@ -50,6 +50,27 @@ public abstract class NSRecursiveLock extends NSObject implements NSLocking {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSRecursiveLock new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSRecursiveLock allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSRecursiveLock alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (BOOL)tryLock</code>
      */
     public abstract boolean tryLock();

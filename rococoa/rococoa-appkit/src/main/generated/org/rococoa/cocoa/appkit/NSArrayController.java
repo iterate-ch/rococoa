@@ -57,6 +57,27 @@ public abstract class NSArrayController extends NSObjectController {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSArrayController new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSArrayController allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSArrayController alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (void)rearrangeObjects</code>
      */
     public abstract void rearrangeObjects();

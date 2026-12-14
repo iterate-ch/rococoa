@@ -51,6 +51,139 @@ public abstract class NSXMLElement extends NSXMLNode {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSXMLElement new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSXMLElement allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSXMLElement alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (id)document</code>
+     */
+    public static NSObject document() {
+        return CLASS.document();
+    }
+
+    /**
+     * <code>+ (id)documentWithRootElement:(NSXMLElement *)element</code>
+     */
+    public static NSObject documentWithRootElement(NSXMLElement element) {
+        return CLASS.documentWithRootElement(element);
+    }
+
+    /**
+     * <code>+ (id)elementWithName:(NSString *)name</code>
+     */
+    public static NSObject elementWithName(String name) {
+        return CLASS.elementWithName(name);
+    }
+
+    /**
+     * <code>+ (id)elementWithName:(NSString *)name URI:(NSString *)URI</code>
+     */
+    public static NSObject elementWithName_URI(String name, String URI) {
+        return CLASS.elementWithName_URI(name, URI);
+    }
+
+    /**
+     * <code>+ (id)elementWithName:(NSString *)name stringValue:(NSString *)string</code>
+     */
+    public static NSObject elementWithName_stringValue(String name, String string) {
+        return CLASS.elementWithName_stringValue(name, string);
+    }
+
+    /**
+     * <code>+ (id)elementWithName:(NSString *)name children:(NSArray&lt;NSXMLNode *&gt; *)children attributes:(NSArray&lt;NSXMLNode *&gt; *)attributes</code>
+     */
+    public static NSObject elementWithName_children_attributes(String name, NSArray children, NSArray attributes) {
+        return CLASS.elementWithName_children_attributes(name, children, attributes);
+    }
+
+    /**
+     * <code>+ (id)attributeWithName:(NSString *)name stringValue:(NSString *)stringValue</code>
+     */
+    public static NSObject attributeWithName_stringValue(String name, String stringValue) {
+        return CLASS.attributeWithName_stringValue(name, stringValue);
+    }
+
+    /**
+     * <code>+ (id)attributeWithName:(NSString *)name URI:(NSString *)URI stringValue:(NSString *)stringValue</code>
+     */
+    public static NSObject attributeWithName_URI_stringValue(String name, String URI, String stringValue) {
+        return CLASS.attributeWithName_URI_stringValue(name, URI, stringValue);
+    }
+
+    /**
+     * <code>+ (id)namespaceWithName:(NSString *)name stringValue:(NSString *)stringValue</code>
+     */
+    public static NSObject namespaceWithName_stringValue(String name, String stringValue) {
+        return CLASS.namespaceWithName_stringValue(name, stringValue);
+    }
+
+    /**
+     * <code>+ (id)processingInstructionWithName:(NSString *)name stringValue:(NSString *)stringValue</code>
+     */
+    public static NSObject processingInstructionWithName_stringValue(String name, String stringValue) {
+        return CLASS.processingInstructionWithName_stringValue(name, stringValue);
+    }
+
+    /**
+     * <code>+ (id)commentWithStringValue:(NSString *)stringValue</code>
+     */
+    public static NSObject commentWithStringValue(String stringValue) {
+        return CLASS.commentWithStringValue(stringValue);
+    }
+
+    /**
+     * <code>+ (id)textWithStringValue:(NSString *)stringValue</code>
+     */
+    public static NSObject textWithStringValue(String stringValue) {
+        return CLASS.textWithStringValue(stringValue);
+    }
+
+    /**
+     * <code>+ (id)DTDNodeWithXMLString:(NSString *)string</code>
+     */
+    public static NSObject DTDNodeWithXMLString(String string) {
+        return CLASS.DTDNodeWithXMLString(string);
+    }
+
+    /**
+     * <code>+ (NSString *)localNameForName:(NSString *)name</code>
+     */
+    public static String localNameForName(String name) {
+        return CLASS.localNameForName(name);
+    }
+
+    /**
+     * <code>+ (NSString *)prefixForName:(NSString *)name</code>
+     */
+    public static String prefixForName(String name) {
+        return CLASS.prefixForName(name);
+    }
+
+    /**
+     * <code>+ (NSXMLNode *)predefinedNamespaceForPrefix:(NSString *)name</code>
+     */
+    public static NSXMLNode predefinedNamespaceForPrefix(String name) {
+        return CLASS.predefinedNamespaceForPrefix(name);
+    }
+
+    /**
      * <code>- (instancetype)initWithName:(NSString *)name</code>
      */
     public abstract NSXMLElement initWithName(String name);

@@ -50,6 +50,27 @@ public abstract class NSEnumerator extends NSObject implements NSFastEnumeration
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSEnumerator new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSEnumerator allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSEnumerator alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (ObjectType)nextObject</code>
      */
     public abstract NSObject nextObject();

@@ -53,6 +53,27 @@ public abstract class NSOperation extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSOperation new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSOperation allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSOperation alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (void)start</code>
      *
      * @since macOS 10.5

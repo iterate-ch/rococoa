@@ -88,6 +88,66 @@ public abstract class NSPrinter extends NSObject implements NSCopying, NSCoding 
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPrinter new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPrinter allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPrinter alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *printerNames</code>
+     */
+    public static NSArray printerNames() {
+        return CLASS.printerNames();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSPrinterTypeName&gt; *printerTypes</code>
+     */
+    public static NSArray printerTypes() {
+        return CLASS.printerTypes();
+    }
+
+    /**
+     * <code>+ (NSPrinter *)printerWithName:(NSString *)name</code>
+     */
+    public static NSPrinter printerWithName(String name) {
+        return CLASS.printerWithName(name);
+    }
+
+    /**
+     * <code>+ (NSPrinter *)printerWithType:(NSPrinterTypeName)type</code>
+     */
+    public static NSPrinter printerWithType(String type) {
+        return CLASS.printerWithType(type);
+    }
+
+    /**
+     * <code>+ (NSPrinter *)printerWithName:(NSString *)name domain:(NSString *)domain includeUnavailable:(BOOL)flag</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.2.
+     */
+    @Deprecated
+    public static NSPrinter printerWithName_domain_includeUnavailable(String name, String domain, boolean flag) {
+        return CLASS.printerWithName_domain_includeUnavailable(name, domain, flag);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSString *name</code>
      */
     public abstract String name();

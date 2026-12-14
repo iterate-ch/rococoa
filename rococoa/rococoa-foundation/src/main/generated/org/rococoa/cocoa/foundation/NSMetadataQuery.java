@@ -53,6 +53,27 @@ public abstract class NSMetadataQuery extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMetadataQuery new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMetadataQuery allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMetadataQuery alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property id&lt;NSMetadataQueryDelegate&gt; delegate</code>
      *
      * @since macOS 10.4

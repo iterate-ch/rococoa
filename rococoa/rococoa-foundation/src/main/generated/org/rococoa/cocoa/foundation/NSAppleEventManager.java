@@ -57,6 +57,34 @@ public abstract class NSAppleEventManager extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSAppleEventManager new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSAppleEventManager allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSAppleEventManager alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSAppleEventManager *)sharedAppleEventManager</code>
+     */
+    public static NSAppleEventManager sharedAppleEventManager() {
+        return CLASS.sharedAppleEventManager();
+    }
+
+    /**
      * <code>- (void)setEventHandler:(id)handler andSelector:(SEL)handleEventSelector forEventClass:(AEEventClass)eventClass andEventID:(AEEventID)eventID</code>
      */
     public abstract void setEventHandler_andSelector_forEventClass_andEventID(ID handler, Selector handleEventSelector, int eventClass, int eventID);

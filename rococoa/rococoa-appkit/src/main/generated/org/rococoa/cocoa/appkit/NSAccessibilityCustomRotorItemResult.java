@@ -50,6 +50,20 @@ public abstract class NSAccessibilityCustomRotorItemResult extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSAccessibilityCustomRotorItemResult allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSAccessibilityCustomRotorItemResult alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithTargetElement:(id&lt;NSAccessibilityElement&gt;)targetElement</code>
      */
     public abstract NSAccessibilityCustomRotorItemResult initWithTargetElement(ID targetElement);

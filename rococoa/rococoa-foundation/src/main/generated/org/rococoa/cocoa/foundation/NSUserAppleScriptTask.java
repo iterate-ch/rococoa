@@ -54,6 +54,27 @@ public abstract class NSUserAppleScriptTask extends NSUserScriptTask {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSUserAppleScriptTask new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUserAppleScriptTask allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUserAppleScriptTask alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (void)executeWithAppleEvent:(NSAppleEventDescriptor *)event completionHandler:(NSUserAppleScriptTaskCompletionHandler)handler</code>
      *
      * @since macOS 10.8

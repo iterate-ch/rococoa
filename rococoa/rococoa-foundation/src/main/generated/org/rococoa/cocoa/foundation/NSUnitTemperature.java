@@ -80,6 +80,56 @@ public abstract class NSUnitTemperature extends NSDimension implements NSSecureC
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitTemperature allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitTemperature alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)baseUnit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitTemperature baseUnit() {
+        return CLASS.baseUnit();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitTemperature *kelvin</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitTemperature kelvin() {
+        return CLASS.kelvin();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitTemperature *celsius</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitTemperature celsius() {
+        return CLASS.celsius();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitTemperature *fahrenheit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitTemperature fahrenheit() {
+        return CLASS.fahrenheit();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

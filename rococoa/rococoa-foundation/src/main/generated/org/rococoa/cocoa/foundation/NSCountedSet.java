@@ -82,6 +82,69 @@ public abstract class NSCountedSet extends NSMutableSet {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSCountedSet new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCountedSet allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCountedSet alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)set</code>
+     */
+    public static NSCountedSet set() {
+        return CLASS.set();
+    }
+
+    /**
+     * <code>+ (instancetype)setWithObject:(ObjectType)object</code>
+     */
+    public static NSCountedSet setWithObject(ID object) {
+        return CLASS.setWithObject(object);
+    }
+
+    /**
+     * <code>+ (instancetype)setWithObjects:(ObjectType  _Nonnull const *)objects count:(NSUInteger)cnt</code>
+     */
+    public static NSCountedSet setWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt) {
+        return CLASS.setWithObjects_count(objects, cnt);
+    }
+
+    /**
+     * <code>+ (instancetype)setWithSet:(NSSet&lt;ObjectType&gt; *)set</code>
+     */
+    public static NSCountedSet setWithSet(NSSet set) {
+        return CLASS.setWithSet(set);
+    }
+
+    /**
+     * <code>+ (instancetype)setWithArray:(NSArray&lt;ObjectType&gt; *)array</code>
+     */
+    public static NSCountedSet setWithArray(NSArray array) {
+        return CLASS.setWithArray(array);
+    }
+
+    /**
+     * <code>+ (instancetype)setWithCapacity:(NSUInteger)numItems</code>
+     */
+    public static NSCountedSet setWithCapacity(NSUInteger numItems) {
+        return CLASS.setWithCapacity(numItems);
+    }
+
+    /**
      * <code>- (instancetype)initWithCapacity:(NSUInteger)numItems</code>
      */
     public abstract NSCountedSet initWithCapacity(NSUInteger numItems);

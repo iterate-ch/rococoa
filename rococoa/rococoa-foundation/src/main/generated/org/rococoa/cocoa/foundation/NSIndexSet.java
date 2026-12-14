@@ -66,6 +66,48 @@ public abstract class NSIndexSet extends NSObject implements NSCopying, NSMutabl
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSIndexSet new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSIndexSet allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSIndexSet alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)indexSet</code>
+     */
+    public static NSIndexSet indexSet() {
+        return CLASS.indexSet();
+    }
+
+    /**
+     * <code>+ (instancetype)indexSetWithIndex:(NSUInteger)value</code>
+     */
+    public static NSIndexSet indexSetWithIndex(NSUInteger value) {
+        return CLASS.indexSetWithIndex(value);
+    }
+
+    /**
+     * <code>+ (instancetype)indexSetWithIndexesInRange:(NSRange)range</code>
+     */
+    public static NSIndexSet indexSetWithIndexesInRange(NSRange range) {
+        return CLASS.indexSetWithIndexesInRange(range);
+    }
+
+    /**
      * <code>- (instancetype)initWithIndexesInRange:(NSRange)range</code>
      */
     public abstract NSIndexSet initWithIndexesInRange(NSRange range);

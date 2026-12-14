@@ -85,6 +85,63 @@ public abstract class NSColorPickerTouchBarItem extends NSTouchBarItem {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSColorPickerTouchBarItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSColorPickerTouchBarItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSColorPickerTouchBarItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)colorPickerWithIdentifier:(NSTouchBarItemIdentifier)identifier</code>
+     *
+     * @since macOS 10.12.2
+     */
+    public static NSColorPickerTouchBarItem colorPickerWithIdentifier(String identifier) {
+        return CLASS.colorPickerWithIdentifier(identifier);
+    }
+
+    /**
+     * <code>+ (instancetype)textColorPickerWithIdentifier:(NSTouchBarItemIdentifier)identifier</code>
+     *
+     * @since macOS 10.12.2
+     */
+    public static NSColorPickerTouchBarItem textColorPickerWithIdentifier(String identifier) {
+        return CLASS.textColorPickerWithIdentifier(identifier);
+    }
+
+    /**
+     * <code>+ (instancetype)strokeColorPickerWithIdentifier:(NSTouchBarItemIdentifier)identifier</code>
+     *
+     * @since macOS 10.12.2
+     */
+    public static NSColorPickerTouchBarItem strokeColorPickerWithIdentifier(String identifier) {
+        return CLASS.strokeColorPickerWithIdentifier(identifier);
+    }
+
+    /**
+     * <code>+ (instancetype)colorPickerWithIdentifier:(NSTouchBarItemIdentifier)identifier buttonImage:(NSImage *)image</code>
+     *
+     * @since macOS 10.12.2
+     */
+    public static NSColorPickerTouchBarItem colorPickerWithIdentifier_buttonImage(String identifier, NSImage image) {
+        return CLASS.colorPickerWithIdentifier_buttonImage(identifier, image);
+    }
+
+    /**
      * <code>&#64;property NSColor *color</code>
      *
      * @since macOS 10.12.2

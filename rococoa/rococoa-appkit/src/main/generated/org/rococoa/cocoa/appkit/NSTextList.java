@@ -65,6 +65,36 @@ public abstract class NSTextList extends NSObject implements NSSecureCoding, NSC
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTextList new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextList allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextList alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL includesTextListMarkers</code>
+     *
+     * @since macOS 26.0
+     */
+    public static boolean includesTextListMarkers() {
+        return CLASS.includesTextListMarkers();
+    }
+
+    /**
      * <code>- (instancetype)initWithMarkerFormat:(NSTextListMarkerFormat)markerFormat options:(NSTextListOptions)options startingItemNumber:(NSInteger)startingItemNumber</code>
      *
      * @since macOS 13.0

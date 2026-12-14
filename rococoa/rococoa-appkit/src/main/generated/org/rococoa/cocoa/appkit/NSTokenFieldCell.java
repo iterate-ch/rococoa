@@ -65,6 +65,62 @@ public abstract class NSTokenFieldCell extends NSTextFieldCell {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTokenFieldCell new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTokenFieldCell allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTokenFieldCell alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL prefersTrackingUntilMouseUp</code>
+     */
+    public static boolean prefersTrackingUntilMouseUp() {
+        return CLASS.prefersTrackingUntilMouseUp();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSMenu *defaultMenu</code>
+     */
+    public static NSMenu defaultMenu() {
+        return CLASS.defaultMenu();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSFocusRingType defaultFocusRingType</code>
+     */
+    public static NSUInteger defaultFocusRingType() {
+        return CLASS.defaultFocusRingType();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSTimeInterval defaultCompletionDelay</code>
+     */
+    public static double defaultCompletionDelay() {
+        return CLASS.defaultCompletionDelay();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *defaultTokenizingCharacterSet</code>
+     */
+    public static NSCharacterSet defaultTokenizingCharacterSet() {
+        return CLASS.defaultTokenizingCharacterSet();
+    }
+
+    /**
      * <code>&#64;property NSTokenStyle tokenStyle</code>
      */
     public abstract NSUInteger tokenStyle();

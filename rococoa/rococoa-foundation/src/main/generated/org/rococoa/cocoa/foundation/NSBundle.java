@@ -123,6 +123,110 @@ public abstract class NSBundle extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSBundle new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSBundle allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSBundle alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSBundle *mainBundle</code>
+     */
+    public static NSBundle mainBundle() {
+        return CLASS.mainBundle();
+    }
+
+    /**
+     * <code>+ (instancetype)bundleWithPath:(NSString *)path</code>
+     */
+    public static NSBundle bundleWithPath(String path) {
+        return CLASS.bundleWithPath(path);
+    }
+
+    /**
+     * <code>+ (instancetype)bundleWithURL:(NSURL *)url</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSBundle bundleWithURL(NSURL url) {
+        return CLASS.bundleWithURL(url);
+    }
+
+    /**
+     * <code>+ (NSBundle *)bundleForClass:(Class)aClass</code>
+     */
+    public static NSBundle bundleForClass(ObjCClass aClass) {
+        return CLASS.bundleForClass(aClass);
+    }
+
+    /**
+     * <code>+ (NSBundle *)bundleWithIdentifier:(NSString *)identifier</code>
+     */
+    public static NSBundle bundleWithIdentifier(String identifier) {
+        return CLASS.bundleWithIdentifier(identifier);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSBundle *&gt; *allBundles</code>
+     */
+    public static NSArray allBundles() {
+        return CLASS.allBundles();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSBundle *&gt; *allFrameworks</code>
+     */
+    public static NSArray allFrameworks() {
+        return CLASS.allFrameworks();
+    }
+
+    /**
+     * <code>+ (NSURL *)URLForResource:(NSString *)name withExtension:(NSString *)ext subdirectory:(NSString *)subpath inBundleWithURL:(NSURL *)bundleURL</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSURL URLForResource_withExtension_subdirectory_inBundleWithURL(String name, String ext, String subpath, NSURL bundleURL) {
+        return CLASS.URLForResource_withExtension_subdirectory_inBundleWithURL(name, ext, subpath, bundleURL);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSURL *&gt; *)URLsForResourcesWithExtension:(NSString *)ext subdirectory:(NSString *)subpath inBundleWithURL:(NSURL *)bundleURL</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSArray URLsForResourcesWithExtension_subdirectory_inBundleWithURL(String ext, String subpath, NSURL bundleURL) {
+        return CLASS.URLsForResourcesWithExtension_subdirectory_inBundleWithURL(ext, subpath, bundleURL);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSString *&gt; *)preferredLocalizationsFromArray:(NSArray&lt;NSString *&gt; *)localizationsArray</code>
+     */
+    public static NSArray preferredLocalizationsFromArray(NSArray localizationsArray) {
+        return CLASS.preferredLocalizationsFromArray(localizationsArray);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSString *&gt; *)preferredLocalizationsFromArray:(NSArray&lt;NSString *&gt; *)localizationsArray forPreferences:(NSArray&lt;NSString *&gt; *)preferencesArray</code>
+     */
+    public static NSArray preferredLocalizationsFromArray_forPreferences(NSArray localizationsArray, NSArray preferencesArray) {
+        return CLASS.preferredLocalizationsFromArray_forPreferences(localizationsArray, preferencesArray);
+    }
+
+    /**
      * <code>- (instancetype)initWithPath:(NSString *)path</code>
      */
     public abstract NSBundle initWithPath(String path);

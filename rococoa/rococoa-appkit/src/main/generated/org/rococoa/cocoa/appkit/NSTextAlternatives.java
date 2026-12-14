@@ -55,6 +55,27 @@ public abstract class NSTextAlternatives extends NSObject implements NSSecureCod
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTextAlternatives new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextAlternatives allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextAlternatives alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithPrimaryString:(NSString *)primaryString alternativeStrings:(NSArray&lt;NSString *&gt; *)alternativeStrings</code>
      *
      * @since macOS 10.8

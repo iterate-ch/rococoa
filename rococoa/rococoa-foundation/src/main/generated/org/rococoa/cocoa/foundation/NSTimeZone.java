@@ -121,6 +121,124 @@ public abstract class NSTimeZone extends NSObject implements NSCopying, NSSecure
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTimeZone new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTimeZone allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTimeZone alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSTimeZone *systemTimeZone</code>
+     */
+    public static NSTimeZone systemTimeZone() {
+        return CLASS.systemTimeZone();
+    }
+
+    /**
+     * <code>+ (void)resetSystemTimeZone</code>
+     */
+    public static void resetSystemTimeZone() {
+        CLASS.resetSystemTimeZone();
+    }
+
+    /**
+     * <code>&#64;property (class) NSTimeZone *defaultTimeZone</code>
+     */
+    public static NSTimeZone defaultTimeZone() {
+        return CLASS.defaultTimeZone();
+    }
+
+    /**
+     * <code>&#64;property (class) NSTimeZone *defaultTimeZone</code>
+     */
+    public static void setDefaultTimeZone(NSTimeZone defaultTimeZone) {
+        CLASS.setDefaultTimeZone(defaultTimeZone);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSTimeZone *localTimeZone</code>
+     */
+    public static NSTimeZone localTimeZone() {
+        return CLASS.localTimeZone();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *knownTimeZoneNames</code>
+     */
+    public static NSArray knownTimeZoneNames() {
+        return CLASS.knownTimeZoneNames();
+    }
+
+    /**
+     * <code>&#64;property (class) NSDictionary&lt;NSString *,NSString *&gt; *abbreviationDictionary</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSDictionary abbreviationDictionary() {
+        return CLASS.abbreviationDictionary();
+    }
+
+    /**
+     * <code>&#64;property (class) NSDictionary&lt;NSString *,NSString *&gt; *abbreviationDictionary</code>
+     *
+     * @since macOS 10.6
+     */
+    public static void setAbbreviationDictionary(NSDictionary abbreviationDictionary) {
+        CLASS.setAbbreviationDictionary(abbreviationDictionary);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSString *timeZoneDataVersion</code>
+     *
+     * @since macOS 10.6
+     */
+    public static String timeZoneDataVersion() {
+        return CLASS.timeZoneDataVersion();
+    }
+
+    /**
+     * <code>+ (instancetype)timeZoneWithName:(NSString *)tzName</code>
+     */
+    public static NSTimeZone timeZoneWithName(String tzName) {
+        return CLASS.timeZoneWithName(tzName);
+    }
+
+    /**
+     * <code>+ (instancetype)timeZoneWithName:(NSString *)tzName data:(NSData *)aData</code>
+     */
+    public static NSTimeZone timeZoneWithName_data(String tzName, NSData aData) {
+        return CLASS.timeZoneWithName_data(tzName, aData);
+    }
+
+    /**
+     * <code>+ (instancetype)timeZoneForSecondsFromGMT:(NSInteger)seconds</code>
+     */
+    public static NSTimeZone timeZoneForSecondsFromGMT(NSInteger seconds) {
+        return CLASS.timeZoneForSecondsFromGMT(seconds);
+    }
+
+    /**
+     * <code>+ (instancetype)timeZoneWithAbbreviation:(NSString *)abbreviation</code>
+     */
+    public static NSTimeZone timeZoneWithAbbreviation(String abbreviation) {
+        return CLASS.timeZoneWithAbbreviation(abbreviation);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSString *name</code>
      */
     public abstract String name();

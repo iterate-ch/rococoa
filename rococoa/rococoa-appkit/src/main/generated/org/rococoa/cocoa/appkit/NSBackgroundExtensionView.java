@@ -23,8 +23,10 @@ package org.rococoa.cocoa.appkit;
 
 import com.sun.jna.Pointer;
 import org.rococoa.Rococoa;
+import org.rococoa.cocoa.foundation.NSArray;
 import org.rococoa.cocoa.foundation.NSCoder;
 import org.rococoa.cocoa.foundation.NSRect;
+import org.rococoa.cocoa.foundation.NSUInteger;
 
 /**
  * Class <code>NSBackgroundExtensionView</code> declared in <code>AppKit/NSBackgroundExtensionView.h</code>.
@@ -51,6 +53,84 @@ public abstract class NSBackgroundExtensionView extends NSView {
          * <code>+ (instancetype)alloc</code>
          */
         NSBackgroundExtensionView alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSBackgroundExtensionView new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSBackgroundExtensionView allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSBackgroundExtensionView alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *restorableStateKeyPaths</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSArray restorableStateKeyPaths() {
+        return CLASS.restorableStateKeyPaths();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;Class&gt; *)allowedClassesForRestorableStateKeyPath:(NSString *)keyPath</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSArray allowedClassesForRestorableStateKeyPath(String keyPath) {
+        return CLASS.allowedClassesForRestorableStateKeyPath(keyPath);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSView *focusView</code>
+     */
+    public static NSView focusView() {
+        return CLASS.focusView();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSMenu *defaultMenu</code>
+     */
+    public static NSMenu defaultMenu() {
+        return CLASS.defaultMenu();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL compatibleWithResponsiveScrolling</code>
+     *
+     * @since macOS 10.9
+     */
+    public static boolean isCompatibleWithResponsiveScrolling() {
+        return CLASS.isCompatibleWithResponsiveScrolling();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSFocusRingType defaultFocusRingType</code>
+     */
+    public static NSUInteger defaultFocusRingType() {
+        return CLASS.defaultFocusRingType();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL requiresConstraintBasedLayout</code>
+     *
+     * @since macOS 10.7
+     */
+    public static boolean requiresConstraintBasedLayout() {
+        return CLASS.requiresConstraintBasedLayout();
     }
 
     /**

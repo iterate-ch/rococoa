@@ -60,6 +60,41 @@ public abstract class NSIndexPath extends NSObject implements NSCopying, NSSecur
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSIndexPath new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSIndexPath allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSIndexPath alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)indexPathWithIndex:(NSUInteger)index</code>
+     */
+    public static NSIndexPath indexPathWithIndex(NSUInteger index) {
+        return CLASS.indexPathWithIndex(index);
+    }
+
+    /**
+     * <code>+ (instancetype)indexPathWithIndexes:(const NSUInteger *)indexes length:(NSUInteger)length</code>
+     */
+    public static NSIndexPath indexPathWithIndexes_length(NSUIntegerByReference indexes, NSUInteger length) {
+        return CLASS.indexPathWithIndexes_length(indexes, length);
+    }
+
+    /**
      * <code>- (instancetype)initWithIndexes:(const NSUInteger *)indexes length:(NSUInteger)length</code>
      */
     public abstract NSIndexPath initWithIndexes_length(NSUIntegerByReference indexes, NSUInteger length);

@@ -74,6 +74,45 @@ public abstract class NSTextAttachment extends NSObject implements NSTextAttachm
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTextAttachment new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextAttachment allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextAttachment alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (Class)textAttachmentViewProviderClassForFileType:(NSString *)fileType</code>
+     *
+     * @since macOS 12.0
+     */
+    public static ObjCClass textAttachmentViewProviderClassForFileType(String fileType) {
+        return CLASS.textAttachmentViewProviderClassForFileType(fileType);
+    }
+
+    /**
+     * <code>+ (void)registerTextAttachmentViewProviderClass:(Class)textAttachmentViewProviderClass forFileType:(NSString *)fileType</code>
+     *
+     * @since macOS 12.0
+     */
+    public static void registerTextAttachmentViewProviderClass_forFileType(ObjCClass textAttachmentViewProviderClass, String fileType) {
+        CLASS.registerTextAttachmentViewProviderClass_forFileType(textAttachmentViewProviderClass, fileType);
+    }
+
+    /**
      * <code>- (instancetype)initWithData:(NSData *)contentData ofType:(NSString *)uti</code>
      *
      * @since macOS 10.11

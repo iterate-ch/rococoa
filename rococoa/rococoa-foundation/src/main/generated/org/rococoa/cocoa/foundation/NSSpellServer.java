@@ -51,6 +51,27 @@ public abstract class NSSpellServer extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSSpellServer new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSSpellServer allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSSpellServer alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property id&lt;NSSpellServerDelegate&gt; delegate</code>
      */
     public abstract NSObject delegate();

@@ -56,6 +56,27 @@ public abstract class NSAutoreleasePool extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSAutoreleasePool new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSAutoreleasePool allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSAutoreleasePool alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (void)addObject:(id)anObject</code>
      */
     public abstract void addObject(ID anObject);

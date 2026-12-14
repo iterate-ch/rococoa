@@ -186,6 +186,184 @@ public abstract class NSEvent extends NSObject implements NSCopying, NSCoding {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSEvent new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSEvent allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSEvent alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSEvent *)eventWithEventRef:(const void *)eventRef</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSEvent eventWithEventRef(Pointer eventRef) {
+        return CLASS.eventWithEventRef(eventRef);
+    }
+
+    /**
+     * <code>+ (NSEvent *)eventWithCGEvent:(CGEventRef)cgEvent</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSEvent eventWithCGEvent(Pointer cgEvent) {
+        return CLASS.eventWithCGEvent(cgEvent);
+    }
+
+    /**
+     * <code>&#64;property (class) BOOL mouseCoalescingEnabled</code>
+     *
+     * @since macOS 10.5
+     */
+    public static boolean isMouseCoalescingEnabled() {
+        return CLASS.isMouseCoalescingEnabled();
+    }
+
+    /**
+     * <code>&#64;property (class) BOOL mouseCoalescingEnabled</code>
+     *
+     * @since macOS 10.5
+     */
+    public static void setMouseCoalescingEnabled(boolean mouseCoalescingEnabled) {
+        CLASS.setMouseCoalescingEnabled(mouseCoalescingEnabled);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL swipeTrackingFromScrollEventsEnabled</code>
+     *
+     * @since macOS 10.7
+     */
+    public static boolean isSwipeTrackingFromScrollEventsEnabled() {
+        return CLASS.isSwipeTrackingFromScrollEventsEnabled();
+    }
+
+    /**
+     * <code>+ (void)startPeriodicEventsAfterDelay:(NSTimeInterval)delay withPeriod:(NSTimeInterval)period</code>
+     */
+    public static void startPeriodicEventsAfterDelay_withPeriod(double delay, double period) {
+        CLASS.startPeriodicEventsAfterDelay_withPeriod(delay, period);
+    }
+
+    /**
+     * <code>+ (void)stopPeriodicEvents</code>
+     */
+    public static void stopPeriodicEvents() {
+        CLASS.stopPeriodicEvents();
+    }
+
+    /**
+     * <code>+ (NSEvent *)mouseEventWithType:(NSEventType)type location:(NSPoint)location modifierFlags:(NSEventModifierFlags)flags timestamp:(NSTimeInterval)time windowNumber:(NSInteger)wNum context:(NSGraphicsContext *)unusedPassNil eventNumber:(NSInteger)eNum clickCount:(NSInteger)cNum pressure:(float)pressure</code>
+     */
+    public static NSEvent mouseEventWithType_location_modifierFlags_timestamp_windowNumber_context_eventNumber_clickCount_pressure(NSUInteger type, NSPoint location, NSUInteger flags, double time, NSInteger wNum, NSGraphicsContext unusedPassNil, NSInteger eNum, NSInteger cNum, float pressure) {
+        return CLASS.mouseEventWithType_location_modifierFlags_timestamp_windowNumber_context_eventNumber_clickCount_pressure(type, location, flags, time, wNum, unusedPassNil, eNum, cNum, pressure);
+    }
+
+    /**
+     * <code>+ (NSEvent *)keyEventWithType:(NSEventType)type location:(NSPoint)location modifierFlags:(NSEventModifierFlags)flags timestamp:(NSTimeInterval)time windowNumber:(NSInteger)wNum context:(NSGraphicsContext *)unusedPassNil characters:(NSString *)keys charactersIgnoringModifiers:(NSString *)ukeys isARepeat:(BOOL)flag keyCode:(unsigned short)code</code>
+     */
+    public static NSEvent keyEventWithType_location_modifierFlags_timestamp_windowNumber_context_characters_charactersIgnoringModifiers_isARepeat_keyCode(NSUInteger type, NSPoint location, NSUInteger flags, double time, NSInteger wNum, NSGraphicsContext unusedPassNil, String keys, String ukeys, boolean flag, short code) {
+        return CLASS.keyEventWithType_location_modifierFlags_timestamp_windowNumber_context_characters_charactersIgnoringModifiers_isARepeat_keyCode(type, location, flags, time, wNum, unusedPassNil, keys, ukeys, flag, code);
+    }
+
+    /**
+     * <code>+ (NSEvent *)enterExitEventWithType:(NSEventType)type location:(NSPoint)location modifierFlags:(NSEventModifierFlags)flags timestamp:(NSTimeInterval)time windowNumber:(NSInteger)wNum context:(NSGraphicsContext *)unusedPassNil eventNumber:(NSInteger)eNum trackingNumber:(NSInteger)tNum userData:(void *)data</code>
+     */
+    public static NSEvent enterExitEventWithType_location_modifierFlags_timestamp_windowNumber_context_eventNumber_trackingNumber_userData(NSUInteger type, NSPoint location, NSUInteger flags, double time, NSInteger wNum, NSGraphicsContext unusedPassNil, NSInteger eNum, NSInteger tNum, Pointer data) {
+        return CLASS.enterExitEventWithType_location_modifierFlags_timestamp_windowNumber_context_eventNumber_trackingNumber_userData(type, location, flags, time, wNum, unusedPassNil, eNum, tNum, data);
+    }
+
+    /**
+     * <code>+ (NSEvent *)otherEventWithType:(NSEventType)type location:(NSPoint)location modifierFlags:(NSEventModifierFlags)flags timestamp:(NSTimeInterval)time windowNumber:(NSInteger)wNum context:(NSGraphicsContext *)unusedPassNil subtype:(short)subtype data1:(NSInteger)d1 data2:(NSInteger)d2</code>
+     */
+    public static NSEvent otherEventWithType_location_modifierFlags_timestamp_windowNumber_context_subtype_data1_data2(NSUInteger type, NSPoint location, NSUInteger flags, double time, NSInteger wNum, NSGraphicsContext unusedPassNil, short subtype, NSInteger d1, NSInteger d2) {
+        return CLASS.otherEventWithType_location_modifierFlags_timestamp_windowNumber_context_subtype_data1_data2(type, location, flags, time, wNum, unusedPassNil, subtype, d1, d2);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSPoint mouseLocation</code>
+     */
+    public static NSPoint mouseLocation() {
+        return CLASS.mouseLocation();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUInteger pressedMouseButtons</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSUInteger pressedMouseButtons() {
+        return CLASS.pressedMouseButtons();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSTimeInterval doubleClickInterval</code>
+     *
+     * @since macOS 10.6
+     */
+    public static double doubleClickInterval() {
+        return CLASS.doubleClickInterval();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSTimeInterval keyRepeatDelay</code>
+     *
+     * @since macOS 10.6
+     */
+    public static double keyRepeatDelay() {
+        return CLASS.keyRepeatDelay();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSTimeInterval keyRepeatInterval</code>
+     *
+     * @since macOS 10.6
+     */
+    public static double keyRepeatInterval() {
+        return CLASS.keyRepeatInterval();
+    }
+
+    /**
+     * <code>+ (id)addGlobalMonitorForEventsMatchingMask:(NSEventMask)mask handler:(void (^)(NSEvent * _Nonnull))block</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSObject addGlobalMonitorForEventsMatchingMask_handler(long mask, ID block) {
+        return CLASS.addGlobalMonitorForEventsMatchingMask_handler(mask, block);
+    }
+
+    /**
+     * <code>+ (id)addLocalMonitorForEventsMatchingMask:(NSEventMask)mask handler:(NSEvent * _Nullable (^)(NSEvent * _Nonnull))block</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSObject addLocalMonitorForEventsMatchingMask_handler(long mask, ID block) {
+        return CLASS.addLocalMonitorForEventsMatchingMask_handler(mask, block);
+    }
+
+    /**
+     * <code>+ (void)removeMonitor:(id)eventMonitor</code>
+     *
+     * @since macOS 10.6
+     */
+    public static void removeMonitor(ID eventMonitor) {
+        CLASS.removeMonitor(eventMonitor);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSEventType type</code>
      */
     public abstract NSUInteger type();

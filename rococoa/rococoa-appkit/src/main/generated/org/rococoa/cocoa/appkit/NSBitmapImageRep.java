@@ -24,6 +24,7 @@ package org.rococoa.cocoa.appkit;
 import com.sun.jna.Pointer;
 import com.sun.jna.ptr.FloatByReference;
 import org.rococoa.ID;
+import org.rococoa.ObjCClass;
 import org.rococoa.Rococoa;
 import org.rococoa.cocoa.CGFloat;
 import org.rococoa.cocoa.foundation.NSArray;
@@ -37,6 +38,7 @@ import org.rococoa.cocoa.foundation.NSRect;
 import org.rococoa.cocoa.foundation.NSSecureCoding;
 import org.rococoa.cocoa.foundation.NSUInteger;
 import org.rococoa.cocoa.foundation.NSUIntegerByReference;
+import org.rococoa.cocoa.foundation.NSURL;
 
 /**
  * Class <code>NSBitmapImageRep</code> declared in <code>AppKit/NSBitmapImageRep.h</code>.
@@ -96,6 +98,253 @@ public abstract class NSBitmapImageRep extends NSImageRep implements NSSecureCod
          * <code>+ (instancetype)alloc</code>
          */
         NSBitmapImageRep alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSBitmapImageRep new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSBitmapImageRep allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSBitmapImageRep alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (void)registerImageRepClass:(Class)imageRepClass</code>
+     */
+    public static void registerImageRepClass(ObjCClass imageRepClass) {
+        CLASS.registerImageRepClass(imageRepClass);
+    }
+
+    /**
+     * <code>+ (void)unregisterImageRepClass:(Class)imageRepClass</code>
+     */
+    public static void unregisterImageRepClass(ObjCClass imageRepClass) {
+        CLASS.unregisterImageRepClass(imageRepClass);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;Class&gt; *registeredImageRepClasses</code>
+     */
+    public static NSArray registeredImageRepClasses() {
+        return CLASS.registeredImageRepClasses();
+    }
+
+    /**
+     * <code>+ (Class)imageRepClassForFileType:(NSString *)type</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.10. Use +imageRepClassForType: instead
+     */
+    @Deprecated
+    public static ObjCClass imageRepClassForFileType(String type) {
+        return CLASS.imageRepClassForFileType(type);
+    }
+
+    /**
+     * <code>+ (Class)imageRepClassForPasteboardType:(NSPasteboardType)type</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.10. Use +imageRepClassForType: instead
+     */
+    @Deprecated
+    public static ObjCClass imageRepClassForPasteboardType(String type) {
+        return CLASS.imageRepClassForPasteboardType(type);
+    }
+
+    /**
+     * <code>+ (Class)imageRepClassForType:(NSString *)type</code>
+     *
+     * @since macOS 10.5
+     */
+    public static ObjCClass imageRepClassForType(String type) {
+        return CLASS.imageRepClassForType(type);
+    }
+
+    /**
+     * <code>+ (Class)imageRepClassForData:(NSData *)data</code>
+     */
+    public static ObjCClass imageRepClassForData(NSData data) {
+        return CLASS.imageRepClassForData(data);
+    }
+
+    /**
+     * <code>+ (BOOL)canInitWithData:(NSData *)data</code>
+     */
+    public static boolean canInitWithData(NSData data) {
+        return CLASS.canInitWithData(data);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSString *&gt; *)imageUnfilteredFileTypes</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.10. Use +imageUnfilteredTypes instead
+     */
+    @Deprecated
+    public static NSArray imageUnfilteredFileTypes() {
+        return CLASS.imageUnfilteredFileTypes();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSPasteboardType&gt; *)imageUnfilteredPasteboardTypes</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.10. Use +imageUnfilteredTypes instead
+     */
+    @Deprecated
+    public static NSArray imageUnfilteredPasteboardTypes() {
+        return CLASS.imageUnfilteredPasteboardTypes();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSString *&gt; *)imageFileTypes</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.10. Use +imageTypes instead
+     */
+    @Deprecated
+    public static NSArray imageFileTypes() {
+        return CLASS.imageFileTypes();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSPasteboardType&gt; *)imagePasteboardTypes</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.10. Use +imageTypes instead
+     */
+    @Deprecated
+    public static NSArray imagePasteboardTypes() {
+        return CLASS.imagePasteboardTypes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *imageUnfilteredTypes</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSArray imageUnfilteredTypes() {
+        return CLASS.imageUnfilteredTypes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *imageTypes</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSArray imageTypes() {
+        return CLASS.imageTypes();
+    }
+
+    /**
+     * <code>+ (BOOL)canInitWithPasteboard:(NSPasteboard *)pasteboard</code>
+     */
+    public static boolean canInitWithPasteboard(NSPasteboard pasteboard) {
+        return CLASS.canInitWithPasteboard(pasteboard);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSImageRep *&gt; *)imageRepsWithContentsOfFile:(NSString *)filename</code>
+     */
+    public static NSArray imageRepsWithContentsOfFile(String filename) {
+        return CLASS.imageRepsWithContentsOfFile(filename);
+    }
+
+    /**
+     * <code>+ (NSImageRep *)imageRepWithContentsOfFile:(NSString *)filename</code>
+     */
+    public static NSImageRep imageRepWithContentsOfFile(String filename) {
+        return CLASS.imageRepWithContentsOfFile(filename);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSImageRep *&gt; *)imageRepsWithContentsOfURL:(NSURL *)url</code>
+     */
+    public static NSArray imageRepsWithContentsOfURL(NSURL url) {
+        return CLASS.imageRepsWithContentsOfURL(url);
+    }
+
+    /**
+     * <code>+ (NSImageRep *)imageRepWithContentsOfURL:(NSURL *)url</code>
+     */
+    public static NSImageRep imageRepWithContentsOfURL(NSURL url) {
+        return CLASS.imageRepWithContentsOfURL(url);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSImageRep *&gt; *)imageRepsWithPasteboard:(NSPasteboard *)pasteboard</code>
+     */
+    public static NSArray imageRepsWithPasteboard(NSPasteboard pasteboard) {
+        return CLASS.imageRepsWithPasteboard(pasteboard);
+    }
+
+    /**
+     * <code>+ (NSImageRep *)imageRepWithPasteboard:(NSPasteboard *)pasteboard</code>
+     */
+    public static NSImageRep imageRepWithPasteboard(NSPasteboard pasteboard) {
+        return CLASS.imageRepWithPasteboard(pasteboard);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSImageRep *&gt; *)imageRepsWithData:(NSData *)data</code>
+     */
+    public static NSArray imageRepsWithData(NSData data) {
+        return CLASS.imageRepsWithData(data);
+    }
+
+    /**
+     * <code>+ (instancetype)imageRepWithData:(NSData *)data</code>
+     */
+    public static NSBitmapImageRep imageRepWithData(NSData data) {
+        return CLASS.imageRepWithData(data);
+    }
+
+    /**
+     * <code>+ (NSData *)TIFFRepresentationOfImageRepsInArray:(NSArray&lt;NSImageRep *&gt; *)array</code>
+     */
+    public static NSData TIFFRepresentationOfImageRepsInArray(NSArray array) {
+        return CLASS.TIFFRepresentationOfImageRepsInArray(array);
+    }
+
+    /**
+     * <code>+ (NSData *)TIFFRepresentationOfImageRepsInArray:(NSArray&lt;NSImageRep *&gt; *)array usingCompression:(NSTIFFCompression)comp factor:(float)factor</code>
+     */
+    public static NSData TIFFRepresentationOfImageRepsInArray_usingCompression_factor(NSArray array, NSUInteger comp, float factor) {
+        return CLASS.TIFFRepresentationOfImageRepsInArray_usingCompression_factor(array, comp, factor);
+    }
+
+    /**
+     * <code>+ (void)getTIFFCompressionTypes:(const NSTIFFCompression * _Nullable *)list count:(NSInteger *)numTypes</code>
+     */
+    public static void getTIFFCompressionTypes_count(Pointer list, NSIntegerByReference numTypes) {
+        CLASS.getTIFFCompressionTypes_count(list, numTypes);
+    }
+
+    /**
+     * <code>+ (NSString *)localizedNameForTIFFCompressionType:(NSTIFFCompression)compression</code>
+     */
+    public static String localizedNameForTIFFCompressionType(NSUInteger compression) {
+        return CLASS.localizedNameForTIFFCompressionType(compression);
+    }
+
+    /**
+     * <code>+ (NSData *)representationOfImageRepsInArray:(NSArray&lt;NSImageRep *&gt; *)imageReps usingType:(NSBitmapImageFileType)storageType properties:(NSDictionary&lt;NSBitmapImageRepPropertyKey,id&gt; *)properties</code>
+     */
+    public static NSData representationOfImageRepsInArray_usingType_properties(NSArray imageReps, NSUInteger storageType, NSDictionary properties) {
+        return CLASS.representationOfImageRepsInArray_usingType_properties(imageReps, storageType, properties);
     }
 
     /**

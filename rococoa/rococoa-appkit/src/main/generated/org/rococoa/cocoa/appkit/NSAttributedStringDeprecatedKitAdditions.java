@@ -78,6 +78,50 @@ public abstract class NSAttributedStringDeprecatedKitAdditions extends NSAttribu
     }
 
     /**
+     * <code>+ (NSArray *)textFileTypes</code>
+     *
+     * @since macOS 10.1
+     * @deprecated Deprecated in macOS 10.5.
+     */
+    @Deprecated
+    public static NSArray textFileTypes() {
+        return CLASS.textFileTypes();
+    }
+
+    /**
+     * <code>+ (NSArray *)textPasteboardTypes</code>
+     *
+     * @since macOS 10.1
+     * @deprecated Deprecated in macOS 10.5.
+     */
+    @Deprecated
+    public static NSArray textPasteboardTypes() {
+        return CLASS.textPasteboardTypes();
+    }
+
+    /**
+     * <code>+ (NSArray *)textUnfilteredFileTypes</code>
+     *
+     * @since macOS 10.1
+     * @deprecated Deprecated in macOS 10.5.
+     */
+    @Deprecated
+    public static NSArray textUnfilteredFileTypes() {
+        return CLASS.textUnfilteredFileTypes();
+    }
+
+    /**
+     * <code>+ (NSArray *)textUnfilteredPasteboardTypes</code>
+     *
+     * @since macOS 10.1
+     * @deprecated Deprecated in macOS 10.5.
+     */
+    @Deprecated
+    public static NSArray textUnfilteredPasteboardTypes() {
+        return CLASS.textUnfilteredPasteboardTypes();
+    }
+
+    /**
      * <code>&#64;property (readonly) BOOL containsAttachments</code>
      *
      * @since macOS 10.0

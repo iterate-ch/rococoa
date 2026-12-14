@@ -94,6 +94,76 @@ public abstract class NSPasteboard extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPasteboard new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPasteboard allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPasteboard alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSPasteboard *generalPasteboard</code>
+     */
+    public static NSPasteboard generalPasteboard() {
+        return CLASS.generalPasteboard();
+    }
+
+    /**
+     * <code>+ (NSPasteboard *)pasteboardWithName:(NSPasteboardName)name</code>
+     */
+    public static NSPasteboard pasteboardWithName(String name) {
+        return CLASS.pasteboardWithName(name);
+    }
+
+    /**
+     * <code>+ (NSPasteboard *)pasteboardWithUniqueName</code>
+     */
+    public static NSPasteboard pasteboardWithUniqueName() {
+        return CLASS.pasteboardWithUniqueName();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSPasteboardType&gt; *)typesFilterableTo:(NSPasteboardType)type</code>
+     */
+    public static NSArray typesFilterableTo(String type) {
+        return CLASS.typesFilterableTo(type);
+    }
+
+    /**
+     * <code>+ (NSPasteboard *)pasteboardByFilteringFile:(NSString *)filename</code>
+     */
+    public static NSPasteboard pasteboardByFilteringFile(String filename) {
+        return CLASS.pasteboardByFilteringFile(filename);
+    }
+
+    /**
+     * <code>+ (NSPasteboard *)pasteboardByFilteringData:(NSData *)data ofType:(NSPasteboardType)type</code>
+     */
+    public static NSPasteboard pasteboardByFilteringData_ofType(NSData data, String type) {
+        return CLASS.pasteboardByFilteringData_ofType(data, type);
+    }
+
+    /**
+     * <code>+ (NSPasteboard *)pasteboardByFilteringTypesInPasteboard:(NSPasteboard *)pboard</code>
+     */
+    public static NSPasteboard pasteboardByFilteringTypesInPasteboard(NSPasteboard pboard) {
+        return CLASS.pasteboardByFilteringTypesInPasteboard(pboard);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSPasteboardName name</code>
      */
     public abstract String name();

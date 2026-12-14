@@ -50,6 +50,34 @@ public abstract class NSExistsCommand extends NSScriptCommand {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSExistsCommand new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSExistsCommand allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSExistsCommand alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSScriptCommand *)currentCommand</code>
+     */
+    public static NSScriptCommand currentCommand() {
+        return CLASS.currentCommand();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

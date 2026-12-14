@@ -67,6 +67,45 @@ public abstract class NSHTTPCookieStorage extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSHTTPCookieStorage new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSHTTPCookieStorage allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSHTTPCookieStorage alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSHTTPCookieStorage *sharedHTTPCookieStorage</code>
+     *
+     * @since macOS 10.2
+     */
+    public static NSHTTPCookieStorage sharedHTTPCookieStorage() {
+        return CLASS.sharedHTTPCookieStorage();
+    }
+
+    /**
+     * <code>+ (NSHTTPCookieStorage *)sharedCookieStorageForGroupContainerIdentifier:(NSString *)identifier</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSHTTPCookieStorage sharedCookieStorageForGroupContainerIdentifier(String identifier) {
+        return CLASS.sharedCookieStorageForGroupContainerIdentifier(identifier);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSArray&lt;NSHTTPCookie *&gt; *cookies</code>
      *
      * @since macOS 10.2

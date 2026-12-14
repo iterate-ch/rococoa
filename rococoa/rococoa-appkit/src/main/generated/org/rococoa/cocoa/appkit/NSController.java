@@ -55,6 +55,27 @@ public abstract class NSController extends NSObject implements NSCoding, NSEdito
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSController new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSController allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSController alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      */
     public abstract NSController init();

@@ -62,6 +62,27 @@ public abstract class NSTextLayoutFragment extends NSObject implements NSSecureC
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTextLayoutFragment new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextLayoutFragment allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextLayoutFragment alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithTextElement:(NSTextElement *)textElement range:(NSTextRange *)rangeInElement</code>
      *
      * @since macOS 12.0

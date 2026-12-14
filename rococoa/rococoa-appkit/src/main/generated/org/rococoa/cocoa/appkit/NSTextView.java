@@ -110,6 +110,143 @@ public abstract class NSTextView extends NSText implements NSColorChanging, NSMe
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTextView new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextView allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextView alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *restorableStateKeyPaths</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSArray restorableStateKeyPaths() {
+        return CLASS.restorableStateKeyPaths();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;Class&gt; *)allowedClassesForRestorableStateKeyPath:(NSString *)keyPath</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSArray allowedClassesForRestorableStateKeyPath(String keyPath) {
+        return CLASS.allowedClassesForRestorableStateKeyPath(keyPath);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSView *focusView</code>
+     */
+    public static NSView focusView() {
+        return CLASS.focusView();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSMenu *defaultMenu</code>
+     */
+    public static NSMenu defaultMenu() {
+        return CLASS.defaultMenu();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL compatibleWithResponsiveScrolling</code>
+     *
+     * @since macOS 10.9
+     */
+    public static boolean isCompatibleWithResponsiveScrolling() {
+        return CLASS.isCompatibleWithResponsiveScrolling();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSFocusRingType defaultFocusRingType</code>
+     */
+    public static NSUInteger defaultFocusRingType() {
+        return CLASS.defaultFocusRingType();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL requiresConstraintBasedLayout</code>
+     *
+     * @since macOS 10.7
+     */
+    public static boolean requiresConstraintBasedLayout() {
+        return CLASS.requiresConstraintBasedLayout();
+    }
+
+    /**
+     * <code>+ (instancetype)textViewUsingTextLayoutManager:(BOOL)usingTextLayoutManager</code>
+     */
+    public static NSTextView textViewUsingTextLayoutManager(boolean usingTextLayoutManager) {
+        return CLASS.textViewUsingTextLayoutManager(usingTextLayoutManager);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL stronglyReferencesTextStorage</code>
+     *
+     * @since macOS 10.12
+     */
+    public static boolean stronglyReferencesTextStorage() {
+        return CLASS.stronglyReferencesTextStorage();
+    }
+
+    /**
+     * <code>+ (void)registerForServices</code>
+     */
+    public static void registerForServices() {
+        CLASS.registerForServices();
+    }
+
+    /**
+     * <code>+ (NSScrollView *)scrollableTextView</code>
+     *
+     * @since macOS 10.14
+     */
+    public static NSScrollView scrollableTextView() {
+        return CLASS.scrollableTextView();
+    }
+
+    /**
+     * <code>+ (instancetype)fieldEditor</code>
+     *
+     * @since macOS 10.14
+     */
+    public static NSTextView fieldEditor() {
+        return CLASS.fieldEditor();
+    }
+
+    /**
+     * <code>+ (NSScrollView *)scrollableDocumentContentTextView</code>
+     *
+     * @since macOS 10.14
+     */
+    public static NSScrollView scrollableDocumentContentTextView() {
+        return CLASS.scrollableDocumentContentTextView();
+    }
+
+    /**
+     * <code>+ (NSScrollView *)scrollablePlainDocumentContentTextView</code>
+     *
+     * @since macOS 10.14
+     */
+    public static NSScrollView scrollablePlainDocumentContentTextView() {
+        return CLASS.scrollablePlainDocumentContentTextView();
+    }
+
+    /**
      * <code>- (instancetype)initWithFrame:(NSRect)frameRect textContainer:(NSTextContainer *)container</code>
      */
     public abstract NSTextView initWithFrame_textContainer(NSRect frameRect, NSTextContainer container);

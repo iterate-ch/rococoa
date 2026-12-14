@@ -63,6 +63,38 @@ public abstract class NSGarbageCollector extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSGarbageCollector new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSGarbageCollector allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSGarbageCollector alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (id)defaultCollector</code>
+     *
+     * @since macOS 10.5
+     * @deprecated Deprecated in macOS 10.10. Building Garbage Collected apps is no longer supported.
+     */
+    @Deprecated
+    public static NSObject defaultCollector() {
+        return CLASS.defaultCollector();
+    }
+
+    /**
      * <code>- (BOOL)isCollecting</code>
      *
      * @since macOS 10.0

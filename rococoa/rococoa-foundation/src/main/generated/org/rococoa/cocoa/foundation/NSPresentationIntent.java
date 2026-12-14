@@ -136,6 +136,135 @@ public abstract class NSPresentationIntent extends NSObject implements NSCopying
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPresentationIntent new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPresentationIntent allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPresentationIntent alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSPresentationIntent *)paragraphIntentWithIdentity:(NSInteger)identity nestedInsideIntent:(NSPresentationIntent *)parent</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSPresentationIntent paragraphIntentWithIdentity_nestedInsideIntent(NSInteger identity, NSPresentationIntent parent) {
+        return CLASS.paragraphIntentWithIdentity_nestedInsideIntent(identity, parent);
+    }
+
+    /**
+     * <code>+ (NSPresentationIntent *)headerIntentWithIdentity:(NSInteger)identity level:(NSInteger)level nestedInsideIntent:(NSPresentationIntent *)parent</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSPresentationIntent headerIntentWithIdentity_level_nestedInsideIntent(NSInteger identity, NSInteger level, NSPresentationIntent parent) {
+        return CLASS.headerIntentWithIdentity_level_nestedInsideIntent(identity, level, parent);
+    }
+
+    /**
+     * <code>+ (NSPresentationIntent *)codeBlockIntentWithIdentity:(NSInteger)identity languageHint:(NSString *)languageHint nestedInsideIntent:(NSPresentationIntent *)parent</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSPresentationIntent codeBlockIntentWithIdentity_languageHint_nestedInsideIntent(NSInteger identity, String languageHint, NSPresentationIntent parent) {
+        return CLASS.codeBlockIntentWithIdentity_languageHint_nestedInsideIntent(identity, languageHint, parent);
+    }
+
+    /**
+     * <code>+ (NSPresentationIntent *)thematicBreakIntentWithIdentity:(NSInteger)identity nestedInsideIntent:(NSPresentationIntent *)parent</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSPresentationIntent thematicBreakIntentWithIdentity_nestedInsideIntent(NSInteger identity, NSPresentationIntent parent) {
+        return CLASS.thematicBreakIntentWithIdentity_nestedInsideIntent(identity, parent);
+    }
+
+    /**
+     * <code>+ (NSPresentationIntent *)orderedListIntentWithIdentity:(NSInteger)identity nestedInsideIntent:(NSPresentationIntent *)parent</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSPresentationIntent orderedListIntentWithIdentity_nestedInsideIntent(NSInteger identity, NSPresentationIntent parent) {
+        return CLASS.orderedListIntentWithIdentity_nestedInsideIntent(identity, parent);
+    }
+
+    /**
+     * <code>+ (NSPresentationIntent *)unorderedListIntentWithIdentity:(NSInteger)identity nestedInsideIntent:(NSPresentationIntent *)parent</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSPresentationIntent unorderedListIntentWithIdentity_nestedInsideIntent(NSInteger identity, NSPresentationIntent parent) {
+        return CLASS.unorderedListIntentWithIdentity_nestedInsideIntent(identity, parent);
+    }
+
+    /**
+     * <code>+ (NSPresentationIntent *)listItemIntentWithIdentity:(NSInteger)identity ordinal:(NSInteger)ordinal nestedInsideIntent:(NSPresentationIntent *)parent</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSPresentationIntent listItemIntentWithIdentity_ordinal_nestedInsideIntent(NSInteger identity, NSInteger ordinal, NSPresentationIntent parent) {
+        return CLASS.listItemIntentWithIdentity_ordinal_nestedInsideIntent(identity, ordinal, parent);
+    }
+
+    /**
+     * <code>+ (NSPresentationIntent *)blockQuoteIntentWithIdentity:(NSInteger)identity nestedInsideIntent:(NSPresentationIntent *)parent</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSPresentationIntent blockQuoteIntentWithIdentity_nestedInsideIntent(NSInteger identity, NSPresentationIntent parent) {
+        return CLASS.blockQuoteIntentWithIdentity_nestedInsideIntent(identity, parent);
+    }
+
+    /**
+     * <code>+ (NSPresentationIntent *)tableIntentWithIdentity:(NSInteger)identity columnCount:(NSInteger)columnCount alignments:(NSArray&lt;NSNumber *&gt; *)alignments nestedInsideIntent:(NSPresentationIntent *)parent</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSPresentationIntent tableIntentWithIdentity_columnCount_alignments_nestedInsideIntent(NSInteger identity, NSInteger columnCount, NSArray alignments, NSPresentationIntent parent) {
+        return CLASS.tableIntentWithIdentity_columnCount_alignments_nestedInsideIntent(identity, columnCount, alignments, parent);
+    }
+
+    /**
+     * <code>+ (NSPresentationIntent *)tableHeaderRowIntentWithIdentity:(NSInteger)identity nestedInsideIntent:(NSPresentationIntent *)parent</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSPresentationIntent tableHeaderRowIntentWithIdentity_nestedInsideIntent(NSInteger identity, NSPresentationIntent parent) {
+        return CLASS.tableHeaderRowIntentWithIdentity_nestedInsideIntent(identity, parent);
+    }
+
+    /**
+     * <code>+ (NSPresentationIntent *)tableRowIntentWithIdentity:(NSInteger)identity row:(NSInteger)row nestedInsideIntent:(NSPresentationIntent *)parent</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSPresentationIntent tableRowIntentWithIdentity_row_nestedInsideIntent(NSInteger identity, NSInteger row, NSPresentationIntent parent) {
+        return CLASS.tableRowIntentWithIdentity_row_nestedInsideIntent(identity, row, parent);
+    }
+
+    /**
+     * <code>+ (NSPresentationIntent *)tableCellIntentWithIdentity:(NSInteger)identity column:(NSInteger)column nestedInsideIntent:(NSPresentationIntent *)parent</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSPresentationIntent tableCellIntentWithIdentity_column_nestedInsideIntent(NSInteger identity, NSInteger column, NSPresentationIntent parent) {
+        return CLASS.tableCellIntentWithIdentity_column_nestedInsideIntent(identity, column, parent);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSPresentationIntentKind intentKind</code>
      *
      * @since macOS 12.0

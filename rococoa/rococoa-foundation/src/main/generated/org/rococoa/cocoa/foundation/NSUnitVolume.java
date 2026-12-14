@@ -276,6 +276,308 @@ public abstract class NSUnitVolume extends NSDimension implements NSSecureCoding
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitVolume allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitVolume alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)baseUnit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume baseUnit() {
+        return CLASS.baseUnit();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *megaliters</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume megaliters() {
+        return CLASS.megaliters();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *kiloliters</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume kiloliters() {
+        return CLASS.kiloliters();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *liters</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume liters() {
+        return CLASS.liters();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *deciliters</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume deciliters() {
+        return CLASS.deciliters();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *centiliters</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume centiliters() {
+        return CLASS.centiliters();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *milliliters</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume milliliters() {
+        return CLASS.milliliters();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *cubicKilometers</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume cubicKilometers() {
+        return CLASS.cubicKilometers();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *cubicMeters</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume cubicMeters() {
+        return CLASS.cubicMeters();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *cubicDecimeters</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume cubicDecimeters() {
+        return CLASS.cubicDecimeters();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *cubicCentimeters</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume cubicCentimeters() {
+        return CLASS.cubicCentimeters();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *cubicMillimeters</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume cubicMillimeters() {
+        return CLASS.cubicMillimeters();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *cubicInches</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume cubicInches() {
+        return CLASS.cubicInches();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *cubicFeet</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume cubicFeet() {
+        return CLASS.cubicFeet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *cubicYards</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume cubicYards() {
+        return CLASS.cubicYards();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *cubicMiles</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume cubicMiles() {
+        return CLASS.cubicMiles();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *acreFeet</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume acreFeet() {
+        return CLASS.acreFeet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *bushels</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume bushels() {
+        return CLASS.bushels();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *teaspoons</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume teaspoons() {
+        return CLASS.teaspoons();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *tablespoons</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume tablespoons() {
+        return CLASS.tablespoons();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *fluidOunces</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume fluidOunces() {
+        return CLASS.fluidOunces();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *cups</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume cups() {
+        return CLASS.cups();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *pints</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume pints() {
+        return CLASS.pints();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *quarts</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume quarts() {
+        return CLASS.quarts();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *gallons</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume gallons() {
+        return CLASS.gallons();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *imperialTeaspoons</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume imperialTeaspoons() {
+        return CLASS.imperialTeaspoons();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *imperialTablespoons</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume imperialTablespoons() {
+        return CLASS.imperialTablespoons();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *imperialFluidOunces</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume imperialFluidOunces() {
+        return CLASS.imperialFluidOunces();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *imperialPints</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume imperialPints() {
+        return CLASS.imperialPints();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *imperialQuarts</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume imperialQuarts() {
+        return CLASS.imperialQuarts();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *imperialGallons</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume imperialGallons() {
+        return CLASS.imperialGallons();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitVolume *metricCups</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitVolume metricCups() {
+        return CLASS.metricCups();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

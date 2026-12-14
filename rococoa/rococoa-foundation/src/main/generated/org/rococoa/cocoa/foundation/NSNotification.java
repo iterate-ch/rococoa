@@ -61,6 +61,41 @@ public abstract class NSNotification extends NSObject implements NSCopying, NSCo
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSNotification new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSNotification allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSNotification alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)notificationWithName:(NSNotificationName)aName object:(id)anObject</code>
+     */
+    public static NSNotification notificationWithName_object(String aName, ID anObject) {
+        return CLASS.notificationWithName_object(aName, anObject);
+    }
+
+    /**
+     * <code>+ (instancetype)notificationWithName:(NSNotificationName)aName object:(id)anObject userInfo:(NSDictionary *)aUserInfo</code>
+     */
+    public static NSNotification notificationWithName_object_userInfo(String aName, ID anObject, NSDictionary aUserInfo) {
+        return CLASS.notificationWithName_object_userInfo(aName, anObject, aUserInfo);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSNotificationName name</code>
      */
     public abstract String name();

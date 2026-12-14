@@ -62,6 +62,27 @@ public abstract class NSTextContainer extends NSObject implements NSSecureCoding
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTextContainer new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextContainer allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextContainer alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithSize:(CGSize)size</code>
      *
      * @since macOS 10.11

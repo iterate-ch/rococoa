@@ -54,6 +54,27 @@ public abstract class NSInvocationOperation extends NSOperation {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSInvocationOperation new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSInvocationOperation allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSInvocationOperation alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithTarget:(id)target selector:(SEL)sel object:(id)arg</code>
      *
      * @since macOS 10.5

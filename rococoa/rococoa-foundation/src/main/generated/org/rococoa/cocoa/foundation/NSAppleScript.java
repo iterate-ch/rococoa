@@ -51,6 +51,27 @@ public abstract class NSAppleScript extends NSObject implements NSCopying {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSAppleScript new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSAppleScript allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSAppleScript alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithContentsOfURL:(NSURL *)url error:(NSDictionary&lt;NSString *,id&gt; * _Nullable *)errorInfo</code>
      */
     public abstract NSAppleScript initWithContentsOfURL_error(NSURL url, ObjCObjectByReference errorInfo);

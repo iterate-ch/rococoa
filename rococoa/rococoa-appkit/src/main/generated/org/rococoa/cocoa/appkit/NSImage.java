@@ -165,6 +165,148 @@ public abstract class NSImage extends NSObject implements NSCopying, NSSecureCod
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSImage new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSImage allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSImage alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSImage *)imageNamed:(NSImageName)name</code>
+     */
+    public static NSImage imageNamed(String name) {
+        return CLASS.imageNamed(name);
+    }
+
+    /**
+     * <code>+ (instancetype)imageWithSystemSymbolName:(NSString *)name accessibilityDescription:(NSString *)description</code>
+     *
+     * @since macOS 11.0
+     */
+    public static NSImage imageWithSystemSymbolName_accessibilityDescription(String name, String description) {
+        return CLASS.imageWithSystemSymbolName_accessibilityDescription(name, description);
+    }
+
+    /**
+     * <code>+ (instancetype)imageWithSystemSymbolName:(NSString *)name variableValue:(double)value accessibilityDescription:(NSString *)description</code>
+     *
+     * @since macOS 13.0
+     */
+    public static NSImage imageWithSystemSymbolName_variableValue_accessibilityDescription(String name, double value, String description) {
+        return CLASS.imageWithSystemSymbolName_variableValue_accessibilityDescription(name, value, description);
+    }
+
+    /**
+     * <code>+ (instancetype)imageWithSymbolName:(NSString *)name variableValue:(double)value</code>
+     *
+     * @since macOS 13.0
+     */
+    public static NSImage imageWithSymbolName_variableValue(String name, double value) {
+        return CLASS.imageWithSymbolName_variableValue(name, value);
+    }
+
+    /**
+     * <code>+ (instancetype)imageWithSymbolName:(NSString *)name bundle:(NSBundle *)bundle variableValue:(double)value</code>
+     *
+     * @since macOS 13.0
+     */
+    public static NSImage imageWithSymbolName_bundle_variableValue(String name, NSBundle bundle, double value) {
+        return CLASS.imageWithSymbolName_bundle_variableValue(name, bundle, value);
+    }
+
+    /**
+     * <code>+ (instancetype)imageWithSize:(NSSize)size flipped:(BOOL)drawingHandlerShouldBeCalledWithFlippedContext drawingHandler:(BOOL (^)(NSRect))drawingHandler</code>
+     *
+     * @since macOS 10.8
+     */
+    public static NSImage imageWithSize_flipped_drawingHandler(NSSize size, boolean drawingHandlerShouldBeCalledWithFlippedContext, ID drawingHandler) {
+        return CLASS.imageWithSize_flipped_drawingHandler(size, drawingHandlerShouldBeCalledWithFlippedContext, drawingHandler);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *imageTypes</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSArray imageTypes() {
+        return CLASS.imageTypes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *imageUnfilteredTypes</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSArray imageUnfilteredTypes() {
+        return CLASS.imageUnfilteredTypes();
+    }
+
+    /**
+     * <code>+ (BOOL)canInitWithPasteboard:(NSPasteboard *)pasteboard</code>
+     */
+    public static boolean canInitWithPasteboard(NSPasteboard pasteboard) {
+        return CLASS.canInitWithPasteboard(pasteboard);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSString *&gt; *)imageUnfilteredFileTypes</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.10. Use +imageUnfilteredTypes instead
+     */
+    @Deprecated
+    public static NSArray imageUnfilteredFileTypes() {
+        return CLASS.imageUnfilteredFileTypes();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSPasteboardType&gt; *)imageUnfilteredPasteboardTypes</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.10. Use +imageUnfilteredTypes instead
+     */
+    @Deprecated
+    public static NSArray imageUnfilteredPasteboardTypes() {
+        return CLASS.imageUnfilteredPasteboardTypes();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSString *&gt; *)imageFileTypes</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.10. Use +imageTypes instead
+     */
+    @Deprecated
+    public static NSArray imageFileTypes() {
+        return CLASS.imageFileTypes();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSPasteboardType&gt; *)imagePasteboardTypes</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.10. Use +imageTypes instead
+     */
+    @Deprecated
+    public static NSArray imagePasteboardTypes() {
+        return CLASS.imagePasteboardTypes();
+    }
+
+    /**
      * <code>- (instancetype)initWithSize:(NSSize)size</code>
      */
     public abstract NSImage initWithSize(NSSize size);

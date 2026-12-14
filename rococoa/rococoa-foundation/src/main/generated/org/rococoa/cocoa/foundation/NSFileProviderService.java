@@ -53,6 +53,27 @@ public abstract class NSFileProviderService extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSFileProviderService new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSFileProviderService allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSFileProviderService alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (void)getFileProviderConnectionWithCompletionHandler:(void (^)(NSXPCConnection * _Nullable, NSError * _Nullable))completionHandler</code>
      *
      * @since macOS 10.13

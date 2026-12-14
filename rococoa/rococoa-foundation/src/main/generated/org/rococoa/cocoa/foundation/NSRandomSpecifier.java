@@ -50,6 +50,36 @@ public abstract class NSRandomSpecifier extends NSScriptObjectSpecifier {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSRandomSpecifier new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSRandomSpecifier allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSRandomSpecifier alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSScriptObjectSpecifier *)objectSpecifierWithDescriptor:(NSAppleEventDescriptor *)descriptor</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSScriptObjectSpecifier objectSpecifierWithDescriptor(NSAppleEventDescriptor descriptor) {
+        return CLASS.objectSpecifierWithDescriptor(descriptor);
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

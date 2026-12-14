@@ -51,6 +51,20 @@ public abstract class NSTextViewportLayoutController extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextViewportLayoutController allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextViewportLayoutController alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithTextLayoutManager:(NSTextLayoutManager *)textLayoutManager</code>
      *
      * @since macOS 12.0

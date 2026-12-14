@@ -55,6 +55,27 @@ public abstract class NSOpenGLLayer extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSOpenGLLayer new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSOpenGLLayer allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSOpenGLLayer alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSView *view</code>
      */
     public abstract NSView view();

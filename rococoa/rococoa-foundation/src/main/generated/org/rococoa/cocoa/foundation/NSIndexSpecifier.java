@@ -50,6 +50,36 @@ public abstract class NSIndexSpecifier extends NSScriptObjectSpecifier {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSIndexSpecifier new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSIndexSpecifier allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSIndexSpecifier alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSScriptObjectSpecifier *)objectSpecifierWithDescriptor:(NSAppleEventDescriptor *)descriptor</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSScriptObjectSpecifier objectSpecifierWithDescriptor(NSAppleEventDescriptor descriptor) {
+        return CLASS.objectSpecifierWithDescriptor(descriptor);
+    }
+
+    /**
      * <code>- (instancetype)initWithContainerClassDescription:(NSScriptClassDescription *)classDesc containerSpecifier:(NSScriptObjectSpecifier *)container key:(NSString *)property index:(NSInteger)index</code>
      */
     public abstract NSIndexSpecifier initWithContainerClassDescription_containerSpecifier_key_index(NSScriptClassDescription classDesc, NSScriptObjectSpecifier container, String property, NSInteger index);

@@ -52,6 +52,27 @@ public abstract class NSMetadataQueryAttributeValueTuple extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMetadataQueryAttributeValueTuple new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMetadataQueryAttributeValueTuple allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMetadataQueryAttributeValueTuple alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSString *attribute</code>
      *
      * @since macOS 10.4

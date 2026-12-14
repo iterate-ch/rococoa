@@ -133,6 +133,120 @@ public abstract class NSSpellChecker extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSSpellChecker new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSSpellChecker allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSSpellChecker alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSSpellChecker *sharedSpellChecker</code>
+     */
+    public static NSSpellChecker sharedSpellChecker() {
+        return CLASS.sharedSpellChecker();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL sharedSpellCheckerExists</code>
+     */
+    public static boolean sharedSpellCheckerExists() {
+        return CLASS.sharedSpellCheckerExists();
+    }
+
+    /**
+     * <code>+ (NSInteger)uniqueSpellDocumentTag</code>
+     */
+    public static NSInteger uniqueSpellDocumentTag() {
+        return CLASS.uniqueSpellDocumentTag();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL automaticTextReplacementEnabled</code>
+     *
+     * @since macOS 10.7
+     */
+    public static boolean isAutomaticTextReplacementEnabled() {
+        return CLASS.isAutomaticTextReplacementEnabled();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL automaticSpellingCorrectionEnabled</code>
+     *
+     * @since macOS 10.7
+     */
+    public static boolean isAutomaticSpellingCorrectionEnabled() {
+        return CLASS.isAutomaticSpellingCorrectionEnabled();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL automaticQuoteSubstitutionEnabled</code>
+     *
+     * @since macOS 10.9
+     */
+    public static boolean isAutomaticQuoteSubstitutionEnabled() {
+        return CLASS.isAutomaticQuoteSubstitutionEnabled();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL automaticDashSubstitutionEnabled</code>
+     *
+     * @since macOS 10.9
+     */
+    public static boolean isAutomaticDashSubstitutionEnabled() {
+        return CLASS.isAutomaticDashSubstitutionEnabled();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL automaticCapitalizationEnabled</code>
+     *
+     * @since macOS 10.12
+     */
+    public static boolean isAutomaticCapitalizationEnabled() {
+        return CLASS.isAutomaticCapitalizationEnabled();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL automaticPeriodSubstitutionEnabled</code>
+     *
+     * @since macOS 10.12
+     */
+    public static boolean isAutomaticPeriodSubstitutionEnabled() {
+        return CLASS.isAutomaticPeriodSubstitutionEnabled();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL automaticTextCompletionEnabled</code>
+     *
+     * @since macOS 10.12.2
+     */
+    public static boolean isAutomaticTextCompletionEnabled() {
+        return CLASS.isAutomaticTextCompletionEnabled();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL automaticInlinePredictionEnabled</code>
+     *
+     * @since macOS 14.0
+     */
+    public static boolean isAutomaticInlinePredictionEnabled() {
+        return CLASS.isAutomaticInlinePredictionEnabled();
+    }
+
+    /**
      * <code>- (NSRange)checkSpellingOfString:(NSString *)stringToCheck startingAt:(NSInteger)startingOffset language:(NSString *)language wrap:(BOOL)wrapFlag inSpellDocumentWithTag:(NSInteger)tag wordCount:(NSInteger *)wordCount</code>
      */
     public abstract NSRange checkSpellingOfString_startingAt_language_wrap_inSpellDocumentWithTag_wordCount(String stringToCheck, NSInteger startingOffset, String language, boolean wrapFlag, NSInteger tag, NSIntegerByReference wordCount);

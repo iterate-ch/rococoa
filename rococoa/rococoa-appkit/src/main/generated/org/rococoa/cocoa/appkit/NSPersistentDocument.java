@@ -25,6 +25,7 @@ import com.sun.jna.Pointer;
 import org.rococoa.ID;
 import org.rococoa.ObjCObjectByReference;
 import org.rococoa.Rococoa;
+import org.rococoa.cocoa.foundation.NSArray;
 import org.rococoa.cocoa.foundation.NSDictionary;
 import org.rococoa.cocoa.foundation.NSObject;
 import org.rococoa.cocoa.foundation.NSURL;
@@ -52,6 +53,111 @@ public abstract class NSPersistentDocument extends NSDocument {
          * <code>+ (instancetype)alloc</code>
          */
         NSPersistentDocument alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPersistentDocument new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPersistentDocument allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPersistentDocument alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (BOOL)canConcurrentlyReadDocumentsOfType:(NSString *)typeName</code>
+     *
+     * @since macOS 10.6
+     */
+    public static boolean canConcurrentlyReadDocumentsOfType(String typeName) {
+        return CLASS.canConcurrentlyReadDocumentsOfType(typeName);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL autosavesInPlace</code>
+     *
+     * @since macOS 10.7
+     */
+    public static boolean autosavesInPlace() {
+        return CLASS.autosavesInPlace();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL preservesVersions</code>
+     *
+     * @since macOS 10.7
+     */
+    public static boolean preservesVersions() {
+        return CLASS.preservesVersions();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL autosavesDrafts</code>
+     *
+     * @since macOS 10.8
+     */
+    public static boolean autosavesDrafts() {
+        return CLASS.autosavesDrafts();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *readableTypes</code>
+     */
+    public static NSArray readableTypes() {
+        return CLASS.readableTypes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *writableTypes</code>
+     */
+    public static NSArray writableTypes() {
+        return CLASS.writableTypes();
+    }
+
+    /**
+     * <code>+ (BOOL)isNativeType:(NSString *)type</code>
+     */
+    public static boolean isNativeType(String type) {
+        return CLASS.isNativeType(type);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL usesUbiquitousStorage</code>
+     *
+     * @since macOS 10.8
+     */
+    public static boolean usesUbiquitousStorage() {
+        return CLASS.usesUbiquitousStorage();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *restorableStateKeyPaths</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSArray restorableStateKeyPaths() {
+        return CLASS.restorableStateKeyPaths();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;Class&gt; *)allowedClassesForRestorableStateKeyPath:(NSString *)keyPath</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSArray allowedClassesForRestorableStateKeyPath(String keyPath) {
+        return CLASS.allowedClassesForRestorableStateKeyPath(keyPath);
     }
 
     /**

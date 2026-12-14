@@ -60,6 +60,34 @@ public abstract class NSAccessibilityElement extends NSObject implements NSAcces
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSAccessibilityElement new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSAccessibilityElement allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSAccessibilityElement alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (id)accessibilityElementWithRole:(NSAccessibilityRole)role frame:(NSRect)frame label:(NSString *)label parent:(id)parent</code>
+     */
+    public static NSObject accessibilityElementWithRole_frame_label_parent(String role, NSRect frame, String label, ID parent) {
+        return CLASS.accessibilityElementWithRole_frame_label_parent(role, frame, label, parent);
+    }
+
+    /**
      * <code>- (void)accessibilityAddChildElement:(NSAccessibilityElement *)childElement</code>
      */
     public abstract void accessibilityAddChildElement(NSAccessibilityElement childElement);

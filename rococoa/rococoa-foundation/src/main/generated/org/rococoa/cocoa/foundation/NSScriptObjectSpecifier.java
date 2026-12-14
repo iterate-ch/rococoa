@@ -58,6 +58,36 @@ public abstract class NSScriptObjectSpecifier extends NSObject implements NSCodi
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSScriptObjectSpecifier new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSScriptObjectSpecifier allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSScriptObjectSpecifier alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSScriptObjectSpecifier *)objectSpecifierWithDescriptor:(NSAppleEventDescriptor *)descriptor</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSScriptObjectSpecifier objectSpecifierWithDescriptor(NSAppleEventDescriptor descriptor) {
+        return CLASS.objectSpecifierWithDescriptor(descriptor);
+    }
+
+    /**
      * <code>- (instancetype)initWithContainerSpecifier:(NSScriptObjectSpecifier *)container key:(NSString *)property</code>
      */
     public abstract NSScriptObjectSpecifier initWithContainerSpecifier_key(NSScriptObjectSpecifier container, String property);

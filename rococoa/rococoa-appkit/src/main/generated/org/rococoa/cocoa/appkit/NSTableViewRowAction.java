@@ -61,6 +61,34 @@ public abstract class NSTableViewRowAction extends NSObject implements NSCopying
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTableViewRowAction new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTableViewRowAction allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTableViewRowAction alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)rowActionWithStyle:(NSTableViewRowActionStyle)style title:(NSString *)title handler:(void (^)(NSTableViewRowAction * _Nonnull, NSInteger))handler</code>
+     */
+    public static NSTableViewRowAction rowActionWithStyle_title_handler(NSInteger style, String title, ID handler) {
+        return CLASS.rowActionWithStyle_title_handler(style, title, handler);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSTableViewRowActionStyle style</code>
      */
     public abstract NSInteger style();

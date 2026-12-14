@@ -106,6 +106,90 @@ public abstract class NSFontCollection extends NSObject implements NSCopying, NS
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSFontCollection new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSFontCollection allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSFontCollection alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSFontCollection *)fontCollectionWithDescriptors:(NSArray&lt;NSFontDescriptor *&gt; *)queryDescriptors</code>
+     */
+    public static NSFontCollection fontCollectionWithDescriptors(NSArray queryDescriptors) {
+        return CLASS.fontCollectionWithDescriptors(queryDescriptors);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSFontCollection *fontCollectionWithAllAvailableDescriptors</code>
+     */
+    public static NSFontCollection fontCollectionWithAllAvailableDescriptors() {
+        return CLASS.fontCollectionWithAllAvailableDescriptors();
+    }
+
+    /**
+     * <code>+ (NSFontCollection *)fontCollectionWithLocale:(NSLocale *)locale</code>
+     */
+    public static NSFontCollection fontCollectionWithLocale(NSLocale locale) {
+        return CLASS.fontCollectionWithLocale(locale);
+    }
+
+    /**
+     * <code>+ (BOOL)showFontCollection:(NSFontCollection *)collection withName:(NSFontCollectionName)name visibility:(NSFontCollectionVisibility)visibility error:(NSError * _Nullable *)error</code>
+     */
+    public static boolean showFontCollection_withName_visibility_error(NSFontCollection collection, String name, NSUInteger visibility, ObjCObjectByReference error) {
+        return CLASS.showFontCollection_withName_visibility_error(collection, name, visibility, error);
+    }
+
+    /**
+     * <code>+ (BOOL)hideFontCollectionWithName:(NSFontCollectionName)name visibility:(NSFontCollectionVisibility)visibility error:(NSError * _Nullable *)error</code>
+     */
+    public static boolean hideFontCollectionWithName_visibility_error(String name, NSUInteger visibility, ObjCObjectByReference error) {
+        return CLASS.hideFontCollectionWithName_visibility_error(name, visibility, error);
+    }
+
+    /**
+     * <code>+ (BOOL)renameFontCollectionWithName:(NSFontCollectionName)oldName visibility:(NSFontCollectionVisibility)visibility toName:(NSFontCollectionName)newName error:(NSError * _Nullable *)outError</code>
+     */
+    public static boolean renameFontCollectionWithName_visibility_toName_error(String oldName, NSUInteger visibility, String newName, ObjCObjectByReference outError) {
+        return CLASS.renameFontCollectionWithName_visibility_toName_error(oldName, visibility, newName, outError);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSFontCollectionName&gt; *allFontCollectionNames</code>
+     */
+    public static NSArray allFontCollectionNames() {
+        return CLASS.allFontCollectionNames();
+    }
+
+    /**
+     * <code>+ (NSFontCollection *)fontCollectionWithName:(NSFontCollectionName)name</code>
+     */
+    public static NSFontCollection fontCollectionWithName(String name) {
+        return CLASS.fontCollectionWithName(name);
+    }
+
+    /**
+     * <code>+ (NSFontCollection *)fontCollectionWithName:(NSFontCollectionName)name visibility:(NSFontCollectionVisibility)visibility</code>
+     */
+    public static NSFontCollection fontCollectionWithName_visibility(String name, NSUInteger visibility) {
+        return CLASS.fontCollectionWithName_visibility(name, visibility);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSArray&lt;NSFontDescriptor *&gt; *queryDescriptors</code>
      */
     public abstract NSArray queryDescriptors();

@@ -50,6 +50,34 @@ public abstract class NSGetCommand extends NSScriptCommand {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSGetCommand new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSGetCommand allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSGetCommand alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSScriptCommand *)currentCommand</code>
+     */
+    public static NSScriptCommand currentCommand() {
+        return CLASS.currentCommand();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

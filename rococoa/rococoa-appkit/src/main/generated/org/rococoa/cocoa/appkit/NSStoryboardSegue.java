@@ -59,6 +59,34 @@ public abstract class NSStoryboardSegue extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSStoryboardSegue new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSStoryboardSegue allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSStoryboardSegue alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)segueWithIdentifier:(NSStoryboardSegueIdentifier)identifier source:(id)sourceController destination:(id)destinationController performHandler:(void (^)(void))performHandler</code>
+     */
+    public static NSStoryboardSegue segueWithIdentifier_source_destination_performHandler(String identifier, ID sourceController, ID destinationController, ID performHandler) {
+        return CLASS.segueWithIdentifier_source_destination_performHandler(identifier, sourceController, destinationController, performHandler);
+    }
+
+    /**
      * <code>- (instancetype)initWithIdentifier:(NSStoryboardSegueIdentifier)identifier source:(id)sourceController destination:(id)destinationController</code>
      */
     public abstract NSStoryboardSegue initWithIdentifier_source_destination(String identifier, ID sourceController, ID destinationController);

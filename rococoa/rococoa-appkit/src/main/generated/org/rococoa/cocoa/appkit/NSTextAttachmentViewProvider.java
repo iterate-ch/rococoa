@@ -52,6 +52,20 @@ public abstract class NSTextAttachmentViewProvider extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextAttachmentViewProvider allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextAttachmentViewProvider alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithTextAttachment:(NSTextAttachment *)textAttachment parentView:(NSView *)parentView textLayoutManager:(NSTextLayoutManager *)textLayoutManager location:(id&lt;NSTextLocation&gt;)location</code>
      *
      * @since macOS 12.0

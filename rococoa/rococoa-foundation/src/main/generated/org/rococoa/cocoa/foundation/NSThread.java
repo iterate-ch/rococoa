@@ -127,6 +127,105 @@ public abstract class NSThread extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSThread new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSThread allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSThread alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSThread *currentThread</code>
+     */
+    public static NSThread currentThread() {
+        return CLASS.currentThread();
+    }
+
+    /**
+     * <code>+ (void)detachNewThreadWithBlock:(void (^)(void))block</code>
+     *
+     * @since macOS 10.12
+     */
+    public static void detachNewThreadWithBlock(ID block) {
+        CLASS.detachNewThreadWithBlock(block);
+    }
+
+    /**
+     * <code>+ (void)detachNewThreadSelector:(SEL)selector toTarget:(id)target withObject:(id)argument</code>
+     */
+    public static void detachNewThreadSelector_toTarget_withObject(Selector selector, ID target, ID argument) {
+        CLASS.detachNewThreadSelector_toTarget_withObject(selector, target, argument);
+    }
+
+    /**
+     * <code>+ (BOOL)isMultiThreaded</code>
+     */
+    public static boolean isMultiThreaded() {
+        return CLASS.isMultiThreaded();
+    }
+
+    /**
+     * <code>+ (void)sleepUntilDate:(NSDate *)date</code>
+     */
+    public static void sleepUntilDate(NSDate date) {
+        CLASS.sleepUntilDate(date);
+    }
+
+    /**
+     * <code>+ (void)sleepForTimeInterval:(NSTimeInterval)ti</code>
+     */
+    public static void sleepForTimeInterval(double ti) {
+        CLASS.sleepForTimeInterval(ti);
+    }
+
+    /**
+     * <code>+ (void)exit</code>
+     */
+    public static void exit() {
+        CLASS.exit();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSNumber *&gt; *callStackReturnAddresses</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSArray callStackReturnAddresses() {
+        return CLASS.callStackReturnAddresses();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *callStackSymbols</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSArray callStackSymbols() {
+        return CLASS.callStackSymbols();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSThread *mainThread</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSThread mainThread() {
+        return CLASS.mainThread();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSMutableDictionary *threadDictionary</code>
      */
     public abstract NSMutableDictionary threadDictionary();

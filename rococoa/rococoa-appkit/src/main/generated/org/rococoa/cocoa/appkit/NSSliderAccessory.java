@@ -61,6 +61,36 @@ public abstract class NSSliderAccessory extends NSObject implements NSCoding, NS
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSSliderAccessory new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSSliderAccessory allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSSliderAccessory alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSSliderAccessory *)accessoryWithImage:(NSImage *)image</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSSliderAccessory accessoryWithImage(NSImage image) {
+        return CLASS.accessoryWithImage(image);
+    }
+
+    /**
      * <code>&#64;property NSSliderAccessoryBehavior *behavior</code>
      *
      * @since macOS 10.12

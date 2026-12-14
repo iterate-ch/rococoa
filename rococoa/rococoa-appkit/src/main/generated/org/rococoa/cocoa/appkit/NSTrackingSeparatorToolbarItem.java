@@ -58,6 +58,34 @@ public abstract class NSTrackingSeparatorToolbarItem extends NSToolbarItem {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTrackingSeparatorToolbarItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTrackingSeparatorToolbarItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTrackingSeparatorToolbarItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)trackingSeparatorToolbarItemWithIdentifier:(NSToolbarItemIdentifier)identifier splitView:(NSSplitView *)splitView dividerIndex:(NSInteger)dividerIndex</code>
+     */
+    public static NSTrackingSeparatorToolbarItem trackingSeparatorToolbarItemWithIdentifier_splitView_dividerIndex(String identifier, NSSplitView splitView, NSInteger dividerIndex) {
+        return CLASS.trackingSeparatorToolbarItemWithIdentifier_splitView_dividerIndex(identifier, splitView, dividerIndex);
+    }
+
+    /**
      * <code>&#64;property NSSplitView *splitView</code>
      */
     public abstract NSSplitView splitView();

@@ -53,6 +53,27 @@ public abstract class NSLayoutDimension extends NSLayoutAnchor {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSLayoutDimension new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSLayoutDimension allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSLayoutDimension alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (NSLayoutConstraint *)constraintEqualToConstant:(CGFloat)c</code>
      *
      * @since macOS 10.11

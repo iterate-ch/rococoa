@@ -54,6 +54,27 @@ public abstract class NSUserAutomatorTask extends NSUserScriptTask {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSUserAutomatorTask new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUserAutomatorTask allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUserAutomatorTask alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSDictionary&lt;NSString *,id&gt; *variables</code>
      *
      * @since macOS 10.8

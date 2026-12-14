@@ -26,6 +26,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.EnumMap;
@@ -132,6 +133,14 @@ public final class Emitter {
         final List<Sig> classMethods = new ArrayList<>();
         Map<String, Sig> instanceAll;
         Map<String, Sig> classAll;
+        /**
+         * Keys of instance methods of this type and all subclasses
+         */
+        final Set<String> subtreeInstances = new HashSet<>();
+        /**
+         * Keys of methods marked unavailable
+         */
+        final Set<String> unavailable = new HashSet<>();
 
         Decl(final Model.ObjCType source, final Model.Framework framework, final String javaName, final boolean isInterface) {
             this.source = source;
@@ -209,6 +218,11 @@ public final class Emitter {
         declare();
         for(Decl d : decls.values()) {
             resolve(d, new HashSet<>());
+        }
+        for(Decl d : decls.values()) {
+            for(Decl c = d; !d.isInterface && c != null; c = c.superclass) {
+                c.subtreeInstances.addAll(d.instanceAll.keySet());
+            }
         }
         for(Decl d : decls.values()) {
             write(d.framework, d.javaName, d.isInterface ? renderInterface(d) : renderClass(d));
@@ -509,6 +523,7 @@ public final class Emitter {
         }
         d.instanceAll = instances;
         d.classAll = classes;
+        d.unavailable.addAll(unavailable);
         visiting.remove(d);
     }
 
@@ -699,6 +714,40 @@ public final class Emitter {
         out.append(");\n");
     }
 
+    /**
+     * Class methods to render as static methods delegating to <code>CLASS</code>. Classes declare all inherited class
+     * methods as an inherited static method would message the superclass, except class methods of <code>NSObject</code>
+     * not redeclared to reduce size. Categories message the extended class and declare their own class methods only.
+     * Skips methods with the signature of an instance method of the type or a subclass as a static method must not hide
+     * an instance method and methods marked unavailable.
+     */
+    private List<Sig> statics(final Decl d) {
+        final Collection<Sig> candidates = d.source.kind == Model.Kind.CLASS ? d.classAll.values() : d.classMethods;
+        return candidates.stream()
+                .filter(s -> s.declaredIn() == d || !"NSObject".equals(s.declaredIn().objcClassName))
+                .filter(s -> !d.subtreeInstances.contains(s.key()))
+                .filter(s -> !isUnavailable(d, s.origin().key())).toList();
+    }
+
+    private static boolean isUnavailable(final Decl d, final String key) {
+        for(Decl c = d; c != null; c = c.superclass) {
+            if(c.unavailable.contains(key)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void staticMethod(final StringBuilder out, final Imports imports, final Sig s) {
+        out.append('\n');
+        javadoc(out, "    ", List.of("<code>" + escape(s.origin().signature) + "</code>"), s.origin().availability);
+        out.append("    public static ").append(imports.ref(s.ret())).append(' ').append(s.name()).append('(');
+        out.append(s.params().stream().map(p -> imports.ref(p.type()) + " " + p.name()).collect(Collectors.joining(", ")));
+        out.append(") {\n        ").append(s.ret().equals(JType.VOID) ? "" : "return ").append("CLASS.").append(s.name())
+                .append('(').append(s.params().stream().map(Model.Param::name).collect(Collectors.joining(", ")))
+                .append(");\n    }\n");
+    }
+
     private List<String> typeDoc(final Decl d) {
         final String what;
         switch(d.source.kind) {
@@ -742,6 +791,9 @@ public final class Emitter {
             method(out, imports, s, "        ", "");
         }
         out.append("    }\n");
+        for(Sig s : statics(d)) {
+            staticMethod(out, imports, s);
+        }
         for(Sig s : d.instanceMethods) {
             method(out, imports, s, "    ", "public abstract ");
         }

@@ -52,6 +52,27 @@ public abstract class NSRelativeDateTimeFormatter extends NSFormatter {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSRelativeDateTimeFormatter new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSRelativeDateTimeFormatter allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSRelativeDateTimeFormatter alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSRelativeDateTimeFormatterStyle dateTimeStyle</code>
      *
      * @since macOS 10.15

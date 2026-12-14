@@ -22,12 +22,14 @@
 package org.rococoa.cocoa.appkit;
 
 import com.sun.jna.Pointer;
+import org.rococoa.ObjCClass;
 import org.rococoa.Rococoa;
 import org.rococoa.cocoa.foundation.NSArray;
 import org.rococoa.cocoa.foundation.NSAttributedString;
 import org.rococoa.cocoa.foundation.NSCoder;
 import org.rococoa.cocoa.foundation.NSInteger;
 import org.rococoa.cocoa.foundation.NSRect;
+import org.rococoa.cocoa.foundation.NSUInteger;
 
 /**
  * Class <code>NSSearchField</code> declared in <code>AppKit/NSSearchField.h</code>.
@@ -80,6 +82,134 @@ public abstract class NSSearchField extends NSTextField {
          * @since macOS 10.12
          */
         NSSearchField textFieldWithString(String stringValue);
+    }
+
+    /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSSearchField new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSSearchField allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSSearchField alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *restorableStateKeyPaths</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSArray restorableStateKeyPaths() {
+        return CLASS.restorableStateKeyPaths();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;Class&gt; *)allowedClassesForRestorableStateKeyPath:(NSString *)keyPath</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSArray allowedClassesForRestorableStateKeyPath(String keyPath) {
+        return CLASS.allowedClassesForRestorableStateKeyPath(keyPath);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSView *focusView</code>
+     */
+    public static NSView focusView() {
+        return CLASS.focusView();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSMenu *defaultMenu</code>
+     */
+    public static NSMenu defaultMenu() {
+        return CLASS.defaultMenu();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL compatibleWithResponsiveScrolling</code>
+     *
+     * @since macOS 10.9
+     */
+    public static boolean isCompatibleWithResponsiveScrolling() {
+        return CLASS.isCompatibleWithResponsiveScrolling();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSFocusRingType defaultFocusRingType</code>
+     */
+    public static NSUInteger defaultFocusRingType() {
+        return CLASS.defaultFocusRingType();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL requiresConstraintBasedLayout</code>
+     *
+     * @since macOS 10.7
+     */
+    public static boolean requiresConstraintBasedLayout() {
+        return CLASS.requiresConstraintBasedLayout();
+    }
+
+    /**
+     * <code>&#64;property (class) Class cellClass</code>
+     */
+    public static ObjCClass cellClass() {
+        return CLASS.cellClass();
+    }
+
+    /**
+     * <code>&#64;property (class) Class cellClass</code>
+     */
+    public static void setCellClass(ObjCClass cellClass) {
+        CLASS.setCellClass(cellClass);
+    }
+
+    /**
+     * <code>+ (instancetype)labelWithString:(NSString *)stringValue</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSSearchField labelWithString(String stringValue) {
+        return CLASS.labelWithString(stringValue);
+    }
+
+    /**
+     * <code>+ (instancetype)wrappingLabelWithString:(NSString *)stringValue</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSSearchField wrappingLabelWithString(String stringValue) {
+        return CLASS.wrappingLabelWithString(stringValue);
+    }
+
+    /**
+     * <code>+ (instancetype)labelWithAttributedString:(NSAttributedString *)attributedStringValue</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSSearchField labelWithAttributedString(NSAttributedString attributedStringValue) {
+        return CLASS.labelWithAttributedString(attributedStringValue);
+    }
+
+    /**
+     * <code>+ (instancetype)textFieldWithString:(NSString *)stringValue</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSSearchField textFieldWithString(String stringValue) {
+        return CLASS.textFieldWithString(stringValue);
     }
 
     /**

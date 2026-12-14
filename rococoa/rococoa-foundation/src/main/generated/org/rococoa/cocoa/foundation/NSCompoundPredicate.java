@@ -22,6 +22,7 @@
 package org.rococoa.cocoa.foundation;
 
 import com.sun.jna.Pointer;
+import org.rococoa.ID;
 import org.rococoa.Rococoa;
 
 /**
@@ -70,6 +71,99 @@ public abstract class NSCompoundPredicate extends NSPredicate {
          * <code>+ (instancetype)alloc</code>
          */
         NSCompoundPredicate alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSCompoundPredicate new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCompoundPredicate allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCompoundPredicate alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSPredicate *)predicateWithFormat:(NSString *)predicateFormat argumentArray:(NSArray *)arguments</code>
+     *
+     * @since macOS 10.4
+     */
+    public static NSPredicate predicateWithFormat_argumentArray(String predicateFormat, NSArray arguments) {
+        return CLASS.predicateWithFormat_argumentArray(predicateFormat, arguments);
+    }
+
+    /**
+     * <code>+ (NSPredicate *)predicateWithFormat:(NSString *)predicateFormat arguments:(va_list)argList</code>
+     *
+     * @since macOS 10.4
+     */
+    public static NSPredicate predicateWithFormat_arguments(String predicateFormat, Pointer argList) {
+        return CLASS.predicateWithFormat_arguments(predicateFormat, argList);
+    }
+
+    /**
+     * <code>+ (NSPredicate *)predicateFromMetadataQueryString:(NSString *)queryString</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSPredicate predicateFromMetadataQueryString(String queryString) {
+        return CLASS.predicateFromMetadataQueryString(queryString);
+    }
+
+    /**
+     * <code>+ (NSPredicate *)predicateWithValue:(BOOL)value</code>
+     *
+     * @since macOS 10.4
+     */
+    public static NSPredicate predicateWithValue(boolean value) {
+        return CLASS.predicateWithValue(value);
+    }
+
+    /**
+     * <code>+ (NSPredicate *)predicateWithBlock:(BOOL (^)(id _Nullable, NSDictionary&lt;NSString *,id&gt; * _Nullable))block</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSPredicate predicateWithBlock(ID block) {
+        return CLASS.predicateWithBlock(block);
+    }
+
+    /**
+     * <code>+ (NSCompoundPredicate *)andPredicateWithSubpredicates:(NSArray&lt;NSPredicate *&gt; *)subpredicates</code>
+     *
+     * @since macOS 10.4
+     */
+    public static NSCompoundPredicate andPredicateWithSubpredicates(NSArray subpredicates) {
+        return CLASS.andPredicateWithSubpredicates(subpredicates);
+    }
+
+    /**
+     * <code>+ (NSCompoundPredicate *)orPredicateWithSubpredicates:(NSArray&lt;NSPredicate *&gt; *)subpredicates</code>
+     *
+     * @since macOS 10.4
+     */
+    public static NSCompoundPredicate orPredicateWithSubpredicates(NSArray subpredicates) {
+        return CLASS.orPredicateWithSubpredicates(subpredicates);
+    }
+
+    /**
+     * <code>+ (NSCompoundPredicate *)notPredicateWithSubpredicate:(NSPredicate *)predicate</code>
+     *
+     * @since macOS 10.4
+     */
+    public static NSCompoundPredicate notPredicateWithSubpredicate(NSPredicate predicate) {
+        return CLASS.notPredicateWithSubpredicate(predicate);
     }
 
     /**

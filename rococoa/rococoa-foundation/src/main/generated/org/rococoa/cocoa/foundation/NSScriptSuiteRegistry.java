@@ -60,6 +60,41 @@ public abstract class NSScriptSuiteRegistry extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSScriptSuiteRegistry new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSScriptSuiteRegistry allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSScriptSuiteRegistry alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSScriptSuiteRegistry *)sharedScriptSuiteRegistry</code>
+     */
+    public static NSScriptSuiteRegistry sharedScriptSuiteRegistry() {
+        return CLASS.sharedScriptSuiteRegistry();
+    }
+
+    /**
+     * <code>+ (void)setSharedScriptSuiteRegistry:(NSScriptSuiteRegistry *)registry</code>
+     */
+    public static void setSharedScriptSuiteRegistry(NSScriptSuiteRegistry registry) {
+        CLASS.setSharedScriptSuiteRegistry(registry);
+    }
+
+    /**
      * <code>- (void)loadSuitesFromBundle:(NSBundle *)bundle</code>
      */
     public abstract void loadSuitesFromBundle(NSBundle bundle);

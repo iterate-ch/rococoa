@@ -54,6 +54,27 @@ public abstract class NSDictionaryControllerKeyValuePair extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSDictionaryControllerKeyValuePair new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSDictionaryControllerKeyValuePair allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSDictionaryControllerKeyValuePair alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSString *key</code>
      */
     public abstract String key();

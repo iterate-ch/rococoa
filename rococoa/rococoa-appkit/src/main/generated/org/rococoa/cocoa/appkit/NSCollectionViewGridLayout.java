@@ -22,6 +22,7 @@
 package org.rococoa.cocoa.appkit;
 
 import com.sun.jna.Pointer;
+import org.rococoa.ObjCClass;
 import org.rococoa.Rococoa;
 import org.rococoa.cocoa.CGFloat;
 import org.rococoa.cocoa.foundation.NSArray;
@@ -54,6 +55,41 @@ public abstract class NSCollectionViewGridLayout extends NSCollectionViewLayout 
          * <code>+ (instancetype)alloc</code>
          */
         NSCollectionViewGridLayout alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSCollectionViewGridLayout new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCollectionViewGridLayout allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCollectionViewGridLayout alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) Class layoutAttributesClass</code>
+     */
+    public static ObjCClass layoutAttributesClass() {
+        return CLASS.layoutAttributesClass();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) Class invalidationContextClass</code>
+     */
+    public static ObjCClass invalidationContextClass() {
+        return CLASS.invalidationContextClass();
     }
 
     /**

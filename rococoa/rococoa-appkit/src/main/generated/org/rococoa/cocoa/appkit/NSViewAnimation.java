@@ -53,6 +53,27 @@ public abstract class NSViewAnimation extends NSAnimation {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSViewAnimation new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSViewAnimation allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSViewAnimation alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithViewAnimations:(NSArray&lt;NSDictionary&lt;NSViewAnimationKey,id&gt; *&gt; *)viewAnimations</code>
      */
     public abstract NSViewAnimation initWithViewAnimations(NSArray viewAnimations);

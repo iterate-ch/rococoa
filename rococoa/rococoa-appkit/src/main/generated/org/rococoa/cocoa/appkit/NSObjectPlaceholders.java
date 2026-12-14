@@ -52,4 +52,26 @@ public abstract class NSObjectPlaceholders extends NSObject {
         @Deprecated
         NSObject defaultPlaceholderForMarker_withBinding(ID marker, String binding);
     }
+
+    /**
+     * <code>+ (void)setDefaultPlaceholder:(id)placeholder forMarker:(id)marker withBinding:(NSBindingName)binding</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 11.0.
+     */
+    @Deprecated
+    public static void setDefaultPlaceholder_forMarker_withBinding(ID placeholder, ID marker, String binding) {
+        CLASS.setDefaultPlaceholder_forMarker_withBinding(placeholder, marker, binding);
+    }
+
+    /**
+     * <code>+ (id)defaultPlaceholderForMarker:(id)marker withBinding:(NSBindingName)binding</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 11.0.
+     */
+    @Deprecated
+    public static NSObject defaultPlaceholderForMarker_withBinding(ID marker, String binding) {
+        return CLASS.defaultPlaceholderForMarker_withBinding(marker, binding);
+    }
 }

@@ -155,6 +155,167 @@ public abstract class NSAppleEventDescriptor extends NSObject implements NSCopyi
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSAppleEventDescriptor new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSAppleEventDescriptor allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSAppleEventDescriptor alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSAppleEventDescriptor *)nullDescriptor</code>
+     */
+    public static NSAppleEventDescriptor nullDescriptor() {
+        return CLASS.nullDescriptor();
+    }
+
+    /**
+     * <code>+ (NSAppleEventDescriptor *)descriptorWithDescriptorType:(DescType)descriptorType bytes:(const void *)bytes length:(NSUInteger)byteCount</code>
+     */
+    public static NSAppleEventDescriptor descriptorWithDescriptorType_bytes_length(int descriptorType, Pointer bytes, NSUInteger byteCount) {
+        return CLASS.descriptorWithDescriptorType_bytes_length(descriptorType, bytes, byteCount);
+    }
+
+    /**
+     * <code>+ (NSAppleEventDescriptor *)descriptorWithDescriptorType:(DescType)descriptorType data:(NSData *)data</code>
+     */
+    public static NSAppleEventDescriptor descriptorWithDescriptorType_data(int descriptorType, NSData data) {
+        return CLASS.descriptorWithDescriptorType_data(descriptorType, data);
+    }
+
+    /**
+     * <code>+ (NSAppleEventDescriptor *)descriptorWithBoolean:(Boolean)boolean</code>
+     */
+    public static NSAppleEventDescriptor descriptorWithBoolean(byte boolean_) {
+        return CLASS.descriptorWithBoolean(boolean_);
+    }
+
+    /**
+     * <code>+ (NSAppleEventDescriptor *)descriptorWithEnumCode:(OSType)enumerator</code>
+     */
+    public static NSAppleEventDescriptor descriptorWithEnumCode(int enumerator) {
+        return CLASS.descriptorWithEnumCode(enumerator);
+    }
+
+    /**
+     * <code>+ (NSAppleEventDescriptor *)descriptorWithInt32:(SInt32)signedInt</code>
+     */
+    public static NSAppleEventDescriptor descriptorWithInt32(int signedInt) {
+        return CLASS.descriptorWithInt32(signedInt);
+    }
+
+    /**
+     * <code>+ (NSAppleEventDescriptor *)descriptorWithDouble:(double)doubleValue</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSAppleEventDescriptor descriptorWithDouble(double doubleValue) {
+        return CLASS.descriptorWithDouble(doubleValue);
+    }
+
+    /**
+     * <code>+ (NSAppleEventDescriptor *)descriptorWithTypeCode:(OSType)typeCode</code>
+     */
+    public static NSAppleEventDescriptor descriptorWithTypeCode(int typeCode) {
+        return CLASS.descriptorWithTypeCode(typeCode);
+    }
+
+    /**
+     * <code>+ (NSAppleEventDescriptor *)descriptorWithString:(NSString *)string</code>
+     */
+    public static NSAppleEventDescriptor descriptorWithString(String string) {
+        return CLASS.descriptorWithString(string);
+    }
+
+    /**
+     * <code>+ (NSAppleEventDescriptor *)descriptorWithDate:(NSDate *)date</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSAppleEventDescriptor descriptorWithDate(NSDate date) {
+        return CLASS.descriptorWithDate(date);
+    }
+
+    /**
+     * <code>+ (NSAppleEventDescriptor *)descriptorWithFileURL:(NSURL *)fileURL</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSAppleEventDescriptor descriptorWithFileURL(NSURL fileURL) {
+        return CLASS.descriptorWithFileURL(fileURL);
+    }
+
+    /**
+     * <code>+ (NSAppleEventDescriptor *)appleEventWithEventClass:(AEEventClass)eventClass eventID:(AEEventID)eventID targetDescriptor:(NSAppleEventDescriptor *)targetDescriptor returnID:(AEReturnID)returnID transactionID:(AETransactionID)transactionID</code>
+     */
+    public static NSAppleEventDescriptor appleEventWithEventClass_eventID_targetDescriptor_returnID_transactionID(int eventClass, int eventID, NSAppleEventDescriptor targetDescriptor, short returnID, int transactionID) {
+        return CLASS.appleEventWithEventClass_eventID_targetDescriptor_returnID_transactionID(eventClass, eventID, targetDescriptor, returnID, transactionID);
+    }
+
+    /**
+     * <code>+ (NSAppleEventDescriptor *)listDescriptor</code>
+     */
+    public static NSAppleEventDescriptor listDescriptor() {
+        return CLASS.listDescriptor();
+    }
+
+    /**
+     * <code>+ (NSAppleEventDescriptor *)recordDescriptor</code>
+     */
+    public static NSAppleEventDescriptor recordDescriptor() {
+        return CLASS.recordDescriptor();
+    }
+
+    /**
+     * <code>+ (NSAppleEventDescriptor *)currentProcessDescriptor</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSAppleEventDescriptor currentProcessDescriptor() {
+        return CLASS.currentProcessDescriptor();
+    }
+
+    /**
+     * <code>+ (NSAppleEventDescriptor *)descriptorWithProcessIdentifier:(pid_t)processIdentifier</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSAppleEventDescriptor descriptorWithProcessIdentifier(int processIdentifier) {
+        return CLASS.descriptorWithProcessIdentifier(processIdentifier);
+    }
+
+    /**
+     * <code>+ (NSAppleEventDescriptor *)descriptorWithBundleIdentifier:(NSString *)bundleIdentifier</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSAppleEventDescriptor descriptorWithBundleIdentifier(String bundleIdentifier) {
+        return CLASS.descriptorWithBundleIdentifier(bundleIdentifier);
+    }
+
+    /**
+     * <code>+ (NSAppleEventDescriptor *)descriptorWithApplicationURL:(NSURL *)applicationURL</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSAppleEventDescriptor descriptorWithApplicationURL(NSURL applicationURL) {
+        return CLASS.descriptorWithApplicationURL(applicationURL);
+    }
+
+    /**
      * <code>- (instancetype)initWithAEDescNoCopy:(const AEDesc *)aeDesc</code>
      */
     public abstract NSAppleEventDescriptor initWithAEDescNoCopy(Pointer aeDesc);

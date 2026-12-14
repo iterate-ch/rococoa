@@ -61,6 +61,34 @@ public abstract class NSCollectionLayoutGroupCustomItem extends NSObject impleme
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCollectionLayoutGroupCustomItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCollectionLayoutGroupCustomItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)customItemWithFrame:(NSRect)frame</code>
+     */
+    public static NSCollectionLayoutGroupCustomItem customItemWithFrame(NSRect frame) {
+        return CLASS.customItemWithFrame(frame);
+    }
+
+    /**
+     * <code>+ (instancetype)customItemWithFrame:(NSRect)frame zIndex:(NSInteger)zIndex</code>
+     */
+    public static NSCollectionLayoutGroupCustomItem customItemWithFrame_zIndex(NSRect frame, NSInteger zIndex) {
+        return CLASS.customItemWithFrame_zIndex(frame, zIndex);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSRect frame</code>
      */
     public abstract NSRect frame();

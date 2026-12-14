@@ -52,6 +52,27 @@ public abstract class NSUnitConverter extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSUnitConverter new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitConverter allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitConverter alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (double)baseUnitValueFromValue:(double)value</code>
      *
      * @since macOS 10.12

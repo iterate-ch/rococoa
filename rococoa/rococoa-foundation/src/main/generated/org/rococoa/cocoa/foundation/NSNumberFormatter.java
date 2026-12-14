@@ -68,6 +68,50 @@ public abstract class NSNumberFormatter extends NSFormatter {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSNumberFormatter new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSNumberFormatter allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSNumberFormatter alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSString *)localizedStringFromNumber:(NSNumber *)num numberStyle:(NSNumberFormatterStyle)nstyle</code>
+     *
+     * @since macOS 10.6
+     */
+    public static String localizedStringFromNumber_numberStyle(NSNumber num, NSUInteger nstyle) {
+        return CLASS.localizedStringFromNumber_numberStyle(num, nstyle);
+    }
+
+    /**
+     * <code>+ (NSNumberFormatterBehavior)defaultFormatterBehavior</code>
+     */
+    public static NSUInteger defaultFormatterBehavior() {
+        return CLASS.defaultFormatterBehavior();
+    }
+
+    /**
+     * <code>+ (void)setDefaultFormatterBehavior:(NSNumberFormatterBehavior)behavior</code>
+     */
+    public static void setDefaultFormatterBehavior(NSUInteger behavior) {
+        CLASS.setDefaultFormatterBehavior(behavior);
+    }
+
+    /**
      * <code>&#64;property NSFormattingContext formattingContext</code>
      *
      * @since macOS 10.10

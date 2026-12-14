@@ -68,6 +68,34 @@ public abstract class NSWorkspace extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSWorkspace new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSWorkspace allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSWorkspace alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSWorkspace *sharedWorkspace</code>
+     */
+    public static NSWorkspace sharedWorkspace() {
+        return CLASS.sharedWorkspace();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSNotificationCenter *notificationCenter</code>
      */
     public abstract NSNotificationCenter notificationCenter();

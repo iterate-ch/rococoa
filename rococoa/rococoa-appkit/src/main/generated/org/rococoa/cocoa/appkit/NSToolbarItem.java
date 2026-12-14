@@ -57,6 +57,27 @@ public abstract class NSToolbarItem extends NSObject implements NSCopying, NSMen
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSToolbarItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSToolbarItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSToolbarItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithItemIdentifier:(NSToolbarItemIdentifier)itemIdentifier</code>
      */
     public abstract NSToolbarItem initWithItemIdentifier(String itemIdentifier);

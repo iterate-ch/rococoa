@@ -129,6 +129,119 @@ public abstract class NSUnitPressure extends NSDimension implements NSSecureCodi
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitPressure allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitPressure alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)baseUnit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPressure baseUnit() {
+        return CLASS.baseUnit();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitPressure *newtonsPerMetersSquared</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPressure newtonsPerMetersSquared() {
+        return CLASS.newtonsPerMetersSquared();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitPressure *gigapascals</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPressure gigapascals() {
+        return CLASS.gigapascals();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitPressure *megapascals</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPressure megapascals() {
+        return CLASS.megapascals();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitPressure *kilopascals</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPressure kilopascals() {
+        return CLASS.kilopascals();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitPressure *hectopascals</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPressure hectopascals() {
+        return CLASS.hectopascals();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitPressure *inchesOfMercury</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPressure inchesOfMercury() {
+        return CLASS.inchesOfMercury();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitPressure *bars</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPressure bars() {
+        return CLASS.bars();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitPressure *millibars</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPressure millibars() {
+        return CLASS.millibars();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitPressure *millimetersOfMercury</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPressure millimetersOfMercury() {
+        return CLASS.millimetersOfMercury();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitPressure *poundsForcePerSquareInch</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitPressure poundsForcePerSquareInch() {
+        return CLASS.poundsForcePerSquareInch();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

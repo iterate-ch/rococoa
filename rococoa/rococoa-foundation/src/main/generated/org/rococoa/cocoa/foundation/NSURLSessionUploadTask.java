@@ -57,6 +57,31 @@ public abstract class NSURLSessionUploadTask extends NSURLSessionDataTask {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     *
+     * @since macOS 10.9
+     * @deprecated Deprecated in macOS 10.15. Please use -[NSURLSession uploadTaskWithStreamedRequest:] or other NSURLSession methods to create instances
+     */
+    @Deprecated
+    public static NSURLSessionUploadTask new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURLSessionUploadTask allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURLSessionUploadTask alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.9

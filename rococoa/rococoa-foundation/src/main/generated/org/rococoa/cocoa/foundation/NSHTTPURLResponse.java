@@ -59,6 +59,36 @@ public abstract class NSHTTPURLResponse extends NSURLResponse {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSHTTPURLResponse new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSHTTPURLResponse allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSHTTPURLResponse alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSString *)localizedStringForStatusCode:(NSInteger)statusCode</code>
+     *
+     * @since macOS 10.2
+     */
+    public static String localizedStringForStatusCode(NSInteger statusCode) {
+        return CLASS.localizedStringForStatusCode(statusCode);
+    }
+
+    /**
      * <code>- (instancetype)initWithURL:(NSURL *)url statusCode:(NSInteger)statusCode HTTPVersion:(NSString *)HTTPVersion headerFields:(NSDictionary&lt;NSString *,NSString *&gt; *)headerFields</code>
      *
      * @since macOS 10.7

@@ -61,6 +61,34 @@ public abstract class NSPrintPanel extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPrintPanel new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPrintPanel allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPrintPanel alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSPrintPanel *)printPanel</code>
+     */
+    public static NSPrintPanel printPanel() {
+        return CLASS.printPanel();
+    }
+
+    /**
      * <code>- (void)addAccessoryController:(NSViewController&lt;NSPrintPanelAccessorizing&gt; *)accessoryController</code>
      *
      * @since macOS 10.5

@@ -171,6 +171,173 @@ public abstract class NSUnitMass extends NSDimension implements NSSecureCoding {
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitMass allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitMass alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)baseUnit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitMass baseUnit() {
+        return CLASS.baseUnit();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitMass *kilograms</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitMass kilograms() {
+        return CLASS.kilograms();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitMass *grams</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitMass grams() {
+        return CLASS.grams();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitMass *decigrams</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitMass decigrams() {
+        return CLASS.decigrams();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitMass *centigrams</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitMass centigrams() {
+        return CLASS.centigrams();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitMass *milligrams</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitMass milligrams() {
+        return CLASS.milligrams();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitMass *micrograms</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitMass micrograms() {
+        return CLASS.micrograms();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitMass *nanograms</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitMass nanograms() {
+        return CLASS.nanograms();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitMass *picograms</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitMass picograms() {
+        return CLASS.picograms();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitMass *ounces</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitMass ounces() {
+        return CLASS.ounces();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitMass *poundsMass</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitMass poundsMass() {
+        return CLASS.poundsMass();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitMass *stones</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitMass stones() {
+        return CLASS.stones();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitMass *metricTons</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitMass metricTons() {
+        return CLASS.metricTons();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitMass *shortTons</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitMass shortTons() {
+        return CLASS.shortTons();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitMass *carats</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitMass carats() {
+        return CLASS.carats();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitMass *ouncesTroy</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitMass ouncesTroy() {
+        return CLASS.ouncesTroy();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitMass *slugs</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitMass slugs() {
+        return CLASS.slugs();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

@@ -53,6 +53,27 @@ public abstract class NSXPCCoder extends NSCoder {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSXPCCoder new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSXPCCoder allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSXPCCoder alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (void)encodeXPCObject:(xpc_object_t)xpcObject forKey:(NSString *)key</code>
      *
      * @since macOS 10.8

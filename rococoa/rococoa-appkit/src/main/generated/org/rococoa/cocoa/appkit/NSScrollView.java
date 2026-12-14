@@ -25,6 +25,7 @@ import com.sun.jna.Pointer;
 import org.rococoa.ObjCClass;
 import org.rococoa.Rococoa;
 import org.rococoa.cocoa.CGFloat;
+import org.rococoa.cocoa.foundation.NSArray;
 import org.rococoa.cocoa.foundation.NSCoder;
 import org.rococoa.cocoa.foundation.NSEdgeInsets;
 import org.rococoa.cocoa.foundation.NSInteger;
@@ -98,6 +99,138 @@ public abstract class NSScrollView extends NSView implements NSTextFinderBarCont
          * <code>+ (instancetype)alloc</code>
          */
         NSScrollView alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSScrollView new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSScrollView allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSScrollView alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *restorableStateKeyPaths</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSArray restorableStateKeyPaths() {
+        return CLASS.restorableStateKeyPaths();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;Class&gt; *)allowedClassesForRestorableStateKeyPath:(NSString *)keyPath</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSArray allowedClassesForRestorableStateKeyPath(String keyPath) {
+        return CLASS.allowedClassesForRestorableStateKeyPath(keyPath);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSView *focusView</code>
+     */
+    public static NSView focusView() {
+        return CLASS.focusView();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSMenu *defaultMenu</code>
+     */
+    public static NSMenu defaultMenu() {
+        return CLASS.defaultMenu();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL compatibleWithResponsiveScrolling</code>
+     *
+     * @since macOS 10.9
+     */
+    public static boolean isCompatibleWithResponsiveScrolling() {
+        return CLASS.isCompatibleWithResponsiveScrolling();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSFocusRingType defaultFocusRingType</code>
+     */
+    public static NSUInteger defaultFocusRingType() {
+        return CLASS.defaultFocusRingType();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) BOOL requiresConstraintBasedLayout</code>
+     *
+     * @since macOS 10.7
+     */
+    public static boolean requiresConstraintBasedLayout() {
+        return CLASS.requiresConstraintBasedLayout();
+    }
+
+    /**
+     * <code>+ (NSSize)frameSizeForContentSize:(NSSize)cSize horizontalScrollerClass:(Class)horizontalScrollerClass verticalScrollerClass:(Class)verticalScrollerClass borderType:(NSBorderType)type controlSize:(NSControlSize)controlSize scrollerStyle:(NSScrollerStyle)scrollerStyle</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSSize frameSizeForContentSize_horizontalScrollerClass_verticalScrollerClass_borderType_controlSize_scrollerStyle(NSSize cSize, ObjCClass horizontalScrollerClass, ObjCClass verticalScrollerClass, NSUInteger type, NSUInteger controlSize, NSInteger scrollerStyle) {
+        return CLASS.frameSizeForContentSize_horizontalScrollerClass_verticalScrollerClass_borderType_controlSize_scrollerStyle(cSize, horizontalScrollerClass, verticalScrollerClass, type, controlSize, scrollerStyle);
+    }
+
+    /**
+     * <code>+ (NSSize)contentSizeForFrameSize:(NSSize)fSize horizontalScrollerClass:(Class)horizontalScrollerClass verticalScrollerClass:(Class)verticalScrollerClass borderType:(NSBorderType)type controlSize:(NSControlSize)controlSize scrollerStyle:(NSScrollerStyle)scrollerStyle</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSSize contentSizeForFrameSize_horizontalScrollerClass_verticalScrollerClass_borderType_controlSize_scrollerStyle(NSSize fSize, ObjCClass horizontalScrollerClass, ObjCClass verticalScrollerClass, NSUInteger type, NSUInteger controlSize, NSInteger scrollerStyle) {
+        return CLASS.contentSizeForFrameSize_horizontalScrollerClass_verticalScrollerClass_borderType_controlSize_scrollerStyle(fSize, horizontalScrollerClass, verticalScrollerClass, type, controlSize, scrollerStyle);
+    }
+
+    /**
+     * <code>+ (NSSize)frameSizeForContentSize:(NSSize)cSize hasHorizontalScroller:(BOOL)hFlag hasVerticalScroller:(BOOL)vFlag borderType:(NSBorderType)type</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.7. Use +frameSizeForContentSize:horizontalScrollerClass:verticalScrollerClass:borderType:controlSize:scrollerStyle: instead
+     */
+    @Deprecated
+    public static NSSize frameSizeForContentSize_hasHorizontalScroller_hasVerticalScroller_borderType(NSSize cSize, boolean hFlag, boolean vFlag, NSUInteger type) {
+        return CLASS.frameSizeForContentSize_hasHorizontalScroller_hasVerticalScroller_borderType(cSize, hFlag, vFlag, type);
+    }
+
+    /**
+     * <code>+ (NSSize)contentSizeForFrameSize:(NSSize)fSize hasHorizontalScroller:(BOOL)hFlag hasVerticalScroller:(BOOL)vFlag borderType:(NSBorderType)type</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.7. +contentSizeForFrameSize:horizontalScrollerClass:verticalScrollerClass:borderType:controlSize:scrollerStyle: instead
+     */
+    @Deprecated
+    public static NSSize contentSizeForFrameSize_hasHorizontalScroller_hasVerticalScroller_borderType(NSSize fSize, boolean hFlag, boolean vFlag, NSUInteger type) {
+        return CLASS.contentSizeForFrameSize_hasHorizontalScroller_hasVerticalScroller_borderType(fSize, hFlag, vFlag, type);
+    }
+
+    /**
+     * <code>&#64;property (class) Class rulerViewClass</code>
+     */
+    public static ObjCClass rulerViewClass() {
+        return CLASS.rulerViewClass();
+    }
+
+    /**
+     * <code>&#64;property (class) Class rulerViewClass</code>
+     */
+    public static void setRulerViewClass(ObjCClass rulerViewClass) {
+        CLASS.setRulerViewClass(rulerViewClass);
     }
 
     /**

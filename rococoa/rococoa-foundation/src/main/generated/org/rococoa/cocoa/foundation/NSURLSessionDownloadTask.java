@@ -57,6 +57,31 @@ public abstract class NSURLSessionDownloadTask extends NSURLSessionTask {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     *
+     * @since macOS 10.9
+     * @deprecated Deprecated in macOS 10.15. Please use -[NSURLSession downloadTaskWithRequest:] or other NSURLSession methods to create instances
+     */
+    @Deprecated
+    public static NSURLSessionDownloadTask new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURLSessionDownloadTask allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURLSessionDownloadTask alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (void)cancelByProducingResumeData:(void (^)(NSData * _Nullable))completionHandler</code>
      *
      * @since macOS 10.9

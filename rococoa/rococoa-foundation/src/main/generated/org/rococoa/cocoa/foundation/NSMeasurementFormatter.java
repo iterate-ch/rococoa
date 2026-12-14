@@ -52,6 +52,27 @@ public abstract class NSMeasurementFormatter extends NSFormatter implements NSSe
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMeasurementFormatter new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMeasurementFormatter allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMeasurementFormatter alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSMeasurementFormatterUnitOptions unitOptions</code>
      *
      * @since macOS 10.12

@@ -40,4 +40,13 @@ public abstract class NSFileManagerWorkspaceAuthorization extends NSFileManager 
          */
         NSFileManagerWorkspaceAuthorization fileManagerWithAuthorization(NSWorkspaceAuthorization authorization);
     }
+
+    /**
+     * <code>+ (instancetype)fileManagerWithAuthorization:(NSWorkspaceAuthorization *)authorization</code>
+     *
+     * @since macOS 10.14
+     */
+    public static NSFileManagerWorkspaceAuthorization fileManagerWithAuthorization(NSWorkspaceAuthorization authorization) {
+        return CLASS.fileManagerWithAuthorization(authorization);
+    }
 }

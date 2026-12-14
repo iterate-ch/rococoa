@@ -73,6 +73,49 @@ public abstract class NSArchiver extends NSCoder {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSArchiver new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSArchiver allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSArchiver alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSData *)archivedDataWithRootObject:(id)rootObject</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.13. Use NSKeyedArchiver instead
+     */
+    @Deprecated
+    public static NSData archivedDataWithRootObject(ID rootObject) {
+        return CLASS.archivedDataWithRootObject(rootObject);
+    }
+
+    /**
+     * <code>+ (BOOL)archiveRootObject:(id)rootObject toFile:(NSString *)path</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.13. Use NSKeyedArchiver instead
+     */
+    @Deprecated
+    public static boolean archiveRootObject_toFile(ID rootObject, String path) {
+        return CLASS.archiveRootObject_toFile(rootObject, path);
+    }
+
+    /**
      * <code>- (instancetype)initForWritingWithMutableData:(NSMutableData *)mdata</code>
      *
      * @since macOS 10.0

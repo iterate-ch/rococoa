@@ -52,6 +52,27 @@ public abstract class NSUnitConverterLinear extends NSUnitConverter implements N
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSUnitConverterLinear new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitConverterLinear allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitConverterLinear alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property (readonly) double coefficient</code>
      *
      * @since macOS 10.12

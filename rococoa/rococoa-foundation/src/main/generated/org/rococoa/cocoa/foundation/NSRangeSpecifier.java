@@ -50,6 +50,36 @@ public abstract class NSRangeSpecifier extends NSScriptObjectSpecifier {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSRangeSpecifier new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSRangeSpecifier allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSRangeSpecifier alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSScriptObjectSpecifier *)objectSpecifierWithDescriptor:(NSAppleEventDescriptor *)descriptor</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSScriptObjectSpecifier objectSpecifierWithDescriptor(NSAppleEventDescriptor descriptor) {
+        return CLASS.objectSpecifierWithDescriptor(descriptor);
+    }
+
+    /**
      * <code>- (instancetype)initWithCoder:(NSCoder *)inCoder</code>
      */
     public abstract NSRangeSpecifier initWithCoder(NSCoder inCoder);

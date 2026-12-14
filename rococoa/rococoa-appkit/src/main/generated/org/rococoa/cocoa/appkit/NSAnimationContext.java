@@ -83,6 +83,66 @@ public abstract class NSAnimationContext extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSAnimationContext new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSAnimationContext allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSAnimationContext alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (void)runAnimationGroup:(void (^)(NSAnimationContext * _Nonnull))changes completionHandler:(void (^)(void))completionHandler</code>
+     *
+     * @since macOS 10.7
+     */
+    public static void runAnimationGroup_completionHandler(ID changes, ID completionHandler) {
+        CLASS.runAnimationGroup_completionHandler(changes, completionHandler);
+    }
+
+    /**
+     * <code>+ (void)runAnimationGroup:(void (^)(NSAnimationContext * _Nonnull))changes</code>
+     *
+     * @since macOS 10.12
+     */
+    public static void runAnimationGroup(ID changes) {
+        CLASS.runAnimationGroup(changes);
+    }
+
+    /**
+     * <code>+ (void)beginGrouping</code>
+     */
+    public static void beginGrouping() {
+        CLASS.beginGrouping();
+    }
+
+    /**
+     * <code>+ (void)endGrouping</code>
+     */
+    public static void endGrouping() {
+        CLASS.endGrouping();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSAnimationContext *currentContext</code>
+     */
+    public static NSAnimationContext currentContext() {
+        return CLASS.currentContext();
+    }
+
+    /**
      * <code>&#64;property NSTimeInterval duration</code>
      */
     public abstract double duration();

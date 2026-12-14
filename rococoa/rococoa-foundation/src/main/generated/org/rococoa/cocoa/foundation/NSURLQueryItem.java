@@ -59,6 +59,36 @@ public abstract class NSURLQueryItem extends NSObject implements NSSecureCoding,
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSURLQueryItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURLQueryItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURLQueryItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)queryItemWithName:(NSString *)name value:(NSString *)value</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSURLQueryItem queryItemWithName_value(String name, String value) {
+        return CLASS.queryItemWithName_value(name, value);
+    }
+
+    /**
      * <code>- (instancetype)initWithName:(NSString *)name value:(NSString *)value</code>
      *
      * @since macOS 10.10

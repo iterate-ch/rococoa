@@ -58,6 +58,27 @@ public abstract class NSFontAssetRequest extends NSObject implements NSProgressR
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSFontAssetRequest new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSFontAssetRequest allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSFontAssetRequest alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithFontDescriptors:(NSArray&lt;NSFontDescriptor *&gt; *)fontDescriptors options:(NSFontAssetRequestOptions)options</code>
      */
     public abstract NSFontAssetRequest initWithFontDescriptors_options(NSArray fontDescriptors, NSUInteger options);

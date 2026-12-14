@@ -52,6 +52,27 @@ public abstract class NSURLProtectionSpace extends NSObject implements NSSecureC
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSURLProtectionSpace new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURLProtectionSpace allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURLProtectionSpace alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithHost:(NSString *)host port:(NSInteger)port protocol:(NSString *)protocol realm:(NSString *)realm authenticationMethod:(NSString *)authenticationMethod</code>
      *
      * @since macOS 10.2

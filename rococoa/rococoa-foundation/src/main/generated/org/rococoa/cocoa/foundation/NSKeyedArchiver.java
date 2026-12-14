@@ -88,6 +88,58 @@ public abstract class NSKeyedArchiver extends NSCoder {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSKeyedArchiver new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSKeyedArchiver allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSKeyedArchiver alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSData *)archivedDataWithRootObject:(id)object requiringSecureCoding:(BOOL)requiresSecureCoding error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.13
+     */
+    public static NSData archivedDataWithRootObject_requiringSecureCoding_error(ID object, boolean requiresSecureCoding, ObjCObjectByReference error) {
+        return CLASS.archivedDataWithRootObject_requiringSecureCoding_error(object, requiresSecureCoding, error);
+    }
+
+    /**
+     * <code>+ (NSData *)archivedDataWithRootObject:(id)rootObject</code>
+     *
+     * @since macOS 10.2
+     * @deprecated Deprecated in macOS 10.14. Use +archivedDataWithRootObject:requiringSecureCoding:error: instead
+     */
+    @Deprecated
+    public static NSData archivedDataWithRootObject(ID rootObject) {
+        return CLASS.archivedDataWithRootObject(rootObject);
+    }
+
+    /**
+     * <code>+ (BOOL)archiveRootObject:(id)rootObject toFile:(NSString *)path</code>
+     *
+     * @since macOS 10.2
+     * @deprecated Deprecated in macOS 10.14. Use +archivedDataWithRootObject:requiringSecureCoding:error: and -writeToURL:options:error: instead
+     */
+    @Deprecated
+    public static boolean archiveRootObject_toFile(ID rootObject, String path) {
+        return CLASS.archiveRootObject_toFile(rootObject, path);
+    }
+
+    /**
      * <code>- (instancetype)initRequiringSecureCoding:(BOOL)requiresSecureCoding</code>
      *
      * @since macOS 10.13

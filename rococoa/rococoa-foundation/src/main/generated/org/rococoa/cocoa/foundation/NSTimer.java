@@ -86,6 +86,73 @@ public abstract class NSTimer extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTimer new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTimer allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTimer alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSTimer *)timerWithTimeInterval:(NSTimeInterval)ti invocation:(NSInvocation *)invocation repeats:(BOOL)yesOrNo</code>
+     */
+    public static NSTimer timerWithTimeInterval_invocation_repeats(double ti, NSInvocation invocation, boolean yesOrNo) {
+        return CLASS.timerWithTimeInterval_invocation_repeats(ti, invocation, yesOrNo);
+    }
+
+    /**
+     * <code>+ (NSTimer *)scheduledTimerWithTimeInterval:(NSTimeInterval)ti invocation:(NSInvocation *)invocation repeats:(BOOL)yesOrNo</code>
+     */
+    public static NSTimer scheduledTimerWithTimeInterval_invocation_repeats(double ti, NSInvocation invocation, boolean yesOrNo) {
+        return CLASS.scheduledTimerWithTimeInterval_invocation_repeats(ti, invocation, yesOrNo);
+    }
+
+    /**
+     * <code>+ (NSTimer *)timerWithTimeInterval:(NSTimeInterval)ti target:(id)aTarget selector:(SEL)aSelector userInfo:(id)userInfo repeats:(BOOL)yesOrNo</code>
+     */
+    public static NSTimer timerWithTimeInterval_target_selector_userInfo_repeats(double ti, ID aTarget, Selector aSelector, ID userInfo, boolean yesOrNo) {
+        return CLASS.timerWithTimeInterval_target_selector_userInfo_repeats(ti, aTarget, aSelector, userInfo, yesOrNo);
+    }
+
+    /**
+     * <code>+ (NSTimer *)scheduledTimerWithTimeInterval:(NSTimeInterval)ti target:(id)aTarget selector:(SEL)aSelector userInfo:(id)userInfo repeats:(BOOL)yesOrNo</code>
+     */
+    public static NSTimer scheduledTimerWithTimeInterval_target_selector_userInfo_repeats(double ti, ID aTarget, Selector aSelector, ID userInfo, boolean yesOrNo) {
+        return CLASS.scheduledTimerWithTimeInterval_target_selector_userInfo_repeats(ti, aTarget, aSelector, userInfo, yesOrNo);
+    }
+
+    /**
+     * <code>+ (NSTimer *)timerWithTimeInterval:(NSTimeInterval)interval repeats:(BOOL)repeats block:(void (^)(NSTimer * _Nonnull))block</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSTimer timerWithTimeInterval_repeats_block(double interval, boolean repeats, ID block) {
+        return CLASS.timerWithTimeInterval_repeats_block(interval, repeats, block);
+    }
+
+    /**
+     * <code>+ (NSTimer *)scheduledTimerWithTimeInterval:(NSTimeInterval)interval repeats:(BOOL)repeats block:(void (^)(NSTimer * _Nonnull))block</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSTimer scheduledTimerWithTimeInterval_repeats_block(double interval, boolean repeats, ID block) {
+        return CLASS.scheduledTimerWithTimeInterval_repeats_block(interval, repeats, block);
+    }
+
+    /**
      * <code>- (instancetype)initWithFireDate:(NSDate *)date interval:(NSTimeInterval)interval repeats:(BOOL)repeats block:(void (^)(NSTimer * _Nonnull))block</code>
      *
      * @since macOS 10.12

@@ -56,6 +56,27 @@ public abstract class NSWritingToolsCoordinatorContext extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSWritingToolsCoordinatorContext new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSWritingToolsCoordinatorContext allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSWritingToolsCoordinatorContext alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithAttributedString:(NSAttributedString *)attributedString range:(NSRange)range</code>
      *
      * @since macOS 15.2

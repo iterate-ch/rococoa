@@ -54,6 +54,27 @@ public abstract class NSItemProvider extends NSObject implements NSCopying {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSItemProvider new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSItemProvider allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSItemProvider alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.10

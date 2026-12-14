@@ -73,6 +73,54 @@ public abstract class NSURLComponents extends NSObject implements NSCopying {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSURLComponents new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURLComponents allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURLComponents alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)componentsWithURL:(NSURL *)url resolvingAgainstBaseURL:(BOOL)resolve</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSURLComponents componentsWithURL_resolvingAgainstBaseURL(NSURL url, boolean resolve) {
+        return CLASS.componentsWithURL_resolvingAgainstBaseURL(url, resolve);
+    }
+
+    /**
+     * <code>+ (instancetype)componentsWithString:(NSString *)URLString</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSURLComponents componentsWithString(String URLString) {
+        return CLASS.componentsWithString(URLString);
+    }
+
+    /**
+     * <code>+ (instancetype)componentsWithString:(NSString *)URLString encodingInvalidCharacters:(BOOL)encodingInvalidCharacters</code>
+     *
+     * @since macOS 14.0
+     */
+    public static NSURLComponents componentsWithString_encodingInvalidCharacters(String URLString, boolean encodingInvalidCharacters) {
+        return CLASS.componentsWithString_encodingInvalidCharacters(URLString, encodingInvalidCharacters);
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.9

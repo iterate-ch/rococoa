@@ -65,6 +65,41 @@ public abstract class NSScrubberSelectionStyle extends NSObject implements NSCod
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSScrubberSelectionStyle new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSScrubberSelectionStyle allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSScrubberSelectionStyle alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSScrubberSelectionStyle *outlineOverlayStyle</code>
+     */
+    public static NSScrubberSelectionStyle outlineOverlayStyle() {
+        return CLASS.outlineOverlayStyle();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSScrubberSelectionStyle *roundedBackgroundStyle</code>
+     */
+    public static NSScrubberSelectionStyle roundedBackgroundStyle() {
+        return CLASS.roundedBackgroundStyle();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      */
     public abstract NSScrubberSelectionStyle init();

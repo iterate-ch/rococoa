@@ -59,6 +59,36 @@ public abstract class NSUUID extends NSObject implements NSCopying, NSSecureCodi
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSUUID new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUUID allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUUID alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)UUID</code>
+     *
+     * @since macOS 10.8
+     */
+    public static NSUUID UUID() {
+        return CLASS.UUID();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.8

@@ -52,6 +52,27 @@ public abstract class NSPersonNameComponents extends NSObject implements NSCopyi
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPersonNameComponents new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPersonNameComponents allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPersonNameComponents alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSString *namePrefix</code>
      *
      * @since macOS 10.11

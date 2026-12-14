@@ -52,6 +52,27 @@ public abstract class NSCondition extends NSObject implements NSLocking {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSCondition new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCondition allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCondition alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (void)wait</code>
      *
      * @since macOS 10.5

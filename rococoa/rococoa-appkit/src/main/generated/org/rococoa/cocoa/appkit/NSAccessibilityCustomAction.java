@@ -55,6 +55,27 @@ public abstract class NSAccessibilityCustomAction extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSAccessibilityCustomAction new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSAccessibilityCustomAction allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSAccessibilityCustomAction alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithName:(NSString *)name handler:(BOOL (^)(void))handler</code>
      */
     public abstract NSAccessibilityCustomAction initWithName_handler(String name, ID handler);

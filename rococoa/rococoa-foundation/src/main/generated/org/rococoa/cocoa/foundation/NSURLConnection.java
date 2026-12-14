@@ -88,6 +88,69 @@ public abstract class NSURLConnection extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSURLConnection new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURLConnection allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURLConnection alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSURLConnection *)connectionWithRequest:(NSURLRequest *)request delegate:(id)delegate</code>
+     *
+     * @since macOS 10.3
+     * @deprecated Deprecated in macOS 10.11. Use NSURLSession (see NSURLSession.h)
+     */
+    @Deprecated
+    public static NSURLConnection connectionWithRequest_delegate(NSURLRequest request, ID delegate) {
+        return CLASS.connectionWithRequest_delegate(request, delegate);
+    }
+
+    /**
+     * <code>+ (BOOL)canHandleRequest:(NSURLRequest *)request</code>
+     *
+     * @since macOS 10.2
+     */
+    public static boolean canHandleRequest(NSURLRequest request) {
+        return CLASS.canHandleRequest(request);
+    }
+
+    /**
+     * <code>+ (NSData *)sendSynchronousRequest:(NSURLRequest *)request returningResponse:(NSURLResponse * _Nullable *)response error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.3
+     * @deprecated Deprecated in macOS 10.11. Use [NSURLSession dataTaskWithRequest:completionHandler:] (see NSURLSession.h
+     */
+    @Deprecated
+    public static NSData sendSynchronousRequest_returningResponse_error(NSURLRequest request, ObjCObjectByReference response, ObjCObjectByReference error) {
+        return CLASS.sendSynchronousRequest_returningResponse_error(request, response, error);
+    }
+
+    /**
+     * <code>+ (void)sendAsynchronousRequest:(NSURLRequest *)request queue:(NSOperationQueue *)queue completionHandler:(void (^)(NSURLResponse * _Nullable, NSData * _Nullable, NSError * _Nullable))handler</code>
+     *
+     * @since macOS 10.7
+     * @deprecated Deprecated in macOS 10.11. Use [NSURLSession dataTaskWithRequest:completionHandler:] (see NSURLSession.h
+     */
+    @Deprecated
+    public static void sendAsynchronousRequest_queue_completionHandler(NSURLRequest request, NSOperationQueue queue, ID handler) {
+        CLASS.sendAsynchronousRequest_queue_completionHandler(request, queue, handler);
+    }
+
+    /**
      * <code>- (instancetype)initWithRequest:(NSURLRequest *)request delegate:(id)delegate startImmediately:(BOOL)startImmediately</code>
      *
      * @since macOS 10.5

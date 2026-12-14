@@ -67,6 +67,34 @@ public abstract class NSDocumentController extends NSObject implements NSCoding,
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSDocumentController new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSDocumentController allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSDocumentController alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) __kindof NSDocumentController *sharedDocumentController</code>
+     */
+    public static NSDocumentController sharedDocumentController() {
+        return CLASS.sharedDocumentController();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      */
     public abstract NSDocumentController init();

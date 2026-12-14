@@ -21,6 +21,7 @@
 
 package org.rococoa.cocoa.foundation;
 
+import com.sun.jna.Pointer;
 import org.rococoa.ID;
 import org.rococoa.Rococoa;
 
@@ -37,6 +38,27 @@ public abstract class NSProtocolChecker extends NSProxy {
          * <code>+ (instancetype)protocolCheckerWithTarget:(NSObject *)anObject protocol:(Protocol *)aProtocol</code>
          */
         NSProtocolChecker protocolCheckerWithTarget_protocol(NSObject anObject, ID aProtocol);
+    }
+
+    /**
+     * <code>+ (id)alloc</code>
+     */
+    public static NSObject alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (id)allocWithZone:(NSZone *)zone</code>
+     */
+    public static NSObject allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)protocolCheckerWithTarget:(NSObject *)anObject protocol:(Protocol *)aProtocol</code>
+     */
+    public static NSProtocolChecker protocolCheckerWithTarget_protocol(NSObject anObject, ID aProtocol) {
+        return CLASS.protocolCheckerWithTarget_protocol(anObject, aProtocol);
     }
 
     /**

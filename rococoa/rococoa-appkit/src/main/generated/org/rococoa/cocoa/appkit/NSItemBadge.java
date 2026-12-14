@@ -75,6 +75,54 @@ public abstract class NSItemBadge extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSItemBadge new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSItemBadge allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSItemBadge alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSItemBadge *)badgeWithCount:(NSInteger)count</code>
+     *
+     * @since macOS 26.0
+     */
+    public static NSItemBadge badgeWithCount(NSInteger count) {
+        return CLASS.badgeWithCount(count);
+    }
+
+    /**
+     * <code>+ (NSItemBadge *)badgeWithText:(NSString *)text</code>
+     *
+     * @since macOS 26.0
+     */
+    public static NSItemBadge badgeWithText(String text) {
+        return CLASS.badgeWithText(text);
+    }
+
+    /**
+     * <code>+ (NSItemBadge *)indicatorBadge</code>
+     *
+     * @since macOS 26.0
+     */
+    public static NSItemBadge indicatorBadge() {
+        return CLASS.indicatorBadge();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSString *text</code>
      *
      * @since macOS 26.0

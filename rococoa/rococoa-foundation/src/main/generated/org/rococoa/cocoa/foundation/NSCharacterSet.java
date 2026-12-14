@@ -189,6 +189,216 @@ public abstract class NSCharacterSet extends NSObject implements NSCopying, NSMu
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSCharacterSet new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCharacterSet allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCharacterSet alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *controlCharacterSet</code>
+     */
+    public static NSCharacterSet controlCharacterSet() {
+        return CLASS.controlCharacterSet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *whitespaceCharacterSet</code>
+     */
+    public static NSCharacterSet whitespaceCharacterSet() {
+        return CLASS.whitespaceCharacterSet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *whitespaceAndNewlineCharacterSet</code>
+     */
+    public static NSCharacterSet whitespaceAndNewlineCharacterSet() {
+        return CLASS.whitespaceAndNewlineCharacterSet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *decimalDigitCharacterSet</code>
+     */
+    public static NSCharacterSet decimalDigitCharacterSet() {
+        return CLASS.decimalDigitCharacterSet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *letterCharacterSet</code>
+     */
+    public static NSCharacterSet letterCharacterSet() {
+        return CLASS.letterCharacterSet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *lowercaseLetterCharacterSet</code>
+     */
+    public static NSCharacterSet lowercaseLetterCharacterSet() {
+        return CLASS.lowercaseLetterCharacterSet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *uppercaseLetterCharacterSet</code>
+     */
+    public static NSCharacterSet uppercaseLetterCharacterSet() {
+        return CLASS.uppercaseLetterCharacterSet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *nonBaseCharacterSet</code>
+     */
+    public static NSCharacterSet nonBaseCharacterSet() {
+        return CLASS.nonBaseCharacterSet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *alphanumericCharacterSet</code>
+     */
+    public static NSCharacterSet alphanumericCharacterSet() {
+        return CLASS.alphanumericCharacterSet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *decomposableCharacterSet</code>
+     */
+    public static NSCharacterSet decomposableCharacterSet() {
+        return CLASS.decomposableCharacterSet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *illegalCharacterSet</code>
+     */
+    public static NSCharacterSet illegalCharacterSet() {
+        return CLASS.illegalCharacterSet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *punctuationCharacterSet</code>
+     */
+    public static NSCharacterSet punctuationCharacterSet() {
+        return CLASS.punctuationCharacterSet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *capitalizedLetterCharacterSet</code>
+     */
+    public static NSCharacterSet capitalizedLetterCharacterSet() {
+        return CLASS.capitalizedLetterCharacterSet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *symbolCharacterSet</code>
+     */
+    public static NSCharacterSet symbolCharacterSet() {
+        return CLASS.symbolCharacterSet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *newlineCharacterSet</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSCharacterSet newlineCharacterSet() {
+        return CLASS.newlineCharacterSet();
+    }
+
+    /**
+     * <code>+ (NSCharacterSet *)characterSetWithRange:(NSRange)aRange</code>
+     */
+    public static NSCharacterSet characterSetWithRange(NSRange aRange) {
+        return CLASS.characterSetWithRange(aRange);
+    }
+
+    /**
+     * <code>+ (NSCharacterSet *)characterSetWithCharactersInString:(NSString *)aString</code>
+     */
+    public static NSCharacterSet characterSetWithCharactersInString(String aString) {
+        return CLASS.characterSetWithCharactersInString(aString);
+    }
+
+    /**
+     * <code>+ (NSCharacterSet *)characterSetWithBitmapRepresentation:(NSData *)data</code>
+     */
+    public static NSCharacterSet characterSetWithBitmapRepresentation(NSData data) {
+        return CLASS.characterSetWithBitmapRepresentation(data);
+    }
+
+    /**
+     * <code>+ (NSCharacterSet *)characterSetWithContentsOfFile:(NSString *)fName</code>
+     */
+    public static NSCharacterSet characterSetWithContentsOfFile(String fName) {
+        return CLASS.characterSetWithContentsOfFile(fName);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *URLUserAllowedCharacterSet</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSCharacterSet URLUserAllowedCharacterSet() {
+        return CLASS.URLUserAllowedCharacterSet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *URLPasswordAllowedCharacterSet</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSCharacterSet URLPasswordAllowedCharacterSet() {
+        return CLASS.URLPasswordAllowedCharacterSet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *URLHostAllowedCharacterSet</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSCharacterSet URLHostAllowedCharacterSet() {
+        return CLASS.URLHostAllowedCharacterSet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *URLPathAllowedCharacterSet</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSCharacterSet URLPathAllowedCharacterSet() {
+        return CLASS.URLPathAllowedCharacterSet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *URLQueryAllowedCharacterSet</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSCharacterSet URLQueryAllowedCharacterSet() {
+        return CLASS.URLQueryAllowedCharacterSet();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSCharacterSet *URLFragmentAllowedCharacterSet</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSCharacterSet URLFragmentAllowedCharacterSet() {
+        return CLASS.URLFragmentAllowedCharacterSet();
+    }
+
+    /**
      * <code>- (instancetype)initWithCoder:(NSCoder *)coder</code>
      */
     public abstract NSCharacterSet initWithCoder(NSCoder coder);

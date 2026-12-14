@@ -80,6 +80,56 @@ public abstract class NSUnitConcentrationMass extends NSDimension implements NSS
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitConcentrationMass allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitConcentrationMass alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)baseUnit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitConcentrationMass baseUnit() {
+        return CLASS.baseUnit();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitConcentrationMass *gramsPerLiter</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitConcentrationMass gramsPerLiter() {
+        return CLASS.gramsPerLiter();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitConcentrationMass *milligramsPerDeciliter</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitConcentrationMass milligramsPerDeciliter() {
+        return CLASS.milligramsPerDeciliter();
+    }
+
+    /**
+     * <code>+ (NSUnitConcentrationMass *)millimolesPerLiterWithGramsPerMole:(double)gramsPerMole</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitConcentrationMass millimolesPerLiterWithGramsPerMole(double gramsPerMole) {
+        return CLASS.millimolesPerLiterWithGramsPerMole(gramsPerMole);
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

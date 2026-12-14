@@ -94,6 +94,70 @@ public abstract class NSPrintInfo extends NSObject implements NSCopying, NSCodin
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPrintInfo new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPrintInfo allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPrintInfo alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class) NSPrintInfo *sharedPrintInfo</code>
+     */
+    public static NSPrintInfo sharedPrintInfo() {
+        return CLASS.sharedPrintInfo();
+    }
+
+    /**
+     * <code>&#64;property (class) NSPrintInfo *sharedPrintInfo</code>
+     */
+    public static void setSharedPrintInfo(NSPrintInfo sharedPrintInfo) {
+        CLASS.setSharedPrintInfo(sharedPrintInfo);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSPrinter *defaultPrinter</code>
+     */
+    public static NSPrinter defaultPrinter() {
+        return CLASS.defaultPrinter();
+    }
+
+    /**
+     * <code>+ (void)setDefaultPrinter:(NSPrinter *)printer</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.2. NSPrintInfo's implementation has no effect
+     */
+    @Deprecated
+    public static void setDefaultPrinter(NSPrinter printer) {
+        CLASS.setDefaultPrinter(printer);
+    }
+
+    /**
+     * <code>+ (NSSize)sizeForPaperName:(NSPrinterPaperName)name</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.2. Use -[NSPrinter pageSizeForPaper:] instead
+     */
+    @Deprecated
+    public static NSSize sizeForPaperName(String name) {
+        return CLASS.sizeForPaperName(name);
+    }
+
+    /**
      * <code>- (instancetype)initWithDictionary:(NSDictionary&lt;NSPrintInfoAttributeKey,id&gt; *)attributes</code>
      */
     public abstract NSPrintInfo initWithDictionary(NSDictionary attributes);

@@ -83,6 +83,61 @@ public abstract class NSSplitViewItem extends NSObject implements NSAnimatablePr
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSSplitViewItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSSplitViewItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSSplitViewItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)splitViewItemWithViewController:(NSViewController *)viewController</code>
+     */
+    public static NSSplitViewItem splitViewItemWithViewController(NSViewController viewController) {
+        return CLASS.splitViewItemWithViewController(viewController);
+    }
+
+    /**
+     * <code>+ (instancetype)sidebarWithViewController:(NSViewController *)viewController</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSSplitViewItem sidebarWithViewController(NSViewController viewController) {
+        return CLASS.sidebarWithViewController(viewController);
+    }
+
+    /**
+     * <code>+ (instancetype)contentListWithViewController:(NSViewController *)viewController</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSSplitViewItem contentListWithViewController(NSViewController viewController) {
+        return CLASS.contentListWithViewController(viewController);
+    }
+
+    /**
+     * <code>+ (instancetype)inspectorWithViewController:(NSViewController *)viewController</code>
+     *
+     * @since macOS 11.0
+     */
+    public static NSSplitViewItem inspectorWithViewController(NSViewController viewController) {
+        return CLASS.inspectorWithViewController(viewController);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSSplitViewItemBehavior behavior</code>
      *
      * @since macOS 10.11

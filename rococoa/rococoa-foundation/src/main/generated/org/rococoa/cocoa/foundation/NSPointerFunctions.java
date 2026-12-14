@@ -59,6 +59,36 @@ public abstract class NSPointerFunctions extends NSObject implements NSCopying {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPointerFunctions new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPointerFunctions allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPointerFunctions alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSPointerFunctions *)pointerFunctionsWithOptions:(NSPointerFunctionsOptions)options</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSPointerFunctions pointerFunctionsWithOptions(NSUInteger options) {
+        return CLASS.pointerFunctionsWithOptions(options);
+    }
+
+    /**
      * <code>- (instancetype)initWithOptions:(NSPointerFunctionsOptions)options</code>
      *
      * @since macOS 10.5

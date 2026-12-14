@@ -304,6 +304,344 @@ public abstract class NSUnitInformationStorage extends NSDimension implements NS
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitInformationStorage allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitInformationStorage alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)baseUnit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitInformationStorage baseUnit() {
+        return CLASS.baseUnit();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *bytes</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage bytes() {
+        return CLASS.bytes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *bits</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage bits() {
+        return CLASS.bits();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *nibbles</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage nibbles() {
+        return CLASS.nibbles();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *yottabytes</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage yottabytes() {
+        return CLASS.yottabytes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *zettabytes</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage zettabytes() {
+        return CLASS.zettabytes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *exabytes</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage exabytes() {
+        return CLASS.exabytes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *petabytes</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage petabytes() {
+        return CLASS.petabytes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *terabytes</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage terabytes() {
+        return CLASS.terabytes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *gigabytes</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage gigabytes() {
+        return CLASS.gigabytes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *megabytes</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage megabytes() {
+        return CLASS.megabytes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *kilobytes</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage kilobytes() {
+        return CLASS.kilobytes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *yottabits</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage yottabits() {
+        return CLASS.yottabits();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *zettabits</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage zettabits() {
+        return CLASS.zettabits();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *exabits</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage exabits() {
+        return CLASS.exabits();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *petabits</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage petabits() {
+        return CLASS.petabits();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *terabits</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage terabits() {
+        return CLASS.terabits();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *gigabits</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage gigabits() {
+        return CLASS.gigabits();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *megabits</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage megabits() {
+        return CLASS.megabits();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *kilobits</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage kilobits() {
+        return CLASS.kilobits();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *yobibytes</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage yobibytes() {
+        return CLASS.yobibytes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *zebibytes</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage zebibytes() {
+        return CLASS.zebibytes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *exbibytes</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage exbibytes() {
+        return CLASS.exbibytes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *pebibytes</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage pebibytes() {
+        return CLASS.pebibytes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *tebibytes</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage tebibytes() {
+        return CLASS.tebibytes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *gibibytes</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage gibibytes() {
+        return CLASS.gibibytes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *mebibytes</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage mebibytes() {
+        return CLASS.mebibytes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *kibibytes</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage kibibytes() {
+        return CLASS.kibibytes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *yobibits</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage yobibits() {
+        return CLASS.yobibits();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *zebibits</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage zebibits() {
+        return CLASS.zebibits();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *exbibits</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage exbibits() {
+        return CLASS.exbibits();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *pebibits</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage pebibits() {
+        return CLASS.pebibits();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *tebibits</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage tebibits() {
+        return CLASS.tebibits();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *gibibits</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage gibibits() {
+        return CLASS.gibibits();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *mebibits</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage mebibits() {
+        return CLASS.mebibits();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitInformationStorage *kibibits</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSUnitInformationStorage kibibits() {
+        return CLASS.kibibits();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

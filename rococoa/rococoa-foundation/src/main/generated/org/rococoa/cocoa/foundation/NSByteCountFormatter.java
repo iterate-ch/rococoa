@@ -66,6 +66,45 @@ public abstract class NSByteCountFormatter extends NSFormatter {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSByteCountFormatter new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSByteCountFormatter allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSByteCountFormatter alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSString *)stringFromByteCount:(long long)byteCount countStyle:(NSByteCountFormatterCountStyle)countStyle</code>
+     *
+     * @since macOS 10.8
+     */
+    public static String stringFromByteCount_countStyle(long byteCount, NSInteger countStyle) {
+        return CLASS.stringFromByteCount_countStyle(byteCount, countStyle);
+    }
+
+    /**
+     * <code>+ (NSString *)stringFromMeasurement:(NSMeasurement&lt;NSUnitInformationStorage *&gt; *)measurement countStyle:(NSByteCountFormatterCountStyle)countStyle</code>
+     *
+     * @since macOS 10.15
+     */
+    public static String stringFromMeasurement_countStyle(NSMeasurement measurement, NSInteger countStyle) {
+        return CLASS.stringFromMeasurement_countStyle(measurement, countStyle);
+    }
+
+    /**
      * <code>- (NSString *)stringFromByteCount:(long long)byteCount</code>
      *
      * @since macOS 10.8

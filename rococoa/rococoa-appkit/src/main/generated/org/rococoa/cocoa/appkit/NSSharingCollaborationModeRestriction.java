@@ -52,6 +52,20 @@ public abstract class NSSharingCollaborationModeRestriction extends NSObject imp
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSSharingCollaborationModeRestriction allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSSharingCollaborationModeRestriction alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSSharingCollaborationMode disabledMode</code>
      */
     public abstract NSInteger disabledMode();

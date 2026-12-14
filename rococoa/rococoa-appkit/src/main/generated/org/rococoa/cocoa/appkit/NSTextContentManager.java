@@ -57,6 +57,27 @@ public abstract class NSTextContentManager extends NSObject implements NSTextEle
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTextContentManager new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextContentManager allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextContentManager alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 12.0

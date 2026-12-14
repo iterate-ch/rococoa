@@ -50,6 +50,27 @@ public abstract class NSDirectoryEnumerator extends NSEnumerator {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSDirectoryEnumerator new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSDirectoryEnumerator allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSDirectoryEnumerator alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSDictionary&lt;NSFileAttributeKey,id&gt; *fileAttributes</code>
      */
     public abstract NSDictionary fileAttributes();

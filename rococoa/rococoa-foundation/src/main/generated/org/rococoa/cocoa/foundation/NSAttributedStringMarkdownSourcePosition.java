@@ -52,6 +52,27 @@ public abstract class NSAttributedStringMarkdownSourcePosition extends NSObject 
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSAttributedStringMarkdownSourcePosition new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSAttributedStringMarkdownSourcePosition allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSAttributedStringMarkdownSourcePosition alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property (readonly) NSInteger startLine</code>
      *
      * @since macOS 13.0

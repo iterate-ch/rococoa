@@ -60,6 +60,36 @@ public abstract class NSBlockOperation extends NSOperation {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSBlockOperation new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSBlockOperation allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSBlockOperation alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)blockOperationWithBlock:(void (^)(void))block</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSBlockOperation blockOperationWithBlock(ID block) {
+        return CLASS.blockOperationWithBlock(block);
+    }
+
+    /**
      * <code>- (void)addExecutionBlock:(void (^)(void))block</code>
      *
      * @since macOS 10.6

@@ -59,6 +59,27 @@ public abstract class NSTextBlock extends NSObject implements NSSecureCoding, NS
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTextBlock new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextBlock allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextBlock alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      */
     public abstract NSTextBlock init();

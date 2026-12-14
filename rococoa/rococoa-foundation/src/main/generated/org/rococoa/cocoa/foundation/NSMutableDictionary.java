@@ -99,6 +99,110 @@ public abstract class NSMutableDictionary extends NSDictionary {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMutableDictionary new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMutableDictionary allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMutableDictionary alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSMutableDictionary&lt;KeyType,ObjectType&gt; *)dictionaryWithContentsOfFile:(NSString *)path</code>
+     */
+    public static NSMutableDictionary dictionaryWithContentsOfFile(String path) {
+        return CLASS.dictionaryWithContentsOfFile(path);
+    }
+
+    /**
+     * <code>+ (NSMutableDictionary&lt;KeyType,ObjectType&gt; *)dictionaryWithContentsOfURL:(NSURL *)url</code>
+     */
+    public static NSMutableDictionary dictionaryWithContentsOfURL(NSURL url) {
+        return CLASS.dictionaryWithContentsOfURL(url);
+    }
+
+    /**
+     * <code>+ (instancetype)dictionary</code>
+     */
+    public static NSMutableDictionary dictionary() {
+        return CLASS.dictionary();
+    }
+
+    /**
+     * <code>+ (instancetype)dictionaryWithObject:(ObjectType)object forKey:(id&lt;NSCopying&gt;)key</code>
+     */
+    public static NSMutableDictionary dictionaryWithObject_forKey(ID object, ID key) {
+        return CLASS.dictionaryWithObject_forKey(object, key);
+    }
+
+    /**
+     * <code>+ (instancetype)dictionaryWithObjects:(ObjectType  _Nonnull const *)objects forKeys:(id&lt;NSCopying&gt;  _Nonnull const *)keys count:(NSUInteger)cnt</code>
+     */
+    public static NSMutableDictionary dictionaryWithObjects_forKeys_count(ObjCObjectByReference objects, ObjCObjectByReference keys, NSUInteger cnt) {
+        return CLASS.dictionaryWithObjects_forKeys_count(objects, keys, cnt);
+    }
+
+    /**
+     * <code>+ (instancetype)dictionaryWithDictionary:(NSDictionary&lt;KeyType,ObjectType&gt; *)dict</code>
+     */
+    public static NSMutableDictionary dictionaryWithDictionary(NSDictionary dict) {
+        return CLASS.dictionaryWithDictionary(dict);
+    }
+
+    /**
+     * <code>+ (instancetype)dictionaryWithObjects:(NSArray&lt;ObjectType&gt; *)objects forKeys:(NSArray&lt;id&lt;NSCopying&gt;&gt; *)keys</code>
+     */
+    public static NSMutableDictionary dictionaryWithObjects_forKeys(NSArray objects, NSArray keys) {
+        return CLASS.dictionaryWithObjects_forKeys(objects, keys);
+    }
+
+    /**
+     * <code>+ (NSDictionary&lt;NSString *,ObjectType&gt; *)dictionaryWithContentsOfURL:(NSURL *)url error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.13
+     */
+    public static NSDictionary dictionaryWithContentsOfURL_error(NSURL url, ObjCObjectByReference error) {
+        return CLASS.dictionaryWithContentsOfURL_error(url, error);
+    }
+
+    /**
+     * <code>+ (id)sharedKeySetForKeys:(NSArray&lt;id&lt;NSCopying&gt;&gt; *)keys</code>
+     *
+     * @since macOS 10.8
+     */
+    public static NSObject sharedKeySetForKeys(NSArray keys) {
+        return CLASS.sharedKeySetForKeys(keys);
+    }
+
+    /**
+     * <code>+ (instancetype)dictionaryWithCapacity:(NSUInteger)numItems</code>
+     */
+    public static NSMutableDictionary dictionaryWithCapacity(NSUInteger numItems) {
+        return CLASS.dictionaryWithCapacity(numItems);
+    }
+
+    /**
+     * <code>+ (NSMutableDictionary&lt;KeyType,ObjectType&gt; *)dictionaryWithSharedKeySet:(id)keyset</code>
+     *
+     * @since macOS 10.8
+     */
+    public static NSMutableDictionary dictionaryWithSharedKeySet(ID keyset) {
+        return CLASS.dictionaryWithSharedKeySet(keyset);
+    }
+
+    /**
      * <code>- (void)removeObjectForKey:(KeyType)aKey</code>
      */
     public abstract void removeObjectForKey(ID aKey);

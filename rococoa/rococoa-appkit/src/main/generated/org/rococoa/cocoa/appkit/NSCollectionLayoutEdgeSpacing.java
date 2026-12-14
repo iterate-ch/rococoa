@@ -54,6 +54,27 @@ public abstract class NSCollectionLayoutEdgeSpacing extends NSObject implements 
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCollectionLayoutEdgeSpacing allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCollectionLayoutEdgeSpacing alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)spacingForLeading:(NSCollectionLayoutSpacing *)leading top:(NSCollectionLayoutSpacing *)top trailing:(NSCollectionLayoutSpacing *)trailing bottom:(NSCollectionLayoutSpacing *)bottom</code>
+     */
+    public static NSCollectionLayoutEdgeSpacing spacingForLeading_top_trailing_bottom(NSCollectionLayoutSpacing leading, NSCollectionLayoutSpacing top, NSCollectionLayoutSpacing trailing, NSCollectionLayoutSpacing bottom) {
+        return CLASS.spacingForLeading_top_trailing_bottom(leading, top, trailing, bottom);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSCollectionLayoutSpacing *leading</code>
      */
     public abstract NSCollectionLayoutSpacing leading();

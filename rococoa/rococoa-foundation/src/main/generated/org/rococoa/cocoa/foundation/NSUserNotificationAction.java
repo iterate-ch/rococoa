@@ -63,6 +63,38 @@ public abstract class NSUserNotificationAction extends NSObject implements NSCop
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSUserNotificationAction new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUserNotificationAction allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUserNotificationAction alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)actionWithIdentifier:(NSString *)identifier title:(NSString *)title</code>
+     *
+     * @since macOS 10.10
+     * @deprecated Deprecated in macOS 11.0. All NSUserNotifications API should be replaced with UserNotifications.frameworks API
+     */
+    @Deprecated
+    public static NSUserNotificationAction actionWithIdentifier_title(String identifier, String title) {
+        return CLASS.actionWithIdentifier_title(identifier, title);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSString *identifier</code>
      *
      * @since macOS 10.10

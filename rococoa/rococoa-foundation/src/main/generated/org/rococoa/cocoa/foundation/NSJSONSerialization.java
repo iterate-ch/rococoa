@@ -89,6 +89,72 @@ public abstract class NSJSONSerialization extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSJSONSerialization new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSJSONSerialization allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSJSONSerialization alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (BOOL)isValidJSONObject:(id)obj</code>
+     *
+     * @since macOS 10.7
+     */
+    public static boolean isValidJSONObject(ID obj) {
+        return CLASS.isValidJSONObject(obj);
+    }
+
+    /**
+     * <code>+ (NSData *)dataWithJSONObject:(id)obj options:(NSJSONWritingOptions)opt error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSData dataWithJSONObject_options_error(ID obj, NSUInteger opt, ObjCObjectByReference error) {
+        return CLASS.dataWithJSONObject_options_error(obj, opt, error);
+    }
+
+    /**
+     * <code>+ (id)JSONObjectWithData:(NSData *)data options:(NSJSONReadingOptions)opt error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSObject JSONObjectWithData_options_error(NSData data, NSUInteger opt, ObjCObjectByReference error) {
+        return CLASS.JSONObjectWithData_options_error(data, opt, error);
+    }
+
+    /**
+     * <code>+ (NSInteger)writeJSONObject:(id)obj toStream:(NSOutputStream *)stream options:(NSJSONWritingOptions)opt error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSInteger writeJSONObject_toStream_options_error(ID obj, NSOutputStream stream, NSUInteger opt, ObjCObjectByReference error) {
+        return CLASS.writeJSONObject_toStream_options_error(obj, stream, opt, error);
+    }
+
+    /**
+     * <code>+ (id)JSONObjectWithStream:(NSInputStream *)stream options:(NSJSONReadingOptions)opt error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSObject JSONObjectWithStream_options_error(NSInputStream stream, NSUInteger opt, ObjCObjectByReference error) {
+        return CLASS.JSONObjectWithStream_options_error(stream, opt, error);
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

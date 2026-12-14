@@ -110,6 +110,99 @@ public abstract class NSFileVersion extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSFileVersion new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSFileVersion allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSFileVersion alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSFileVersion *)currentVersionOfItemAtURL:(NSURL *)url</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSFileVersion currentVersionOfItemAtURL(NSURL url) {
+        return CLASS.currentVersionOfItemAtURL(url);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSFileVersion *&gt; *)otherVersionsOfItemAtURL:(NSURL *)url</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSArray otherVersionsOfItemAtURL(NSURL url) {
+        return CLASS.otherVersionsOfItemAtURL(url);
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSFileVersion *&gt; *)unresolvedConflictVersionsOfItemAtURL:(NSURL *)url</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSArray unresolvedConflictVersionsOfItemAtURL(NSURL url) {
+        return CLASS.unresolvedConflictVersionsOfItemAtURL(url);
+    }
+
+    /**
+     * <code>+ (void)getNonlocalVersionsOfItemAtURL:(NSURL *)url completionHandler:(void (^)(NSArray&lt;NSFileVersion *&gt; * _Nullable, NSError * _Nullable))completionHandler</code>
+     *
+     * @since macOS 10.10
+     */
+    public static void getNonlocalVersionsOfItemAtURL_completionHandler(NSURL url, ID completionHandler) {
+        CLASS.getNonlocalVersionsOfItemAtURL_completionHandler(url, completionHandler);
+    }
+
+    /**
+     * <code>+ (NSFileVersion *)versionOfItemAtURL:(NSURL *)url forPersistentIdentifier:(id)persistentIdentifier</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSFileVersion versionOfItemAtURL_forPersistentIdentifier(NSURL url, ID persistentIdentifier) {
+        return CLASS.versionOfItemAtURL_forPersistentIdentifier(url, persistentIdentifier);
+    }
+
+    /**
+     * <code>+ (NSFileVersion *)addVersionOfItemAtURL:(NSURL *)url withContentsOfURL:(NSURL *)contentsURL options:(NSFileVersionAddingOptions)options error:(NSError * _Nullable *)outError</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSFileVersion addVersionOfItemAtURL_withContentsOfURL_options_error(NSURL url, NSURL contentsURL, NSUInteger options, ObjCObjectByReference outError) {
+        return CLASS.addVersionOfItemAtURL_withContentsOfURL_options_error(url, contentsURL, options, outError);
+    }
+
+    /**
+     * <code>+ (NSURL *)temporaryDirectoryURLForNewVersionOfItemAtURL:(NSURL *)url</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSURL temporaryDirectoryURLForNewVersionOfItemAtURL(NSURL url) {
+        return CLASS.temporaryDirectoryURLForNewVersionOfItemAtURL(url);
+    }
+
+    /**
+     * <code>+ (BOOL)removeOtherVersionsOfItemAtURL:(NSURL *)url error:(NSError * _Nullable *)outError</code>
+     *
+     * @since macOS 10.7
+     */
+    public static boolean removeOtherVersionsOfItemAtURL_error(NSURL url, ObjCObjectByReference outError) {
+        return CLASS.removeOtherVersionsOfItemAtURL_error(url, outError);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSURL *URL</code>
      *
      * @since macOS 10.7

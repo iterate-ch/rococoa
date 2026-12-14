@@ -60,6 +60,34 @@ public abstract class NSDraggingImageComponent extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSDraggingImageComponent new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSDraggingImageComponent allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSDraggingImageComponent alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSDraggingImageComponent *)draggingImageComponentWithKey:(NSDraggingImageComponentKey)key</code>
+     */
+    public static NSDraggingImageComponent draggingImageComponentWithKey(String key) {
+        return CLASS.draggingImageComponentWithKey(key);
+    }
+
+    /**
      * <code>- (instancetype)initWithKey:(NSDraggingImageComponentKey)key</code>
      */
     public abstract NSDraggingImageComponent initWithKey(String key);

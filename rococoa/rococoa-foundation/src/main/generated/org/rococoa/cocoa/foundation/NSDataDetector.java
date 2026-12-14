@@ -60,6 +60,63 @@ public abstract class NSDataDetector extends NSRegularExpression {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSDataDetector new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSDataDetector allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSDataDetector alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSRegularExpression *)regularExpressionWithPattern:(NSString *)pattern options:(NSRegularExpressionOptions)options error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSRegularExpression regularExpressionWithPattern_options_error(String pattern, NSUInteger options, ObjCObjectByReference error) {
+        return CLASS.regularExpressionWithPattern_options_error(pattern, options, error);
+    }
+
+    /**
+     * <code>+ (NSString *)escapedPatternForString:(NSString *)string</code>
+     *
+     * @since macOS 10.7
+     */
+    public static String escapedPatternForString(String string) {
+        return CLASS.escapedPatternForString(string);
+    }
+
+    /**
+     * <code>+ (NSString *)escapedTemplateForString:(NSString *)string</code>
+     *
+     * @since macOS 10.7
+     */
+    public static String escapedTemplateForString(String string) {
+        return CLASS.escapedTemplateForString(string);
+    }
+
+    /**
+     * <code>+ (NSDataDetector *)dataDetectorWithTypes:(NSTextCheckingTypes)checkingTypes error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSDataDetector dataDetectorWithTypes_error(long checkingTypes, ObjCObjectByReference error) {
+        return CLASS.dataDetectorWithTypes_error(checkingTypes, error);
+    }
+
+    /**
      * <code>- (instancetype)initWithTypes:(NSTextCheckingTypes)checkingTypes error:(NSError * _Nullable *)error</code>
      *
      * @since macOS 10.7

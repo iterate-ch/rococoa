@@ -57,6 +57,27 @@ public abstract class NSCandidateListTouchBarItem extends NSTouchBarItem {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSCandidateListTouchBarItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCandidateListTouchBarItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCandidateListTouchBarItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSView&lt;NSTextInputClient&gt; *client</code>
      */
     public abstract NSView client();

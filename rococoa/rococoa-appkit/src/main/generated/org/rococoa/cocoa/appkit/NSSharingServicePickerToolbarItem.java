@@ -54,6 +54,27 @@ public abstract class NSSharingServicePickerToolbarItem extends NSToolbarItem {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSSharingServicePickerToolbarItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSSharingServicePickerToolbarItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSSharingServicePickerToolbarItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property id&lt;NSSharingServicePickerToolbarItemDelegate&gt; delegate</code>
      *
      * @since macOS 10.15

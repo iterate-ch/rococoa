@@ -62,6 +62,41 @@ public abstract class NSDistributedNotificationCenter extends NSNotificationCent
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSDistributedNotificationCenter new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSDistributedNotificationCenter allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSDistributedNotificationCenter alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSDistributedNotificationCenter *)defaultCenter</code>
+     */
+    public static NSDistributedNotificationCenter defaultCenter() {
+        return CLASS.defaultCenter();
+    }
+
+    /**
+     * <code>+ (NSDistributedNotificationCenter *)notificationCenterForType:(NSDistributedNotificationCenterType)notificationCenterType</code>
+     */
+    public static NSDistributedNotificationCenter notificationCenterForType(String notificationCenterType) {
+        return CLASS.notificationCenterForType(notificationCenterType);
+    }
+
+    /**
      * <code>- (void)addObserver:(id)observer selector:(SEL)selector name:(NSNotificationName)name object:(NSString *)object suspensionBehavior:(NSNotificationSuspensionBehavior)suspensionBehavior</code>
      */
     public abstract void addObserver_selector_name_object_suspensionBehavior(ID observer, Selector selector, String name, String object, NSUInteger suspensionBehavior);

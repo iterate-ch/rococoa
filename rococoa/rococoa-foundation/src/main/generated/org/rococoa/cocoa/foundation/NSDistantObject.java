@@ -21,6 +21,7 @@
 
 package org.rococoa.cocoa.foundation;
 
+import com.sun.jna.Pointer;
 import org.rococoa.ID;
 import org.rococoa.Rococoa;
 
@@ -54,6 +55,42 @@ public abstract class NSDistantObject extends NSProxy implements NSCoding {
          */
         @Deprecated
         NSObject proxyWithLocal_connection(ID target, NSConnection connection);
+    }
+
+    /**
+     * <code>+ (id)alloc</code>
+     */
+    public static NSObject alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (id)allocWithZone:(NSZone *)zone</code>
+     */
+    public static NSObject allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (id)proxyWithTarget:(id)target connection:(NSConnection *)connection</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.13. Use NSXPCConnection instead
+     */
+    @Deprecated
+    public static NSObject proxyWithTarget_connection(ID target, NSConnection connection) {
+        return CLASS.proxyWithTarget_connection(target, connection);
+    }
+
+    /**
+     * <code>+ (id)proxyWithLocal:(id)target connection:(NSConnection *)connection</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.13. Use NSXPCConnection instead
+     */
+    @Deprecated
+    public static NSObject proxyWithLocal_connection(ID target, NSConnection connection) {
+        return CLASS.proxyWithLocal_connection(target, connection);
     }
 
     /**

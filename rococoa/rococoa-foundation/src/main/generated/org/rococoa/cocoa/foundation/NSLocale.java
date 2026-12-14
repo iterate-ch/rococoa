@@ -157,6 +157,169 @@ public abstract class NSLocale extends NSObject implements NSCopying, NSSecureCo
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSLocale new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSLocale allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSLocale alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSLocale *autoupdatingCurrentLocale</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSLocale autoupdatingCurrentLocale() {
+        return CLASS.autoupdatingCurrentLocale();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSLocale *currentLocale</code>
+     */
+    public static NSLocale currentLocale() {
+        return CLASS.currentLocale();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSLocale *systemLocale</code>
+     */
+    public static NSLocale systemLocale() {
+        return CLASS.systemLocale();
+    }
+
+    /**
+     * <code>+ (instancetype)localeWithLocaleIdentifier:(NSString *)ident</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSLocale localeWithLocaleIdentifier(String ident) {
+        return CLASS.localeWithLocaleIdentifier(ident);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *availableLocaleIdentifiers</code>
+     */
+    public static NSArray availableLocaleIdentifiers() {
+        return CLASS.availableLocaleIdentifiers();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *ISOLanguageCodes</code>
+     */
+    public static NSArray ISOLanguageCodes() {
+        return CLASS.ISOLanguageCodes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *ISOCountryCodes</code>
+     */
+    public static NSArray ISOCountryCodes() {
+        return CLASS.ISOCountryCodes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *ISOCurrencyCodes</code>
+     */
+    public static NSArray ISOCurrencyCodes() {
+        return CLASS.ISOCurrencyCodes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *commonISOCurrencyCodes</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSArray commonISOCurrencyCodes() {
+        return CLASS.commonISOCurrencyCodes();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSString *&gt; *preferredLanguages</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSArray preferredLanguages() {
+        return CLASS.preferredLanguages();
+    }
+
+    /**
+     * <code>+ (NSDictionary&lt;NSString *,NSString *&gt; *)componentsFromLocaleIdentifier:(NSString *)string</code>
+     */
+    public static NSDictionary componentsFromLocaleIdentifier(String string) {
+        return CLASS.componentsFromLocaleIdentifier(string);
+    }
+
+    /**
+     * <code>+ (NSString *)localeIdentifierFromComponents:(NSDictionary&lt;NSString *,NSString *&gt; *)dict</code>
+     */
+    public static String localeIdentifierFromComponents(NSDictionary dict) {
+        return CLASS.localeIdentifierFromComponents(dict);
+    }
+
+    /**
+     * <code>+ (NSString *)canonicalLocaleIdentifierFromString:(NSString *)string</code>
+     */
+    public static String canonicalLocaleIdentifierFromString(String string) {
+        return CLASS.canonicalLocaleIdentifierFromString(string);
+    }
+
+    /**
+     * <code>+ (NSString *)canonicalLanguageIdentifierFromString:(NSString *)string</code>
+     */
+    public static String canonicalLanguageIdentifierFromString(String string) {
+        return CLASS.canonicalLanguageIdentifierFromString(string);
+    }
+
+    /**
+     * <code>+ (NSString *)localeIdentifierFromWindowsLocaleCode:(uint32_t)lcid</code>
+     *
+     * @since macOS 10.6
+     */
+    public static String localeIdentifierFromWindowsLocaleCode(int lcid) {
+        return CLASS.localeIdentifierFromWindowsLocaleCode(lcid);
+    }
+
+    /**
+     * <code>+ (uint32_t)windowsLocaleCodeFromLocaleIdentifier:(NSString *)localeIdentifier</code>
+     *
+     * @since macOS 10.6
+     */
+    public static int windowsLocaleCodeFromLocaleIdentifier(String localeIdentifier) {
+        return CLASS.windowsLocaleCodeFromLocaleIdentifier(localeIdentifier);
+    }
+
+    /**
+     * <code>+ (NSLocaleLanguageDirection)characterDirectionForLanguage:(NSString *)isoLangCode</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSUInteger characterDirectionForLanguage(String isoLangCode) {
+        return CLASS.characterDirectionForLanguage(isoLangCode);
+    }
+
+    /**
+     * <code>+ (NSLocaleLanguageDirection)lineDirectionForLanguage:(NSString *)isoLangCode</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSUInteger lineDirectionForLanguage(String isoLangCode) {
+        return CLASS.lineDirectionForLanguage(isoLangCode);
+    }
+
+    /**
      * <code>- (id)objectForKey:(NSLocaleKey)key</code>
      */
     public abstract NSObject objectForKey(String key);

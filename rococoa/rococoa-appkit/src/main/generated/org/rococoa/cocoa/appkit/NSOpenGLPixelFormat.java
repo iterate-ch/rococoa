@@ -58,6 +58,27 @@ public abstract class NSOpenGLPixelFormat extends NSObject implements NSCoding {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSOpenGLPixelFormat new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSOpenGLPixelFormat allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSOpenGLPixelFormat alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (NSOpenGLPixelFormat *)initWithCGLPixelFormatObj:(CGLPixelFormatObj)format</code>
      *
      * @since macOS 10.6

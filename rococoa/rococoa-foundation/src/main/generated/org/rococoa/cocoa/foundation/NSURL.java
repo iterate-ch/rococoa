@@ -159,6 +159,165 @@ public abstract class NSURL extends NSObject implements NSSecureCoding, NSCopyin
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSURL new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURL allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURL alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSURL *)fileURLWithPath:(NSString *)path isDirectory:(BOOL)isDir relativeToURL:(NSURL *)baseURL</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSURL fileURLWithPath_isDirectory_relativeToURL(String path, boolean isDir, NSURL baseURL) {
+        return CLASS.fileURLWithPath_isDirectory_relativeToURL(path, isDir, baseURL);
+    }
+
+    /**
+     * <code>+ (NSURL *)fileURLWithPath:(NSString *)path relativeToURL:(NSURL *)baseURL</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSURL fileURLWithPath_relativeToURL(String path, NSURL baseURL) {
+        return CLASS.fileURLWithPath_relativeToURL(path, baseURL);
+    }
+
+    /**
+     * <code>+ (NSURL *)fileURLWithPath:(NSString *)path isDirectory:(BOOL)isDir</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSURL fileURLWithPath_isDirectory(String path, boolean isDir) {
+        return CLASS.fileURLWithPath_isDirectory(path, isDir);
+    }
+
+    /**
+     * <code>+ (NSURL *)fileURLWithPath:(NSString *)path</code>
+     */
+    public static NSURL fileURLWithPath(String path) {
+        return CLASS.fileURLWithPath(path);
+    }
+
+    /**
+     * <code>+ (NSURL *)fileURLWithFileSystemRepresentation:(const char *)path isDirectory:(BOOL)isDir relativeToURL:(NSURL *)baseURL</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSURL fileURLWithFileSystemRepresentation_isDirectory_relativeToURL(Pointer path, boolean isDir, NSURL baseURL) {
+        return CLASS.fileURLWithFileSystemRepresentation_isDirectory_relativeToURL(path, isDir, baseURL);
+    }
+
+    /**
+     * <code>+ (instancetype)URLWithString:(NSString *)URLString</code>
+     */
+    public static NSURL URLWithString(String URLString) {
+        return CLASS.URLWithString(URLString);
+    }
+
+    /**
+     * <code>+ (instancetype)URLWithString:(NSString *)URLString relativeToURL:(NSURL *)baseURL</code>
+     */
+    public static NSURL URLWithString_relativeToURL(String URLString, NSURL baseURL) {
+        return CLASS.URLWithString_relativeToURL(URLString, baseURL);
+    }
+
+    /**
+     * <code>+ (instancetype)URLWithString:(NSString *)URLString encodingInvalidCharacters:(BOOL)encodingInvalidCharacters</code>
+     *
+     * @since macOS 14.0
+     */
+    public static NSURL URLWithString_encodingInvalidCharacters(String URLString, boolean encodingInvalidCharacters) {
+        return CLASS.URLWithString_encodingInvalidCharacters(URLString, encodingInvalidCharacters);
+    }
+
+    /**
+     * <code>+ (NSURL *)URLWithDataRepresentation:(NSData *)data relativeToURL:(NSURL *)baseURL</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSURL URLWithDataRepresentation_relativeToURL(NSData data, NSURL baseURL) {
+        return CLASS.URLWithDataRepresentation_relativeToURL(data, baseURL);
+    }
+
+    /**
+     * <code>+ (NSURL *)absoluteURLWithDataRepresentation:(NSData *)data relativeToURL:(NSURL *)baseURL</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSURL absoluteURLWithDataRepresentation_relativeToURL(NSData data, NSURL baseURL) {
+        return CLASS.absoluteURLWithDataRepresentation_relativeToURL(data, baseURL);
+    }
+
+    /**
+     * <code>+ (instancetype)URLByResolvingBookmarkData:(NSData *)bookmarkData options:(NSURLBookmarkResolutionOptions)options relativeToURL:(NSURL *)relativeURL bookmarkDataIsStale:(BOOL *)isStale error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSURL URLByResolvingBookmarkData_options_relativeToURL_bookmarkDataIsStale_error(NSData bookmarkData, NSUInteger options, NSURL relativeURL, ByteByReference isStale, ObjCObjectByReference error) {
+        return CLASS.URLByResolvingBookmarkData_options_relativeToURL_bookmarkDataIsStale_error(bookmarkData, options, relativeURL, isStale, error);
+    }
+
+    /**
+     * <code>+ (NSDictionary&lt;NSURLResourceKey,id&gt; *)resourceValuesForKeys:(NSArray&lt;NSURLResourceKey&gt; *)keys fromBookmarkData:(NSData *)bookmarkData</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSDictionary resourceValuesForKeys_fromBookmarkData(NSArray keys, NSData bookmarkData) {
+        return CLASS.resourceValuesForKeys_fromBookmarkData(keys, bookmarkData);
+    }
+
+    /**
+     * <code>+ (BOOL)writeBookmarkData:(NSData *)bookmarkData toURL:(NSURL *)bookmarkFileURL options:(NSURLBookmarkFileCreationOptions)options error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.6
+     */
+    public static boolean writeBookmarkData_toURL_options_error(NSData bookmarkData, NSURL bookmarkFileURL, NSUInteger options, ObjCObjectByReference error) {
+        return CLASS.writeBookmarkData_toURL_options_error(bookmarkData, bookmarkFileURL, options, error);
+    }
+
+    /**
+     * <code>+ (NSData *)bookmarkDataWithContentsOfURL:(NSURL *)bookmarkFileURL error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSData bookmarkDataWithContentsOfURL_error(NSURL bookmarkFileURL, ObjCObjectByReference error) {
+        return CLASS.bookmarkDataWithContentsOfURL_error(bookmarkFileURL, error);
+    }
+
+    /**
+     * <code>+ (instancetype)URLByResolvingAliasFileAtURL:(NSURL *)url options:(NSURLBookmarkResolutionOptions)options error:(NSError * _Nullable *)error</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSURL URLByResolvingAliasFileAtURL_options_error(NSURL url, NSUInteger options, ObjCObjectByReference error) {
+        return CLASS.URLByResolvingAliasFileAtURL_options_error(url, options, error);
+    }
+
+    /**
+     * <code>+ (NSURL *)fileURLWithPathComponents:(NSArray&lt;NSString *&gt; *)components</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSURL fileURLWithPathComponents(NSArray components) {
+        return CLASS.fileURLWithPathComponents(components);
+    }
+
+    /**
      * <code>- (instancetype)initWithScheme:(NSString *)scheme host:(NSString *)host path:(NSString *)path</code>
      *
      * @since macOS 10.0

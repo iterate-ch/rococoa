@@ -73,6 +73,54 @@ public abstract class NSURLCredential extends NSObject implements NSSecureCoding
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSURLCredential new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSURLCredential allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSURLCredential alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSURLCredential *)credentialWithUser:(NSString *)user password:(NSString *)password persistence:(NSURLCredentialPersistence)persistence</code>
+     *
+     * @since macOS 10.2
+     */
+    public static NSURLCredential credentialWithUser_password_persistence(String user, String password, NSUInteger persistence) {
+        return CLASS.credentialWithUser_password_persistence(user, password, persistence);
+    }
+
+    /**
+     * <code>+ (NSURLCredential *)credentialWithIdentity:(SecIdentityRef)identity certificates:(NSArray *)certArray persistence:(NSURLCredentialPersistence)persistence</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSURLCredential credentialWithIdentity_certificates_persistence(Pointer identity, NSArray certArray, NSUInteger persistence) {
+        return CLASS.credentialWithIdentity_certificates_persistence(identity, certArray, persistence);
+    }
+
+    /**
+     * <code>+ (NSURLCredential *)credentialForTrust:(SecTrustRef)trust</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSURLCredential credentialForTrust(Pointer trust) {
+        return CLASS.credentialForTrust(trust);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSURLCredentialPersistence persistence</code>
      *
      * @since macOS 10.2

@@ -77,6 +77,54 @@ public abstract class NSButtonTouchBarItem extends NSTouchBarItem {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSButtonTouchBarItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSButtonTouchBarItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSButtonTouchBarItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)buttonTouchBarItemWithIdentifier:(NSTouchBarItemIdentifier)identifier title:(NSString *)title target:(id)target action:(SEL)action</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSButtonTouchBarItem buttonTouchBarItemWithIdentifier_title_target_action(String identifier, String title, ID target, Selector action) {
+        return CLASS.buttonTouchBarItemWithIdentifier_title_target_action(identifier, title, target, action);
+    }
+
+    /**
+     * <code>+ (instancetype)buttonTouchBarItemWithIdentifier:(NSTouchBarItemIdentifier)identifier image:(NSImage *)image target:(id)target action:(SEL)action</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSButtonTouchBarItem buttonTouchBarItemWithIdentifier_image_target_action(String identifier, NSImage image, ID target, Selector action) {
+        return CLASS.buttonTouchBarItemWithIdentifier_image_target_action(identifier, image, target, action);
+    }
+
+    /**
+     * <code>+ (instancetype)buttonTouchBarItemWithIdentifier:(NSTouchBarItemIdentifier)identifier title:(NSString *)title image:(NSImage *)image target:(id)target action:(SEL)action</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSButtonTouchBarItem buttonTouchBarItemWithIdentifier_title_image_target_action(String identifier, String title, NSImage image, ID target, Selector action) {
+        return CLASS.buttonTouchBarItemWithIdentifier_title_image_target_action(identifier, title, image, target, action);
+    }
+
+    /**
      * <code>&#64;property NSString *title</code>
      *
      * @since macOS 10.15

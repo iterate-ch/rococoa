@@ -101,6 +101,83 @@ public abstract class NSUnitElectricCharge extends NSDimension implements NSSecu
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSUnitElectricCharge allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSUnitElectricCharge alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)baseUnit</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricCharge baseUnit() {
+        return CLASS.baseUnit();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitElectricCharge *coulombs</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricCharge coulombs() {
+        return CLASS.coulombs();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitElectricCharge *megaampereHours</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricCharge megaampereHours() {
+        return CLASS.megaampereHours();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitElectricCharge *kiloampereHours</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricCharge kiloampereHours() {
+        return CLASS.kiloampereHours();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitElectricCharge *ampereHours</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricCharge ampereHours() {
+        return CLASS.ampereHours();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitElectricCharge *milliampereHours</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricCharge milliampereHours() {
+        return CLASS.milliampereHours();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSUnitElectricCharge *microampereHours</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSUnitElectricCharge microampereHours() {
+        return CLASS.microampereHours();
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      *
      * @since macOS 10.0

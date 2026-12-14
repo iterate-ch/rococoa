@@ -61,6 +61,34 @@ public abstract class NSGridCell extends NSObject implements NSCoding {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSGridCell new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSGridCell allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSGridCell alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSView *emptyContentView</code>
+     */
+    public static NSView emptyContentView() {
+        return CLASS.emptyContentView();
+    }
+
+    /**
      * <code>&#64;property __kindof NSView *contentView</code>
      */
     public abstract NSView contentView();

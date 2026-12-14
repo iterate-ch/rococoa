@@ -69,6 +69,36 @@ public abstract class NSTextTab extends NSObject implements NSCopying, NSCoding,
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTextTab new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextTab allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextTab alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSCharacterSet *)columnTerminatorsForLocale:(NSLocale *)aLocale</code>
+     *
+     * @since macOS 10.11
+     */
+    public static NSCharacterSet columnTerminatorsForLocale(NSLocale aLocale) {
+        return CLASS.columnTerminatorsForLocale(aLocale);
+    }
+
+    /**
      * <code>&#64;property (readonly) CGFloat location</code>
      *
      * @since macOS 10.0

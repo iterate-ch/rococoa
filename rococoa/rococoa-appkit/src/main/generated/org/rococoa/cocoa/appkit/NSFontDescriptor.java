@@ -80,6 +80,57 @@ public abstract class NSFontDescriptor extends NSObject implements NSCopying, NS
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSFontDescriptor new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSFontDescriptor allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSFontDescriptor alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSFontDescriptor *)fontDescriptorWithFontAttributes:(NSDictionary&lt;NSFontDescriptorAttributeName,id&gt; *)attributes</code>
+     */
+    public static NSFontDescriptor fontDescriptorWithFontAttributes(NSDictionary attributes) {
+        return CLASS.fontDescriptorWithFontAttributes(attributes);
+    }
+
+    /**
+     * <code>+ (NSFontDescriptor *)fontDescriptorWithName:(NSString *)fontName size:(CGFloat)size</code>
+     */
+    public static NSFontDescriptor fontDescriptorWithName_size(String fontName, CGFloat size) {
+        return CLASS.fontDescriptorWithName_size(fontName, size);
+    }
+
+    /**
+     * <code>+ (NSFontDescriptor *)fontDescriptorWithName:(NSString *)fontName matrix:(NSAffineTransform *)matrix</code>
+     */
+    public static NSFontDescriptor fontDescriptorWithName_matrix(String fontName, NSAffineTransform matrix) {
+        return CLASS.fontDescriptorWithName_matrix(fontName, matrix);
+    }
+
+    /**
+     * <code>+ (NSFontDescriptor *)preferredFontDescriptorForTextStyle:(NSFontTextStyle)style options:(NSDictionary&lt;NSFontTextStyleOptionKey,id&gt; *)options</code>
+     *
+     * @since macOS 11.0
+     */
+    public static NSFontDescriptor preferredFontDescriptorForTextStyle_options(String style, NSDictionary options) {
+        return CLASS.preferredFontDescriptorForTextStyle_options(style, options);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSString *postscriptName</code>
      */
     public abstract String postscriptName();

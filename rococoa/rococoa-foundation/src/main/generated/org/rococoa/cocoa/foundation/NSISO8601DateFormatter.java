@@ -59,6 +59,36 @@ public abstract class NSISO8601DateFormatter extends NSFormatter implements NSSe
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSISO8601DateFormatter new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSISO8601DateFormatter allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSISO8601DateFormatter alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSString *)stringFromDate:(NSDate *)date timeZone:(NSTimeZone *)timeZone formatOptions:(NSISO8601DateFormatOptions)formatOptions</code>
+     *
+     * @since macOS 10.12
+     */
+    public static String stringFromDate_timeZone_formatOptions(NSDate date, NSTimeZone timeZone, NSUInteger formatOptions) {
+        return CLASS.stringFromDate_timeZone_formatOptions(date, timeZone, formatOptions);
+    }
+
+    /**
      * <code>&#64;property NSTimeZone *timeZone</code>
      *
      * @since macOS 10.12

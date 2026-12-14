@@ -54,6 +54,27 @@ public abstract class NSWindowTab extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSWindowTab new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSWindowTab allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSWindowTab alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>&#64;property NSString *title</code>
      */
     public abstract String title();

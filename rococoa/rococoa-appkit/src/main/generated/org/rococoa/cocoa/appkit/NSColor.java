@@ -784,6 +784,973 @@ public abstract class NSColor extends NSObject implements NSCopying, NSSecureCod
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSColor new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSColor allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSColor alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithColorSpace:(NSColorSpace *)space components:(const CGFloat *)components count:(NSInteger)numberOfComponents</code>
+     */
+    public static NSColor colorWithColorSpace_components_count(NSColorSpace space, Pointer components, NSInteger numberOfComponents) {
+        return CLASS.colorWithColorSpace_components_count(space, components, numberOfComponents);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithSRGBRed:(CGFloat)red green:(CGFloat)green blue:(CGFloat)blue alpha:(CGFloat)alpha</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSColor colorWithSRGBRed_green_blue_alpha(CGFloat red, CGFloat green, CGFloat blue, CGFloat alpha) {
+        return CLASS.colorWithSRGBRed_green_blue_alpha(red, green, blue, alpha);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithGenericGamma22White:(CGFloat)white alpha:(CGFloat)alpha</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSColor colorWithGenericGamma22White_alpha(CGFloat white, CGFloat alpha) {
+        return CLASS.colorWithGenericGamma22White_alpha(white, alpha);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithDisplayP3Red:(CGFloat)red green:(CGFloat)green blue:(CGFloat)blue alpha:(CGFloat)alpha</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSColor colorWithDisplayP3Red_green_blue_alpha(CGFloat red, CGFloat green, CGFloat blue, CGFloat alpha) {
+        return CLASS.colorWithDisplayP3Red_green_blue_alpha(red, green, blue, alpha);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithWhite:(CGFloat)white alpha:(CGFloat)alpha</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSColor colorWithWhite_alpha(CGFloat white, CGFloat alpha) {
+        return CLASS.colorWithWhite_alpha(white, alpha);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithRed:(CGFloat)red green:(CGFloat)green blue:(CGFloat)blue alpha:(CGFloat)alpha</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSColor colorWithRed_green_blue_alpha(CGFloat red, CGFloat green, CGFloat blue, CGFloat alpha) {
+        return CLASS.colorWithRed_green_blue_alpha(red, green, blue, alpha);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithHue:(CGFloat)hue saturation:(CGFloat)saturation brightness:(CGFloat)brightness alpha:(CGFloat)alpha</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSColor colorWithHue_saturation_brightness_alpha(CGFloat hue, CGFloat saturation, CGFloat brightness, CGFloat alpha) {
+        return CLASS.colorWithHue_saturation_brightness_alpha(hue, saturation, brightness, alpha);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithColorSpace:(NSColorSpace *)space hue:(CGFloat)hue saturation:(CGFloat)saturation brightness:(CGFloat)brightness alpha:(CGFloat)alpha</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSColor colorWithColorSpace_hue_saturation_brightness_alpha(NSColorSpace space, CGFloat hue, CGFloat saturation, CGFloat brightness, CGFloat alpha) {
+        return CLASS.colorWithColorSpace_hue_saturation_brightness_alpha(space, hue, saturation, brightness, alpha);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithCatalogName:(NSColorListName)listName colorName:(NSColorName)colorName</code>
+     */
+    public static NSColor colorWithCatalogName_colorName(String listName, String colorName) {
+        return CLASS.colorWithCatalogName_colorName(listName, colorName);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorNamed:(NSColorName)name bundle:(NSBundle *)bundle</code>
+     *
+     * @since macOS 10.13
+     */
+    public static NSColor colorNamed_bundle(String name, NSBundle bundle) {
+        return CLASS.colorNamed_bundle(name, bundle);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorNamed:(NSColorName)name</code>
+     *
+     * @since macOS 10.13
+     */
+    public static NSColor colorNamed(String name) {
+        return CLASS.colorNamed(name);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithName:(NSColorName)colorName dynamicProvider:(NSColor * _Nonnull (^)(NSAppearance * _Nonnull))dynamicProvider</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSColor colorWithName_dynamicProvider(String colorName, ID dynamicProvider) {
+        return CLASS.colorWithName_dynamicProvider(colorName, dynamicProvider);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithDeviceWhite:(CGFloat)white alpha:(CGFloat)alpha</code>
+     */
+    public static NSColor colorWithDeviceWhite_alpha(CGFloat white, CGFloat alpha) {
+        return CLASS.colorWithDeviceWhite_alpha(white, alpha);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithDeviceRed:(CGFloat)red green:(CGFloat)green blue:(CGFloat)blue alpha:(CGFloat)alpha</code>
+     */
+    public static NSColor colorWithDeviceRed_green_blue_alpha(CGFloat red, CGFloat green, CGFloat blue, CGFloat alpha) {
+        return CLASS.colorWithDeviceRed_green_blue_alpha(red, green, blue, alpha);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithDeviceHue:(CGFloat)hue saturation:(CGFloat)saturation brightness:(CGFloat)brightness alpha:(CGFloat)alpha</code>
+     */
+    public static NSColor colorWithDeviceHue_saturation_brightness_alpha(CGFloat hue, CGFloat saturation, CGFloat brightness, CGFloat alpha) {
+        return CLASS.colorWithDeviceHue_saturation_brightness_alpha(hue, saturation, brightness, alpha);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithDeviceCyan:(CGFloat)cyan magenta:(CGFloat)magenta yellow:(CGFloat)yellow black:(CGFloat)black alpha:(CGFloat)alpha</code>
+     */
+    public static NSColor colorWithDeviceCyan_magenta_yellow_black_alpha(CGFloat cyan, CGFloat magenta, CGFloat yellow, CGFloat black, CGFloat alpha) {
+        return CLASS.colorWithDeviceCyan_magenta_yellow_black_alpha(cyan, magenta, yellow, black, alpha);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithCalibratedWhite:(CGFloat)white alpha:(CGFloat)alpha</code>
+     */
+    public static NSColor colorWithCalibratedWhite_alpha(CGFloat white, CGFloat alpha) {
+        return CLASS.colorWithCalibratedWhite_alpha(white, alpha);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithCalibratedRed:(CGFloat)red green:(CGFloat)green blue:(CGFloat)blue alpha:(CGFloat)alpha</code>
+     */
+    public static NSColor colorWithCalibratedRed_green_blue_alpha(CGFloat red, CGFloat green, CGFloat blue, CGFloat alpha) {
+        return CLASS.colorWithCalibratedRed_green_blue_alpha(red, green, blue, alpha);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithCalibratedHue:(CGFloat)hue saturation:(CGFloat)saturation brightness:(CGFloat)brightness alpha:(CGFloat)alpha</code>
+     */
+    public static NSColor colorWithCalibratedHue_saturation_brightness_alpha(CGFloat hue, CGFloat saturation, CGFloat brightness, CGFloat alpha) {
+        return CLASS.colorWithCalibratedHue_saturation_brightness_alpha(hue, saturation, brightness, alpha);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithPatternImage:(NSImage *)image</code>
+     */
+    public static NSColor colorWithPatternImage(NSImage image) {
+        return CLASS.colorWithPatternImage(image);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithRed:(CGFloat)red green:(CGFloat)green blue:(CGFloat)blue alpha:(CGFloat)alpha exposure:(CGFloat)exposure</code>
+     *
+     * @since macOS 26.0
+     */
+    public static NSColor colorWithRed_green_blue_alpha_exposure(CGFloat red, CGFloat green, CGFloat blue, CGFloat alpha, CGFloat exposure) {
+        return CLASS.colorWithRed_green_blue_alpha_exposure(red, green, blue, alpha, exposure);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithRed:(CGFloat)red green:(CGFloat)green blue:(CGFloat)blue alpha:(CGFloat)alpha linearExposure:(CGFloat)linearExposure</code>
+     *
+     * @since macOS 26.0
+     */
+    public static NSColor colorWithRed_green_blue_alpha_linearExposure(CGFloat red, CGFloat green, CGFloat blue, CGFloat alpha, CGFloat linearExposure) {
+        return CLASS.colorWithRed_green_blue_alpha_linearExposure(red, green, blue, alpha, linearExposure);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *blackColor</code>
+     */
+    public static NSColor blackColor() {
+        return CLASS.blackColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *darkGrayColor</code>
+     */
+    public static NSColor darkGrayColor() {
+        return CLASS.darkGrayColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *lightGrayColor</code>
+     */
+    public static NSColor lightGrayColor() {
+        return CLASS.lightGrayColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *whiteColor</code>
+     */
+    public static NSColor whiteColor() {
+        return CLASS.whiteColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *grayColor</code>
+     */
+    public static NSColor grayColor() {
+        return CLASS.grayColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *redColor</code>
+     */
+    public static NSColor redColor() {
+        return CLASS.redColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *greenColor</code>
+     */
+    public static NSColor greenColor() {
+        return CLASS.greenColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *blueColor</code>
+     */
+    public static NSColor blueColor() {
+        return CLASS.blueColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *cyanColor</code>
+     */
+    public static NSColor cyanColor() {
+        return CLASS.cyanColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *yellowColor</code>
+     */
+    public static NSColor yellowColor() {
+        return CLASS.yellowColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *magentaColor</code>
+     */
+    public static NSColor magentaColor() {
+        return CLASS.magentaColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *orangeColor</code>
+     */
+    public static NSColor orangeColor() {
+        return CLASS.orangeColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *purpleColor</code>
+     */
+    public static NSColor purpleColor() {
+        return CLASS.purpleColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *brownColor</code>
+     */
+    public static NSColor brownColor() {
+        return CLASS.brownColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *clearColor</code>
+     */
+    public static NSColor clearColor() {
+        return CLASS.clearColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *labelColor</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSColor labelColor() {
+        return CLASS.labelColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *secondaryLabelColor</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSColor secondaryLabelColor() {
+        return CLASS.secondaryLabelColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *tertiaryLabelColor</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSColor tertiaryLabelColor() {
+        return CLASS.tertiaryLabelColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *quaternaryLabelColor</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSColor quaternaryLabelColor() {
+        return CLASS.quaternaryLabelColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *quinaryLabelColor</code>
+     *
+     * @since macOS 11.0
+     */
+    public static NSColor quinaryLabelColor() {
+        return CLASS.quinaryLabelColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *linkColor</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSColor linkColor() {
+        return CLASS.linkColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *placeholderTextColor</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSColor placeholderTextColor() {
+        return CLASS.placeholderTextColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *windowFrameTextColor</code>
+     */
+    public static NSColor windowFrameTextColor() {
+        return CLASS.windowFrameTextColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *selectedMenuItemTextColor</code>
+     */
+    public static NSColor selectedMenuItemTextColor() {
+        return CLASS.selectedMenuItemTextColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *alternateSelectedControlTextColor</code>
+     */
+    public static NSColor alternateSelectedControlTextColor() {
+        return CLASS.alternateSelectedControlTextColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *headerTextColor</code>
+     */
+    public static NSColor headerTextColor() {
+        return CLASS.headerTextColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *separatorColor</code>
+     *
+     * @since macOS 10.14
+     */
+    public static NSColor separatorColor() {
+        return CLASS.separatorColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *gridColor</code>
+     */
+    public static NSColor gridColor() {
+        return CLASS.gridColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *windowBackgroundColor</code>
+     */
+    public static NSColor windowBackgroundColor() {
+        return CLASS.windowBackgroundColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *underPageBackgroundColor</code>
+     *
+     * @since macOS 10.8
+     */
+    public static NSColor underPageBackgroundColor() {
+        return CLASS.underPageBackgroundColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *controlBackgroundColor</code>
+     */
+    public static NSColor controlBackgroundColor() {
+        return CLASS.controlBackgroundColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *selectedContentBackgroundColor</code>
+     *
+     * @since macOS 10.14
+     */
+    public static NSColor selectedContentBackgroundColor() {
+        return CLASS.selectedContentBackgroundColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *unemphasizedSelectedContentBackgroundColor</code>
+     *
+     * @since macOS 10.14
+     */
+    public static NSColor unemphasizedSelectedContentBackgroundColor() {
+        return CLASS.unemphasizedSelectedContentBackgroundColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSColor *&gt; *alternatingContentBackgroundColors</code>
+     *
+     * @since macOS 10.14
+     */
+    public static NSArray alternatingContentBackgroundColors() {
+        return CLASS.alternatingContentBackgroundColors();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *findHighlightColor</code>
+     *
+     * @since macOS 10.13
+     */
+    public static NSColor findHighlightColor() {
+        return CLASS.findHighlightColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *textColor</code>
+     */
+    public static NSColor textColor() {
+        return CLASS.textColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *textBackgroundColor</code>
+     */
+    public static NSColor textBackgroundColor() {
+        return CLASS.textBackgroundColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *textInsertionPointColor</code>
+     *
+     * @since macOS 14.0
+     */
+    public static NSColor textInsertionPointColor() {
+        return CLASS.textInsertionPointColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *selectedTextColor</code>
+     */
+    public static NSColor selectedTextColor() {
+        return CLASS.selectedTextColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *selectedTextBackgroundColor</code>
+     */
+    public static NSColor selectedTextBackgroundColor() {
+        return CLASS.selectedTextBackgroundColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *unemphasizedSelectedTextBackgroundColor</code>
+     *
+     * @since macOS 10.14
+     */
+    public static NSColor unemphasizedSelectedTextBackgroundColor() {
+        return CLASS.unemphasizedSelectedTextBackgroundColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *unemphasizedSelectedTextColor</code>
+     *
+     * @since macOS 10.14
+     */
+    public static NSColor unemphasizedSelectedTextColor() {
+        return CLASS.unemphasizedSelectedTextColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *controlColor</code>
+     */
+    public static NSColor controlColor() {
+        return CLASS.controlColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *controlTextColor</code>
+     */
+    public static NSColor controlTextColor() {
+        return CLASS.controlTextColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *selectedControlColor</code>
+     */
+    public static NSColor selectedControlColor() {
+        return CLASS.selectedControlColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *selectedControlTextColor</code>
+     */
+    public static NSColor selectedControlTextColor() {
+        return CLASS.selectedControlTextColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *disabledControlTextColor</code>
+     */
+    public static NSColor disabledControlTextColor() {
+        return CLASS.disabledControlTextColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *keyboardFocusIndicatorColor</code>
+     */
+    public static NSColor keyboardFocusIndicatorColor() {
+        return CLASS.keyboardFocusIndicatorColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *scrubberTexturedBackgroundColor</code>
+     *
+     * @since macOS 10.12.2
+     */
+    public static NSColor scrubberTexturedBackgroundColor() {
+        return CLASS.scrubberTexturedBackgroundColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *systemRedColor</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSColor systemRedColor() {
+        return CLASS.systemRedColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *systemGreenColor</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSColor systemGreenColor() {
+        return CLASS.systemGreenColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *systemBlueColor</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSColor systemBlueColor() {
+        return CLASS.systemBlueColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *systemOrangeColor</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSColor systemOrangeColor() {
+        return CLASS.systemOrangeColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *systemYellowColor</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSColor systemYellowColor() {
+        return CLASS.systemYellowColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *systemBrownColor</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSColor systemBrownColor() {
+        return CLASS.systemBrownColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *systemPinkColor</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSColor systemPinkColor() {
+        return CLASS.systemPinkColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *systemPurpleColor</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSColor systemPurpleColor() {
+        return CLASS.systemPurpleColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *systemGrayColor</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSColor systemGrayColor() {
+        return CLASS.systemGrayColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *systemTealColor</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSColor systemTealColor() {
+        return CLASS.systemTealColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *systemIndigoColor</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSColor systemIndigoColor() {
+        return CLASS.systemIndigoColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *systemMintColor</code>
+     *
+     * @since macOS 10.12
+     */
+    public static NSColor systemMintColor() {
+        return CLASS.systemMintColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *systemCyanColor</code>
+     *
+     * @since macOS 12.0
+     */
+    public static NSColor systemCyanColor() {
+        return CLASS.systemCyanColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *systemFillColor</code>
+     *
+     * @since macOS 14.0
+     */
+    public static NSColor systemFillColor() {
+        return CLASS.systemFillColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *secondarySystemFillColor</code>
+     *
+     * @since macOS 14.0
+     */
+    public static NSColor secondarySystemFillColor() {
+        return CLASS.secondarySystemFillColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *tertiarySystemFillColor</code>
+     *
+     * @since macOS 14.0
+     */
+    public static NSColor tertiarySystemFillColor() {
+        return CLASS.tertiarySystemFillColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *quaternarySystemFillColor</code>
+     *
+     * @since macOS 14.0
+     */
+    public static NSColor quaternarySystemFillColor() {
+        return CLASS.quaternarySystemFillColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *quinarySystemFillColor</code>
+     *
+     * @since macOS 14.0
+     */
+    public static NSColor quinarySystemFillColor() {
+        return CLASS.quinarySystemFillColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *controlAccentColor</code>
+     *
+     * @since macOS 10.14
+     */
+    public static NSColor controlAccentColor() {
+        return CLASS.controlAccentColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSControlTint currentControlTint</code>
+     */
+    public static NSUInteger currentControlTint() {
+        return CLASS.currentControlTint();
+    }
+
+    /**
+     * <code>+ (NSColor *)colorForControlTint:(NSControlTint)controlTint</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 11.0. NSControlTint does not describe the full range of available control accent colors. Use +[NSColor controlAccentColor] instead.
+     */
+    @Deprecated
+    public static NSColor colorForControlTint(NSUInteger controlTint) {
+        return CLASS.colorForControlTint(controlTint);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *highlightColor</code>
+     */
+    public static NSColor highlightColor() {
+        return CLASS.highlightColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *shadowColor</code>
+     */
+    public static NSColor shadowColor() {
+        return CLASS.shadowColor();
+    }
+
+    /**
+     * <code>+ (NSColor *)colorFromPasteboard:(NSPasteboard *)pasteBoard</code>
+     */
+    public static NSColor colorFromPasteboard(NSPasteboard pasteBoard) {
+        return CLASS.colorFromPasteboard(pasteBoard);
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithCGColor:(CGColorRef)cgColor</code>
+     *
+     * @since macOS 10.8
+     */
+    public static NSColor colorWithCGColor(Pointer cgColor) {
+        return CLASS.colorWithCGColor(cgColor);
+    }
+
+    /**
+     * <code>&#64;property (class) BOOL ignoresAlpha</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 14.0. Use `showsAlpha` in `NSColorPanel` and `supportsAlpha` in `NSColorWell` to control alpha behavior for individual controls.
+     */
+    @Deprecated
+    public static boolean ignoresAlpha() {
+        return CLASS.ignoresAlpha();
+    }
+
+    /**
+     * <code>&#64;property (class) BOOL ignoresAlpha</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 14.0. Use `showsAlpha` in `NSColorPanel` and `supportsAlpha` in `NSColorWell` to control alpha behavior for individual controls.
+     */
+    @Deprecated
+    public static void setIgnoresAlpha(boolean ignoresAlpha) {
+        CLASS.setIgnoresAlpha(ignoresAlpha);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *controlHighlightColor</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 11.0. Use a color that matches the semantics being used, such as `separatorColor`
+     */
+    @Deprecated
+    public static NSColor controlHighlightColor() {
+        return CLASS.controlHighlightColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *controlLightHighlightColor</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 11.0. Use a color that matches the semantics being used, such as `separatorColor`
+     */
+    @Deprecated
+    public static NSColor controlLightHighlightColor() {
+        return CLASS.controlLightHighlightColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *controlShadowColor</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 11.0. Use a color that matches the semantics being used, such as `separatorColor`
+     */
+    @Deprecated
+    public static NSColor controlShadowColor() {
+        return CLASS.controlShadowColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *controlDarkShadowColor</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 11.0. Use a color that matches the semantics being used, such as `separatorColor`
+     */
+    @Deprecated
+    public static NSColor controlDarkShadowColor() {
+        return CLASS.controlDarkShadowColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *scrollBarColor</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 11.0. Use NSScroller instead
+     */
+    @Deprecated
+    public static NSColor scrollBarColor() {
+        return CLASS.scrollBarColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *knobColor</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 11.0. Use NSScroller instead
+     */
+    @Deprecated
+    public static NSColor knobColor() {
+        return CLASS.knobColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *selectedKnobColor</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 11.0. Use NSScroller instead
+     */
+    @Deprecated
+    public static NSColor selectedKnobColor() {
+        return CLASS.selectedKnobColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *windowFrameColor</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 11.0. Use NSVisualEffectMaterialTitlebar
+     */
+    @Deprecated
+    public static NSColor windowFrameColor() {
+        return CLASS.windowFrameColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *selectedMenuItemColor</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 11.0. Use NSVisualEffectMaterialSelection
+     */
+    @Deprecated
+    public static NSColor selectedMenuItemColor() {
+        return CLASS.selectedMenuItemColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *headerColor</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 11.0. Use NSVisualEffectMaterialHeaderView
+     */
+    @Deprecated
+    public static NSColor headerColor() {
+        return CLASS.headerColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *secondarySelectedControlColor</code>
+     *
+     * @since macOS 10.1
+     * @deprecated Deprecated in macOS 11.0.
+     */
+    @Deprecated
+    public static NSColor secondarySelectedControlColor() {
+        return CLASS.secondarySelectedControlColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSColor *alternateSelectedControlColor</code>
+     *
+     * @since macOS 10.2
+     * @deprecated Deprecated in macOS 11.0.
+     */
+    @Deprecated
+    public static NSColor alternateSelectedControlColor() {
+        return CLASS.alternateSelectedControlColor();
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSColor *&gt; *controlAlternatingRowBackgroundColors</code>
+     *
+     * @since macOS 10.3
+     * @deprecated Deprecated in macOS 11.0.
+     */
+    @Deprecated
+    public static NSArray controlAlternatingRowBackgroundColors() {
+        return CLASS.controlAlternatingRowBackgroundColors();
+    }
+
+    /**
+     * <code>+ (NSColor *)colorWithCIColor:(CIColor *)color</code>
+     */
+    public static NSColor colorWithCIColor(ID color) {
+        return CLASS.colorWithCIColor(color);
+    }
+
+    /**
      * <code>- (instancetype)init</code>
      */
     public abstract NSColor init();

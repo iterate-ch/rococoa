@@ -157,6 +157,162 @@ public abstract class NSTextCheckingResult extends NSObject implements NSCopying
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTextCheckingResult new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTextCheckingResult allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTextCheckingResult alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSTextCheckingResult *)orthographyCheckingResultWithRange:(NSRange)range orthography:(NSOrthography *)orthography</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSTextCheckingResult orthographyCheckingResultWithRange_orthography(NSRange range, NSOrthography orthography) {
+        return CLASS.orthographyCheckingResultWithRange_orthography(range, orthography);
+    }
+
+    /**
+     * <code>+ (NSTextCheckingResult *)spellCheckingResultWithRange:(NSRange)range</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSTextCheckingResult spellCheckingResultWithRange(NSRange range) {
+        return CLASS.spellCheckingResultWithRange(range);
+    }
+
+    /**
+     * <code>+ (NSTextCheckingResult *)grammarCheckingResultWithRange:(NSRange)range details:(NSArray&lt;NSDictionary&lt;NSString *,id&gt; *&gt; *)details</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSTextCheckingResult grammarCheckingResultWithRange_details(NSRange range, NSArray details) {
+        return CLASS.grammarCheckingResultWithRange_details(range, details);
+    }
+
+    /**
+     * <code>+ (NSTextCheckingResult *)dateCheckingResultWithRange:(NSRange)range date:(NSDate *)date</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSTextCheckingResult dateCheckingResultWithRange_date(NSRange range, NSDate date) {
+        return CLASS.dateCheckingResultWithRange_date(range, date);
+    }
+
+    /**
+     * <code>+ (NSTextCheckingResult *)dateCheckingResultWithRange:(NSRange)range date:(NSDate *)date timeZone:(NSTimeZone *)timeZone duration:(NSTimeInterval)duration</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSTextCheckingResult dateCheckingResultWithRange_date_timeZone_duration(NSRange range, NSDate date, NSTimeZone timeZone, double duration) {
+        return CLASS.dateCheckingResultWithRange_date_timeZone_duration(range, date, timeZone, duration);
+    }
+
+    /**
+     * <code>+ (NSTextCheckingResult *)addressCheckingResultWithRange:(NSRange)range components:(NSDictionary&lt;NSTextCheckingKey,NSString *&gt; *)components</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSTextCheckingResult addressCheckingResultWithRange_components(NSRange range, NSDictionary components) {
+        return CLASS.addressCheckingResultWithRange_components(range, components);
+    }
+
+    /**
+     * <code>+ (NSTextCheckingResult *)linkCheckingResultWithRange:(NSRange)range URL:(NSURL *)url</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSTextCheckingResult linkCheckingResultWithRange_URL(NSRange range, NSURL url) {
+        return CLASS.linkCheckingResultWithRange_URL(range, url);
+    }
+
+    /**
+     * <code>+ (NSTextCheckingResult *)quoteCheckingResultWithRange:(NSRange)range replacementString:(NSString *)replacementString</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSTextCheckingResult quoteCheckingResultWithRange_replacementString(NSRange range, String replacementString) {
+        return CLASS.quoteCheckingResultWithRange_replacementString(range, replacementString);
+    }
+
+    /**
+     * <code>+ (NSTextCheckingResult *)dashCheckingResultWithRange:(NSRange)range replacementString:(NSString *)replacementString</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSTextCheckingResult dashCheckingResultWithRange_replacementString(NSRange range, String replacementString) {
+        return CLASS.dashCheckingResultWithRange_replacementString(range, replacementString);
+    }
+
+    /**
+     * <code>+ (NSTextCheckingResult *)replacementCheckingResultWithRange:(NSRange)range replacementString:(NSString *)replacementString</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSTextCheckingResult replacementCheckingResultWithRange_replacementString(NSRange range, String replacementString) {
+        return CLASS.replacementCheckingResultWithRange_replacementString(range, replacementString);
+    }
+
+    /**
+     * <code>+ (NSTextCheckingResult *)correctionCheckingResultWithRange:(NSRange)range replacementString:(NSString *)replacementString</code>
+     *
+     * @since macOS 10.6
+     */
+    public static NSTextCheckingResult correctionCheckingResultWithRange_replacementString(NSRange range, String replacementString) {
+        return CLASS.correctionCheckingResultWithRange_replacementString(range, replacementString);
+    }
+
+    /**
+     * <code>+ (NSTextCheckingResult *)correctionCheckingResultWithRange:(NSRange)range replacementString:(NSString *)replacementString alternativeStrings:(NSArray&lt;NSString *&gt; *)alternativeStrings</code>
+     *
+     * @since macOS 10.9
+     */
+    public static NSTextCheckingResult correctionCheckingResultWithRange_replacementString_alternativeStrings(NSRange range, String replacementString, NSArray alternativeStrings) {
+        return CLASS.correctionCheckingResultWithRange_replacementString_alternativeStrings(range, replacementString, alternativeStrings);
+    }
+
+    /**
+     * <code>+ (NSTextCheckingResult *)regularExpressionCheckingResultWithRanges:(NSRangePointer)ranges count:(NSUInteger)count regularExpression:(NSRegularExpression *)regularExpression</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSTextCheckingResult regularExpressionCheckingResultWithRanges_count_regularExpression(Pointer ranges, NSUInteger count, NSRegularExpression regularExpression) {
+        return CLASS.regularExpressionCheckingResultWithRanges_count_regularExpression(ranges, count, regularExpression);
+    }
+
+    /**
+     * <code>+ (NSTextCheckingResult *)phoneNumberCheckingResultWithRange:(NSRange)range phoneNumber:(NSString *)phoneNumber</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSTextCheckingResult phoneNumberCheckingResultWithRange_phoneNumber(NSRange range, String phoneNumber) {
+        return CLASS.phoneNumberCheckingResultWithRange_phoneNumber(range, phoneNumber);
+    }
+
+    /**
+     * <code>+ (NSTextCheckingResult *)transitInformationCheckingResultWithRange:(NSRange)range components:(NSDictionary&lt;NSTextCheckingKey,NSString *&gt; *)components</code>
+     *
+     * @since macOS 10.7
+     */
+    public static NSTextCheckingResult transitInformationCheckingResultWithRange_components(NSRange range, NSDictionary components) {
+        return CLASS.transitInformationCheckingResultWithRange_components(range, components);
+    }
+
+    /**
      * <code>&#64;property (readonly) NSTextCheckingType resultType</code>
      *
      * @since macOS 10.6

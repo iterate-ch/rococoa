@@ -50,6 +50,20 @@ public abstract class NSCollectionViewDiffableDataSource extends NSObject implem
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCollectionViewDiffableDataSource allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCollectionViewDiffableDataSource alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithCollectionView:(NSCollectionView *)collectionView itemProvider:(NSCollectionViewDiffableDataSourceItemProvider)itemProvider</code>
      */
     public abstract NSCollectionViewDiffableDataSource initWithCollectionView_itemProvider(NSCollectionView collectionView, ID itemProvider);

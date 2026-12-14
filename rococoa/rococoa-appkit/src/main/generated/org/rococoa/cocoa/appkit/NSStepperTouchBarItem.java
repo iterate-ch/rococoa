@@ -71,6 +71,45 @@ public abstract class NSStepperTouchBarItem extends NSTouchBarItem {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSStepperTouchBarItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSStepperTouchBarItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSStepperTouchBarItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)stepperTouchBarItemWithIdentifier:(NSTouchBarItemIdentifier)identifier formatter:(NSFormatter *)formatter</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSStepperTouchBarItem stepperTouchBarItemWithIdentifier_formatter(String identifier, NSFormatter formatter) {
+        return CLASS.stepperTouchBarItemWithIdentifier_formatter(identifier, formatter);
+    }
+
+    /**
+     * <code>+ (instancetype)stepperTouchBarItemWithIdentifier:(NSTouchBarItemIdentifier)identifier drawingHandler:(void (^)(NSRect, double))drawingHandler</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSStepperTouchBarItem stepperTouchBarItemWithIdentifier_drawingHandler(String identifier, ID drawingHandler) {
+        return CLASS.stepperTouchBarItemWithIdentifier_drawingHandler(identifier, drawingHandler);
+    }
+
+    /**
      * <code>&#64;property double maxValue</code>
      *
      * @since macOS 10.15

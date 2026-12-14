@@ -60,6 +60,34 @@ public abstract class NSCollectionLayoutItem extends NSObject implements NSCopyi
     }
 
     /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSCollectionLayoutItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSCollectionLayoutItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (instancetype)itemWithLayoutSize:(NSCollectionLayoutSize *)layoutSize</code>
+     */
+    public static NSCollectionLayoutItem itemWithLayoutSize(NSCollectionLayoutSize layoutSize) {
+        return CLASS.itemWithLayoutSize(layoutSize);
+    }
+
+    /**
+     * <code>+ (instancetype)itemWithLayoutSize:(NSCollectionLayoutSize *)layoutSize supplementaryItems:(NSArray&lt;NSCollectionLayoutSupplementaryItem *&gt; *)supplementaryItems</code>
+     */
+    public static NSCollectionLayoutItem itemWithLayoutSize_supplementaryItems(NSCollectionLayoutSize layoutSize, NSArray supplementaryItems) {
+        return CLASS.itemWithLayoutSize_supplementaryItems(layoutSize, supplementaryItems);
+    }
+
+    /**
      * <code>&#64;property NSDirectionalEdgeInsets contentInsets</code>
      */
     public abstract NSDirectionalEdgeInsets contentInsets();

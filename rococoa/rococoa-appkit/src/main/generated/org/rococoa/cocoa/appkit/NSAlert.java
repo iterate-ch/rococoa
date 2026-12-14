@@ -62,6 +62,34 @@ public abstract class NSAlert extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSAlert new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSAlert allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSAlert alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSAlert *)alertWithError:(NSError *)error</code>
+     */
+    public static NSAlert alertWithError(NSError error) {
+        return CLASS.alertWithError(error);
+    }
+
+    /**
      * <code>&#64;property NSString *messageText</code>
      */
     public abstract String messageText();

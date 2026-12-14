@@ -63,6 +63,38 @@ public abstract class NSPortNameServer extends NSObject {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPortNameServer new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPortNameServer allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPortNameServer alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSPortNameServer *)systemDefaultPortNameServer</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.13. Use NSXPCConnection instead
+     */
+    @Deprecated
+    public static NSPortNameServer systemDefaultPortNameServer() {
+        return CLASS.systemDefaultPortNameServer();
+    }
+
+    /**
      * <code>- (NSPort *)portForName:(NSString *)name</code>
      *
      * @since macOS 10.0

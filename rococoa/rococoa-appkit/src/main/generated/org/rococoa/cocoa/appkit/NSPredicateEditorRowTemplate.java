@@ -64,6 +64,34 @@ public abstract class NSPredicateEditorRowTemplate extends NSObject implements N
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSPredicateEditorRowTemplate new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSPredicateEditorRowTemplate allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSPredicateEditorRowTemplate alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSArray&lt;NSPredicateEditorRowTemplate *&gt; *)templatesWithAttributeKeyPaths:(NSArray&lt;NSString *&gt; *)keyPaths inEntityDescription:(NSEntityDescription *)entityDescription</code>
+     */
+    public static NSArray templatesWithAttributeKeyPaths_inEntityDescription(NSArray keyPaths, ID entityDescription) {
+        return CLASS.templatesWithAttributeKeyPaths_inEntityDescription(keyPaths, entityDescription);
+    }
+
+    /**
      * <code>- (double)matchForPredicate:(NSPredicate *)predicate</code>
      */
     public abstract double matchForPredicate(NSPredicate predicate);

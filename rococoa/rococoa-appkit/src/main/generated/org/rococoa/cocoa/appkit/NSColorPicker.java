@@ -55,6 +55,27 @@ public abstract class NSColorPicker extends NSObject implements NSColorPickingDe
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSColorPicker new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSColorPicker allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSColorPicker alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithPickerMask:(NSUInteger)mask colorPanel:(NSColorPanel *)owningColorPanel</code>
      */
     public abstract NSColorPicker initWithPickerMask_colorPanel(NSUInteger mask, NSColorPanel owningColorPanel);

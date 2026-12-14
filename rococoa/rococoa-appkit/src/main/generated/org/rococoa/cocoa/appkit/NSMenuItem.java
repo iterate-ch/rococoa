@@ -89,6 +89,66 @@ public abstract class NSMenuItem extends NSObject implements NSCopying, NSCoding
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSMenuItem new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSMenuItem allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSMenuItem alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>&#64;property (class) BOOL usesUserKeyEquivalents</code>
+     */
+    public static boolean usesUserKeyEquivalents() {
+        return CLASS.usesUserKeyEquivalents();
+    }
+
+    /**
+     * <code>&#64;property (class) BOOL usesUserKeyEquivalents</code>
+     */
+    public static void setUsesUserKeyEquivalents(boolean usesUserKeyEquivalents) {
+        CLASS.setUsesUserKeyEquivalents(usesUserKeyEquivalents);
+    }
+
+    /**
+     * <code>+ (NSMenuItem *)separatorItem</code>
+     */
+    public static NSMenuItem separatorItem() {
+        return CLASS.separatorItem();
+    }
+
+    /**
+     * <code>+ (instancetype)sectionHeaderWithTitle:(NSString *)title</code>
+     *
+     * @since macOS 14.0
+     */
+    public static NSMenuItem sectionHeaderWithTitle(String title) {
+        return CLASS.sectionHeaderWithTitle(title);
+    }
+
+    /**
+     * <code>&#64;property (class, readonly) NSArray&lt;NSMenuItem *&gt; *writingToolsItems</code>
+     *
+     * @since macOS 15.2
+     */
+    public static NSArray writingToolsItems() {
+        return CLASS.writingToolsItems();
+    }
+
+    /**
      * <code>- (instancetype)initWithTitle:(NSString *)string action:(SEL)selector keyEquivalent:(NSString *)charCode</code>
      */
     public abstract NSMenuItem initWithTitle_action_keyEquivalent(String string, Selector selector, String charCode);

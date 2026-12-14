@@ -60,6 +60,41 @@ public abstract class NSException extends NSObject implements NSCopying, NSSecur
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSException new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSException allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSException alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
+     * <code>+ (NSException *)exceptionWithName:(NSExceptionName)name reason:(NSString *)reason userInfo:(NSDictionary *)userInfo</code>
+     */
+    public static NSException exceptionWithName_reason_userInfo(String name, String reason, NSDictionary userInfo) {
+        return CLASS.exceptionWithName_reason_userInfo(name, reason, userInfo);
+    }
+
+    /**
+     * <code>+ (void)raise:(NSExceptionName)name format:(NSString *)format arguments:(va_list)argList</code>
+     */
+    public static void raise_format_arguments(String name, String format, Pointer argList) {
+        CLASS.raise_format_arguments(name, format, argList);
+    }
+
+    /**
      * <code>- (instancetype)initWithName:(NSExceptionName)aName reason:(NSString *)aReason userInfo:(NSDictionary *)aUserInfo</code>
      */
     public abstract NSException initWithName_reason_userInfo(String aName, String aReason, NSDictionary aUserInfo);

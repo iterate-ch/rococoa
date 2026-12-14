@@ -51,6 +51,27 @@ public abstract class NSBundleResourceRequest extends NSObject implements NSProg
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSBundleResourceRequest new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSBundleResourceRequest allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSBundleResourceRequest alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (instancetype)initWithTags:(NSSet&lt;NSString *&gt; *)tags</code>
      */
     public abstract NSBundleResourceRequest initWithTags(NSSet tags);

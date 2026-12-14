@@ -54,6 +54,27 @@ public abstract class NSTreeController extends NSObjectController {
     }
 
     /**
+     * <code>+ (instancetype)new</code>
+     */
+    public static NSTreeController new_() {
+        return CLASS.new_();
+    }
+
+    /**
+     * <code>+ (instancetype)allocWithZone:(struct _NSZone *)zone</code>
+     */
+    public static NSTreeController allocWithZone(Pointer zone) {
+        return CLASS.allocWithZone(zone);
+    }
+
+    /**
+     * <code>+ (instancetype)alloc</code>
+     */
+    public static NSTreeController alloc() {
+        return CLASS.alloc();
+    }
+
+    /**
      * <code>- (void)rearrangeObjects</code>
      */
     public abstract void rearrangeObjects();
