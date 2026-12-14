@@ -21,7 +21,6 @@ package org.rococoa.internal;
 
 
 import com.sun.jna.Native;
-import org.rococoa.cocoa.foundation.NSInvocation;
 
 import com.sun.jna.Memory;
 

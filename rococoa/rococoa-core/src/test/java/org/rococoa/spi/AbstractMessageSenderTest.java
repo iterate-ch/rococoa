@@ -20,14 +20,18 @@
 package org.rococoa.spi;
 
 import org.junit.Test;
+import com.sun.jna.NativeLong;
+import com.sun.jna.Structure;
 import org.rococoa.Foundation;
 import org.rococoa.ID;
-import org.rococoa.cocoa.CFRange;
-import org.rococoa.cocoa.foundation.NSObject;
-import org.rococoa.cocoa.foundation.NSNumber;
-import org.rococoa.cocoa.foundation.NSString;
-import org.rococoa.cocoa.foundation.NSUInteger;
+import org.rococoa.ObjCClass;
+import org.rococoa.ObjCObject;
+import org.rococoa.Rococoa;
+import org.rococoa.internal.CFIndex;
 import org.rococoa.test.RococoaTestCase;
+
+import java.util.Arrays;
+import java.util.List;
 
 import static org.junit.Assert.*;
 
@@ -35,6 +39,55 @@ import static org.junit.Assert.*;
  * Tests for {@link MessageSender} implementations of a {@link NativeBackend}.
  */
 public abstract class AbstractMessageSenderTest extends RococoaTestCase {
+
+    public abstract static class NSObject implements ObjCObject {
+    }
+
+    public abstract static class NSNumber extends NSObject {
+        public static final _Class CLASS = Rococoa.createClass("NSNumber", _Class.class);
+
+        public interface _Class extends ObjCClass {
+            NSNumber numberWithInt(int value);
+
+            NSNumber numberWithDouble(double value);
+        }
+    }
+
+    public abstract static class NSString extends NSObject {
+        public static final _Class CLASS = Rococoa.createClass("NSString", _Class.class);
+
+        public interface _Class extends ObjCClass {
+            NSString stringWithString(String string);
+        }
+
+        public static NSString stringWithString(String string) {
+            return CLASS.stringWithString(string);
+        }
+
+        @Override
+        public String toString() {
+            return Foundation.toString(id());
+        }
+    }
+
+    public static class NSUInteger extends NativeLong {
+        public NSUInteger() {
+        }
+
+        public NSUInteger(long value) {
+            super(value);
+        }
+    }
+
+    public static class CFRange extends Structure implements Structure.ByValue {
+        public CFIndex location;
+        public CFIndex length;
+
+        @Override
+        protected List<String> getFieldOrder() {
+            return Arrays.asList("location", "length");
+        }
+    }
 
     private final MessageSender sender = create();
 

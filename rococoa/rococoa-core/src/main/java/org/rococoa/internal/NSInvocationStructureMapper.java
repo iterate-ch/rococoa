@@ -24,7 +24,6 @@ import com.sun.jna.Native;
 import com.sun.jna.Pointer;
 import com.sun.jna.Structure;
 import org.rococoa.RococoaException;
-import org.rococoa.cocoa.foundation.NSInvocation;
 
 import java.lang.reflect.Field;
 import java.nio.ByteBuffer;

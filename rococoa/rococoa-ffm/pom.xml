@@ -11,6 +11,10 @@
         <artifactId>rococoa-parent</artifactId>
         <version>0.10.3-SNAPSHOT</version>
     </parent>
+    <properties>
+        <!-- Requires the Foreign Function and Memory API -->
+        <maven.compiler.release>25</maven.compiler.release>
+    </properties>
     <dependencies>
         <dependency>
             <groupId>org.rococoa</groupId>

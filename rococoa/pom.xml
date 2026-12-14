@@ -15,19 +15,16 @@
     </parent>
 
     <properties>
-        <maven.compiler.release>25</maven.compiler.release>
+        <maven.compiler.release>8</maven.compiler.release>
         <argLine />
     </properties>
 
     <modules>
-        <module>rococoa-auto</module>
         <module>rococoa-cocoa</module>
-        <module>rococoa-contrib</module>
         <module>rococoa-core</module>
         <module>rococoa-core/dylib</module>
         <module>rococoa-direct</module>
         <module>rococoa-ffm</module>
-        <module>rococoa-functionaltest</module>
     </modules>
 
     <developers>
@@ -140,16 +137,6 @@
                 <groupId>org.rococoa</groupId>
                 <artifactId>rococoa-core</artifactId>
                 <type>test-jar</type>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.rococoa</groupId>
-                <artifactId>rococoa-contrib</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.rococoa</groupId>
-                <artifactId>rococoa-functionaltest</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

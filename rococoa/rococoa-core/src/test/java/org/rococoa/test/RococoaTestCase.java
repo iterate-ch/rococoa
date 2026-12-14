@@ -23,8 +23,8 @@ import com.sun.jna.Native;
 import org.junit.After;
 import org.junit.Before;
 import org.rococoa.ID;
-import org.rococoa.cocoa.foundation.NSAutoreleasePool;
-import org.rococoa.cocoa.foundation.NSObject;
+import org.rococoa.ObjCObject;
+import org.rococoa.internal.NSAutoreleasePool;
 import org.rococoa.internal.RococoaLibrary;
 
 import java.io.FileNotFoundException;
@@ -94,7 +94,7 @@ public abstract class RococoaTestCase {
         pool.drain();
     }
 
-    public static void assertRetainCount(int expected, NSObject object) {
+    public static void assertRetainCount(int expected, ObjCObject object) {
         assertRetainCount(expected, object.id());
     }
 

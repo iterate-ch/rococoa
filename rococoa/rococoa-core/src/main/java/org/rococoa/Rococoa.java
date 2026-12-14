@@ -27,7 +27,6 @@ import net.bytebuddy.TypeCache;
 import net.bytebuddy.description.modifier.Visibility;
 import net.bytebuddy.dynamic.scaffold.subclass.ConstructorStrategy;
 import net.bytebuddy.implementation.InvocationHandlerAdapter;
-import org.rococoa.cocoa.CFIndex;
 import org.rococoa.internal.*;
 
 import java.util.logging.Level;

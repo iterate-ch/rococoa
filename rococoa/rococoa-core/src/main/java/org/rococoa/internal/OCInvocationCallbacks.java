@@ -28,8 +28,6 @@ import org.rococoa.ObjCObject;
 import org.rococoa.ObjCObjectByReference;
 import org.rococoa.Rococoa;
 import org.rococoa.RococoaException;
-import org.rococoa.cocoa.foundation.NSInvocation;
-import org.rococoa.cocoa.foundation.NSMethodSignature;
 
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.ConcurrentHashMap;

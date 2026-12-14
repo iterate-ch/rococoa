@@ -22,7 +22,6 @@ package org.rococoa;
 import com.sun.jna.Library;
 import com.sun.jna.Native;
 import com.sun.jna.NativeLong;
-import org.rococoa.cocoa.CFIndex;
 import org.rococoa.internal.*;
 import org.rococoa.internal.foundation.JnaFoundationFunctions;
 import org.rococoa.spi.FoundationFunctions;
