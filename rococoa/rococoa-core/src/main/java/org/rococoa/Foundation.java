@@ -27,6 +27,7 @@ import org.rococoa.internal.foundation.JnaFoundationFunctions;
 import org.rococoa.spi.FoundationFunctions;
 import org.rococoa.spi.MessageSender;
 import org.rococoa.spi.NativeBackend;
+import org.rococoa.spi.ProxyMethods;
 
 import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
@@ -68,6 +69,11 @@ public abstract class Foundation {
      */
     private static final FoundationFunctions functions;
 
+    /**
+     * Methods implemented on proxies for Java objects by the selected {@link NativeBackend} or null
+     */
+    private static final ProxyMethods proxyMethods;
+
     private static final Map<String, Selector> selectorCache = new ConcurrentHashMap<>();
 
     static {
@@ -88,9 +94,11 @@ public abstract class Foundation {
         if (backend == null) {
             messageSender = null;
             functions = new JnaFoundationFunctions();
+            proxyMethods = null;
         } else {
             messageSender = backend.createMessageSender();
             functions = backend.createFoundationFunctions();
+            proxyMethods = backend.createProxyMethods();
         }
         logging.finest("exit initializing Foundation");
     }
@@ -300,9 +308,19 @@ public abstract class Foundation {
      * Object is created with alloc, so is owned by the caller.
      */
     public static ID newOCProxy(OCInvocationCallbacks callbacks) {
-        return rococoaLibrary.proxyForJavaObject(
+        final ID proxy = rococoaLibrary.proxyForJavaObject(
                 callbacks.selectorInvokedCallback,
                 callbacks.methodSignatureCallback);
+        if (proxyMethods != null) {
+            try {
+                proxyMethods.bind(proxy, callbacks);
+            }
+            catch (RuntimeException | LinkageError e) {
+                // Messages are still forwarded to the Java object
+                logging.log(Level.WARNING, String.format("Failure implementing methods of %s on proxy", callbacks.getJavaObject().getClass()), e);
+            }
+        }
+        return proxy;
     }
 
     public static boolean selectorNameMeansWeOwnReturnedObject(String selectorName) {

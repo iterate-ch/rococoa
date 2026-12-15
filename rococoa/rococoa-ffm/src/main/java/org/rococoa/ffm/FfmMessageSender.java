@@ -170,7 +170,7 @@ public class FfmMessageSender extends TypedMessageSender {
         }
     }
 
-    private static MemoryLayout layout(final char kind) {
+    static MemoryLayout layout(final char kind) {
         switch (kind) {
             case 'B':
                 return ValueLayout.JAVA_BYTE;
