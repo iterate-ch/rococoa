@@ -90,6 +90,39 @@ public abstract class AbstractMessageSenderTest extends RococoaTestCase {
         }
     }
 
+    public static class CGPoint extends Structure {
+        public double x;
+        public double y;
+
+        @Override
+        protected List<String> getFieldOrder() {
+            return Arrays.asList("x", "y");
+        }
+    }
+
+    public static class CGSize extends Structure {
+        public double width;
+        public double height;
+
+        @Override
+        protected List<String> getFieldOrder() {
+            return Arrays.asList("width", "height");
+        }
+    }
+
+    /**
+     * Larger than 16 bytes with nested structures
+     */
+    public static class CGRect extends Structure implements Structure.ByValue {
+        public CGPoint origin = new CGPoint();
+        public CGSize size = new CGSize();
+
+        @Override
+        protected List<String> getFieldOrder() {
+            return Arrays.asList("origin", "size");
+        }
+    }
+
     private final MessageSender sender = create();
 
     protected abstract MessageSender create();
@@ -103,6 +136,13 @@ public abstract class AbstractMessageSenderTest extends RococoaTestCase {
 
     private Object sendVariadic(Class<?> returnType, ID receiver, String selector, Object... args) {
         return sender.send(returnType, receiver, Foundation.selector(selector), true, args);
+    }
+
+    /**
+     * @return True if the sender handles structures by value
+     */
+    protected boolean supportsStructures() {
+        return false;
     }
 
     private Object send(Class<?> returnType, ID receiver, String selector, Object... args) {
@@ -173,8 +213,10 @@ public abstract class AbstractMessageSenderTest extends RococoaTestCase {
     @Test
     public void testUnhandled() {
         final NSString string = NSString.stringWithString("Hello World");
-        // Structure by value
-        assertSame(MessageSender.UNHANDLED, send(CFRange.class, string.id(), "rangeOfString:", "World"));
+        if (!supportsStructures()) {
+            // Structure by value
+            assertSame(MessageSender.UNHANDLED, send(CFRange.class, string.id(), "rangeOfString:", "World"));
+        }
         if (!supportsVariadic()) {
             assertSame(MessageSender.UNHANDLED, sendVariadic(ID.class, Foundation.getClass("NSString"), "stringWithFormat:", "%@", string));
         }
@@ -222,6 +264,42 @@ public abstract class AbstractMessageSenderTest extends RococoaTestCase {
                     new Object[]{"%@", "Hello"})).isNull());
         }
         assertNull(Foundation.send(null, "description", String.class));
+    }
+
+    @Test
+    public void testStructures() {
+        assumeTrue(supportsStructures());
+        final NSString string = NSString.stringWithString("Hello World");
+        // Returned in registers
+        final CFRange range = (CFRange) send(CFRange.class, string.id(), "rangeOfString:", "World");
+        assertEquals(6, range.location.intValue());
+        assertEquals(5, range.length.intValue());
+        // Argument
+        assertEquals("Wor", send(String.class, string.id(), "substringWithRange:", range(6, 3)));
+        // Mixed with primitive and object arguments
+        assertEquals("Hello Earth", send(String.class, string.id(), "stringByReplacingCharactersInRange:withString:",
+                range(6, 5), "Earth"));
+        // Nested structures of floating point fields
+        final CGRect rect = new CGRect();
+        rect.origin.x = 1.5;
+        rect.origin.y = -2;
+        rect.size.width = 300;
+        rect.size.height = 400.25;
+        final ID value = (ID) send(ID.class, Foundation.getClass("NSValue"), "valueWithRect:", rect);
+        final CGRect result = (CGRect) send(CGRect.class, value, "rectValue");
+        assertEquals(1.5, result.origin.x, 0);
+        assertEquals(-2, result.origin.y, 0);
+        assertEquals(300, result.size.width, 0);
+        assertEquals(400.25, result.size.height, 0);
+    }
+
+    private static CFRange range(final int location, final int length) {
+        final CFRange range = new CFRange();
+        range.location = new CFIndex();
+        range.location.setValue(location);
+        range.length = new CFIndex();
+        range.length.setValue(length);
+        return range;
     }
 
     @Test

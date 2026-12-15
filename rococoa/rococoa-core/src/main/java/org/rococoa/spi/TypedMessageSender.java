@@ -23,6 +23,7 @@ import com.sun.jna.NativeLibrary;
 import com.sun.jna.NativeMapped;
 import com.sun.jna.NativeMappedConverter;
 import com.sun.jna.Pointer;
+import com.sun.jna.Structure;
 import org.rococoa.Foundation;
 import org.rococoa.ID;
 import org.rococoa.ObjCObject;
@@ -32,6 +33,8 @@ import org.rococoa.Selector;
 
 import java.lang.invoke.MethodHandle;
 import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
@@ -53,6 +56,11 @@ public abstract class TypedMessageSender implements MessageSender {
      * Handles for variadic calls by number of fixed arguments
      */
     private final ConcurrentHashMap<Integer, ConcurrentHashMap<Long, MethodHandle>> variadicHandles = new ConcurrentHashMap<>();
+
+    /**
+     * Handles for signatures with structures by value keyed by return and argument types
+     */
+    private final ConcurrentHashMap<List<Class<?>>, Optional<MethodHandle>> structureHandles = new ConcurrentHashMap<>();
 
     /**
      * libobjc, used to resolve <code>objc_msgSend</code>
@@ -77,12 +85,29 @@ public abstract class TypedMessageSender implements MessageSender {
     }
 
     /**
+     * @return True if {@link #bindStructures(Class[])} is implemented
+     */
+    protected boolean supportsStructures() {
+        return false;
+    }
+
+    /**
      * @param key   Signature key including return kind with variadic arguments promoted to <code>int</code>,
      *              <code>long</code> or <code>double</code>
      * @param fixed Number of fixed arguments excluding receiver and selector
      * @return Method handle with primitive types matching the key
      */
     protected MethodHandle bindVariadic(String key, int fixed) {
+        throw new UnsupportedOperationException();
+    }
+
+    /**
+     * @param types Return type followed by receiver, selector and argument types. Either primitive types of
+     *              {@link Signatures#type(char)} or subclasses of {@link Structure.ByValue} passed and returned as
+     *              instances of {@link Structure}
+     * @return Method handle with parameter and return types matching the types or null if not supported
+     */
+    protected MethodHandle bindStructures(Class<?>[] types) {
         throw new UnsupportedOperationException();
     }
 
@@ -96,7 +121,7 @@ public abstract class TypedMessageSender implements MessageSender {
         }
         final char returnKind = returnKind(returnType);
         if (returnKind == UNSUPPORTED) {
-            return UNHANDLED;
+            return !varArgs && isStructureByValue(returnType) ? sendStructures(returnType, receiver, selector, args) : UNHANDLED;
         }
         if (receiver == null || receiver.isNull()) {
             // Messaging nil has no effect and returns zero
@@ -118,7 +143,7 @@ public abstract class TypedMessageSender implements MessageSender {
         for (int i = 0; i < count; i++) {
             final char kind = varArgs && i >= fixed ? promote(argumentKind(args[i])) : argumentKind(args[i]);
             if (kind == UNSUPPORTED) {
-                return UNHANDLED;
+                return !varArgs && args[i] instanceof Structure.ByValue ? sendStructures(returnType, receiver, selector, args) : UNHANDLED;
             }
             signature = signature << BITS | code(kind);
         }
@@ -152,6 +177,68 @@ public abstract class TypedMessageSender implements MessageSender {
             final MethodHandle h = binder.apply(key);
             return h.asType(h.type().generic()).asSpreader(Object[].class, key.length() - 1);
         });
+    }
+
+    private static boolean isStructureByValue(final Class<?> type) {
+        return Structure.class.isAssignableFrom(type) && Structure.ByValue.class.isAssignableFrom(type);
+    }
+
+    /**
+     * Send message with structures by value in arguments or return type
+     */
+    private Object sendStructures(final Class<?> returnType, final ID receiver, final Selector selector, final Object[] args) {
+        if (!supportsStructures() || receiver == null || receiver.isNull()) {
+            // Leave messaging nil with structure return type to the generic path
+            return UNHANDLED;
+        }
+        final int count = args == null ? 0 : args.length;
+        final Class<?>[] types = new Class<?>[count + 3];
+        if (isStructureByValue(returnType)) {
+            types[0] = returnType;
+        }
+        else {
+            final char kind = returnKind(returnType);
+            if (kind == UNSUPPORTED) {
+                return UNHANDLED;
+            }
+            types[0] = Signatures.type(kind);
+        }
+        types[1] = long.class;
+        types[2] = long.class;
+        for (int i = 0; i < count; i++) {
+            if (args[i] instanceof Structure.ByValue) {
+                types[i + 3] = args[i].getClass();
+                continue;
+            }
+            final char kind = argumentKind(args[i]);
+            if (kind == UNSUPPORTED) {
+                return UNHANDLED;
+            }
+            types[i + 3] = Signatures.type(kind);
+        }
+        final Optional<MethodHandle> bound = structureHandles.computeIfAbsent(Arrays.asList(types), key -> {
+            final MethodHandle h = bindStructures(types);
+            return h == null ? Optional.empty()
+                    : Optional.of(h.asType(h.type().generic()).asSpreader(Object[].class, types.length - 1));
+        });
+        if (!bound.isPresent()) {
+            return UNHANDLED;
+        }
+        final Object[] nativeArgs = new Object[count + 2];
+        nativeArgs[0] = receiver.longValue();
+        nativeArgs[1] = selector.longValue();
+        for (int i = 0; i < count; i++) {
+            nativeArgs[i + 2] = args[i] instanceof Structure.ByValue ? args[i] : toNative(args[i]);
+        }
+        final Object result;
+        try {
+            result = (Object) bound.get().invokeExact(nativeArgs);
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable e) {
+            throw new RococoaException(e);
+        }
+        return fromNative(returnType, selector, result);
     }
 
     /**

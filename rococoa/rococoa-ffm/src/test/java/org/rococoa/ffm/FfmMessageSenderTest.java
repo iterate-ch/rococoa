@@ -33,4 +33,9 @@ public class FfmMessageSenderTest extends AbstractMessageSenderTest {
     protected boolean supportsVariadic() {
         return true;
     }
+
+    @Override
+    protected boolean supportsStructures() {
+        return true;
+    }
 }
