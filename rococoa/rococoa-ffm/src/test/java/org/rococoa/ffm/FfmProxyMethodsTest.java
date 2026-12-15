@@ -20,7 +20,9 @@
 package org.rococoa.ffm;
 
 import com.sun.jna.Callback;
+import com.sun.jna.FromNativeContext;
 import com.sun.jna.Native;
+import com.sun.jna.NativeMapped;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -29,8 +31,10 @@ import org.rococoa.ID;
 import org.rococoa.internal.OCInvocationCallbacks;
 import org.rococoa.spi.AbstractMessageSenderTest.CGPoint;
 import org.rococoa.spi.AbstractMessageSenderTest.CGRect;
+import org.rococoa.spi.CallbackTypes;
 import org.rococoa.test.RococoaTestCase;
 
+import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -80,6 +84,32 @@ public class FfmProxyMethodsTest extends RococoaTestCase {
 
         public int fails() {
             throw new IllegalStateException("Expected");
+        }
+
+        /**
+         * Type without default constructor not supported
+         */
+        public void mode(Mode mode) {
+            arg = mode;
+        }
+    }
+
+    public enum Mode implements NativeMapped {
+        on, off;
+
+        @Override
+        public Object fromNative(Object nativeValue, FromNativeContext context) {
+            return values()[(Integer) nativeValue];
+        }
+
+        @Override
+        public Object toNative() {
+            return ordinal();
+        }
+
+        @Override
+        public Class<?> nativeType() {
+            return Integer.class;
         }
     }
 
@@ -152,6 +182,43 @@ public class FfmProxyMethodsTest extends RococoaTestCase {
         }
         finally {
             Foundation.cfRelease(proxy);
+        }
+    }
+
+    @Test
+    public void testUnsupportedTypeDoesNotDisableClass() {
+        assertEquals(CallbackTypes.UNSUPPORTED, CallbackTypes.kind(Mode.class, false));
+        final ID proxy = proxy(new OCInvocationCallbacks(new Implementor()));
+        try {
+            assertTrue(FfmProxyMethods.className(proxy).startsWith("RococoaProxy_Implementor_"));
+            assertTrue(implemented(proxy, "greet:name:"));
+            assertFalse(implemented(proxy, "mode:"));
+        }
+        finally {
+            Foundation.cfRelease(proxy);
+        }
+    }
+
+    @Test
+    public void testStructureReturnedAfterCollection() {
+        // Strongly referenced as the proxy does not keep the Java object
+        final OCInvocationCallbacks callbacks = new OCInvocationCallbacks(new Implementor());
+        final ID proxy = proxy(callbacks);
+        try {
+            final CGRect rect = new CGRect();
+            rect.size.width = 100;
+            rect.size.height = 50;
+            for (int i = 0; i < 1000; i++) {
+                if (i % 100 == 0) {
+                    System.gc();
+                }
+                final CGRect inset = Foundation.send(proxy, "inset:by:", CGRect.class, rect, (double) i % 10);
+                assertEquals(100 - 2 * (i % 10), inset.size.width, 0);
+            }
+        }
+        finally {
+            Foundation.cfRelease(proxy);
+            Reference.reachabilityFence(callbacks);
         }
     }
 

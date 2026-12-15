@@ -166,13 +166,13 @@ public final class FfmProxyMethods implements ProxyMethods {
             if (method.getDeclaringClass() == Object.class) {
                 continue;
             }
+            if (!method.equals(OCInvocationCallbacks.methodForSelector(type, ProxyMethod.selector(method)))) {
+                // Not called for selector such as other overloads or types not mappable
+                continue;
+            }
             final ProxyMethod target = ProxyMethod.create(method);
             if (target == null) {
                 // Types not supported
-                continue;
-            }
-            if (!method.equals(OCInvocationCallbacks.methodForSelector(type, target.selector))) {
-                // Not called for selector such as other overloads
                 continue;
             }
             final long selector = Foundation.selector(target.selector).longValue();
@@ -338,8 +338,15 @@ public final class FfmProxyMethods implements ProxyMethods {
                     zero = Arena.global().allocate(layout);
                 }
             }
+            return new ProxyMethod(method, selector(method), kinds, returnKind, descriptor, zero);
+        }
+
+        /**
+         * @return Selector name for method
+         */
+        static String selector(final Method method) {
             final String name = method.getName().replace('_', ':');
-            return new ProxyMethod(method, types.length == 0 ? name : name + ":", kinds, returnKind, descriptor, zero);
+            return method.getParameterCount() == 0 ? name : name + ":";
         }
 
         /**
@@ -422,8 +429,11 @@ public final class FfmProxyMethods implements ProxyMethods {
                 return zero;
             }
             result.write();
-            // Copied to the return value by the upcall stub
-            return segment(result);
+            // Copied to the return value by the upcall stub after this method returns when result may already be
+            // collected and its memory freed. Memory of the copy is kept by the segment returned.
+            final MemorySegment copy = Arena.ofAuto().allocate(descriptor.returnLayout().orElseThrow());
+            MemorySegment.copy(segment(result), 0, copy, 0, copy.byteSize());
+            return copy;
         }
 
         private static MemorySegment segment(final Structure structure) {

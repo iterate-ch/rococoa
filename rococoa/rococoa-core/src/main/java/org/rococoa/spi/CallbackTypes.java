@@ -85,7 +85,14 @@ public final class CallbackTypes {
             return result ? UNSUPPORTED : 'J';
         }
         if (NativeMapped.class.isAssignableFrom(type)) {
-            final Class<?> nativeType = ((NativeMapped) newInstance(type)).nativeType();
+            final Class<?> nativeType;
+            try {
+                nativeType = ((NativeMapped) newInstance(type)).nativeType();
+            }
+            catch (RococoaException e) {
+                // No default constructor such as for enumerations
+                return UNSUPPORTED;
+            }
             if (nativeType == Float.class || nativeType == float.class) {
                 return 'F';
             }
