@@ -37,6 +37,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * Reduces a message send to a primitive native signature, looks up (or creates) a {@link MethodHandle} bound to
@@ -48,6 +50,8 @@ import java.util.function.Function;
  * The first character is the return kind, followed by the kinds of receiver, selector and arguments.
  */
 public abstract class TypedMessageSender implements MessageSender {
+
+    private static final Logger logging = Logger.getLogger("org.rococoa.spi");
 
     private static final char UNSUPPORTED = 0;
 
@@ -217,7 +221,15 @@ public abstract class TypedMessageSender implements MessageSender {
             types[i + 3] = Signatures.type(kind);
         }
         final Optional<MethodHandle> bound = structureHandles.computeIfAbsent(Arrays.asList(types), key -> {
-            final MethodHandle h = bindStructures(types);
+            final MethodHandle h;
+            try {
+                h = bindStructures(types);
+            }
+            catch (RuntimeException | LinkageError e) {
+                // Leave signatures not supported by the backend to the generic path
+                logging.log(Level.WARNING, String.format("Failure binding %s", key), e);
+                return Optional.empty();
+            }
             return h == null ? Optional.empty()
                     : Optional.of(h.asType(h.type().generic()).asSpreader(Object[].class, types.length - 1));
         });

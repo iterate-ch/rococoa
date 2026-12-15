@@ -137,6 +137,10 @@ final class StructureLayouts {
             final MemoryLayout element = member(type.getComponentType(), length > 0 ? Array.get(value, 0) : null);
             return element == null || length == 0 ? null : MemoryLayout.sequenceLayout(length, element);
         }
+        if (Structure.ByReference.class.isAssignableFrom(type)) {
+            // Nested structures by reference are pointers
+            return ValueLayout.JAVA_LONG;
+        }
         if (Structure.class.isAssignableFrom(type)) {
             // Nested structures are inlined
             final Structure nested = value != null ? (Structure) value : newInstance(type.asSubclass(Structure.class));
