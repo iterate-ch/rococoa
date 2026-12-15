@@ -40,14 +40,28 @@ public class FfmMessageSender extends TypedMessageSender {
 
     @Override
     protected MethodHandle bind(final String key) {
+        return linker.downcallHandle(function, descriptor(key));
+    }
+
+    @Override
+    protected boolean supportsVariadic() {
+        return true;
+    }
+
+    @Override
+    protected MethodHandle bindVariadic(final String key, final int fixed) {
+        // Receiver and selector precede the fixed arguments
+        return linker.downcallHandle(function, descriptor(key), Linker.Option.firstVariadicArg(2 + fixed));
+    }
+
+    private static FunctionDescriptor descriptor(final String key) {
         final MemoryLayout[] arguments = new MemoryLayout[key.length() - 1];
         for (int i = 1; i < key.length(); i++) {
             arguments[i - 1] = layout(key.charAt(i));
         }
-        final FunctionDescriptor descriptor = key.charAt(0) == 'V'
+        return key.charAt(0) == 'V'
                 ? FunctionDescriptor.ofVoid(arguments)
                 : FunctionDescriptor.of(layout(key.charAt(0)), arguments);
-        return linker.downcallHandle(function, descriptor);
     }
 
     private static MemoryLayout layout(final char kind) {

@@ -31,7 +31,9 @@ import org.rococoa.RococoaException;
 import org.rococoa.Selector;
 
 import java.lang.invoke.MethodHandle;
+import java.util.Arrays;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 
 /**
  * Reduces a message send to a primitive native signature, looks up (or creates) a {@link MethodHandle} bound to
@@ -47,6 +49,10 @@ public abstract class TypedMessageSender implements MessageSender {
     private static final char UNSUPPORTED = 0;
 
     private final ConcurrentHashMap<Long, MethodHandle> handles = new ConcurrentHashMap<>();
+    /**
+     * Handles for variadic calls by number of fixed arguments
+     */
+    private final ConcurrentHashMap<Integer, ConcurrentHashMap<Long, MethodHandle>> variadicHandles = new ConcurrentHashMap<>();
 
     /**
      * libobjc, used to resolve <code>objc_msgSend</code>
@@ -63,8 +69,28 @@ public abstract class TypedMessageSender implements MessageSender {
      */
     protected abstract MethodHandle bind(String key);
 
+    /**
+     * @return True if {@link #bindVariadic(String, int)} is implemented
+     */
+    protected boolean supportsVariadic() {
+        return false;
+    }
+
+    /**
+     * @param key   Signature key including return kind with variadic arguments promoted to <code>int</code>,
+     *              <code>long</code> or <code>double</code>
+     * @param fixed Number of fixed arguments excluding receiver and selector
+     * @return Method handle with primitive types matching the key
+     */
+    protected MethodHandle bindVariadic(String key, int fixed) {
+        throw new UnsupportedOperationException();
+    }
+
     @Override
-    public Object send(final Class<?> returnType, final ID receiver, final Selector selector, final boolean varArgs, final Object[] args) {
+    public Object send(final Class<?> returnType, final ID receiver, final Selector selector, final boolean varArgs, final Object[] arguments) {
+        // Terminate variadic arguments with nil for methods requiring nil termination not passed by callers. Additional
+        // arguments are ignored otherwise.
+        final Object[] args = varArgs && supportsVariadic() ? terminate(arguments) : arguments;
         if (selector == null) {
             return UNHANDLED;
         }
@@ -76,19 +102,21 @@ public abstract class TypedMessageSender implements MessageSender {
             // Messaging nil has no effect and returns zero
             return fromNative(returnType, selector, zero(returnKind));
         }
-        if (varArgs) {
-            // Variadic calling convention differs on arm64
+        // Fixed arguments of variadic methods are the named arguments of the selector
+        final int fixed = varArgs && supportsVariadic() ? fixedArguments(selector) : -1;
+        if (varArgs && fixed < 0) {
             return UNHANDLED;
         }
         final int count = args == null ? 0 : args.length;
-        if (count > MAX_ARGUMENTS) {
+        // Sentinel not included in fixed arguments
+        if (count > MAX_ARGUMENTS || (varArgs ? count - 1 : count) < fixed) {
             return UNHANDLED;
         }
         // First pass without side effects to decide whether we can handle the call at all. The signature is packed
         // into a long with 3 bits per kind (return kind first) so that cache hits do not allocate a key.
         long signature = code(returnKind);
         for (int i = 0; i < count; i++) {
-            final char kind = argumentKind(args[i]);
+            final char kind = varArgs && i >= fixed ? promote(argumentKind(args[i])) : argumentKind(args[i]);
             if (kind == UNSUPPORTED) {
                 return UNHANDLED;
             }
@@ -98,16 +126,10 @@ public abstract class TypedMessageSender implements MessageSender {
         nativeArgs[0] = receiver.longValue();
         nativeArgs[1] = selector.longValue();
         for (int i = 0; i < count; i++) {
-            nativeArgs[i + 2] = toNative(args[i]);
+            nativeArgs[i + 2] = varArgs && i >= fixed ? promote(toNative(args[i])) : toNative(args[i]);
         }
-        MethodHandle handle = handles.get(signature);
-        if (handle == null) {
-            handle = handles.computeIfAbsent(signature, packed -> {
-                final String key = key(packed);
-                final MethodHandle h = bind(key);
-                return h.asType(h.type().generic()).asSpreader(Object[].class, key.length() - 1);
-            });
-        }
+        final MethodHandle handle = varArgs ? handle(variadicHandles.computeIfAbsent(fixed, n -> new ConcurrentHashMap<>()),
+                signature, key -> bindVariadic(key, fixed)) : handle(handles, signature, this::bind);
         final Object result;
         try {
             result = (Object) handle.invokeExact(nativeArgs);
@@ -117,6 +139,19 @@ public abstract class TypedMessageSender implements MessageSender {
             throw new RococoaException(e);
         }
         return fromNative(returnType, selector, result);
+    }
+
+    private static MethodHandle handle(final ConcurrentHashMap<Long, MethodHandle> cache, final long signature,
+                                       final Function<String, MethodHandle> binder) {
+        final MethodHandle handle = cache.get(signature);
+        if (handle != null) {
+            return handle;
+        }
+        return cache.computeIfAbsent(signature, packed -> {
+            final String key = key(packed);
+            final MethodHandle h = binder.apply(key);
+            return h.asType(h.type().generic()).asSpreader(Object[].class, key.length() - 1);
+        });
     }
 
     /**
@@ -171,6 +206,55 @@ public abstract class TypedMessageSender implements MessageSender {
             default:
                 return null;
         }
+    }
+
+    /**
+     * @return Number of arguments in selector name or -1 if unknown
+     */
+    static int fixedArguments(final Selector selector) {
+        final String name = selector.getName();
+        if (name == null) {
+            return -1;
+        }
+        int count = 0;
+        for (int i = 0; i < name.length(); i++) {
+            if (name.charAt(i) == ':') {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private static Object[] terminate(final Object[] args) {
+        if (args == null) {
+            return new Object[1];
+        }
+        return Arrays.copyOf(args, args.length + 1);
+    }
+
+    /**
+     * Default argument promotion of C for variadic arguments
+     */
+    static char promote(final char kind) {
+        switch (kind) {
+            case 'B':
+            case 'S':
+                return 'I';
+            case 'F':
+                return 'D';
+            default:
+                return kind;
+        }
+    }
+
+    static Object promote(final Object value) {
+        if (value instanceof Byte || value instanceof Short) {
+            return ((Number) value).intValue();
+        }
+        if (value instanceof Float) {
+            return ((Float) value).doubleValue();
+        }
+        return value;
     }
 
     static char returnKind(final Class<?> type) {

@@ -34,6 +34,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.Assert.*;
+import static org.junit.Assume.assumeTrue;
 
 /**
  * Tests for {@link MessageSender} implementations of a {@link NativeBackend}.
@@ -92,6 +93,17 @@ public abstract class AbstractMessageSenderTest extends RococoaTestCase {
     private final MessageSender sender = create();
 
     protected abstract MessageSender create();
+
+    /**
+     * @return True if the sender handles variadic methods
+     */
+    protected boolean supportsVariadic() {
+        return false;
+    }
+
+    private Object sendVariadic(Class<?> returnType, ID receiver, String selector, Object... args) {
+        return sender.send(returnType, receiver, Foundation.selector(selector), true, args);
+    }
 
     private Object send(Class<?> returnType, ID receiver, String selector, Object... args) {
         return sender.send(returnType, receiver, Foundation.selector(selector), false, args);
@@ -163,8 +175,32 @@ public abstract class AbstractMessageSenderTest extends RococoaTestCase {
         final NSString string = NSString.stringWithString("Hello World");
         // Structure by value
         assertSame(MessageSender.UNHANDLED, send(CFRange.class, string.id(), "rangeOfString:", "World"));
-        // Variadic
-        assertSame(MessageSender.UNHANDLED, sender.send(ID.class, string.id(), Foundation.selector("stringWithFormat:"), true, new Object[]{"%@", string}));
+        if (!supportsVariadic()) {
+            assertSame(MessageSender.UNHANDLED, sendVariadic(ID.class, Foundation.getClass("NSString"), "stringWithFormat:", "%@", string));
+        }
+    }
+
+    @Test
+    public void testVariadic() {
+        assumeTrue(supportsVariadic());
+        final ID stringClass = Foundation.getClass("NSString");
+        // Without variadic arguments
+        assertEquals("Hello", Foundation.toString((ID) sendVariadic(ID.class, stringClass, "stringWithFormat:", "Hello")));
+        // Objects and promoted primitives
+        assertEquals("Hello World 42 -7 3 2.50 1.25 9223372036854775807", Foundation.toString((ID) sendVariadic(ID.class, stringClass,
+                "stringWithFormat:", "%@ %@ %d %hd %hhd %.2f %.2f %lld",
+                "Hello", NSString.stringWithString("World"), 42, (short) -7, (byte) 3, 2.5f, 1.25d, Long.MAX_VALUE)));
+        // Nil terminated list with first object as fixed argument
+        final ID array = (ID) sendVariadic(ID.class, Foundation.getClass("NSArray"), "arrayWithObjects:",
+                NSString.stringWithString("a"), NSString.stringWithString("b"), NSString.stringWithString("c"), null);
+        assertEquals(3L, ((NSUInteger) send(NSUInteger.class, array, "count")).longValue());
+        assertEquals("c", send(String.class, array, "lastObject"));
+        // Without nil termination
+        final ID unterminated = (ID) sendVariadic(ID.class, Foundation.getClass("NSArray"), "arrayWithObjects:",
+                NSString.stringWithString("a"), NSString.stringWithString("b"));
+        assertEquals(2L, ((NSUInteger) send(NSUInteger.class, unterminated, "count")).longValue());
+        // Too few arguments for selector
+        assertSame(MessageSender.UNHANDLED, sendVariadic(ID.class, stringClass, "stringWithFormat:"));
     }
 
     @Test

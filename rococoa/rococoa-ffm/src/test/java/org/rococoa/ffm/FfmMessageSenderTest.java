@@ -28,4 +28,9 @@ public class FfmMessageSenderTest extends AbstractMessageSenderTest {
     protected MessageSender create() {
         return new FfmMessageSender();
     }
+
+    @Override
+    protected boolean supportsVariadic() {
+        return true;
+    }
 }
