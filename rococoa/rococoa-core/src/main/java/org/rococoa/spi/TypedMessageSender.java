@@ -65,16 +65,19 @@ public abstract class TypedMessageSender implements MessageSender {
 
     @Override
     public Object send(final Class<?> returnType, final ID receiver, final Selector selector, final boolean varArgs, final Object[] args) {
-        if (varArgs) {
-            // Variadic calling convention differs on arm64
-            return UNHANDLED;
-        }
-        if (receiver == null || selector == null) {
-            // Leave messaging nil to the generic path
+        if (selector == null) {
             return UNHANDLED;
         }
         final char returnKind = returnKind(returnType);
         if (returnKind == UNSUPPORTED) {
+            return UNHANDLED;
+        }
+        if (receiver == null || receiver.isNull()) {
+            // Messaging nil has no effect and returns zero
+            return fromNative(returnType, selector, zero(returnKind));
+        }
+        if (varArgs) {
+            // Variadic calling convention differs on arm64
             return UNHANDLED;
         }
         final int count = args == null ? 0 : args.length;
@@ -146,6 +149,28 @@ public abstract class TypedMessageSender implements MessageSender {
             key.append(reversed.charAt(i));
         }
         return key.toString();
+    }
+
+    /**
+     * @return Zero value of kind as returned by <code>objc_msgSend</code> for nil receiver
+     */
+    static Object zero(final char kind) {
+        switch (kind) {
+            case 'B':
+                return (byte) 0;
+            case 'S':
+                return (short) 0;
+            case 'I':
+                return 0;
+            case 'J':
+                return 0L;
+            case 'F':
+                return 0f;
+            case 'D':
+                return 0d;
+            default:
+                return null;
+        }
     }
 
     static char returnKind(final Class<?> type) {

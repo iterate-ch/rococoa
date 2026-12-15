@@ -168,8 +168,28 @@ public abstract class AbstractMessageSenderTest extends RococoaTestCase {
     }
 
     @Test
-    public void testNilReceiverIsLeftToGenericPath() {
-        assertSame(MessageSender.UNHANDLED, sender.send(String.class, null, Foundation.selector("description"), false, null));
+    public void testNilReceiver() {
+        for (ID nil : new ID[]{null, ID.fromLong(0)}) {
+            assertNull(send(String.class, nil, "description"));
+            assertNull(send(NSString.class, nil, "lowercaseString"));
+            assertNull(send(void.class, nil, "release"));
+            assertEquals(0, send(int.class, nil, "intValue"));
+            assertEquals(0L, send(long.class, nil, "longValue"));
+            assertEquals((short) 0, send(short.class, nil, "shortValue"));
+            assertEquals(0d, (Double) send(double.class, nil, "doubleValue"), 0d);
+            assertEquals(0f, (Float) send(float.class, nil, "floatValue"), 0f);
+            assertEquals(Boolean.FALSE, send(boolean.class, nil, "isEqualToString:", "Hello"));
+            assertEquals(0L, ((NSUInteger) send(NSUInteger.class, nil, "length")).longValue());
+            assertTrue(((ID) send(ID.class, nil, "self")).isNull());
+            // Variadic
+            assertTrue(((ID) sender.send(ID.class, nil, Foundation.selector("stringWithFormat:"), true,
+                    new Object[]{"%@", "Hello"})).isNull());
+        }
         assertNull(Foundation.send(null, "description", String.class));
+    }
+
+    @Test
+    public void testNilReceiverWithUnsupportedReturnIsUnhandled() {
+        assertSame(MessageSender.UNHANDLED, send(CFRange.class, null, "rangeOfString:", "World"));
     }
 }
