@@ -291,6 +291,10 @@ public abstract class AbstractMessageSenderTest extends RococoaTestCase {
         assertEquals(-2, result.origin.y, 0);
         assertEquals(300, result.size.width, 0);
         assertEquals(400.25, result.size.height, 0);
+        // Void return
+        final ID mutable = (ID) send(ID.class, Foundation.getClass("NSMutableString"), "stringWithString:", "Hello World");
+        assertNull(send(void.class, mutable, "deleteCharactersInRange:", range(5, 6)));
+        assertEquals("Hello", send(String.class, mutable, "description"));
     }
 
     private static CFRange range(final int location, final int length) {

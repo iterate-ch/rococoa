@@ -19,8 +19,13 @@
 
 package org.rococoa.ffm;
 
+import com.sun.jna.Structure;
+import org.junit.Test;
+import org.rococoa.Foundation;
 import org.rococoa.spi.AbstractMessageSenderTest;
 import org.rococoa.spi.MessageSender;
+
+import static org.junit.Assert.assertSame;
 
 public class FfmMessageSenderTest extends AbstractMessageSenderTest {
 
@@ -37,5 +42,21 @@ public class FfmMessageSenderTest extends AbstractMessageSenderTest {
     @Override
     protected boolean supportsStructures() {
         return true;
+    }
+
+    public static class Unsupported extends Structure implements Structure.ByValue {
+        public String name;
+
+        @Override
+        protected java.util.List<String> getFieldOrder() {
+            return java.util.Collections.singletonList("name");
+        }
+    }
+
+    @Test
+    public void testStructureLayoutNotSupported() {
+        final MessageSender sender = create();
+        assertSame(MessageSender.UNHANDLED, sender.send(int.class, NSString.stringWithString("a").id(),
+                Foundation.selector("isEqual:"), false, new Object[]{new Unsupported()}));
     }
 }

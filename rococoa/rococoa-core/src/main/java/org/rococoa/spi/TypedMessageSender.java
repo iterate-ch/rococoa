@@ -201,11 +201,8 @@ public abstract class TypedMessageSender implements MessageSender {
             types[0] = returnType;
         }
         else {
-            final char kind = returnKind(returnType);
-            if (kind == UNSUPPORTED) {
-                return UNHANDLED;
-            }
-            types[0] = Signatures.type(kind);
+            // Supported as checked by caller
+            types[0] = Signatures.type(returnKind(returnType));
         }
         types[1] = long.class;
         types[2] = long.class;

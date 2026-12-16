@@ -113,16 +113,15 @@ final class StructureLayouts {
     }
 
     private static MemoryLayout member(final Structure structure, final String name) {
-        final Field field = field(structure.getClass(), name);
-        if (field == null) {
-            return null;
-        }
+        final Field field;
         final Object value;
         try {
+            // Fields of structures are public as required by JNA
+            field = structure.getClass().getField(name);
             field.setAccessible(true);
             value = field.get(structure);
         }
-        catch (IllegalAccessException | RuntimeException e) {
+        catch (ReflectiveOperationException | RuntimeException e) {
             return null;
         }
         return member(field.getType(), value);
@@ -130,12 +129,9 @@ final class StructureLayouts {
 
     private static MemoryLayout member(final Class<?> type, final Object value) {
         if (type.isArray()) {
-            if (value == null) {
-                return null;
-            }
-            final int length = Array.getLength(value);
-            final MemoryLayout element = member(type.getComponentType(), length > 0 ? Array.get(value, 0) : null);
-            return element == null || length == 0 ? null : MemoryLayout.sequenceLayout(length, element);
+            // Arrays are initialized with at least one element as required by JNA
+            final MemoryLayout element = member(type.getComponentType(), Array.get(value, 0));
+            return element == null ? null : MemoryLayout.sequenceLayout(Array.getLength(value), element);
         }
         if (Structure.ByReference.class.isAssignableFrom(type)) {
             // Nested structures by reference are pointers
@@ -178,18 +174,6 @@ final class StructureLayouts {
         }
         if (type == double.class || type == Double.class) {
             return ValueLayout.JAVA_DOUBLE;
-        }
-        return null;
-    }
-
-    private static Field field(final Class<?> type, final String name) {
-        for (Class<?> c = type; c != null && c != Structure.class; c = c.getSuperclass()) {
-            try {
-                return c.getDeclaredField(name);
-            }
-            catch (NoSuchFieldException e) {
-                // Continue with superclass
-            }
         }
         return null;
     }
