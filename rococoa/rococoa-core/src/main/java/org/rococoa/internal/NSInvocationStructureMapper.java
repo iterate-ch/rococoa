@@ -26,9 +26,10 @@ import com.sun.jna.Structure;
 import org.rococoa.RococoaException;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 class NSInvocationStructureMapper extends NSInvocationMapper {
@@ -44,10 +45,25 @@ class NSInvocationStructureMapper extends NSInvocationMapper {
             result.append('^'); // pointer to
         }
         result.append('{').append(clas.getSimpleName()).append('=');
-        for (Field f : collectStructFields(clas, new ArrayList<>())) {
+        for (Field f : collectStructFields(clas)) {
             result.append(NSInvocationMapperLookup.stringForType(f.getType()));
         }
         return result.append('}').toString();
+    }
+
+    /**
+     * @return Fields making up the native layout of the structure in the order used by JNA
+     */
+    @SuppressWarnings("unchecked")
+    static List<Field> collectStructFields(Class<? extends Structure> clas) {
+        try {
+            final Method getFields = Structure.class.getDeclaredMethod("getFields", boolean.class);
+            getFields.setAccessible(true);
+            return (List<Field>) getFields.invoke(Structure.newInstance(clas), true);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            // Same selection as JNA without applying the field order
+            return collectStructFields(clas, new ArrayList<>());
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -55,8 +71,15 @@ class NSInvocationStructureMapper extends NSInvocationMapper {
         if (clas == Structure.class) {
             return list;
         }
-        Collections.addAll(list, clas.getDeclaredFields());
-        return collectStructFields((Class<? extends Structure>) clas.getSuperclass(), list);
+        collectStructFields((Class<? extends Structure>) clas.getSuperclass(), list);
+        for (Field f : clas.getDeclaredFields()) {
+            final int modifiers = f.getModifiers();
+            if (Modifier.isStatic(modifiers) || !Modifier.isPublic(modifiers)) {
+                continue;
+            }
+            list.add(f);
+        }
+        return list;
     }
 
     @SuppressWarnings("unchecked")
