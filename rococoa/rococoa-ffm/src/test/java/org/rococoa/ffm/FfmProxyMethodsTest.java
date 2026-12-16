@@ -38,6 +38,8 @@ import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import static org.junit.Assert.*;
 import static org.junit.Assume.assumeTrue;
@@ -83,6 +85,30 @@ public class FfmProxyMethodsTest extends RococoaTestCase {
         }
 
         public int fails() {
+            throw new IllegalStateException("Expected");
+        }
+
+        /**
+         * Implemented by NSObject and therefore never called
+         */
+        public String description() {
+            return "Java";
+        }
+
+        /**
+         * Structure returned by reference not implemented on proxy class
+         */
+        public CGPoint origin() {
+            final CGPoint point = new CGPoint();
+            point.x = 1;
+            return point;
+        }
+
+        public void failsVoid() {
+            throw new IllegalStateException("Expected");
+        }
+
+        public CGRect failsRect() {
             throw new IllegalStateException("Expected");
         }
 
@@ -249,7 +275,7 @@ public class FfmProxyMethodsTest extends RococoaTestCase {
                 assertTrue(Foundation.send(proxy, "respondsToSelector:", boolean.class, Foundation.selector("hash")));
                 assertTrue(Foundation.send(proxy, "respondsToSelector:", boolean.class, Foundation.selector("isEqual:")));
                 assertFalse(Foundation.send(proxy, "respondsToSelector:", boolean.class, Foundation.selector("greet:")));
-                assertFalse(Foundation.send(proxy, "respondsToSelector:", boolean.class, Foundation.selector("description")));
+                assertFalse(Foundation.send(proxy, "respondsToSelector:", boolean.class, Foundation.selector("count")));
             }
         }
         finally {
@@ -297,6 +323,106 @@ public class FfmProxyMethodsTest extends RococoaTestCase {
         }
         finally {
             Foundation.cfRelease(proxy);
+        }
+    }
+
+    @Test
+    public void testNotImplemented() {
+        final OCInvocationCallbacks callbacks = new OCInvocationCallbacks(new Implementor());
+        final ID proxy = proxy(callbacks);
+        try {
+            // Implemented by superclass
+            assertNotEquals("Java", Foundation.send(proxy, "description", String.class));
+            // Return type not supported
+            assertFalse(implemented(proxy, "origin"));
+        }
+        finally {
+            Foundation.cfRelease(proxy);
+            Reference.reachabilityFence(callbacks);
+        }
+    }
+
+    @Test
+    public void testExceptionReturnsZeroForAllKinds() {
+        final OCInvocationCallbacks callbacks = new OCInvocationCallbacks(new Implementor());
+        final ID proxy = proxy(callbacks);
+        try {
+            assertTrue(Foundation.send(proxy, "failsVoid", ID.class).isNull());
+            assertTrue(uncaught.getCause() instanceof IllegalStateException);
+            uncaught = null;
+            final CGRect rect = Foundation.send(proxy, "failsRect", CGRect.class);
+            assertEquals(0, rect.size.width, 0);
+            assertTrue(uncaught.getCause() instanceof IllegalStateException);
+            // Exception in handler is not propagated
+            Native.setCallbackExceptionHandler((callback, e) -> {
+                throw new IllegalStateException("Expected");
+            });
+            assertEquals(0, (int) Foundation.send(proxy, "fails", int.class));
+        }
+        finally {
+            Foundation.cfRelease(proxy);
+            Reference.reachabilityFence(callbacks);
+        }
+    }
+
+    @Test
+    public void testInstanceWithoutJavaObject() {
+        final OCInvocationCallbacks callbacks = new OCInvocationCallbacks(new Implementor());
+        final ID proxy = proxy(callbacks);
+        final ID objcClass = Foundation.sendReturnsID(proxy, "class");
+        // Allocated by Objective-C and not bound to a Java object
+        final ID instance = Foundation.sendReturnsID(Foundation.sendReturnsID(objcClass, "alloc"), "init");
+        try {
+            assertNull(Foundation.send(instance, "greet:name:", String.class, "Hello", "World"));
+            assertTrue(Foundation.send(instance, "failsVoid", ID.class).isNull());
+        }
+        finally {
+            Foundation.cfRelease(instance);
+            Foundation.cfRelease(proxy);
+            Reference.reachabilityFence(callbacks);
+        }
+    }
+
+    public static class Logged {
+        public int answer() {
+            return 42;
+        }
+    }
+
+    public static class Quiet {
+        public int answer() {
+            return 7;
+        }
+    }
+
+    @Test
+    public void testLogging() {
+        final Logger logger = Logger.getLogger("org.rococoa.callback");
+        final Level level = logger.getLevel();
+        try {
+            logger.setLevel(Level.FINEST);
+            final OCInvocationCallbacks logged = new OCInvocationCallbacks(new Logged());
+            final ID proxy = proxy(logged);
+            try {
+                assertEquals(42, (int) Foundation.send(proxy, "answer", int.class));
+            }
+            finally {
+                Foundation.cfRelease(proxy);
+                Reference.reachabilityFence(logged);
+            }
+            logger.setLevel(Level.INFO);
+            final OCInvocationCallbacks quiet = new OCInvocationCallbacks(new Quiet());
+            final ID other = proxy(quiet);
+            try {
+                assertEquals(7, (int) Foundation.send(other, "answer", int.class));
+            }
+            finally {
+                Foundation.cfRelease(other);
+                Reference.reachabilityFence(quiet);
+            }
+        }
+        finally {
+            logger.setLevel(level);
         }
     }
 }

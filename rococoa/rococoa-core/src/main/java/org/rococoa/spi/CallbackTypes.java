@@ -119,7 +119,8 @@ public final class CallbackTypes {
         if (type == boolean.class || type == Boolean.class) {
             return (Byte) value != 0;
         }
-        if (type.isPrimitive() || value instanceof Number && type.isInstance(value)) {
+        if (type.isPrimitive() || type.isInstance(value)) {
+            // Boxed primitives
             return value;
         }
         if (NativeMapped.class.isAssignableFrom(type) && !NativeLong.class.isAssignableFrom(type)

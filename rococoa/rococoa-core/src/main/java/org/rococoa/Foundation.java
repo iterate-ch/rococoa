@@ -308,12 +308,19 @@ public abstract class Foundation {
      * Object is created with alloc, so is owned by the caller.
      */
     public static ID newOCProxy(OCInvocationCallbacks callbacks) {
+        return newOCProxy(callbacks, proxyMethods);
+    }
+
+    /**
+     * @param methods Methods implemented on the proxy or null to forward all messages
+     */
+    static ID newOCProxy(OCInvocationCallbacks callbacks, ProxyMethods methods) {
         final ID proxy = rococoaLibrary.proxyForJavaObject(
                 callbacks.selectorInvokedCallback,
                 callbacks.methodSignatureCallback);
-        if (proxyMethods != null) {
+        if (methods != null) {
             try {
-                proxyMethods.bind(proxy, callbacks);
+                methods.bind(proxy, callbacks);
             }
             catch (RuntimeException | LinkageError e) {
                 // Messages are still forwarded to the Java object
