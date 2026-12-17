@@ -23,6 +23,7 @@ import com.sun.jna.NativeLibrary;
 import com.sun.jna.NativeMapped;
 import com.sun.jna.NativeMappedConverter;
 import com.sun.jna.Pointer;
+import com.sun.jna.Structure;
 import org.rococoa.Foundation;
 import org.rococoa.ID;
 import org.rococoa.ObjCObject;
@@ -31,7 +32,13 @@ import org.rococoa.RococoaException;
 import org.rococoa.Selector;
 
 import java.lang.invoke.MethodHandle;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * Reduces a message send to a primitive native signature, looks up (or creates) a {@link MethodHandle} bound to
@@ -44,9 +51,20 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public abstract class TypedMessageSender implements MessageSender {
 
+    private static final Logger logging = Logger.getLogger("org.rococoa.spi");
+
     private static final char UNSUPPORTED = 0;
 
     private final ConcurrentHashMap<Long, MethodHandle> handles = new ConcurrentHashMap<>();
+    /**
+     * Handles for variadic calls by number of fixed arguments
+     */
+    private final ConcurrentHashMap<Integer, ConcurrentHashMap<Long, MethodHandle>> variadicHandles = new ConcurrentHashMap<>();
+
+    /**
+     * Handles for signatures with structures by value keyed by return and argument types
+     */
+    private final ConcurrentHashMap<List<Class<?>>, Optional<MethodHandle>> structureHandles = new ConcurrentHashMap<>();
 
     /**
      * libobjc, used to resolve <code>objc_msgSend</code>
@@ -63,31 +81,73 @@ public abstract class TypedMessageSender implements MessageSender {
      */
     protected abstract MethodHandle bind(String key);
 
+    /**
+     * @return True if {@link #bindVariadic(String, int)} is implemented
+     */
+    protected boolean supportsVariadic() {
+        return false;
+    }
+
+    /**
+     * @return True if {@link #bindStructures(Class[])} is implemented
+     */
+    protected boolean supportsStructures() {
+        return false;
+    }
+
+    /**
+     * @param key   Signature key including return kind with variadic arguments promoted to <code>int</code>,
+     *              <code>long</code> or <code>double</code>
+     * @param fixed Number of fixed arguments excluding receiver and selector
+     * @return Method handle with primitive types matching the key
+     */
+    protected MethodHandle bindVariadic(String key, int fixed) {
+        throw new UnsupportedOperationException();
+    }
+
+    /**
+     * @param types Return type followed by receiver, selector and argument types. Either primitive types of
+     *              {@link Signatures#type(char)} or subclasses of {@link Structure.ByValue} passed and returned as
+     *              instances of {@link Structure}
+     * @return Method handle with parameter and return types matching the types or null if not supported
+     */
+    protected MethodHandle bindStructures(Class<?>[] types) {
+        throw new UnsupportedOperationException();
+    }
+
     @Override
-    public Object send(final Class<?> returnType, final ID receiver, final Selector selector, final boolean varArgs, final Object[] args) {
-        if (varArgs) {
-            // Variadic calling convention differs on arm64
-            return UNHANDLED;
-        }
-        if (receiver == null || selector == null) {
-            // Leave messaging nil to the generic path
+    public Object send(final Class<?> returnType, final ID receiver, final Selector selector, final boolean varArgs, final Object[] arguments) {
+        // Terminate variadic arguments with nil for methods requiring nil termination not passed by callers. Additional
+        // arguments are ignored otherwise.
+        final Object[] args = varArgs && supportsVariadic() ? terminate(arguments) : arguments;
+        if (selector == null) {
             return UNHANDLED;
         }
         final char returnKind = returnKind(returnType);
         if (returnKind == UNSUPPORTED) {
+            return !varArgs && isStructureByValue(returnType) ? sendStructures(returnType, receiver, selector, args) : UNHANDLED;
+        }
+        if (receiver == null || receiver.isNull()) {
+            // Messaging nil has no effect and returns zero
+            return fromNative(returnType, selector, zero(returnKind));
+        }
+        // Fixed arguments of variadic methods are the named arguments of the selector
+        final int fixed = varArgs && supportsVariadic() ? fixedArguments(selector) : -1;
+        if (varArgs && fixed < 0) {
             return UNHANDLED;
         }
         final int count = args == null ? 0 : args.length;
-        if (count > MAX_ARGUMENTS) {
+        // Sentinel not included in fixed arguments
+        if (count > MAX_ARGUMENTS || (varArgs ? count - 1 : count) < fixed) {
             return UNHANDLED;
         }
         // First pass without side effects to decide whether we can handle the call at all. The signature is packed
         // into a long with 3 bits per kind (return kind first) so that cache hits do not allocate a key.
         long signature = code(returnKind);
         for (int i = 0; i < count; i++) {
-            final char kind = argumentKind(args[i]);
+            final char kind = varArgs && i >= fixed ? promote(argumentKind(args[i])) : argumentKind(args[i]);
             if (kind == UNSUPPORTED) {
-                return UNHANDLED;
+                return !varArgs && args[i] instanceof Structure.ByValue ? sendStructures(returnType, receiver, selector, args) : UNHANDLED;
             }
             signature = signature << BITS | code(kind);
         }
@@ -95,19 +155,93 @@ public abstract class TypedMessageSender implements MessageSender {
         nativeArgs[0] = receiver.longValue();
         nativeArgs[1] = selector.longValue();
         for (int i = 0; i < count; i++) {
-            nativeArgs[i + 2] = toNative(args[i]);
+            nativeArgs[i + 2] = varArgs && i >= fixed ? promote(toNative(args[i])) : toNative(args[i]);
         }
-        MethodHandle handle = handles.get(signature);
-        if (handle == null) {
-            handle = handles.computeIfAbsent(signature, packed -> {
-                final String key = key(packed);
-                final MethodHandle h = bind(key);
-                return h.asType(h.type().generic()).asSpreader(Object[].class, key.length() - 1);
-            });
-        }
+        final MethodHandle handle = varArgs ? handle(variadicHandles.computeIfAbsent(fixed, n -> new ConcurrentHashMap<>()),
+                signature, key -> bindVariadic(key, fixed)) : handle(handles, signature, this::bind);
         final Object result;
         try {
             result = (Object) handle.invokeExact(nativeArgs);
+        } catch (RuntimeException | Error e) {
+            throw e;
+        } catch (Throwable e) {
+            throw new RococoaException(e);
+        }
+        return fromNative(returnType, selector, result);
+    }
+
+    private static MethodHandle handle(final ConcurrentHashMap<Long, MethodHandle> cache, final long signature,
+                                       final Function<String, MethodHandle> binder) {
+        final MethodHandle handle = cache.get(signature);
+        if (handle != null) {
+            return handle;
+        }
+        return cache.computeIfAbsent(signature, packed -> {
+            final String key = key(packed);
+            final MethodHandle h = binder.apply(key);
+            return h.asType(h.type().generic()).asSpreader(Object[].class, key.length() - 1);
+        });
+    }
+
+    private static boolean isStructureByValue(final Class<?> type) {
+        return Structure.class.isAssignableFrom(type) && Structure.ByValue.class.isAssignableFrom(type);
+    }
+
+    /**
+     * Send message with structures by value in arguments or return type
+     */
+    private Object sendStructures(final Class<?> returnType, final ID receiver, final Selector selector, final Object[] args) {
+        if (!supportsStructures() || receiver == null || receiver.isNull()) {
+            // Leave messaging nil with structure return type to the generic path
+            return UNHANDLED;
+        }
+        final int count = args == null ? 0 : args.length;
+        final Class<?>[] types = new Class<?>[count + 3];
+        if (isStructureByValue(returnType)) {
+            types[0] = returnType;
+        }
+        else {
+            // Supported as checked by caller
+            types[0] = Signatures.type(returnKind(returnType));
+        }
+        types[1] = long.class;
+        types[2] = long.class;
+        for (int i = 0; i < count; i++) {
+            if (args[i] instanceof Structure.ByValue) {
+                types[i + 3] = args[i].getClass();
+                continue;
+            }
+            final char kind = argumentKind(args[i]);
+            if (kind == UNSUPPORTED) {
+                return UNHANDLED;
+            }
+            types[i + 3] = Signatures.type(kind);
+        }
+        final Optional<MethodHandle> bound = structureHandles.computeIfAbsent(Arrays.asList(types), key -> {
+            final MethodHandle h;
+            try {
+                h = bindStructures(types);
+            }
+            catch (RuntimeException | LinkageError e) {
+                // Leave signatures not supported by the backend to the generic path
+                logging.log(Level.WARNING, String.format("Failure binding %s", key), e);
+                return Optional.empty();
+            }
+            return h == null ? Optional.empty()
+                    : Optional.of(h.asType(h.type().generic()).asSpreader(Object[].class, types.length - 1));
+        });
+        if (!bound.isPresent()) {
+            return UNHANDLED;
+        }
+        final Object[] nativeArgs = new Object[count + 2];
+        nativeArgs[0] = receiver.longValue();
+        nativeArgs[1] = selector.longValue();
+        for (int i = 0; i < count; i++) {
+            nativeArgs[i + 2] = args[i] instanceof Structure.ByValue ? args[i] : toNative(args[i]);
+        }
+        final Object result;
+        try {
+            result = (Object) bound.get().invokeExact(nativeArgs);
         } catch (RuntimeException | Error e) {
             throw e;
         } catch (Throwable e) {
@@ -146,6 +280,77 @@ public abstract class TypedMessageSender implements MessageSender {
             key.append(reversed.charAt(i));
         }
         return key.toString();
+    }
+
+    /**
+     * @return Zero value of kind as returned by <code>objc_msgSend</code> for nil receiver
+     */
+    static Object zero(final char kind) {
+        switch (kind) {
+            case 'B':
+                return (byte) 0;
+            case 'S':
+                return (short) 0;
+            case 'I':
+                return 0;
+            case 'J':
+                return 0L;
+            case 'F':
+                return 0f;
+            case 'D':
+                return 0d;
+            default:
+                return null;
+        }
+    }
+
+    /**
+     * @return Number of arguments in selector name or -1 if unknown
+     */
+    static int fixedArguments(final Selector selector) {
+        final String name = selector.getName();
+        if (name == null) {
+            return -1;
+        }
+        int count = 0;
+        for (int i = 0; i < name.length(); i++) {
+            if (name.charAt(i) == ':') {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private static Object[] terminate(final Object[] args) {
+        if (args == null) {
+            return new Object[1];
+        }
+        return Arrays.copyOf(args, args.length + 1);
+    }
+
+    /**
+     * Default argument promotion of C for variadic arguments
+     */
+    static char promote(final char kind) {
+        switch (kind) {
+            case 'B':
+            case 'S':
+                return 'I';
+            case 'F':
+                return 'D';
+            default:
+                return kind;
+        }
+    }
+
+    static Object promote(final Object value) {
+        if (value instanceof Byte || value instanceof Short) {
+            return ((Number) value).intValue();
+        }
+        if (value instanceof Float) {
+            return ((Float) value).doubleValue();
+        }
+        return value;
     }
 
     static char returnKind(final Class<?> type) {

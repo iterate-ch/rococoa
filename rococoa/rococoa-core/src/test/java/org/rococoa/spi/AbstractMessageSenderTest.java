@@ -34,6 +34,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.Assert.*;
+import static org.junit.Assume.assumeTrue;
 
 /**
  * Tests for {@link MessageSender} implementations of a {@link NativeBackend}.
@@ -89,9 +90,60 @@ public abstract class AbstractMessageSenderTest extends RococoaTestCase {
         }
     }
 
+    public static class CGPoint extends Structure {
+        public double x;
+        public double y;
+
+        @Override
+        protected List<String> getFieldOrder() {
+            return Arrays.asList("x", "y");
+        }
+    }
+
+    public static class CGSize extends Structure {
+        public double width;
+        public double height;
+
+        @Override
+        protected List<String> getFieldOrder() {
+            return Arrays.asList("width", "height");
+        }
+    }
+
+    /**
+     * Larger than 16 bytes with nested structures
+     */
+    public static class CGRect extends Structure implements Structure.ByValue {
+        public CGPoint origin = new CGPoint();
+        public CGSize size = new CGSize();
+
+        @Override
+        protected List<String> getFieldOrder() {
+            return Arrays.asList("origin", "size");
+        }
+    }
+
     private final MessageSender sender = create();
 
     protected abstract MessageSender create();
+
+    /**
+     * @return True if the sender handles variadic methods
+     */
+    protected boolean supportsVariadic() {
+        return false;
+    }
+
+    private Object sendVariadic(Class<?> returnType, ID receiver, String selector, Object... args) {
+        return sender.send(returnType, receiver, Foundation.selector(selector), true, args);
+    }
+
+    /**
+     * @return True if the sender handles structures by value
+     */
+    protected boolean supportsStructures() {
+        return false;
+    }
 
     private Object send(Class<?> returnType, ID receiver, String selector, Object... args) {
         return sender.send(returnType, receiver, Foundation.selector(selector), false, args);
@@ -161,15 +213,101 @@ public abstract class AbstractMessageSenderTest extends RococoaTestCase {
     @Test
     public void testUnhandled() {
         final NSString string = NSString.stringWithString("Hello World");
-        // Structure by value
-        assertSame(MessageSender.UNHANDLED, send(CFRange.class, string.id(), "rangeOfString:", "World"));
-        // Variadic
-        assertSame(MessageSender.UNHANDLED, sender.send(ID.class, string.id(), Foundation.selector("stringWithFormat:"), true, new Object[]{"%@", string}));
+        if (!supportsStructures()) {
+            // Structure by value
+            assertSame(MessageSender.UNHANDLED, send(CFRange.class, string.id(), "rangeOfString:", "World"));
+        }
+        if (!supportsVariadic()) {
+            assertSame(MessageSender.UNHANDLED, sendVariadic(ID.class, Foundation.getClass("NSString"), "stringWithFormat:", "%@", string));
+        }
     }
 
     @Test
-    public void testNilReceiverIsLeftToGenericPath() {
-        assertSame(MessageSender.UNHANDLED, sender.send(String.class, null, Foundation.selector("description"), false, null));
+    public void testVariadic() {
+        assumeTrue(supportsVariadic());
+        final ID stringClass = Foundation.getClass("NSString");
+        // Without variadic arguments
+        assertEquals("Hello", Foundation.toString((ID) sendVariadic(ID.class, stringClass, "stringWithFormat:", "Hello")));
+        // Objects and promoted primitives
+        assertEquals("Hello World 42 -7 3 2.50 1.25 9223372036854775807", Foundation.toString((ID) sendVariadic(ID.class, stringClass,
+                "stringWithFormat:", "%@ %@ %d %hd %hhd %.2f %.2f %lld",
+                "Hello", NSString.stringWithString("World"), 42, (short) -7, (byte) 3, 2.5f, 1.25d, Long.MAX_VALUE)));
+        // Nil terminated list with first object as fixed argument
+        final ID array = (ID) sendVariadic(ID.class, Foundation.getClass("NSArray"), "arrayWithObjects:",
+                NSString.stringWithString("a"), NSString.stringWithString("b"), NSString.stringWithString("c"), null);
+        assertEquals(3L, ((NSUInteger) send(NSUInteger.class, array, "count")).longValue());
+        assertEquals("c", send(String.class, array, "lastObject"));
+        // Without nil termination
+        final ID unterminated = (ID) sendVariadic(ID.class, Foundation.getClass("NSArray"), "arrayWithObjects:",
+                NSString.stringWithString("a"), NSString.stringWithString("b"));
+        assertEquals(2L, ((NSUInteger) send(NSUInteger.class, unterminated, "count")).longValue());
+        // Too few arguments for selector
+        assertSame(MessageSender.UNHANDLED, sendVariadic(ID.class, stringClass, "stringWithFormat:"));
+    }
+
+    @Test
+    public void testNilReceiver() {
+        for (ID nil : new ID[]{null, ID.fromLong(0)}) {
+            assertNull(send(String.class, nil, "description"));
+            assertNull(send(NSString.class, nil, "lowercaseString"));
+            assertNull(send(void.class, nil, "release"));
+            assertEquals(0, send(int.class, nil, "intValue"));
+            assertEquals(0L, send(long.class, nil, "longValue"));
+            assertEquals((short) 0, send(short.class, nil, "shortValue"));
+            assertEquals(0d, (Double) send(double.class, nil, "doubleValue"), 0d);
+            assertEquals(0f, (Float) send(float.class, nil, "floatValue"), 0f);
+            assertEquals(Boolean.FALSE, send(boolean.class, nil, "isEqualToString:", "Hello"));
+            assertEquals(0L, ((NSUInteger) send(NSUInteger.class, nil, "length")).longValue());
+            assertTrue(((ID) send(ID.class, nil, "self")).isNull());
+            // Variadic
+            assertTrue(((ID) sender.send(ID.class, nil, Foundation.selector("stringWithFormat:"), true,
+                    new Object[]{"%@", "Hello"})).isNull());
+        }
         assertNull(Foundation.send(null, "description", String.class));
+    }
+
+    @Test
+    public void testStructures() {
+        assumeTrue(supportsStructures());
+        final NSString string = NSString.stringWithString("Hello World");
+        // Returned in registers
+        final CFRange range = (CFRange) send(CFRange.class, string.id(), "rangeOfString:", "World");
+        assertEquals(6, range.location.intValue());
+        assertEquals(5, range.length.intValue());
+        // Argument
+        assertEquals("Wor", send(String.class, string.id(), "substringWithRange:", range(6, 3)));
+        // Mixed with primitive and object arguments
+        assertEquals("Hello Earth", send(String.class, string.id(), "stringByReplacingCharactersInRange:withString:",
+                range(6, 5), "Earth"));
+        // Nested structures of floating point fields
+        final CGRect rect = new CGRect();
+        rect.origin.x = 1.5;
+        rect.origin.y = -2;
+        rect.size.width = 300;
+        rect.size.height = 400.25;
+        final ID value = (ID) send(ID.class, Foundation.getClass("NSValue"), "valueWithRect:", rect);
+        final CGRect result = (CGRect) send(CGRect.class, value, "rectValue");
+        assertEquals(1.5, result.origin.x, 0);
+        assertEquals(-2, result.origin.y, 0);
+        assertEquals(300, result.size.width, 0);
+        assertEquals(400.25, result.size.height, 0);
+        // Void return
+        final ID mutable = (ID) send(ID.class, Foundation.getClass("NSMutableString"), "stringWithString:", "Hello World");
+        assertNull(send(void.class, mutable, "deleteCharactersInRange:", range(5, 6)));
+        assertEquals("Hello", send(String.class, mutable, "description"));
+    }
+
+    private static CFRange range(final int location, final int length) {
+        final CFRange range = new CFRange();
+        range.location = new CFIndex();
+        range.location.setValue(location);
+        range.length = new CFIndex();
+        range.length.setValue(length);
+        return range;
+    }
+
+    @Test
+    public void testNilReceiverWithUnsupportedReturnIsUnhandled() {
+        assertSame(MessageSender.UNHANDLED, send(CFRange.class, null, "rangeOfString:", "World"));
     }
 }

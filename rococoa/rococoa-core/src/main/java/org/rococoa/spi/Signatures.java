@@ -50,6 +50,34 @@ public final class Signatures {
         }
     }
 
+    /**
+     * @return Kind of primitive type
+     */
+    public static char kind(final Class<?> type) {
+        if (type == void.class) {
+            return 'V';
+        }
+        if (type == byte.class) {
+            return 'B';
+        }
+        if (type == short.class) {
+            return 'S';
+        }
+        if (type == int.class) {
+            return 'I';
+        }
+        if (type == long.class) {
+            return 'J';
+        }
+        if (type == float.class) {
+            return 'F';
+        }
+        if (type == double.class) {
+            return 'D';
+        }
+        throw new IllegalArgumentException(type.getName());
+    }
+
     public static MethodType methodType(final String key) {
         final Class<?>[] parameters = new Class<?>[key.length() - 1];
         for (int i = 1; i < key.length(); i++) {
