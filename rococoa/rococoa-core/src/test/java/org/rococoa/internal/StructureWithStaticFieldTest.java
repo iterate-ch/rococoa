@@ -31,6 +31,8 @@ import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  * Structures declaring static fields (constants or fields injected by instrumentation such as JaCoCo's
@@ -68,7 +70,112 @@ public class StructureWithStaticFieldTest extends RococoaTestCase {
         }
     }
 
+    public static class Reordered extends Structure implements Structure.ByValue {
+        public double second;
+        public int first;
+
+        @Override
+        protected List<String> getFieldOrder() {
+            return Arrays.asList("first", "second");
+        }
+    }
+
+    public static class MissingField extends Structure implements Structure.ByValue {
+        public int first;
+        public int second;
+
+        @Override
+        protected List<String> getFieldOrder() {
+            return Arrays.asList("first");
+        }
+    }
+
+    public static class Base extends Structure {
+        public int base;
+        int notPublic;
+
+        public Base(int base) {
+            this.base = base;
+        }
+
+        @Override
+        protected List<String> getFieldOrder() {
+            return Arrays.asList("base");
+        }
+    }
+
+    /**
+     * No default constructor
+     */
+    public static class Derived extends Base {
+        public static int STATIC;
+        public double derived;
+
+        public Derived(int base) {
+            super(base);
+        }
+
+        @Override
+        protected List<String> getFieldOrder() {
+            return Arrays.asList("base", "derived");
+        }
+    }
+
+    @Structure.FieldOrder({"first", "second"})
+    public static class Annotated extends Structure {
+        public double second;
+        public int first;
+
+        public Annotated(int first) {
+            this.first = first;
+        }
+    }
+
+    public static class Inner extends Structure {
+        public double x;
+        public double y;
+
+        public Inner() {
+        }
+
+        public Inner(double x, double y) {
+            this.x = x;
+            this.y = y;
+        }
+
+        public static class ByReference extends Inner implements Structure.ByReference {
+        }
+
+        @Override
+        protected List<String> getFieldOrder() {
+            return Arrays.asList("x", "y");
+        }
+    }
+
+    public static class Outer extends Structure implements Structure.ByValue {
+        public int tag;
+        public Inner inner = new Inner();
+        public Inner.ByReference reference;
+
+        public Outer() {
+        }
+
+        public Outer(int tag, Inner inner) {
+            this.tag = tag;
+            this.inner = inner;
+        }
+
+        @Override
+        protected List<String> getFieldOrder() {
+            return Arrays.asList("tag", "inner", "reference");
+        }
+    }
+
     public static class Implementation {
+        public Outer swap(Outer value) {
+            return new Outer(value.tag + 1, new Inner(value.inner.y, value.inner.x));
+        }
+
         public StructWithConstant.ByValue increment(StructWithConstant.ByValue value) {
             return new StructWithConstant.ByValue(value.anInt + StructWithConstant.CONSTANT, value.aDouble * 2);
         }
@@ -86,6 +193,55 @@ public class StructureWithStaticFieldTest extends RococoaTestCase {
         assertEquals(2, fields.size());
         assertEquals("anInt", fields.get(0).getName());
         assertEquals("aDouble", fields.get(1).getName());
+    }
+
+    @Test
+    public void testFieldsInGetFieldOrder() {
+        final List<Field> fields = NSInvocationStructureMapper.collectStructFields(Reordered.class);
+        assertEquals("first", fields.get(0).getName());
+        assertEquals("second", fields.get(1).getName());
+        assertEquals("{Reordered=id}", NSInvocationMapperLookup.stringForType(Reordered.class));
+    }
+
+    @Test
+    public void testFieldOrderNotMatchingFields() {
+        try {
+            NSInvocationStructureMapper.collectStructFields(MissingField.class);
+            fail();
+        } catch (Error e) {
+            // Thrown by JNA when calculating the size
+            assertTrue(e.getMessage().contains("getFieldOrder()"));
+        }
+    }
+
+    @Test
+    public void testFallbackWithoutDefaultConstructor() {
+        final List<Field> fields = NSInvocationStructureMapper.collectStructFields(Derived.class);
+        assertEquals(2, fields.size());
+        assertEquals("base", fields.get(0).getName());
+        assertEquals("derived", fields.get(1).getName());
+    }
+
+    @Test
+    public void testFallbackWithFieldOrderAnnotation() {
+        final List<Field> fields = NSInvocationStructureMapper.collectStructFields(Annotated.class);
+        assertEquals(2, fields.size());
+        assertEquals("first", fields.get(0).getName());
+        assertEquals("second", fields.get(1).getName());
+    }
+
+    @Test
+    public void testNestedStructureInline() {
+        assertEquals("{Outer=i{Inner=dd}^{ByReference=dd}}", NSInvocationMapperLookup.stringForType(Outer.class));
+    }
+
+    @Test
+    public void testPassAndReturnNestedStructureToProxiedJavaMethod() {
+        final ObjCObject proxy = Rococoa.proxy(new Implementation());
+        final Outer result = Foundation.send(proxy.id(), "swap:", Outer.class, new Outer(41, new Inner(1.5, 2.5)));
+        assertEquals(42, result.tag);
+        assertEquals(2.5, result.inner.x, 0);
+        assertEquals(1.5, result.inner.y, 0);
     }
 
     @Test
