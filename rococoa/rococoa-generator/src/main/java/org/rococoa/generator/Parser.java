@@ -49,14 +49,17 @@ public final class Parser {
     private final Map<String, JType> structs = new HashMap<>();
     private TypeMapper mapper;
 
-    public Model parse(final String sdk, final String deploymentTarget) throws IOException {
+    /**
+     * @param arch Architecture of target such as <code>arm64</code> or <code>x86_64</code>
+     */
+    public Model parse(final String sdk, final String arch, final String deploymentTarget) throws IOException {
         final Path source = Files.createTempFile("rococoa", ".m");
         try {
             Files.writeString(source, "#import <Foundation/Foundation.h>\n#import <AppKit/AppKit.h>\n");
             final String[] args = {
                     "-x", "objective-c",
                     "-isysroot", sdk,
-                    "-target", "arm64-apple-macos" + deploymentTarget,
+                    "-target", arch + "-apple-macos" + deploymentTarget,
                     "-fno-objc-arc"
             };
             final Pointer index = lib.clang_createIndex(0, 0);
