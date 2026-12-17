@@ -185,6 +185,14 @@ public final class Model {
     public final List<Function> functions = new ArrayList<>();
     public final Map<String, Struct> structs = new LinkedHashMap<>();
     /**
+     * Values on x86_64 of enumeration constants differing from arm64 by name
+     */
+    public final Map<String, Long> x86Constants = new LinkedHashMap<>();
+    /**
+     * Java literals on x86_64 of global constants differing from arm64 by name
+     */
+    public final Map<String, String> x86Globals = new LinkedHashMap<>();
+    /**
      * Declarations skipped with reason
      */
     public final List<String> skipped = new ArrayList<>();

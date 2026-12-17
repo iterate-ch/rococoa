@@ -25,6 +25,10 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Generates the mappings for Foundation and AppKit into the <code>rococoa-foundation</code> and
@@ -32,6 +36,8 @@ import java.nio.file.Paths;
  * <p>
  * Usage: <code>Generator &lt;project directory&gt; [SDK path]</code>. The SDK defaults to the result of
  * <code>xcrun --show-sdk-path</code>. Set the system property <code>libclang.path</code> to use a different libclang.
+ * <p>
+ * Headers are parsed for arm64 and x86_64. Constants with values differing by architecture are initialized at runtime.
  */
 public final class Generator {
 
@@ -46,13 +52,18 @@ public final class Generator {
             System.exit(1);
         }
         final Path project = Paths.get(args[0]).toAbsolutePath().normalize();
-        final String sdk = args.length > 1 ? args[1] : xcrun();
-        System.out.printf("Parsing headers in %s%n", sdk);
-        final Model model = new Parser().parse(sdk, DEPLOYMENT_TARGET);
+        final String sdk = args.length > 1 ? args[1] : run("xcrun", "--sdk", "macosx", "--show-sdk-path");
+        final Emitter.Provenance provenance = new Emitter.Provenance(sdkName(sdk), xcodeVersion());
+        System.out.printf("Parsing headers in %s (%s, Xcode %s)%n", sdk, provenance.sdk(), provenance.xcode());
+        final Model model = new Parser().parse(sdk, "arm64", DEPLOYMENT_TARGET);
         System.out.printf("Parsed %d classes, %d protocols, %d categories, %d enums, %d globals, %d functions, %d structs%n",
                 model.classes.size(), model.protocols.size(), model.categories.size(), model.enums.size(),
                 model.globals.size(), model.functions.size(), model.structs.size());
-        final Emitter emitter = new Emitter(model, project, sdkVersion(sdk));
+        // Values of some constants depend on the architecture such as with TARGET_ABI_USES_IOS_VALUES
+        compare(model, new Parser().parse(sdk, "x86_64", DEPLOYMENT_TARGET));
+        System.out.printf("Found %d enumeration constants and %d global constants with values differing on x86_64%n",
+                model.x86Constants.size(), model.x86Globals.size());
+        final Emitter emitter = new Emitter(model, project, provenance);
         emitter.emit();
         final Path report = project.resolve("rococoa-generator/target/skipped.txt");
         Files.createDirectories(report.getParent());
@@ -60,27 +71,79 @@ public final class Generator {
         System.out.printf("Wrote %d files. Skipped declarations listed in %s%n", emitter.count(), report);
     }
 
-    private static String xcrun() throws IOException, InterruptedException {
-        final Process process = new ProcessBuilder("xcrun", "--sdk", "macosx", "--show-sdk-path").start();
-        try(InputStream in = process.getInputStream()) {
-            final String path = new String(in.readAllBytes(), StandardCharsets.UTF_8).trim();
-            if(process.waitFor() != 0 || path.isEmpty()) {
-                throw new IOException("Failure running xcrun");
+    /**
+     * Record constants of model with values differing in x86_64
+     */
+    static void compare(final Model model, final Model x86) {
+        final Map<String, Long> constants = new HashMap<>();
+        for(Model.Enum e : x86.enums) {
+            for(Model.Constant c : e.constants) {
+                constants.put(c.name(), c.value());
             }
-            return path;
+        }
+        for(Model.Enum e : model.enums) {
+            for(Model.Constant c : e.constants) {
+                final Long value = constants.get(c.name());
+                if(value != null && value != c.value()) {
+                    model.x86Constants.put(c.name(), value);
+                }
+            }
+        }
+        final Map<String, String> globals = new HashMap<>();
+        for(Model.Global g : x86.globals) {
+            if(g.value() != null) {
+                globals.put(g.name(), g.value());
+            }
+        }
+        for(Model.Global g : model.globals) {
+            final String value = globals.get(g.name());
+            if(g.value() != null && value != null && !value.equals(g.value())) {
+                model.x86Globals.put(g.name(), value);
+            }
         }
     }
 
-    private static String sdkVersion(final String sdk) {
+    private static String run(final String... command) throws IOException, InterruptedException {
+        final Process process = new ProcessBuilder(command).redirectError(ProcessBuilder.Redirect.DISCARD).start();
+        try(InputStream in = process.getInputStream()) {
+            final String output = new String(in.readAllBytes(), StandardCharsets.UTF_8).trim();
+            if(process.waitFor() != 0 || output.isEmpty()) {
+                throw new IOException("Failure running " + String.join(" ", command));
+            }
+            return output;
+        }
+    }
+
+    /**
+     * @return Canonical name of SDK such as <code>macosx26.2</code>
+     */
+    private static String sdkName(final String sdk) {
         try {
             final String settings = Files.readString(Paths.get(sdk, "SDKSettings.json"));
-            final java.util.regex.Matcher m = java.util.regex.Pattern.compile("\"Version\"\\s*:\\s*\"([^\"]+)\"").matcher(settings);
+            final Matcher m = Pattern.compile("\"CanonicalName\"\\s*:\\s*\"([^\"]+)\"").matcher(settings);
             if(m.find()) {
                 return m.group(1);
             }
         }
         catch(IOException e) {
             // Ignore
+        }
+        return "unknown";
+    }
+
+    /**
+     * @return Version and build of Xcode such as <code>26.3 (17C529)</code>
+     */
+    private static String xcodeVersion() {
+        try {
+            final String output = run("xcodebuild", "-version");
+            final Matcher m = Pattern.compile("Xcode (\\S+)\\s+Build version (\\S+)").matcher(output);
+            if(m.find()) {
+                return String.format("%s (%s)", m.group(1), m.group(2));
+            }
+        }
+        catch(IOException | InterruptedException e) {
+            // Command line tools only
         }
         return "unknown";
     }
