@@ -26,12 +26,20 @@ import com.sun.jna.Structure;
 import org.rococoa.RococoaException;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 class NSInvocationStructureMapper extends NSInvocationMapper {
+
+    private static final Logger logging = Logger.getLogger("org.rococoa");
 
     @SuppressWarnings("unchecked")
     public NSInvocationStructureMapper(Class<?> type) {
@@ -39,15 +47,65 @@ class NSInvocationStructureMapper extends NSInvocationMapper {
     }
 
     private static String encodeStruct(Class<? extends Structure> clas) {
-        StringBuilder result = new StringBuilder();
         if (!(Structure.ByValue.class.isAssignableFrom(clas))) {
-            result.append('^'); // pointer to
+            return '^' + encodeLayout(clas); // pointer to
         }
+        return encodeLayout(clas);
+    }
+
+    /**
+     * @return Encoding of the structure laid out inline
+     */
+    @SuppressWarnings("unchecked")
+    private static String encodeLayout(Class<? extends Structure> clas) {
+        StringBuilder result = new StringBuilder();
         result.append('{').append(clas.getSimpleName()).append('=');
-        for (Field f : collectStructFields(clas, new ArrayList<>())) {
-            result.append(NSInvocationMapperLookup.stringForType(f.getType()));
+        for (Field f : collectStructFields(clas)) {
+            final Class<?> type = f.getType();
+            if (Structure.class.isAssignableFrom(type)) {
+                // JNA lays out nested structures inline unless declared by reference
+                if (Structure.ByReference.class.isAssignableFrom(type)) {
+                    result.append('^');
+                }
+                result.append(encodeLayout((Class<? extends Structure>) type));
+            } else {
+                result.append(NSInvocationMapperLookup.stringForType(type));
+            }
         }
         return result.append('}').toString();
+    }
+
+    /**
+     * @return Fields making up the native layout of the structure in the order used by JNA
+     */
+    @SuppressWarnings("unchecked")
+    static List<Field> collectStructFields(Class<? extends Structure> clas) {
+        final Structure instance;
+        final Method getFields;
+        try {
+            instance = Structure.newInstance(clas);
+            getFields = Structure.class.getDeclaredMethod("getFields", boolean.class);
+            getFields.setAccessible(true);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            // Such as no public default constructor or JNA in a named module not opened to Rococoa
+            final List<Field> fields = collectStructFields(clas, new ArrayList<>());
+            final Structure.FieldOrder order = clas.getAnnotation(Structure.FieldOrder.class);
+            if (order != null) {
+                final List<String> names = Arrays.asList(order.value());
+                fields.sort(Comparator.comparingInt(f -> names.indexOf(f.getName())));
+            } else if (fields.size() > 1) {
+                logging.log(Level.WARNING, String.format("Assuming declaration order for fields of %s", clas), e);
+            }
+            return fields;
+        }
+        try {
+            return (List<Field>) getFields.invoke(instance, true);
+        } catch (InvocationTargetException e) {
+            // Invalid field declarations are already reported by JNA when creating the instance
+            throw new RococoaException(String.format("Invalid structure %s", clas), e.getCause());
+        } catch (IllegalAccessException e) {
+            throw new RococoaException(e);
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -55,8 +113,15 @@ class NSInvocationStructureMapper extends NSInvocationMapper {
         if (clas == Structure.class) {
             return list;
         }
-        Collections.addAll(list, clas.getDeclaredFields());
-        return collectStructFields((Class<? extends Structure>) clas.getSuperclass(), list);
+        collectStructFields((Class<? extends Structure>) clas.getSuperclass(), list);
+        for (Field f : clas.getDeclaredFields()) {
+            final int modifiers = f.getModifiers();
+            if (Modifier.isStatic(modifiers) || !Modifier.isPublic(modifiers)) {
+                continue;
+            }
+            list.add(f);
+        }
+        return list;
     }
 
     @SuppressWarnings("unchecked")
