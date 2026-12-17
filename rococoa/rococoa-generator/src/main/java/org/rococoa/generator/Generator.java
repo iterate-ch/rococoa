@@ -31,8 +31,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Generates the mappings for Foundation and AppKit into the <code>rococoa-foundation</code> and
- * <code>rococoa-appkit</code> modules.
+ * Generates the mappings for each {@link Model.Framework} such as Foundation and AppKit into its module such as
+ * <code>rococoa-foundation</code> and <code>rococoa-appkit</code>.
  * <p>
  * Usage: <code>Generator &lt;project directory&gt; [SDK path]</code>. The SDK defaults to the result of
  * <code>xcrun --show-sdk-path</code>. Set the system property <code>libclang.path</code> to use a different libclang.

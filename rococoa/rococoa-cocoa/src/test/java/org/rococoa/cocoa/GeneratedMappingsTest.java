@@ -21,6 +21,7 @@ package org.rococoa.cocoa;
 
 import com.sun.jna.Library;
 import com.sun.jna.Native;
+import com.sun.jna.NativeLibrary;
 import com.sun.jna.Pointer;
 import com.sun.jna.ptr.IntByReference;
 import org.junit.Test;
@@ -99,6 +100,11 @@ public class GeneratedMappingsTest extends RococoaTestCase {
         }
     }
 
+    private static final String LIBRARIES = "# Libraries: ";
+
+    /**
+     * Read entries loading frameworks declaring the classes listed
+     */
     private static List<Entry> entries() throws IOException {
         final List<Entry> entries = new ArrayList<>();
         try(InputStream in = GeneratedMappingsTest.class.getResourceAsStream("generated-selectors.txt")) {
@@ -106,7 +112,12 @@ public class GeneratedMappingsTest extends RococoaTestCase {
             final BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
             String line;
             while((line = reader.readLine()) != null) {
-                if(!line.isEmpty() && !line.startsWith("#")) {
+                if(line.startsWith(LIBRARIES)) {
+                    for(String library : line.substring(LIBRARIES.length()).split(" ")) {
+                        NativeLibrary.getInstance(library);
+                    }
+                }
+                else if(!line.isEmpty() && !line.startsWith("#")) {
                     entries.add(new Entry(line));
                 }
             }

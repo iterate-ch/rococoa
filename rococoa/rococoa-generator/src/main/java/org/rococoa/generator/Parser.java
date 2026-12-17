@@ -32,7 +32,7 @@ import java.util.Map;
 import static org.rococoa.generator.LibClang.*;
 
 /**
- * Reads the declarations of the Foundation and AppKit headers into the {@link Model}
+ * Reads the declarations of the headers of {@link Model.Framework} into the {@link Model}
  */
 public final class Parser {
 
@@ -55,7 +55,11 @@ public final class Parser {
     public Model parse(final String sdk, final String arch, final String deploymentTarget) throws IOException {
         final Path source = Files.createTempFile("rococoa", ".m");
         try {
-            Files.writeString(source, "#import <Foundation/Foundation.h>\n#import <AppKit/AppKit.h>\n");
+            final StringBuilder imports = new StringBuilder();
+            for(Model.Framework f : Model.Framework.values()) {
+                imports.append("#import <").append(f.header()).append(">\n");
+            }
+            Files.writeString(source, imports.toString());
             final String[] args = {
                     "-x", "objective-c",
                     "-isysroot", sdk,
@@ -63,6 +67,8 @@ public final class Parser {
                     "-fno-objc-arc"
             };
             final Pointer index = lib.clang_createIndex(0, 0);
+            // Signal handlers installed for crash recovery break implicit null checks of the JVM
+            lib.clang_toggleCrashRecovery(0);
             final Pointer tu = lib.clang_parseTranslationUnit(index, source.toString(), args, args.length, null, 0,
                     CXTranslationUnit_SkipFunctionBodies);
             if(null == tu) {
@@ -81,7 +87,7 @@ public final class Parser {
                 if(null == framework) {
                     continue;
                 }
-                if(c.kind == CXCursor_ObjCInterfaceDecl && isDefinition(c)) {
+                if(c.kind == CXCursor_ObjCInterfaceDecl && isDefinition(c) && framework.includes(Clang.spelling(c))) {
                     final String name = Clang.spelling(c);
                     classes.put(name, JType.of(framework.javaPackage, name));
                     classFrameworks.put(name, framework);
@@ -90,7 +96,8 @@ public final class Parser {
             mapper = new TypeMapper(classes, structs);
             for(CXCursor.ByValue c : decls) {
                 final Model.Framework framework = framework(c);
-                if(null != framework && c.kind == CXCursor_StructDecl && lib.clang_isCursorDefinition(c) != 0) {
+                if(null != framework && c.kind == CXCursor_StructDecl && lib.clang_isCursorDefinition(c) != 0
+                        && framework.includes(Clang.spelling(c))) {
                     struct(c, framework);
                 }
             }
@@ -98,6 +105,10 @@ public final class Parser {
             for(CXCursor.ByValue c : decls) {
                 final Model.Framework framework = framework(c);
                 if(null == framework) {
+                    continue;
+                }
+                if(c.kind != CXCursor_EnumDecl && c.kind != CXCursor_ObjCCategoryDecl && !framework.includes(Clang.spelling(c))) {
+                    // Excluded by prefix filter of framework
                     continue;
                 }
                 switch(c.kind) {
@@ -145,11 +156,10 @@ public final class Parser {
         if(null == file) {
             return null;
         }
-        if(file.contains("/Foundation.framework/")) {
-            return Model.Framework.FOUNDATION;
-        }
-        if(file.contains("/AppKit.framework/")) {
-            return Model.Framework.APPKIT;
+        for(Model.Framework f : Model.Framework.values()) {
+            if(file.contains("/" + f.library + ".framework/")) {
+                return f;
+            }
         }
         if(file.endsWith("/usr/include/objc/NSObject.h")) {
             return Model.Framework.FOUNDATION;
@@ -416,8 +426,13 @@ public final class Parser {
         }
         final boolean wide = lib.clang_Type_getSizeOf(canonical) > 4;
         final Model.Enum e = new Model.Enum(name, framework, header(c), wide, Clang.availability(c));
+        // Include all constants of enumeration with name included by prefix filter
+        final boolean all = name != null && framework.includes(name);
         for(CXCursor.ByValue child : Clang.children(c)) {
             if(child.kind != CXCursor_EnumConstantDecl) {
+                continue;
+            }
+            if(!all && !framework.includes(Clang.spelling(child))) {
                 continue;
             }
             if(Clang.isUnavailable(child)) {
@@ -544,7 +559,29 @@ public final class Parser {
             model.skipped.add(String.format("Function %s: %s", signature, unsupported));
             return;
         }
-        model.functions.add(new Model.Function(name, framework, returnType, params, Clang.availability(c), signature.toString()));
+        model.functions.add(new Model.Function(name, framework, returnType, params, Clang.availability(c), signature.toString(),
+                isRetained(c, name)));
+    }
+
+    /**
+     * @return True for functions returning a Core Foundation reference owned by the caller directly or in an out
+     * parameter following the Create Rule with <code>Create</code> or <code>Copy</code> in the name
+     */
+    private static boolean isRetained(final CXCursor.ByValue c, final String name) {
+        // Attribute cf_returns_retained is not exposed by libclang
+        if(!name.contains("Create") && !name.contains("Copy")) {
+            return false;
+        }
+        if(TypeMapper.isReference(lib.clang_getCursorResultType(c))) {
+            return true;
+        }
+        for(int i = 0; i < lib.clang_Cursor_getNumArguments(c); i++) {
+            final CXType.ByValue t = Clang.strip(lib.clang_getCursorType(lib.clang_Cursor_getArgument(c, i)));
+            if(t.kind == CXType_Pointer && TypeMapper.isReference(lib.clang_getPointeeType(t))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void struct(final CXCursor.ByValue c, final Model.Framework framework) {
