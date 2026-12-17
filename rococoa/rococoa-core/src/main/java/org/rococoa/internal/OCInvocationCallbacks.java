@@ -36,6 +36,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import com.sun.jna.Memory;
+import com.sun.jna.Native;
 import com.sun.jna.Pointer;
 
 /**
@@ -113,6 +114,13 @@ public class OCInvocationCallbacks {
         this.javaObject = javaObject;
     }
 
+    /**
+     * @return Java object messages to the Objective-C proxy are forwarded to
+     */
+    public Object getJavaObject() {
+        return javaObject;
+    }
+
     protected String methodSignatureForSelector(String selectorName) {
         Method method = methodForSelector(selectorName);
         return method == null ?
@@ -139,6 +147,16 @@ public class OCInvocationCallbacks {
     }
 
     protected Method methodForSelector(String selectorName) {
+        return methodForSelector(javaObject.getClass(), selectorName);
+    }
+
+    /**
+     * @param type         Class of Java object
+     * @param selectorName Selector sent to the Objective-C proxy
+     * @return Public method of type with name and number of parameters matching selector and types mappable to
+     * Objective-C or null
+     */
+    public static Method methodForSelector(Class<?> type, String selectorName) {
         if (null == selectorName) {
             logging.severe("methodForSelector called with null selectorName");
             return null;
@@ -146,7 +164,7 @@ public class OCInvocationCallbacks {
         int parameterCount = countColons(selectorName);
         String methodName = methodNameForSelector(selectorName);
         try {
-            Method[] methods = javaObject.getClass().getMethods();
+            Method[] methods = type.getMethods();
             for (Method method : methods) {
                 if (method.getName().equals(methodName) && method.getParameterTypes().length == parameterCount) {
                     boolean match = true;
@@ -166,7 +184,7 @@ public class OCInvocationCallbacks {
                     }
                 }
             }
-            logging.fine("No method " + methodName + " for selector: " + selectorName + " in: " + javaObject);
+            logging.fine("No method " + methodName + " for selector: " + selectorName + " in: " + type);
             return null;
         } catch (Exception e) {
             logging.log(Level.SEVERE, "Exception finding methodForSelector", e);
@@ -177,7 +195,7 @@ public class OCInvocationCallbacks {
     /**
      * @see "http://developer.apple.com/documentation/Cocoa/Conceptual/ObjectiveC/Articles/chapter_13_section_9.html"
      */
-    protected String ocMethodSignatureAsString(Method method) {
+    public static String ocMethodSignatureAsString(Method method) {
         StringBuilder result = new StringBuilder();
         result.append(stringForType(method.getReturnType()));
         result.append("@:"); // self and cmd - id and selector
@@ -210,10 +228,32 @@ public class OCInvocationCallbacks {
                         method.getName(), selectorName, typeToReturnToObjC));
             }
             Object[] marshalledArgs = argsForFrom(method, invocation, nsMethodSignature);
-            method.setAccessible(true); // needed if implementation is an anonymous subclass of Object
-            Object result  = method.invoke(o, marshalledArgs);
-            fillInReferences(marshalledArgs);
+            Object result = invoke(selectorName, method, marshalledArgs);
             putResultIntoInvocation(invocation, typeToReturnToObjC, method.getReturnType(), result);
+        } catch (RococoaException e) {
+            throw e;
+        } catch (Exception e) {
+            logging.log(Level.SEVERE, "Exception calling method for selector " + selectorName, e);
+            throw new RococoaException("Exception calling method for selector " + selectorName, e);
+        }
+    }
+
+    /**
+     * Invoke method on the Java object and write objects set in {@link ObjCObjectByReference} arguments back to
+     * native memory
+     *
+     * @param selectorName Selector sent to the Objective-C proxy
+     * @param method       Method returned by {@link #methodForSelector(Class, String)}
+     * @param args         Arguments converted to the parameter types of method
+     * @return Result of method
+     * @throws RococoaException Exception thrown by method
+     */
+    public Object invoke(String selectorName, Method method, Object[] args) {
+        try {
+            method.setAccessible(true); // needed if implementation is an anonymous subclass of Object
+            Object result = method.invoke(javaObject, args);
+            fillInReferences(args);
+            return result;
         } catch (InvocationTargetException e) {
             logging.log(Level.SEVERE, "Exception calling method for selector " + selectorName, e);
             throw new RococoaException("Exception calling method for selector " + selectorName, e.getCause());
@@ -223,7 +263,15 @@ public class OCInvocationCallbacks {
         }
     }
 
-    private String methodNameForSelector(String selectorName) {
+    /**
+     * Report exception thrown when calling back from native code that cannot be propagated to the caller. Same as
+     * for exceptions thrown in {@link #selectorInvokedCallback}.
+     */
+    public void uncaughtException(Throwable e) {
+        Native.getCallbackExceptionHandler().uncaughtException(selectorInvokedCallback, e);
+    }
+
+    private static String methodNameForSelector(String selectorName) {
         String candidate =  selectorName.replaceAll(":", "_");
         return candidate.endsWith("_") ?
                 candidate.substring(0, candidate.length() - 1) :
@@ -304,7 +352,7 @@ public class OCInvocationCallbacks {
         return mapper == null ? null : mapper.bufferForResult(methodCallResult);
     }
 
-    private int countColons(String selectorName) {
+    private static int countColons(String selectorName) {
         int result = 0;
         for (int i = 0; i < selectorName.length(); i++) {
             if (selectorName.charAt(i) == ':') {
@@ -314,7 +362,7 @@ public class OCInvocationCallbacks {
         return result;
     }
 
-    private String stringForType(Class<?> clas) {
+    private static String stringForType(Class<?> clas) {
         NSInvocationMapper result = NSInvocationMapperLookup.mapperForType(clas);
         if (result == null) {
             logging.warning("Unable to give Objective-C type string for Java type " + clas);
