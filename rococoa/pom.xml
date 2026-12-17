@@ -4,7 +4,7 @@
     <groupId>org.rococoa</groupId>
     <artifactId>rococoa-parent</artifactId>
     <packaging>pom</packaging>
-    <version>0.10.3-SNAPSHOT</version>
+    <version>0.11.1-SNAPSHOT</version>
     <name>Rococoa Parent Project</name>
     <url>https://github.com/iterate-ch/rococoa</url>
 
@@ -20,11 +20,14 @@
     </properties>
 
     <modules>
+        <module>rococoa-appkit</module>
         <module>rococoa-cocoa</module>
         <module>rococoa-core</module>
         <module>rococoa-core/dylib</module>
         <module>rococoa-direct</module>
         <module>rococoa-ffm</module>
+        <module>rococoa-foundation</module>
+        <module>rococoa-generator</module>
     </modules>
 
     <developers>
@@ -135,6 +138,16 @@
             </dependency>
             <dependency>
                 <groupId>org.rococoa</groupId>
+                <artifactId>rococoa-foundation</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.rococoa</groupId>
+                <artifactId>rococoa-appkit</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.rococoa</groupId>
                 <artifactId>rococoa-core</artifactId>
                 <type>test-jar</type>
                 <version>${project.version}</version>
@@ -231,7 +244,7 @@
                 </plugin>
                 <plugin>
                     <artifactId>maven-surefire-plugin</artifactId>
-                    <version>3.6.1</version>
+                    <version>3.7.0</version>
                 </plugin>
                 <plugin>
                     <artifactId>maven-install-plugin</artifactId>

@@ -57,6 +57,8 @@ public final class FfmFoundationFunctions implements FoundationFunctions {
             FunctionDescriptor.of(JAVA_LONG, JAVA_LONG));
     private static final MethodHandle OBJC_GET_CLASS = downcall("objc_getClass",
             FunctionDescriptor.of(JAVA_LONG, ADDRESS));
+    private static final MethodHandle OBJECT_GET_CLASS = downcall("object_getClass",
+            FunctionDescriptor.of(JAVA_LONG, JAVA_LONG));
     private static final MethodHandle SEL_REGISTER_NAME = downcall("sel_registerName",
             FunctionDescriptor.of(JAVA_LONG, ADDRESS));
 
@@ -140,6 +142,15 @@ public final class FfmFoundationFunctions implements FoundationFunctions {
     public long objc_getClass(final String name) {
         try (Arena arena = Arena.ofConfined()) {
             return (long) OBJC_GET_CLASS.invokeExact(arena.allocateFrom(name));
+        } catch (Throwable e) {
+            throw wrap(e);
+        }
+    }
+
+    @Override
+    public long object_getClass(final long object) {
+        try {
+            return (long) OBJECT_GET_CLASS.invokeExact(object);
         } catch (Throwable e) {
             throw wrap(e);
         }

@@ -22,14 +22,12 @@ package org.rococoa.internal;
 import com.sun.jna.Pointer;
 import org.rococoa.*;
 
-import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.concurrent.Callable;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -63,15 +61,12 @@ public class ObjCObjectInvocationHandler implements InvocationHandler {
 
     private ID ocInstance;
     private final String javaClassName;
-    private final boolean invokeAllMethodsOnMainThread;
     private final boolean releaseOnFinalize;
     private volatile boolean finalized;
 
     public ObjCObjectInvocationHandler(final ID ocInstance, Class<? extends ObjCObject> javaClass, boolean retain) {
         this.ocInstance = ocInstance;
         javaClassName = javaClass.getSimpleName();
-        invokeAllMethodsOnMainThread = shouldInvokeMethodsOnMainThread(javaClass);
-        releaseOnFinalize = shouldReleaseInFinalize(javaClass);
 
         if (logging.isLoggable(Level.FINEST)) {
             CFIndex retainCount = Foundation.cfGetRetainCount(ocInstance);
@@ -82,24 +77,23 @@ public class ObjCObjectInvocationHandler implements InvocationHandler {
         if (ocInstance.isNull()) {
             throw new NullPointerException();
         }
+        releaseOnFinalize = !isAutoreleasePool(ocInstance);
 
         if (retain) {
-            if (callAcrossToMainThread()) {
-                Foundation.runOnMainThread(() -> Foundation.cfRetain(ocInstance));
-            } else {
-                Foundation.cfRetain(ocInstance);
-            }
+            Foundation.cfRetain(ocInstance);
         }
     }
 
-    private boolean shouldReleaseInFinalize(Class<? extends ObjCObject> javaClass) {
-        // Almost everything should be released in finalize, except wrappers for
-        // NSAutoreleasePool.
-        ReleaseInFinalize annotation = javaClass.getAnnotation(ReleaseInFinalize.class);
-        if (annotation == null) {
-            return true;
-        }
-        return annotation.value();
+    private static final class AutoreleasePoolClass {
+        static final ID ID = Foundation.getClass("NSAutoreleasePool");
+    }
+
+    /**
+     * Autorelease pools are released when drained, or when an enclosing pool is drained or the thread exits. They
+     * must never be released again when the wrapper is finalized which would also happen on the finalizer thread.
+     */
+    private static boolean isAutoreleasePool(final ID ocInstance) {
+        return Foundation.classOf(ocInstance).equals(AutoreleasePoolClass.ID);
     }
 
     @Override
@@ -108,13 +102,9 @@ public class ObjCObjectInvocationHandler implements InvocationHandler {
             return;
         }
         try {
-            if (callAcrossToMainThread()) {
-                Foundation.runOnMainThread(() -> release());
-            } else {
-                AutoreleaseBatcher autoreleaseBatcher = AutoreleaseBatcher.forThread(FINALIZE_AUTORELEASE_BATCH_SIZE);
-                release();
-                autoreleaseBatcher.operate();
-            }
+            AutoreleaseBatcher autoreleaseBatcher = AutoreleaseBatcher.forThread(FINALIZE_AUTORELEASE_BATCH_SIZE);
+            release();
+            autoreleaseBatcher.operate();
             super.finalize();
         } finally {
             finalized = true;
@@ -175,11 +165,11 @@ public class ObjCObjectInvocationHandler implements InvocationHandler {
     }
 
     private Object invokeDescription() {
-        return sendOnThisOrMainThread(null, ocInstance, "description", String.class);
+        return Foundation.send(ocInstance, "description", String.class, (Method) null);
     }
 
     private Object invokeIsEqual(final ID another) {
-        return sendOnThisOrMainThread(null, ocInstance, "isEqual:", Boolean.class, another);
+        return Foundation.send(ocInstance, "isEqual:", Boolean.class, (Method) null, another);
     }
 
     protected Object invokeCocoa(final Method method, Object[] args) {
@@ -187,7 +177,7 @@ public class ObjCObjectInvocationHandler implements InvocationHandler {
         Class<?> returnType = returnTypeFor(method);
         Object[] marshalledArgs = marshallArgsFor(args);
 
-        Object result = sendOnThisOrMainThread(method, ocInstance, selectorName, returnType, marshalledArgs);
+        Object result = Foundation.send(ocInstance, selectorName, returnType, method, marshalledArgs);
         if (method.getName().startsWith("init")) {
             handleInitMethod(result);
         }
@@ -213,15 +203,6 @@ public class ObjCObjectInvocationHandler implements InvocationHandler {
             return;
         }
         ocInstance = ID.fromLong(0);
-    }
-
-    private Object sendOnThisOrMainThread(Method method, final ID id, final String selectorName, final Class<?> returnType, final Object... args) {
-        if (callAcrossToMainThreadFor(method)) {
-            return Foundation.callOnMainThread(
-                    (Callable<Object>) () -> Foundation.send(id, selectorName, returnType, method, args));
-        } else {
-            return Foundation.send(id, selectorName, returnType, method, args);
-        }
     }
 
     /**
@@ -308,15 +289,4 @@ public class ObjCObjectInvocationHandler implements InvocationHandler {
     }
 
 
-    private boolean shouldInvokeMethodsOnMainThread(AnnotatedElement element) {
-        return element != null && element.getAnnotation(RunOnMainThread.class) != null;
-    }
-
-    private boolean callAcrossToMainThread() {
-        return callAcrossToMainThreadFor(null);
-    }
-
-    private boolean callAcrossToMainThreadFor(Method m) {
-        return (invokeAllMethodsOnMainThread || shouldInvokeMethodsOnMainThread(m)) && !Foundation.isMainThread();
-    }
 }

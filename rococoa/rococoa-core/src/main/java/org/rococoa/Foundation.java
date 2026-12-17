@@ -187,6 +187,13 @@ public abstract class Foundation {
         return classID;
     }
 
+    /**
+     * Get the ID of the class of object without sending a message
+     */
+    public static ID classOf(ID object) {
+        return ID.fromLong(functions.object_getClass(object.longValue()));
+    }
+
     public static Selector selector(String selectorName) {
         return selectorCache.computeIfAbsent(selectorName, name -> new Selector(name, functions.sel_registerName(name)));
     }
