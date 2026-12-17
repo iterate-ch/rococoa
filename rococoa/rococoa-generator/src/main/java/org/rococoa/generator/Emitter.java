@@ -274,6 +274,9 @@ public final class Emitter {
         lines.add("# origin: protocol, informal or action for methods not necessarily implemented, - otherwise");
         lines.add("# deprecated: version, any when deprecated without version, - otherwise");
         lines.add("# Inherited methods redeclared with covariant return type are listed for the declaring class only");
+        // Frameworks to load before resolving classes
+        lines.add("# Libraries: " + decls.values().stream().map(d -> d.framework).distinct().sorted()
+                .map(f -> f.library).collect(Collectors.joining(" ")));
         lines.addAll(selectors);
         Files.write(list, lines, StandardCharsets.UTF_8);
     }
@@ -1014,6 +1017,9 @@ public final class Emitter {
         if(t.equals(JType.BOOLEAN)) {
             return address + ".getByte(0) != 0";
         }
+        if(t.equals(JType.POINTER)) {
+            return address + ".getPointer(0)";
+        }
         return null;
     }
 
@@ -1035,7 +1041,13 @@ public final class Emitter {
                 continue;
             }
             out.append('\n');
-            javadoc(out, "    ", List.of("<code>" + escape(fn.signature()) + "</code>"), fn.availability());
+            final List<String> doc = new ArrayList<>();
+            doc.add("<code>" + escape(fn.signature()) + "</code>");
+            if(fn.retained()) {
+                doc.add("<p>Follows the Create Rule. The caller owns the reference returned or set in an out parameter and "
+                        + "must release it with <code>CFRelease</code>.");
+            }
+            javadoc(out, "    ", doc, fn.availability());
             out.append("    ").append(imports.ref(fn.returnType())).append(' ').append(fn.name()).append('(');
             final List<Model.Param> params = params(fn.params());
             for(int i = 0; i < params.size(); i++) {

@@ -4,6 +4,7 @@
 # origin: protocol, informal or action for methods not necessarily implemented, - otherwise
 # deprecated: version, any when deprecated without version, - otherwise
 # Inherited methods redeclared with covariant return type are listed for the declaring class only
+# Libraries: Foundation AppKit
 org.rococoa.cocoa.foundation.NSObject NSObject class - 10.0 - -
 org.rococoa.cocoa.foundation.NSObject NSObject + load 10.0 - -
 org.rococoa.cocoa.foundation.NSObject NSObject + initialize 10.0 - -

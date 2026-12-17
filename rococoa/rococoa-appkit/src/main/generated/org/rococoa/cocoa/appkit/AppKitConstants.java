@@ -23,6 +23,7 @@ package org.rococoa.cocoa.appkit;
 
 import com.sun.jna.NativeLibrary;
 import com.sun.jna.Platform;
+import com.sun.jna.Pointer;
 import org.rococoa.ID;
 import org.rococoa.Rococoa;
 import org.rococoa.cocoa.foundation.NSObject;
@@ -9701,6 +9702,13 @@ public final class AppKitConstants {
     @Deprecated
     public static NSString NSFontColorAttribute() {
         return Rococoa.wrap(ID.getGlobal("AppKit", "NSFontColorAttribute"), NSString.class);
+    }
+
+    /**
+     * <code>const CGFloat * NSFontIdentityMatrix</code>
+     */
+    public static Pointer NSFontIdentityMatrix() {
+        return NativeLibrary.getInstance("AppKit").getGlobalVariableAddress("NSFontIdentityMatrix").getPointer(0);
     }
 
     /**

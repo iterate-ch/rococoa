@@ -122,7 +122,8 @@ public final class TypeMapper {
     }
 
     private boolean isVisible(final JType type) {
-        return framework != Model.Framework.FOUNDATION || !type.packageName().equals(Model.Framework.APPKIT.javaPackage);
+        final Model.Framework other = Model.Framework.forPackage(type.packageName());
+        return other == null || framework == null || framework.sees(other);
     }
 
     public TypeMapper(final Map<String, JType> classes, final Map<String, JType> structs) {
@@ -290,6 +291,16 @@ public final class TypeMapper {
         }
     }
 
+    /**
+     * @return True for opaque reference types following the naming convention of Core Foundation such as
+     * <code>CFStringRef</code> or <code>SecTrustRef</code>
+     */
+    static boolean isReference(final CXType.ByValue type) {
+        final CXType.ByValue t = Clang.strip(type);
+        return t.kind == CXType_Typedef && Clang.string(lib.clang_getTypedefName(t)).endsWith("Ref")
+                && lib.clang_getCanonicalType(t).kind == CXType_Pointer;
+    }
+
     private JType pointer(final CXType.ByValue t, final Position position) {
         final CXType.ByValue pointee = Clang.strip(lib.clang_getPointeeType(t));
         if(!position.isParam()) {
@@ -297,6 +308,10 @@ public final class TypeMapper {
         }
         if(isObject(pointee)) {
             return position == Position.PARAM ? JType.OBJC_OBJECT_BY_REFERENCE : JType.POINTER_BY_REFERENCE;
+        }
+        if(isReference(pointee)) {
+            // Out parameter for Core Foundation reference such as CFErrorRef *
+            return JType.POINTER_BY_REFERENCE;
         }
         if(pointee.kind == CXType_Typedef) {
             switch(Clang.string(lib.clang_getTypedefName(pointee))) {

@@ -33,16 +33,65 @@ public final class Model {
 
     public enum Framework {
         FOUNDATION("Foundation", "org.rococoa.cocoa.foundation", "rococoa-foundation"),
-        APPKIT("AppKit", "org.rococoa.cocoa.appkit", "rococoa-appkit");
+        APPKIT("AppKit", "org.rococoa.cocoa.appkit", "rococoa-appkit", FOUNDATION);
 
         public final String library;
         public final String javaPackage;
         public final String module;
+        /**
+         * Frameworks with generated types available as dependency of the module
+         */
+        private final Set<Framework> dependencies;
+        /**
+         * Name prefixes of declarations to include or empty to include all declarations of framework
+         */
+        private final List<String> includes;
 
-        Framework(final String library, final String javaPackage, final String module) {
+        Framework(final String library, final String javaPackage, final String module, final Framework... dependencies) {
+            this(library, javaPackage, module, List.of(), dependencies);
+        }
+
+        /**
+         * @param includes Name prefixes of declarations to include from framework only used partially
+         */
+        Framework(final String library, final String javaPackage, final String module, final List<String> includes,
+                  final Framework... dependencies) {
             this.library = library;
             this.javaPackage = javaPackage;
             this.module = module;
+            this.includes = includes;
+            this.dependencies = Set.of(dependencies);
+        }
+
+        /**
+         * @param name Name of declaration
+         * @return False if declaration is excluded by include prefixes
+         */
+        public boolean includes(final String name) {
+            return includes.isEmpty() || includes.stream().anyMatch(name::startsWith);
+        }
+
+        /**
+         * @return Umbrella header parsed
+         */
+        public String header() {
+            return String.format("%s/%s.h", library, library);
+        }
+
+        /**
+         * @return True if types generated for framework can be referenced from this framework
+         */
+        public boolean sees(final Framework framework) {
+            return this == framework || dependencies.contains(framework);
+        }
+
+        public static Framework forPackage(final String javaPackage) {
+            for(Framework f : values()) {
+                if(f.javaPackage.equals(javaPackage)) {
+                    return f;
+                }
+            }
+            return null;
         }
     }
 
@@ -164,8 +213,11 @@ public final class Model {
                          String value) {
     }
 
+    /**
+     * @param retained Returns reference or object in out parameter owned by caller by the Create Rule
+     */
     public record Function(String name, Framework framework, JType returnType, List<Param> params,
-                           Availability availability, String signature) {
+                           Availability availability, String signature, boolean retained) {
     }
 
     public record Field(String name, JType type) {

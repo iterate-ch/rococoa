@@ -189,6 +189,8 @@ public interface LibClang extends Library {
     Pointer clang_parseTranslationUnit(Pointer index, String sourceFilename, String[] args, int numArgs,
                                        Pointer unsavedFiles, int numUnsavedFiles, int options);
 
+    void clang_toggleCrashRecovery(int isEnabled);
+
     int clang_getNumDiagnostics(Pointer tu);
 
     Pointer clang_getDiagnostic(Pointer tu, int index);
