@@ -65,16 +65,17 @@ public class ProxyForwardingTest extends RococoaTestCase {
     }
 
     @Test
-    public void testFailureImplementingMethodsKeepsForwarding() {
+    public void testFailureImplementingMethodsFails() {
         final OCInvocationCallbacks callbacks = new OCInvocationCallbacks(new Implementor());
-        final ID proxy = Foundation.newOCProxy(callbacks, (id, c) -> {
-            throw new IllegalStateException("Expected");
-        });
+        final IllegalStateException failure = new IllegalStateException("Expected");
         try {
-            assertEquals("Hello World", Foundation.send(proxy, "greet:", String.class, "World"));
+            Foundation.newOCProxy(callbacks, (id, c) -> {
+                throw failure;
+            });
+            fail();
         }
-        finally {
-            Foundation.cfRelease(proxy);
+        catch (IllegalStateException e) {
+            assertSame(failure, e);
         }
     }
 

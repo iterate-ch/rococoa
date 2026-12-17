@@ -313,6 +313,7 @@ public abstract class Foundation {
 
     /**
      * @param methods Methods implemented on the proxy or null to forward all messages
+     * @throws RuntimeException Failure implementing methods on the proxy. No silent fallback to forwarding.
      */
     static ID newOCProxy(OCInvocationCallbacks callbacks, ProxyMethods methods) {
         final ID proxy = rococoaLibrary.proxyForJavaObject(
@@ -322,9 +323,10 @@ public abstract class Foundation {
             try {
                 methods.bind(proxy, callbacks);
             }
-            catch (RuntimeException | LinkageError e) {
-                // Messages are still forwarded to the Java object
-                logging.log(Level.WARNING, String.format("Failure implementing methods of %s on proxy", callbacks.getJavaObject().getClass()), e);
+            catch (RuntimeException | Error e) {
+                // Do not leak the proxy owned by the caller
+                cfRelease(proxy);
+                throw e;
             }
         }
         return proxy;
