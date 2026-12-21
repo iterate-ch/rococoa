@@ -25,6 +25,7 @@ import com.sun.jna.Pointer;
 import com.sun.jna.Structure;
 import org.rococoa.RococoaException;
 
+import java.lang.reflect.Array;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -33,6 +34,7 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -60,19 +62,60 @@ class NSInvocationStructureMapper extends NSInvocationMapper {
     private static String encodeLayout(Class<? extends Structure> clas) {
         StringBuilder result = new StringBuilder();
         result.append('{').append(clas.getSimpleName()).append('=');
+        Structure prototype = null;
         for (Field f : collectStructFields(clas)) {
             final Class<?> type = f.getType();
-            if (Structure.class.isAssignableFrom(type)) {
-                // JNA lays out nested structures inline unless declared by reference
-                if (Structure.ByReference.class.isAssignableFrom(type)) {
-                    result.append('^');
+            if (type.isArray()) {
+                // JNA lays out arrays inline with the length of the array the field is initialized with
+                if (prototype == null) {
+                    prototype = prototype(clas, f);
                 }
-                result.append(encodeLayout((Class<? extends Structure>) type));
+                final Object value;
+                try {
+                    value = f.get(prototype);
+                } catch (IllegalAccessException e) {
+                    throw new RococoaException(e);
+                }
+                if (value == null) {
+                    throw new RococoaException(String.format("Array field %s of %s not initialized", f.getName(), clas));
+                }
+                result.append('[').append(Array.getLength(value)).append(encodeField(clas, f, type.getComponentType())).append(']');
             } else {
-                result.append(NSInvocationMapperLookup.stringForType(type));
+                result.append(encodeField(clas, f, type));
             }
         }
         return result.append('}').toString();
+    }
+
+    /**
+     * @return Encoding of field or array element type
+     */
+    @SuppressWarnings("unchecked")
+    private static String encodeField(Class<? extends Structure> clas, Field f, Class<?> type) {
+        if (Structure.class.isAssignableFrom(type)) {
+            if (Structure.ByReference.class.isAssignableFrom(type)) {
+                // Pointer to structure without its layout as with the Objective-C runtime avoiding endless recursion
+                // for self-referential structures
+                return "^{" + type.getSimpleName() + '}';
+            }
+            // JNA lays out nested structures inline unless declared by reference
+            return encodeLayout((Class<? extends Structure>) type);
+        }
+        final NSInvocationMapper mapper = NSInvocationMapperLookup.mapperForType(type);
+        if (mapper == null) {
+            throw new RococoaException(String.format("No Objective-C type for field %s of %s with type %s",
+                    f.getName(), clas, type));
+        }
+        return mapper.typeString();
+    }
+
+    private static Structure prototype(Class<? extends Structure> clas, Field f) {
+        try {
+            return Structure.newInstance(clas);
+        } catch (RuntimeException e) {
+            throw new RococoaException(String.format("Length of array field %s of %s requires default constructor",
+                    f.getName(), clas), e);
+        }
     }
 
     /**
@@ -80,23 +123,17 @@ class NSInvocationStructureMapper extends NSInvocationMapper {
      */
     @SuppressWarnings("unchecked")
     static List<Field> collectStructFields(Class<? extends Structure> clas) {
-        final Structure instance;
         final Method getFields;
         try {
-            instance = Structure.newInstance(clas);
             getFields = Structure.class.getDeclaredMethod("getFields", boolean.class);
             getFields.setAccessible(true);
         } catch (ReflectiveOperationException | RuntimeException e) {
-            // Such as no public default constructor or JNA in a named module not opened to Rococoa
-            final List<Field> fields = collectStructFields(clas, new ArrayList<>());
-            final Structure.FieldOrder order = clas.getAnnotation(Structure.FieldOrder.class);
-            if (order != null) {
-                final List<String> names = Arrays.asList(order.value());
-                fields.sort(Comparator.comparingInt(f -> names.indexOf(f.getName())));
-            } else if (fields.size() > 1) {
-                logging.log(Level.WARNING, String.format("Assuming declaration order for fields of %s", clas), e);
-            }
-            return fields;
+            // Such as JNA in a named module not opened to Rococoa
+            return collectStructFieldsByAnnotation(clas, e);
+        }
+        final Structure instance = instance(clas);
+        if (instance == null) {
+            return collectStructFieldsByAnnotation(clas, null);
         }
         try {
             return (List<Field>) getFields.invoke(instance, true);
@@ -106,6 +143,70 @@ class NSInvocationStructureMapper extends NSInvocationMapper {
         } catch (IllegalAccessException e) {
             throw new RococoaException(e);
         }
+    }
+
+    /**
+     * @return Instance to query the field order using the default constructor or else without running any
+     * constructor. Null if not possible.
+     */
+    private static Structure instance(Class<? extends Structure> clas) {
+        try {
+            return Structure.newInstance(clas);
+        } catch (RuntimeException e) {
+            // No public default constructor
+            if (logging.isLoggable(Level.FINE)) {
+                logging.fine(String.format("Allocate %s without constructor to determine field order", clas));
+            }
+        }
+        try {
+            final Class<?> unsafeClass = Class.forName("sun.misc.Unsafe");
+            final Field theUnsafe = unsafeClass.getDeclaredField("theUnsafe");
+            theUnsafe.setAccessible(true);
+            return clas.cast(unsafeClass.getMethod("allocateInstance", Class.class).invoke(theUnsafe.get(null), clas));
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            logging.log(Level.FINE, String.format("Failure allocating %s", clas), e);
+            return null;
+        }
+    }
+
+    /**
+     * Order fields by {@link Structure.FieldOrder} annotations as with the default implementation of
+     * <code>getFieldOrder()</code> when no instance is available to query the order from JNA
+     *
+     * @throws RococoaException Order overridden in <code>getFieldOrder()</code> or not matching fields
+     */
+    @SuppressWarnings("unchecked")
+    private static List<Field> collectStructFieldsByAnnotation(Class<? extends Structure> clas, Exception cause) {
+        final List<String> names = new ArrayList<>();
+        for (Class<?> c = clas; c != Structure.class; c = c.getSuperclass()) {
+            try {
+                c.getDeclaredMethod("getFieldOrder");
+                throw new RococoaException(String.format("Field order of %s overridden by %s cannot be determined", clas, c), cause);
+            } catch (NoSuchMethodException e) {
+                // Default implementation
+            }
+            final Structure.FieldOrder order = c.getAnnotation(Structure.FieldOrder.class);
+            if (order != null) {
+                names.addAll(0, Arrays.asList(order.value()));
+            }
+        }
+        final List<Field> fields = collectStructFields(clas, new ArrayList<>());
+        if (names.isEmpty()) {
+            if (fields.size() > 1) {
+                logging.log(Level.WARNING, String.format("Assuming declaration order for fields of %s", clas), cause);
+            }
+            return fields;
+        }
+        final List<String> declared = new ArrayList<>();
+        for (Field f : fields) {
+            declared.add(f.getName());
+        }
+        if (names.size() != declared.size() || !new HashSet<>(names).equals(new HashSet<>(declared))) {
+            // Rejected by JNA as well
+            throw new RococoaException(String.format("Field order %s of %s not matching public fields %s", names, clas, declared), cause);
+        }
+        fields.sort(Comparator.comparingInt(f -> names.indexOf(f.getName())));
+        return fields;
     }
 
     @SuppressWarnings("unchecked")

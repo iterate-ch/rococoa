@@ -19,11 +19,14 @@
 
 package org.rococoa.internal;
 
+import com.sun.jna.FromNativeContext;
+import com.sun.jna.NativeMapped;
 import com.sun.jna.Structure;
 import org.junit.Test;
 import org.rococoa.Foundation;
 import org.rococoa.ObjCObject;
 import org.rococoa.Rococoa;
+import org.rococoa.RococoaException;
 import org.rococoa.test.RococoaTestCase;
 
 import java.lang.reflect.Field;
@@ -171,6 +174,86 @@ public class StructureWithStaticFieldTest extends RococoaTestCase {
         }
     }
 
+    /**
+     * Order from <code>getFieldOrder()</code> without default constructor
+     */
+    public static class ReorderedWithoutDefaultConstructor extends Structure implements Structure.ByValue {
+        public double second;
+        public int first;
+
+        public ReorderedWithoutDefaultConstructor(int first) {
+            this.first = first;
+        }
+
+        @Override
+        protected List<String> getFieldOrder() {
+            return Arrays.asList("first", "second");
+        }
+    }
+
+    /**
+     * Public field not listed in field order
+     */
+    @Structure.FieldOrder({"a", "b"})
+    public static class Unlisted extends Structure {
+        public int a;
+        public int b;
+        public double c;
+
+        public Unlisted(int a) {
+            this.a = a;
+        }
+    }
+
+    @Structure.FieldOrder({"value", "next"})
+    public static class Node extends Structure {
+        public int value;
+        public Node.ByReference next;
+
+        public static class ByReference extends Node implements Structure.ByReference {
+        }
+    }
+
+    @Structure.FieldOrder({"data", "length"})
+    public static class WithArray extends Structure implements Structure.ByValue {
+        public byte[] data = new byte[4];
+        public int length;
+    }
+
+    @Structure.FieldOrder({"data"})
+    public static class WithArrayWithoutDefaultConstructor extends Structure {
+        public byte[] data;
+
+        public WithArrayWithoutDefaultConstructor(int length) {
+            data = new byte[length];
+        }
+    }
+
+    /**
+     * Native type supported by JNA without Objective-C type
+     */
+    public static class ShortMapped implements NativeMapped {
+        @Override
+        public Object fromNative(Object nativeValue, FromNativeContext context) {
+            return this;
+        }
+
+        @Override
+        public Object toNative() {
+            return (short) 0;
+        }
+
+        @Override
+        public Class<?> nativeType() {
+            return short.class;
+        }
+    }
+
+    @Structure.FieldOrder({"value"})
+    public static class WithUnmappable extends Structure {
+        public ShortMapped value = new ShortMapped();
+    }
+
     public static class Implementation {
         public Outer swap(Outer value) {
             return new Outer(value.tag + 1, new Inner(value.inner.y, value.inner.x));
@@ -231,8 +314,45 @@ public class StructureWithStaticFieldTest extends RococoaTestCase {
     }
 
     @Test
+    public void testFallbackWithGetFieldOrderWithoutDefaultConstructor() {
+        assertEquals("{ReorderedWithoutDefaultConstructor=id}",
+                NSInvocationMapperLookup.stringForType(ReorderedWithoutDefaultConstructor.class));
+    }
+
+    @Test(expected = RococoaException.class)
+    public void testFieldNotListedInFieldOrder() {
+        NSInvocationStructureMapper.collectStructFields(Unlisted.class);
+    }
+
+    @Test
+    public void testSelfReferentialStructure() {
+        assertEquals("^{Node=i^{ByReference}}", NSInvocationMapperLookup.stringForType(Node.class));
+        assertEquals("^{ByReference=i^{ByReference}}", NSInvocationMapperLookup.stringForType(Node.ByReference.class));
+    }
+
+    @Test
+    public void testArrayField() {
+        assertEquals("{WithArray=[4c]i}", NSInvocationMapperLookup.stringForType(WithArray.class));
+    }
+
+    @Test(expected = RococoaException.class)
+    public void testArrayFieldWithoutDefaultConstructor() {
+        NSInvocationMapperLookup.stringForType(WithArrayWithoutDefaultConstructor.class);
+    }
+
+    @Test
+    public void testUnmappableField() {
+        try {
+            NSInvocationMapperLookup.stringForType(WithUnmappable.class);
+            fail();
+        } catch (RococoaException e) {
+            assertTrue(e.getMessage().contains("value"));
+        }
+    }
+
+    @Test
     public void testNestedStructureInline() {
-        assertEquals("{Outer=i{Inner=dd}^{ByReference=dd}}", NSInvocationMapperLookup.stringForType(Outer.class));
+        assertEquals("{Outer=i{Inner=dd}^{ByReference}}", NSInvocationMapperLookup.stringForType(Outer.class));
     }
 
     @Test
