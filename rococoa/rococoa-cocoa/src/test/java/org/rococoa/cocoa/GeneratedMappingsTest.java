@@ -57,6 +57,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
@@ -141,6 +143,42 @@ public class GeneratedMappingsTest extends RococoaTestCase {
         return entry.introduced == null || compare(entry.introduced, System.getProperty("os.version")) <= 0;
     }
 
+    private static final Pattern SDK = Pattern.compile("macOS SDK macosx(\\d+(?:\\.\\d+)*)");
+
+    /**
+     * @return Version of macOS SDK the mappings were generated from as recorded in the header of the list
+     */
+    private static String sdkVersion() throws IOException {
+        try(InputStream in = GeneratedMappingsTest.class.getResourceAsStream("generated-selectors.txt")) {
+            assertNotNull(in);
+            final BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+            String line;
+            while((line = reader.readLine()) != null && line.startsWith("#")) {
+                final Matcher matcher = SDK.matcher(line);
+                if(matcher.find()) {
+                    return matcher.group(1);
+                }
+            }
+        }
+        throw new AssertionError("No SDK version in header of generated-selectors.txt");
+    }
+
+    /**
+     * Classes and selectors may be removed or moved in a macOS release later than the SDK the mappings were generated
+     * from. Missing ones are then only reported and not failing the test.
+     *
+     * @return True when running on the macOS version of the SDK used for generation or earlier
+     */
+    private static boolean isStrict() throws IOException {
+        final String sdk = sdkVersion();
+        final String os = System.getProperty("os.version");
+        if(compare(os, sdk) > 0) {
+            System.err.printf("Running on macOS %s later than SDK %s used for generation. Missing classes and selectors are only reported.%n", os, sdk);
+            return false;
+        }
+        return true;
+    }
+
     /**
      * Selector for Java method as resolved by Rococoa
      */
@@ -212,7 +250,7 @@ public class GeneratedMappingsTest extends RococoaTestCase {
             if(!"class".equals(e.kind) || !isAvailable(e)) {
                 continue;
             }
-            final ID objcClass = Foundation.getClass(e.objcClass);
+            final ID objcClass = ID.fromLong(Pointer.nativeValue(ObjCRuntime.INSTANCE.objc_lookUpClass(e.objcClass)));
             if(objcClass.isNull()) {
                 failures.add(e.toString());
                 continue;
@@ -223,7 +261,12 @@ public class GeneratedMappingsTest extends RococoaTestCase {
             count++;
         }
         assertTrue(count > 0);
-        assertEquals(String.join("\n", failures), 0, failures.size());
+        if(isStrict()) {
+            assertEquals(String.join("\n", failures), 0, failures.size());
+        }
+        else if(!failures.isEmpty()) {
+            System.err.printf("Classes not available:%n%s%n", String.join("\n", failures));
+        }
     }
 
     /**
@@ -253,6 +296,11 @@ public class GeneratedMappingsTest extends RococoaTestCase {
         Pointer method_getName(Pointer method);
 
         String sel_getName(Pointer selector);
+
+        /**
+         * @return Null for class not registered unlike {@link Foundation#getClass(String)} throwing
+         */
+        Pointer objc_lookUpClass(String name);
     }
 
     /**
@@ -301,7 +349,8 @@ public class GeneratedMappingsTest extends RococoaTestCase {
      * Selectors declared in headers must be implemented by the class mapped or one of its subclasses, as for
      * initializers of class clusters implemented in private subclasses only. Deprecated selectors, methods of
      * protocols and action methods are not necessarily implemented. Selectors not available are written to
-     * <code>target/unavailable-selectors.txt</code>.
+     * <code>target/unavailable-selectors.txt</code> and only fail the test when running on the macOS version of
+     * the SDK used for generation or earlier.
      */
     @Test
     public void testSelectorsAvailable() throws Exception {
@@ -317,7 +366,7 @@ public class GeneratedMappingsTest extends RococoaTestCase {
             if("class".equals(e.kind) || e.optional || e.deprecated || !isAvailable(e)) {
                 continue;
             }
-            final ID objcClass = Foundation.getClass(e.objcClass);
+            final ID objcClass = ID.fromLong(Pointer.nativeValue(ObjCRuntime.INSTANCE.objc_lookUpClass(e.objcClass)));
             if(objcClass.isNull()) {
                 continue;
             }
@@ -342,6 +391,11 @@ public class GeneratedMappingsTest extends RococoaTestCase {
         }
         assertTrue(count > 10000);
         Files.write(Paths.get("target", "unavailable-selectors.txt"), unavailable, StandardCharsets.UTF_8);
-        assertTrue(String.format("Not available:%n%s", String.join("\n", unavailable)), unavailable.isEmpty());
+        if(isStrict()) {
+            assertTrue(String.format("Not available:%n%s", String.join("\n", unavailable)), unavailable.isEmpty());
+        }
+        else if(!unavailable.isEmpty()) {
+            System.err.printf("Selectors not available:%n%s%n", String.join("\n", unavailable));
+        }
     }
 }
