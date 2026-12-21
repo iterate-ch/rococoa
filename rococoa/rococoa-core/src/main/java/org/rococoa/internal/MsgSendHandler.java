@@ -111,7 +111,8 @@ class MsgSendHandler implements InvocationHandler {
         final boolean varArgs = MsgSendInvocationMapper.SYNTHETIC_SEND_VARARGS_MSG.equals(method);
         MethodFunctionPair invocation = this.invocationFor(returnTypeForThisCall, varArgs);
         Map<String, Object> options = new HashMap<>(Collections.singletonMap(Library.OPTION_TYPE_MAPPER, rococoaTypeMapper));
-        options.put(OPTION_INVOKING_METHOD, invocation.method);
+        // Declared variadic. Only set for variadic messages as libffi rejects unpromoted float arguments in variadic calls
+        options.put(OPTION_INVOKING_METHOD, varArgs ? invocation.method : null);
         return invocation.function.invoke(returnTypeForThisCall, varArgs ? Arrays.copyOfRange(args, 1, args.length) : flatten(args), options);
     }
 
