@@ -36,8 +36,8 @@ import org.rococoa.RococoaException;
 import org.rococoa.Selector;
 import org.rococoa.SelectorByReference;
 
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Look up how to map from and from NSInvocation and Java objects.
@@ -52,7 +52,7 @@ public final class NSInvocationMapperLookup {
     private static final String NSINTEGER_ENCODING = NATIVE_LONG_SIZE == 4 ? "i" : "q";
     private static final String NSUINTEGER_ENCODING = NATIVE_LONG_SIZE == 4 ? "I" : "Q";
 
-    private static final Map<Class<?>, NSInvocationMapper> classToMapperLookup = new HashMap<Class<?>, NSInvocationMapper>();
+    private static final Map<Class<?>, NSInvocationMapper> classToMapperLookup = new ConcurrentHashMap<>();
 
     private NSInvocationMapperLookup() {
         //
@@ -478,7 +478,7 @@ public final class NSInvocationMapperLookup {
     private static void addToLookup(NSInvocationMapper mapper) {
         Class<?> type = mapper.type;
         classToMapperLookup.put(type, mapper);
-        if (type.isPrimitive()) {
+        if (type.isPrimitive() && type != void.class) {
             classToMapperLookup.put(boxTypeFor(type), mapper);
         }
     }
