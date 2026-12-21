@@ -101,7 +101,9 @@ public final class FfmProxyMethods implements ProxyMethods {
     private static final AtomicInteger counter = new AtomicInteger();
 
     /**
-     * Objective-C subclass for Java class or null if it could not be created
+     * Objective-C subclass for Java class. Failure creating the class is not cached and thrown for every proxy of the
+     * Java class instead of silently falling back to forwarding all messages. Methods with types not supported are
+     * still forwarded without failing the class.
      */
     private static final ClassValue<ProxyClass> classes = new ClassValue<>() {
         @Override
@@ -109,19 +111,21 @@ public final class FfmProxyMethods implements ProxyMethods {
             try {
                 return define(type);
             }
+            catch (RuntimeException | Error e) {
+                throw e;
+            }
             catch (Throwable e) {
-                logging.log(Level.WARNING, String.format("Failure creating Objective-C class for %s", type), e);
-                return null;
+                throw new IllegalStateException(String.format("Failure creating Objective-C class for %s", type), e);
             }
         }
     };
 
+    /**
+     * @throws RuntimeException Failure creating Objective-C class for Java object or setting it on proxy
+     */
     @Override
     public void bind(final ID proxy, final OCInvocationCallbacks callbacks) {
         final ProxyClass proxyClass = classes.get(callbacks.getJavaObject().getClass());
-        if (proxyClass == null) {
-            return;
-        }
         instances.put(proxy.longValue(), new WeakReference<>(callbacks));
         try {
             final long ignored = (long) OBJECT_SET_CLASS.invokeExact(proxy.longValue(), proxyClass.objcClass);

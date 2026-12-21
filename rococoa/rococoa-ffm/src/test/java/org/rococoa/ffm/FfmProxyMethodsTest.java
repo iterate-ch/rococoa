@@ -38,6 +38,7 @@ import java.lang.ref.Reference;
 import java.lang.ref.WeakReference;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -45,6 +46,37 @@ import static org.junit.Assert.*;
 import static org.junit.Assume.assumeTrue;
 
 public class FfmProxyMethodsTest extends RococoaTestCase {
+
+    /**
+     * Mapping failing when the kind of a parameter is determined while creating the Objective-C class. Mapped once for
+     * the method to be selected as the mapper for <code>NSInvocation</code> is cached.
+     */
+    public static class BrokenNativeMapped implements NativeMapped {
+        private static final AtomicBoolean mapped = new AtomicBoolean();
+
+        @Override
+        public Object fromNative(final Object nativeValue, final FromNativeContext context) {
+            return this;
+        }
+
+        @Override
+        public Object toNative() {
+            return 0;
+        }
+
+        @Override
+        public Class<?> nativeType() {
+            if (mapped.compareAndSet(false, true)) {
+                return long.class;
+            }
+            throw new IllegalStateException("Expected");
+        }
+    }
+
+    public static class BrokenMapping {
+        public void broken(final BrokenNativeMapped value) {
+        }
+    }
 
     public static class Implementor {
         public Object arg;
@@ -208,6 +240,22 @@ public class FfmProxyMethodsTest extends RococoaTestCase {
         }
         finally {
             Foundation.cfRelease(proxy);
+        }
+    }
+
+    /**
+     * Failure creating the Objective-C class is thrown for every proxy instead of silently forwarding all messages
+     */
+    @Test
+    public void testFailureCreatingClassThrown() {
+        // Not cached as a class falling back to forwarding
+        for (int i = 0; i < 2; i++) {
+            final OCInvocationCallbacks callbacks = new OCInvocationCallbacks(new BrokenMapping());
+            final int before = FfmProxyMethods.instances();
+            final IllegalStateException failure = assertThrows(IllegalStateException.class,
+                    () -> new FfmProxyMethods().bind(ID.fromLong(0), callbacks));
+            assertEquals("Expected", failure.getMessage());
+            assertEquals(before, FfmProxyMethods.instances());
         }
     }
 
