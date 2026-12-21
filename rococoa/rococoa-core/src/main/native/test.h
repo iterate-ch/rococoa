@@ -54,6 +54,8 @@ double addFieldsOfStructByValue(TestIntDoubleStruct s);
 
 - (void) testNSNumberByReference: (NSNumber**) fillMeIn with: (int) aValue;
 
+- (void) testNSArrayByReference: (NSArray**) fillMeIn with: (int) aValue;
+
 - (BOOL) valueIsYES:(BOOL) a;
 
 - (BOOL) valueIsNO:(BOOL) a;

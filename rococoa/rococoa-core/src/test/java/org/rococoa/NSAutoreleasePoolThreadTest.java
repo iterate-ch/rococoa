@@ -19,7 +19,6 @@
 
 package org.rococoa;
 
-import org.junit.Ignore;
 import org.junit.Test;
 import org.rococoa.internal.NSAutoreleasePool;
 import org.rococoa.test.RococoaTestCase;
@@ -28,9 +27,9 @@ import java.lang.ref.WeakReference;
 import java.util.concurrent.CyclicBarrier;
 
 /**
- * NSAutoreleasePool's behaviour wrt threads is interesting. It seems that if
- * the thread that the pool was created on has finished, then draining the pool
- * crashes. The tests here document the observed behaviour.
+ * NSAutoreleasePool's behaviour wrt threads is interesting. On earlier macOS releases
+ * draining a pool created on another thread crashed. This is no longer observed with
+ * current releases. The tests here document the observed behaviour.
  * <p/>
  * Our default policy is to release the pool's id in its finalizer - this is equivalent
  * to draining it, and will fail if the finalizer is only run after the thread has
@@ -86,9 +85,8 @@ public class NSAutoreleasePoolThreadTest {
         RococoaTestCase.gc();
     }
 
-    @Ignore("crashes")
     @Test
-    public void cantDrainPoolCreatedOnAFinishedThread() throws InterruptedException {
+    public void drainPoolCreatedOnAFinishedThread() throws InterruptedException {
         final NSAutoreleasePool[] poolHolder = new NSAutoreleasePool[1];
         Thread thread = new Thread("test") {
             public void run() {
@@ -100,7 +98,6 @@ public class NSAutoreleasePoolThreadTest {
         poolHolder[0].drain();
     }
 
-    @Ignore("crashes")
     @Test
     public void drainPoolCreatedOnANotFinishedThread() throws InterruptedException {
         final NSAutoreleasePool[] poolHolder = new NSAutoreleasePool[1];

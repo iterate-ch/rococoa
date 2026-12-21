@@ -80,6 +80,11 @@ TestIntIntStruct createIntIntStruct(int a, int b) {
 	*fillMeIn = number;
 }
 
+// Autoreleased object never represented as tagged pointer with a retain count unlike NSNumber
+- (void) testNSArrayByReference: (NSArray**) fillMeIn with: (int) aValue {
+	*fillMeIn = [NSMutableArray arrayWithObject: [NSNumber numberWithInt: aValue]];
+}
+
 - (void) testCallbackWithReference:(id)delegate {
 	if ([delegate respondsToSelector:@selector(callback:)]) {
 		NSError* error = nil;

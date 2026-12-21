@@ -108,10 +108,27 @@ class MsgSendHandler implements InvocationHandler {
 
     public Object invoke(final Object proxy, final Method method, final Object[] args) {
         Class<?> returnTypeForThisCall = (Class<?>) args[0];
-        MethodFunctionPair invocation = this.invocationFor(returnTypeForThisCall, MsgSendInvocationMapper.SYNTHETIC_SEND_VARARGS_MSG.equals(method));
+        final boolean varArgs = MsgSendInvocationMapper.SYNTHETIC_SEND_VARARGS_MSG.equals(method);
+        MethodFunctionPair invocation = this.invocationFor(returnTypeForThisCall, varArgs);
         Map<String, Object> options = new HashMap<>(Collections.singletonMap(Library.OPTION_TYPE_MAPPER, rococoaTypeMapper));
         options.put(OPTION_INVOKING_METHOD, invocation.method);
-        return invocation.function.invoke(returnTypeForThisCall, Arrays.copyOfRange(args, 1, args.length), options);
+        return invocation.function.invoke(returnTypeForThisCall, varArgs ? Arrays.copyOfRange(args, 1, args.length) : flatten(args), options);
+    }
+
+    /**
+     * @param args Return type, receiver, selector and array of message arguments
+     * @return Receiver, selector and message arguments without promoting float to double as for variadic functions
+     */
+    private static Object[] flatten(final Object[] args) {
+        final Object[] arguments = (Object[]) args[3];
+        if (arguments == null) {
+            return new Object[]{args[1], args[2]};
+        }
+        final Object[] flattened = new Object[2 + arguments.length];
+        flattened[0] = args[1];
+        flattened[1] = args[2];
+        System.arraycopy(arguments, 0, flattened, 2, arguments.length);
+        return flattened;
     }
 
     private MethodFunctionPair invocationFor(Class<?> returnTypeForThisCall, boolean varArgs) {

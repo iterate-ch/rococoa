@@ -19,12 +19,12 @@
 
 package org.rococoa.internal;
 
-import org.junit.Ignore;
 import org.junit.Test;
 import org.rococoa.ID;
 import org.rococoa.ObjCObject;
 import org.rococoa.ObjCObjectByReference;
 import org.rococoa.Rococoa;
+import org.rococoa.cocoa.foundation.NSArray;
 import org.rococoa.cocoa.foundation.NSAutoreleasePool;
 import org.rococoa.cocoa.foundation.NSNumber;
 import org.rococoa.test.RococoaTestCase;
@@ -38,6 +38,7 @@ public class RococoaObjCObjectByReferenceTest extends RococoaTestCase {
     private interface TestShunt extends ObjCObject {
         NSNumber testNumberFromInt(int value);
         void testNSNumberByReference_with(ObjCObjectByReference reference, int value);
+        void testNSArrayByReference_with(ObjCObjectByReference reference, int value);
         void testCallbackWithReference(ID delegate);
     }
 
@@ -58,8 +59,10 @@ public class RococoaObjCObjectByReferenceTest extends RococoaTestCase {
         assertEquals(42, nsNumber.intValue());
     }
 
+    /**
+     * Small numbers are tagged pointers without retain count
+     */
     @Test
-    @Ignore
     public void testArgument() {
         NSAutoreleasePool pool = NSAutoreleasePool.new_();
         TestShunt shunt = Rococoa.create("TestShunt", TestShunt.class);
@@ -67,6 +70,22 @@ public class RococoaObjCObjectByReferenceTest extends RococoaTestCase {
         shunt.testNSNumberByReference_with(reference, 42);
         NSNumber value = reference.getValueAs(NSNumber.class);
         assertEquals(42, value.intValue());
+
+        pool.drain();
+        assertEquals(42, value.intValue());
+    }
+
+    /**
+     * Object never represented as tagged pointer returned by reference is retained
+     */
+    @Test
+    public void testArgumentRetained() {
+        NSAutoreleasePool pool = NSAutoreleasePool.new_();
+        TestShunt shunt = Rococoa.create("TestShunt", TestShunt.class);
+        ObjCObjectByReference reference = new ObjCObjectByReference();
+        shunt.testNSArrayByReference_with(reference, 42);
+        NSArray value = reference.getValueAs(NSArray.class);
+        assertEquals(1, value.count());
 
         // we better have retained the result by the time it gets back
         assertEquals(3, value.retainCount().intValue());

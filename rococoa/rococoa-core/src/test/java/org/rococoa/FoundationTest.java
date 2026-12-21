@@ -63,7 +63,6 @@ public class FoundationTest extends RococoaTestCase {
     }
 
     @SuppressWarnings("unused")
-    @Ignore("slow")
     @Test
     public void testStringPerformance() {
         String stringWithOddChar = "Hello \u2648";
@@ -97,7 +96,6 @@ public class FoundationTest extends RococoaTestCase {
     }
 
     @Test
-    @Ignore
     public void testFloat() {
         ID clas = Foundation.getClass("NSNumber");
         ID aFloat = Foundation.sendReturnsID(clas, "numberWithFloat:", 5.485f);
