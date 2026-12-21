@@ -102,7 +102,7 @@ public interface AppKitLibrary extends Library {
     /**
      * <code>void NSRectFillListWithColors(const NSRect * rects, NSColor *const  _Nonnull * colors, NSInteger num)</code>
      */
-    void NSRectFillListWithColors(Pointer rects, PointerByReference colors, NSInteger num);
+    void NSRectFillListWithColors(Pointer rects, Pointer colors, NSInteger num);
 
     /**
      * <code>void NSRectFillUsingOperation(NSRect rect, NSCompositingOperation op)</code>
@@ -117,7 +117,7 @@ public interface AppKitLibrary extends Library {
     /**
      * <code>void NSRectFillListWithColorsUsingOperation(const NSRect * rects, NSColor *const  _Nonnull * colors, NSInteger num, NSCompositingOperation op)</code>
      */
-    void NSRectFillListWithColorsUsingOperation(Pointer rects, PointerByReference colors, NSInteger num, NSUInteger op);
+    void NSRectFillListWithColorsUsingOperation(Pointer rects, Pointer colors, NSInteger num, NSUInteger op);
 
     /**
      * <code>void NSFrameRect(NSRect rect)</code>
@@ -214,7 +214,7 @@ public interface AppKitLibrary extends Library {
     /**
      * <code>NSRect NSDrawColorTiledRects(NSRect boundsRect, NSRect clipRect, const NSRectEdge * sides, NSColor * _Nonnull * colors, NSInteger count)</code>
      */
-    NSRect NSDrawColorTiledRects(NSRect boundsRect, NSRect clipRect, Pointer sides, PointerByReference colors, NSInteger count);
+    NSRect NSDrawColorTiledRects(NSRect boundsRect, NSRect clipRect, Pointer sides, Pointer colors, NSInteger count);
 
     /**
      * <code>void NSDrawDarkBezel(NSRect rect, NSRect clipRect)</code>
@@ -284,7 +284,7 @@ public interface AppKitLibrary extends Library {
      * @deprecated Deprecated in macOS 10.6. Use +[NSWindow windowNumbersWithOptions:] instead
      */
     @Deprecated
-    void NSWindowList(NSInteger size, NSIntegerByReference list);
+    void NSWindowList(NSInteger size, Pointer list);
 
     /**
      * <code>void NSCountWindowsForContext(NSInteger context, NSInteger * count)</code>
@@ -302,7 +302,7 @@ public interface AppKitLibrary extends Library {
      * @deprecated Deprecated in macOS 10.6. Use +[NSWindow windowNumbersWithOptions:] instead
      */
     @Deprecated
-    void NSWindowListForContext(NSInteger context, NSInteger size, NSIntegerByReference list);
+    void NSWindowListForContext(NSInteger context, NSInteger size, Pointer list);
 
     /**
      * <code>void NSCopyBits(NSInteger srcGState, NSRect srcRect, NSPoint destPoint)</code>
@@ -474,7 +474,7 @@ public interface AppKitLibrary extends Library {
      * @deprecated Deprecated in macOS 10.13.
      */
     @Deprecated
-    NSInteger NSConvertGlyphsToPackedGlyphs(IntByReference glBuf, NSInteger count, NSUInteger packing, Pointer packedGlyphs);
+    NSInteger NSConvertGlyphsToPackedGlyphs(Pointer glBuf, NSInteger count, NSUInteger packing, Pointer packedGlyphs);
 
     /**
      * <code>void NSReleaseAlertPanel(id panel)</code>

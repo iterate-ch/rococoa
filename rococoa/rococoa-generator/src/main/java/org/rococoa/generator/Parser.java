@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 import static org.rococoa.generator.LibClang.*;
 
@@ -269,6 +270,100 @@ public final class Parser {
         }
     }
 
+    /**
+     * Name of parameter giving the number of elements of a buffer or array such as <code>count</code>,
+     * <code>maxLength</code>, <code>bufferSize</code> or <code>range</code>
+     */
+    private static final Pattern COUNT = Pattern.compile("(?i).*(count|cnt|len|size|max|range).*");
+
+    /**
+     * Name of parameter for single value returned by reference such as <code>startPtr</code>, <code>outRange</code>
+     * or <code>error</code>
+     */
+    private static final Pattern OUT = Pattern.compile("(?i).*(ptr|pointer)|out[A-Z].*|error|outError|.*p");
+
+    /**
+     * Name of parameter for multiple elements such as <code>objects</code>, <code>glyphBuffer</code> or
+     * <code>list</code>
+     */
+    private static final Pattern COLLECTION = Pattern.compile("(?i).*(buf|buffer|array|list)|.*[^s]s");
+
+    /**
+     * @return True for parameter passed by value giving a number of elements such as <code>NSUInteger count</code>
+     * or <code>NSRange range</code>
+     */
+    private static boolean isCount(final CXCursor.ByValue arg) {
+        if(!COUNT.matcher(Clang.spelling(arg)).matches()) {
+            return false;
+        }
+        final CXType.ByValue canonical = lib.clang_getCanonicalType(lib.clang_getCursorType(arg));
+        switch(canonical.kind) {
+            case CXType_UShort:
+            case CXType_UInt:
+            case CXType_ULong:
+            case CXType_ULongLong:
+            case CXType_Short:
+            case CXType_Int:
+            case CXType_Long:
+            case CXType_LongLong:
+                return true;
+            case CXType_Record:
+                return Clang.spelling(canonical).endsWith("NSRange");
+            default:
+                return false;
+        }
+    }
+
+    /**
+     * @param arg  Parameter
+     * @param args All parameters of method or function
+     * @return True for parameter taking a buffer or array of possibly more than one element. Either declared as
+     * array, as pointer to constant or named as collection with another parameter passed by value giving the number
+     * of elements. Single values returned by reference such as <code>NSUInteger *count</code> along with a range are
+     * kept.
+     */
+    private static boolean isBuffer(final CXCursor.ByValue arg, final List<CXCursor.ByValue> args) {
+        final CXType.ByValue type = Clang.strip(lib.clang_getCursorType(arg));
+        if(type.kind == CXType_ConstantArray || type.kind == CXType_IncompleteArray
+                || Clang.spelling(lib.clang_getCursorType(arg)).contains("[")) {
+            return true;
+        }
+        if(type.kind != CXType_Pointer) {
+            return false;
+        }
+        final CXType.ByValue pointee = lib.clang_getPointeeType(type);
+        if(lib.clang_isConstQualifiedType(pointee) != 0 || lib.clang_isConstQualifiedType(Clang.strip(pointee)) != 0) {
+            return true;
+        }
+        final String name = Clang.spelling(arg);
+        if(OUT.matcher(name).matches() || COUNT.matcher(name).matches() || !COLLECTION.matcher(name).matches()) {
+            return false;
+        }
+        final CXType.ByValue stripped = Clang.strip(pointee);
+        if(stripped.kind == CXType_Typedef && Clang.string(lib.clang_getTypedefName(stripped)).matches(".*(Types|Options)")) {
+            // Single flag set such as NSTextCheckingTypes *
+            return false;
+        }
+        for(CXCursor.ByValue other : args) {
+            if(!Clang.spelling(other).equals(name) && isCount(other)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Map parameter type replacing by-reference types for a single element with a pointer for buffers and arrays
+     */
+    private JType param(final CXCursor.ByValue arg, final List<CXCursor.ByValue> args, final TypeMapper.Position position)
+            throws TypeMapper.UnsupportedTypeException {
+        final JType mapped = mapper.map(lib.clang_getCursorType(arg), position);
+        if(mapped.isByReference() && isBuffer(arg, args)) {
+            return JType.POINTER;
+        }
+        return mapped;
+    }
+
     private void method(final CXCursor.ByValue c, final Model.ObjCType type) {
         final String selector = Clang.spelling(c);
         final boolean classMethod = c.kind == CXCursor_ObjCClassMethodDecl;
@@ -311,8 +406,7 @@ public final class Parser {
                 method.returnType = mapper.map(lib.clang_getCursorResultType(c), TypeMapper.Position.RETURN);
                 for(int i = 0; i < count; i++) {
                     final CXCursor.ByValue arg = args.get(i);
-                    method.params.add(new Model.Param(Clang.spelling(arg),
-                            mapper.map(lib.clang_getCursorType(arg), TypeMapper.Position.PARAM)));
+                    method.params.add(new Model.Param(Clang.spelling(arg), param(arg, args, TypeMapper.Position.PARAM)));
                 }
             }
             catch(TypeMapper.UnsupportedTypeException e) {
@@ -540,15 +634,19 @@ public final class Parser {
         catch(TypeMapper.UnsupportedTypeException e) {
             unsupported = e.getMessage();
         }
+        final List<CXCursor.ByValue> args = new ArrayList<>();
         for(int i = 0; i < count; i++) {
-            final CXCursor.ByValue arg = lib.clang_Cursor_getArgument(c, i);
+            args.add(lib.clang_Cursor_getArgument(c, i));
+        }
+        for(int i = 0; i < count; i++) {
+            final CXCursor.ByValue arg = args.get(i);
             final CXType.ByValue t = lib.clang_getCursorType(arg);
             if(i > 0) {
                 signature.append(", ");
             }
             signature.append(Clang.spelling(t)).append(' ').append(Clang.spelling(arg));
             try {
-                params.add(new Model.Param(Clang.spelling(arg), mapper.map(t, TypeMapper.Position.FUNCTION_PARAM)));
+                params.add(new Model.Param(Clang.spelling(arg), param(arg, args, TypeMapper.Position.FUNCTION_PARAM)));
             }
             catch(TypeMapper.UnsupportedTypeException e) {
                 unsupported = e.getMessage();

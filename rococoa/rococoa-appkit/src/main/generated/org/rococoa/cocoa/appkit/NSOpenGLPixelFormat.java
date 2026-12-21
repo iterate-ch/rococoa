@@ -88,7 +88,7 @@ public abstract class NSOpenGLPixelFormat extends NSObject implements NSCoding {
     /**
      * <code>- (instancetype)initWithAttributes:(const NSOpenGLPixelFormatAttribute *)attribs</code>
      */
-    public abstract NSOpenGLPixelFormat initWithAttributes(IntByReference attribs);
+    public abstract NSOpenGLPixelFormat initWithAttributes(Pointer attribs);
 
     /**
      * <code>- (id)initWithData:(NSData *)attribs</code>

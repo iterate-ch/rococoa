@@ -85,7 +85,7 @@ public abstract class NSMutableDictionary extends NSDictionary {
         /**
          * <code>+ (instancetype)dictionaryWithObjects:(ObjectType  _Nonnull const *)objects forKeys:(id&lt;NSCopying&gt;  _Nonnull const *)keys count:(NSUInteger)cnt</code>
          */
-        NSMutableDictionary dictionaryWithObjects_forKeys_count(ObjCObjectByReference objects, ObjCObjectByReference keys, NSUInteger cnt);
+        NSMutableDictionary dictionaryWithObjects_forKeys_count(Pointer objects, Pointer keys, NSUInteger cnt);
 
         /**
          * <code>+ (instancetype)dictionaryWithDictionary:(NSDictionary&lt;KeyType,ObjectType&gt; *)dict</code>
@@ -150,7 +150,7 @@ public abstract class NSMutableDictionary extends NSDictionary {
     /**
      * <code>+ (instancetype)dictionaryWithObjects:(ObjectType  _Nonnull const *)objects forKeys:(id&lt;NSCopying&gt;  _Nonnull const *)keys count:(NSUInteger)cnt</code>
      */
-    public static NSMutableDictionary dictionaryWithObjects_forKeys_count(ObjCObjectByReference objects, ObjCObjectByReference keys, NSUInteger cnt) {
+    public static NSMutableDictionary dictionaryWithObjects_forKeys_count(Pointer objects, Pointer keys, NSUInteger cnt) {
         return CLASS.dictionaryWithObjects_forKeys_count(objects, keys, cnt);
     }
 
@@ -282,7 +282,7 @@ public abstract class NSMutableDictionary extends NSDictionary {
     /**
      * <code>- (instancetype)initWithObjects:(ObjectType  _Nonnull const *)objects forKeys:(id&lt;NSCopying&gt;  _Nonnull const *)keys count:(NSUInteger)cnt</code>
      */
-    public abstract NSMutableDictionary initWithObjects_forKeys_count(ObjCObjectByReference objects, ObjCObjectByReference keys, NSUInteger cnt);
+    public abstract NSMutableDictionary initWithObjects_forKeys_count(Pointer objects, Pointer keys, NSUInteger cnt);
 
     /**
      * <code>- (instancetype)initWithDictionary:(NSDictionary&lt;KeyType,ObjectType&gt; *)otherDictionary</code>

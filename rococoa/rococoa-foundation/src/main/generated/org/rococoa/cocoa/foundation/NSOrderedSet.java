@@ -23,7 +23,6 @@ package org.rococoa.cocoa.foundation;
 
 import com.sun.jna.Pointer;
 import org.rococoa.ID;
-import org.rococoa.ObjCObjectByReference;
 import org.rococoa.Rococoa;
 
 /**
@@ -56,7 +55,7 @@ public abstract class NSOrderedSet extends NSObject implements NSCopying, NSMuta
          *
          * @since macOS 10.7
          */
-        NSOrderedSet orderedSetWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt);
+        NSOrderedSet orderedSetWithObjects_count(Pointer objects, NSUInteger cnt);
 
         /**
          * <code>+ (instancetype)orderedSetWithOrderedSet:(NSOrderedSet&lt;ObjectType&gt; *)set</code>
@@ -160,7 +159,7 @@ public abstract class NSOrderedSet extends NSObject implements NSCopying, NSMuta
      *
      * @since macOS 10.7
      */
-    public static NSOrderedSet orderedSetWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt) {
+    public static NSOrderedSet orderedSetWithObjects_count(Pointer objects, NSUInteger cnt) {
         return CLASS.orderedSetWithObjects_count(objects, cnt);
     }
 
@@ -251,7 +250,7 @@ public abstract class NSOrderedSet extends NSObject implements NSCopying, NSMuta
      *
      * @since macOS 10.7
      */
-    public abstract NSOrderedSet initWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt);
+    public abstract NSOrderedSet initWithObjects_count(Pointer objects, NSUInteger cnt);
 
     /**
      * <code>- (instancetype)initWithCoder:(NSCoder *)coder</code>
@@ -263,7 +262,7 @@ public abstract class NSOrderedSet extends NSObject implements NSCopying, NSMuta
     /**
      * <code>- (void)getObjects:(ObjectType  _Nonnull *)objects range:(NSRange)range</code>
      */
-    public abstract void getObjects_range(ObjCObjectByReference objects, NSRange range);
+    public abstract void getObjects_range(Pointer objects, NSRange range);
 
     /**
      * <code>- (NSArray&lt;ObjectType&gt; *)objectsAtIndexes:(NSIndexSet *)indexes</code>

@@ -165,7 +165,7 @@ public abstract class NSIndexSet extends NSObject implements NSCopying, NSMutabl
     /**
      * <code>- (NSUInteger)getIndexes:(NSUInteger *)indexBuffer maxCount:(NSUInteger)bufferSize inIndexRange:(NSRangePointer)range</code>
      */
-    public abstract NSUInteger getIndexes_maxCount_inIndexRange(NSUIntegerByReference indexBuffer, NSUInteger bufferSize, Pointer range);
+    public abstract NSUInteger getIndexes_maxCount_inIndexRange(Pointer indexBuffer, NSUInteger bufferSize, Pointer range);
 
     /**
      * <code>- (NSUInteger)countOfIndexesInRange:(NSRange)range</code>

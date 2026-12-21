@@ -79,7 +79,7 @@ public abstract class NSMutableArray extends NSArray {
         /**
          * <code>+ (instancetype)arrayWithObjects:(ObjectType  _Nonnull const *)objects count:(NSUInteger)cnt</code>
          */
-        NSMutableArray arrayWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt);
+        NSMutableArray arrayWithObjects_count(Pointer objects, NSUInteger cnt);
 
         /**
          * <code>+ (instancetype)arrayWithArray:(NSArray&lt;ObjectType&gt; *)array</code>
@@ -125,7 +125,7 @@ public abstract class NSMutableArray extends NSArray {
     /**
      * <code>+ (instancetype)arrayWithObjects:(ObjectType  _Nonnull const *)objects count:(NSUInteger)cnt</code>
      */
-    public static NSMutableArray arrayWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt) {
+    public static NSMutableArray arrayWithObjects_count(Pointer objects, NSUInteger cnt) {
         return CLASS.arrayWithObjects_count(objects, cnt);
     }
 
@@ -248,7 +248,7 @@ public abstract class NSMutableArray extends NSArray {
      * @deprecated Deprecated in macOS 10.6. Not supported
      */
     @Deprecated
-    public abstract void removeObjectsFromIndices_numIndices(NSUIntegerByReference indices, NSUInteger cnt);
+    public abstract void removeObjectsFromIndices_numIndices(Pointer indices, NSUInteger cnt);
 
     /**
      * <code>- (void)removeObjectsInArray:(NSArray&lt;ObjectType&gt; *)otherArray</code>
@@ -366,7 +366,7 @@ public abstract class NSMutableArray extends NSArray {
     /**
      * <code>- (instancetype)initWithObjects:(ObjectType  _Nonnull const *)objects count:(NSUInteger)cnt</code>
      */
-    public abstract NSMutableArray initWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt);
+    public abstract NSMutableArray initWithObjects_count(Pointer objects, NSUInteger cnt);
 
     /**
      * <code>- (instancetype)initWithArray:(NSArray&lt;ObjectType&gt; *)array</code>

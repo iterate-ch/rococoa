@@ -49,7 +49,7 @@ public abstract class NSArray extends NSObject implements NSCopying, NSMutableCo
         /**
          * <code>+ (instancetype)arrayWithObjects:(ObjectType  _Nonnull const *)objects count:(NSUInteger)cnt</code>
          */
-        NSArray arrayWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt);
+        NSArray arrayWithObjects_count(Pointer objects, NSUInteger cnt);
 
         /**
          * <code>+ (instancetype)arrayWithArray:(NSArray&lt;ObjectType&gt; *)array</code>
@@ -135,7 +135,7 @@ public abstract class NSArray extends NSObject implements NSCopying, NSMutableCo
     /**
      * <code>+ (instancetype)arrayWithObjects:(ObjectType  _Nonnull const *)objects count:(NSUInteger)cnt</code>
      */
-    public static NSArray arrayWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt) {
+    public static NSArray arrayWithObjects_count(Pointer objects, NSUInteger cnt) {
         return CLASS.arrayWithObjects_count(objects, cnt);
     }
 
@@ -195,7 +195,7 @@ public abstract class NSArray extends NSObject implements NSCopying, NSMutableCo
     /**
      * <code>- (instancetype)initWithObjects:(ObjectType  _Nonnull const *)objects count:(NSUInteger)cnt</code>
      */
-    public abstract NSArray initWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt);
+    public abstract NSArray initWithObjects_count(Pointer objects, NSUInteger cnt);
 
     /**
      * <code>- (instancetype)initWithCoder:(NSCoder *)coder</code>
@@ -240,7 +240,7 @@ public abstract class NSArray extends NSObject implements NSCopying, NSMutableCo
     /**
      * <code>- (void)getObjects:(ObjectType  _Nonnull *)objects range:(NSRange)range</code>
      */
-    public abstract void getObjects_range(ObjCObjectByReference objects, NSRange range);
+    public abstract void getObjects_range(Pointer objects, NSRange range);
 
     /**
      * <code>- (NSUInteger)indexOfObject:(ObjectType)anObject</code>

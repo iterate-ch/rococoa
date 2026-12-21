@@ -41,7 +41,7 @@ public abstract class NSIndexPath extends NSObject implements NSCopying, NSSecur
         /**
          * <code>+ (instancetype)indexPathWithIndexes:(const NSUInteger *)indexes length:(NSUInteger)length</code>
          */
-        NSIndexPath indexPathWithIndexes_length(NSUIntegerByReference indexes, NSUInteger length);
+        NSIndexPath indexPathWithIndexes_length(Pointer indexes, NSUInteger length);
 
         /**
          * <code>+ (instancetype)new</code>
@@ -90,14 +90,14 @@ public abstract class NSIndexPath extends NSObject implements NSCopying, NSSecur
     /**
      * <code>+ (instancetype)indexPathWithIndexes:(const NSUInteger *)indexes length:(NSUInteger)length</code>
      */
-    public static NSIndexPath indexPathWithIndexes_length(NSUIntegerByReference indexes, NSUInteger length) {
+    public static NSIndexPath indexPathWithIndexes_length(Pointer indexes, NSUInteger length) {
         return CLASS.indexPathWithIndexes_length(indexes, length);
     }
 
     /**
      * <code>- (instancetype)initWithIndexes:(const NSUInteger *)indexes length:(NSUInteger)length</code>
      */
-    public abstract NSIndexPath initWithIndexes_length(NSUIntegerByReference indexes, NSUInteger length);
+    public abstract NSIndexPath initWithIndexes_length(Pointer indexes, NSUInteger length);
 
     /**
      * <code>- (instancetype)initWithIndex:(NSUInteger)index</code>
@@ -129,7 +129,7 @@ public abstract class NSIndexPath extends NSObject implements NSCopying, NSSecur
      *
      * @since macOS 10.9
      */
-    public abstract void getIndexes_range(NSUIntegerByReference indexes, NSRange positionRange);
+    public abstract void getIndexes_range(Pointer indexes, NSRange positionRange);
 
     /**
      * <code>- (NSComparisonResult)compare:(NSIndexPath *)otherObject</code>

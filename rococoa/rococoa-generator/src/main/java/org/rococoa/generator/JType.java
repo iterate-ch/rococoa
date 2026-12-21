@@ -88,6 +88,13 @@ public final class JType {
         return !name.contains(".") && this != INSTANCETYPE;
     }
 
+    /**
+     * @return True for types allocating memory for a single element passed by reference
+     */
+    public boolean isByReference() {
+        return name.endsWith("ByReference");
+    }
+
     public String packageName() {
         final int i = name.lastIndexOf('.');
         return i < 0 ? "" : name.substring(0, i);

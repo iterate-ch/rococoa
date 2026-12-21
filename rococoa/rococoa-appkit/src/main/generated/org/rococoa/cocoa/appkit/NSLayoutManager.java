@@ -23,8 +23,6 @@ package org.rococoa.cocoa.appkit;
 
 import com.sun.jna.Pointer;
 import com.sun.jna.ptr.ByteByReference;
-import com.sun.jna.ptr.IntByReference;
-import com.sun.jna.ptr.ShortByReference;
 import org.rococoa.ID;
 import org.rococoa.Rococoa;
 import org.rococoa.cocoa.CGFloat;
@@ -410,7 +408,7 @@ public abstract class NSLayoutManager extends NSObject implements NSSecureCoding
      *
      * @since macOS 10.11
      */
-    public abstract void setGlyphs_properties_characterIndexes_font_forGlyphRange(ShortByReference glyphs, Pointer props, NSUIntegerByReference charIndexes, NSFont aFont, NSRange glyphRange);
+    public abstract void setGlyphs_properties_characterIndexes_font_forGlyphRange(Pointer glyphs, Pointer props, Pointer charIndexes, NSFont aFont, NSRange glyphRange);
 
     /**
      * <code>&#64;property (readonly) NSUInteger numberOfGlyphs</code>
@@ -466,7 +464,7 @@ public abstract class NSLayoutManager extends NSObject implements NSSecureCoding
      *
      * @since macOS 10.5
      */
-    public abstract NSUInteger getGlyphsInRange_glyphs_properties_characterIndexes_bidiLevels(NSRange glyphRange, ShortByReference glyphBuffer, Pointer props, NSUIntegerByReference charIndexBuffer, Pointer bidiLevelBuffer);
+    public abstract NSUInteger getGlyphsInRange_glyphs_properties_characterIndexes_bidiLevels(NSRange glyphRange, Pointer glyphBuffer, Pointer props, Pointer charIndexBuffer, Pointer bidiLevelBuffer);
 
     /**
      * <code>- (void)setTextContainer:(NSTextContainer *)container forGlyphRange:(NSRange)glyphRange</code>
@@ -1006,7 +1004,7 @@ public abstract class NSLayoutManager extends NSObject implements NSSecureCoding
      * @deprecated Deprecated in macOS 10.11. Use -setGlyphs:properties:characterIndexes:font:forGlyphRange instead
      */
     @Deprecated
-    public abstract void insertGlyphs_length_forStartingGlyphAtIndex_characterIndex(IntByReference glyphs, NSUInteger length, NSUInteger glyphIndex, NSUInteger charIndex);
+    public abstract void insertGlyphs_length_forStartingGlyphAtIndex_characterIndex(Pointer glyphs, NSUInteger length, NSUInteger glyphIndex, NSUInteger charIndex);
 
     /**
      * <code>- (void)insertGlyph:(NSGlyph)glyph atGlyphIndex:(NSUInteger)glyphIndex characterIndex:(NSUInteger)charIndex</code>
@@ -1078,7 +1076,7 @@ public abstract class NSLayoutManager extends NSObject implements NSSecureCoding
      * @deprecated Deprecated in macOS 10.11. Use -getGlyphsInRange:glyphs:properties:characterIndexes:bidiLevels: instead
      */
     @Deprecated
-    public abstract NSUInteger getGlyphsInRange_glyphs_characterIndexes_glyphInscriptions_elasticBits(NSRange glyphRange, IntByReference glyphBuffer, NSUIntegerByReference charIndexBuffer, Pointer inscribeBuffer, ByteByReference elasticBuffer);
+    public abstract NSUInteger getGlyphsInRange_glyphs_characterIndexes_glyphInscriptions_elasticBits(NSRange glyphRange, Pointer glyphBuffer, Pointer charIndexBuffer, Pointer inscribeBuffer, Pointer elasticBuffer);
 
     /**
      * <code>- (NSUInteger)getGlyphsInRange:(NSRange)glyphRange glyphs:(NSGlyph *)glyphBuffer characterIndexes:(NSUInteger *)charIndexBuffer glyphInscriptions:(NSGlyphInscription *)inscribeBuffer elasticBits:(BOOL *)elasticBuffer bidiLevels:(unsigned char *)bidiLevelBuffer</code>
@@ -1087,7 +1085,7 @@ public abstract class NSLayoutManager extends NSObject implements NSSecureCoding
      * @deprecated Deprecated in macOS 10.11. Use -getGlyphsInRange:glyphs:properties:characterIndexes:bidiLevels: instead
      */
     @Deprecated
-    public abstract NSUInteger getGlyphsInRange_glyphs_characterIndexes_glyphInscriptions_elasticBits_bidiLevels(NSRange glyphRange, IntByReference glyphBuffer, NSUIntegerByReference charIndexBuffer, Pointer inscribeBuffer, ByteByReference elasticBuffer, Pointer bidiLevelBuffer);
+    public abstract NSUInteger getGlyphsInRange_glyphs_characterIndexes_glyphInscriptions_elasticBits_bidiLevels(NSRange glyphRange, Pointer glyphBuffer, Pointer charIndexBuffer, Pointer inscribeBuffer, Pointer elasticBuffer, Pointer bidiLevelBuffer);
 
     /**
      * <code>- (NSUInteger)getGlyphs:(NSGlyph *)glyphArray range:(NSRange)glyphRange</code>
@@ -1096,7 +1094,7 @@ public abstract class NSLayoutManager extends NSObject implements NSSecureCoding
      * @deprecated Deprecated in macOS 10.11. Use -getGlyphsInRange:glyphs:properties:characterIndexes:bidiLevels: instead
      */
     @Deprecated
-    public abstract NSUInteger getGlyphs_range(IntByReference glyphArray, NSRange glyphRange);
+    public abstract NSUInteger getGlyphs_range(Pointer glyphArray, NSRange glyphRange);
 
     /**
      * <code>- (void)invalidateLayoutForCharacterRange:(NSRange)charRange isSoft:(BOOL)flag actualCharacterRange:(NSRangePointer)actualCharRange</code>
@@ -1123,7 +1121,7 @@ public abstract class NSLayoutManager extends NSObject implements NSSecureCoding
      * @deprecated Deprecated in macOS 10.11. Use -setLocation:forStartOfGlyphRange: instead
      */
     @Deprecated
-    public abstract void setLocations_startingGlyphIndexes_count_forGlyphRange(Pointer locations, NSUIntegerByReference glyphIndexes, NSUInteger count, NSRange glyphRange);
+    public abstract void setLocations_startingGlyphIndexes_count_forGlyphRange(Pointer locations, Pointer glyphIndexes, NSUInteger count, NSRange glyphRange);
 
     /**
      * <code>- (void)showPackedGlyphs:(char *)glyphs length:(NSUInteger)glyphLen glyphRange:(NSRange)glyphRange atPoint:(NSPoint)point font:(NSFont *)font color:(NSColor *)color printingAdjustment:(NSSize)printingAdjustment</code>
@@ -1141,7 +1139,7 @@ public abstract class NSLayoutManager extends NSObject implements NSSecureCoding
      * @deprecated Deprecated in macOS 10.15.
      */
     @Deprecated
-    public abstract void showCGGlyphs_positions_count_font_matrix_attributes_inContext(ShortByReference glyphs, Pointer positions, NSUInteger glyphCount, NSFont font, NSAffineTransform textMatrix, NSDictionary attributes, NSGraphicsContext graphicsContext);
+    public abstract void showCGGlyphs_positions_count_font_matrix_attributes_inContext(Pointer glyphs, Pointer positions, NSUInteger glyphCount, NSFont font, NSAffineTransform textMatrix, NSDictionary attributes, NSGraphicsContext graphicsContext);
 
     /**
      * <code>&#64;property float hyphenationFactor</code>

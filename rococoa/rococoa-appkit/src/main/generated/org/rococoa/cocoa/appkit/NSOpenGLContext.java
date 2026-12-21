@@ -189,7 +189,7 @@ public abstract class NSOpenGLContext extends NSObject implements NSLocking {
     /**
      * <code>- (void)setValues:(const GLint *)vals forParameter:(NSOpenGLContextParameter)param</code>
      */
-    public abstract void setValues_forParameter(IntByReference vals, NSInteger param);
+    public abstract void setValues_forParameter(Pointer vals, NSInteger param);
 
     /**
      * <code>- (void)getValues:(GLint *)vals forParameter:(NSOpenGLContextParameter)param</code>

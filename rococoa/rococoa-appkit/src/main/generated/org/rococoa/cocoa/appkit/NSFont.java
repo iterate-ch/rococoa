@@ -22,8 +22,6 @@
 package org.rococoa.cocoa.appkit;
 
 import com.sun.jna.Pointer;
-import com.sun.jna.ptr.IntByReference;
-import com.sun.jna.ptr.ShortByReference;
 import org.rococoa.Rococoa;
 import org.rococoa.cocoa.CGFloat;
 import org.rococoa.cocoa.foundation.NSAffineTransform;
@@ -557,14 +555,14 @@ public abstract class NSFont extends NSObject implements NSCopying, NSSecureCodi
      *
      * @since macOS 10.13
      */
-    public abstract void getBoundingRects_forCGGlyphs_count(Pointer bounds, ShortByReference glyphs, NSUInteger glyphCount);
+    public abstract void getBoundingRects_forCGGlyphs_count(Pointer bounds, Pointer glyphs, NSUInteger glyphCount);
 
     /**
      * <code>- (void)getAdvancements:(NSSizeArray)advancements forCGGlyphs:(const CGGlyph *)glyphs count:(NSUInteger)glyphCount</code>
      *
      * @since macOS 10.13
      */
-    public abstract void getAdvancements_forCGGlyphs_count(Pointer advancements, ShortByReference glyphs, NSUInteger glyphCount);
+    public abstract void getAdvancements_forCGGlyphs_count(Pointer advancements, Pointer glyphs, NSUInteger glyphCount);
 
     /**
      * <code>- (void)set</code>
@@ -608,12 +606,12 @@ public abstract class NSFont extends NSObject implements NSCopying, NSSecureCodi
     /**
      * <code>- (void)getBoundingRects:(NSRectArray)bounds forGlyphs:(const NSGlyph *)glyphs count:(NSUInteger)glyphCount</code>
      */
-    public abstract void getBoundingRects_forGlyphs_count(Pointer bounds, IntByReference glyphs, NSUInteger glyphCount);
+    public abstract void getBoundingRects_forGlyphs_count(Pointer bounds, Pointer glyphs, NSUInteger glyphCount);
 
     /**
      * <code>- (void)getAdvancements:(NSSizeArray)advancements forGlyphs:(const NSGlyph *)glyphs count:(NSUInteger)glyphCount</code>
      */
-    public abstract void getAdvancements_forGlyphs_count(Pointer advancements, IntByReference glyphs, NSUInteger glyphCount);
+    public abstract void getAdvancements_forGlyphs_count(Pointer advancements, Pointer glyphs, NSUInteger glyphCount);
 
     /**
      * <code>- (void)getAdvancements:(NSSizeArray)advancements forPackedGlyphs:(const void *)packedGlyphs length:(NSUInteger)length</code>

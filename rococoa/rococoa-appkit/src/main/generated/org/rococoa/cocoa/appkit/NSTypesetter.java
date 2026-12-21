@@ -22,8 +22,6 @@
 package org.rococoa.cocoa.appkit;
 
 import com.sun.jna.Pointer;
-import com.sun.jna.ptr.ByteByReference;
-import com.sun.jna.ptr.IntByReference;
 import org.rococoa.Rococoa;
 import org.rococoa.cocoa.CGFloat;
 import org.rococoa.cocoa.foundation.NSArray;
@@ -406,7 +404,7 @@ public abstract class NSTypesetter extends NSObject {
      * @deprecated Deprecated in macOS 10.13.
      */
     @Deprecated
-    public abstract NSUInteger getGlyphsInRange_glyphs_characterIndexes_glyphInscriptions_elasticBits_bidiLevels(NSRange glyphsRange, IntByReference glyphBuffer, NSUIntegerByReference charIndexBuffer, Pointer inscribeBuffer, ByteByReference elasticBuffer, Pointer bidiLevelBuffer);
+    public abstract NSUInteger getGlyphsInRange_glyphs_characterIndexes_glyphInscriptions_elasticBits_bidiLevels(NSRange glyphsRange, Pointer glyphBuffer, Pointer charIndexBuffer, Pointer inscribeBuffer, Pointer elasticBuffer, Pointer bidiLevelBuffer);
 
     /**
      * <code>- (void)substituteGlyphsInRange:(NSRange)glyphRange withGlyphs:(NSGlyph *)glyphs</code>
@@ -415,7 +413,7 @@ public abstract class NSTypesetter extends NSObject {
      * @deprecated Deprecated in macOS 10.13.
      */
     @Deprecated
-    public abstract void substituteGlyphsInRange_withGlyphs(NSRange glyphRange, IntByReference glyphs);
+    public abstract void substituteGlyphsInRange_withGlyphs(NSRange glyphRange, Pointer glyphs);
 
     /**
      * <code>- (void)insertGlyph:(NSGlyph)glyph atGlyphIndex:(NSUInteger)glyphIndex characterIndex:(NSUInteger)characterIndex</code>

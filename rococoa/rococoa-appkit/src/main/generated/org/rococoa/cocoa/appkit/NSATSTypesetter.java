@@ -22,8 +22,6 @@
 package org.rococoa.cocoa.appkit;
 
 import com.sun.jna.Pointer;
-import com.sun.jna.ptr.ByteByReference;
-import com.sun.jna.ptr.IntByReference;
 import org.rococoa.Rococoa;
 import org.rococoa.cocoa.foundation.NSInteger;
 import org.rococoa.cocoa.foundation.NSObject;
@@ -31,7 +29,6 @@ import org.rococoa.cocoa.foundation.NSRange;
 import org.rococoa.cocoa.foundation.NSRect;
 import org.rococoa.cocoa.foundation.NSSize;
 import org.rococoa.cocoa.foundation.NSUInteger;
-import org.rococoa.cocoa.foundation.NSUIntegerByReference;
 
 /**
  * Class <code>NSATSTypesetter</code> declared in <code>AppKit/NSATSTypesetter.h</code>.
@@ -135,7 +132,7 @@ public abstract class NSATSTypesetter extends NSTypesetter {
      * @deprecated Deprecated in macOS 10.13.
      */
     @Deprecated
-    public abstract NSUInteger getGlyphsInRange_glyphs_characterIndexes_glyphInscriptions_elasticBits(NSRange glyphsRange, IntByReference glyphBuffer, NSUIntegerByReference charIndexBuffer, Pointer inscribeBuffer, ByteByReference elasticBuffer);
+    public abstract NSUInteger getGlyphsInRange_glyphs_characterIndexes_glyphInscriptions_elasticBits(NSRange glyphsRange, Pointer glyphBuffer, Pointer charIndexBuffer, Pointer inscribeBuffer, Pointer elasticBuffer);
 
     /**
      * <code>- (instancetype)init</code>

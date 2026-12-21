@@ -21,7 +21,7 @@
 
 package org.rococoa.cocoa.appkit;
 
-import com.sun.jna.ptr.IntByReference;
+import com.sun.jna.Pointer;
 import org.rococoa.ObjCObject;
 import org.rococoa.cocoa.foundation.NSAttributedString;
 import org.rococoa.cocoa.foundation.NSInteger;
@@ -35,7 +35,7 @@ public interface NSGlyphStorage extends ObjCObject {
     /**
      * <code>- (void)insertGlyphs:(const NSGlyph *)glyphs length:(NSUInteger)length forStartingGlyphAtIndex:(NSUInteger)glyphIndex characterIndex:(NSUInteger)charIndex</code>
      */
-    void insertGlyphs_length_forStartingGlyphAtIndex_characterIndex(IntByReference glyphs, NSUInteger length, NSUInteger glyphIndex, NSUInteger charIndex);
+    void insertGlyphs_length_forStartingGlyphAtIndex_characterIndex(Pointer glyphs, NSUInteger length, NSUInteger glyphIndex, NSUInteger charIndex);
 
     /**
      * <code>- (void)setIntAttribute:(NSInteger)attributeTag value:(NSInteger)val forGlyphAtIndex:(NSUInteger)glyphIndex</code>

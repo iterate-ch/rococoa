@@ -23,6 +23,7 @@ import com.sun.jna.Library;
 import com.sun.jna.Native;
 import com.sun.jna.NativeLibrary;
 import com.sun.jna.Pointer;
+import com.sun.jna.ptr.ByReference;
 import com.sun.jna.ptr.IntByReference;
 import org.junit.Test;
 import org.rococoa.Foundation;
@@ -267,6 +268,48 @@ public class GeneratedMappingsTest extends RococoaTestCase {
         else if(!failures.isEmpty()) {
             System.err.printf("Classes not available:%n%s%n", String.join("\n", failures));
         }
+    }
+
+    /**
+     * Parameters taking a buffer or array of multiple elements by Java type, method and index of parameter
+     */
+    private static final String[][] BUFFERS = {
+            // Output buffers with count given by range or companion parameter
+            {"org.rococoa.cocoa.foundation.NSString", "getCharacters_range", "0"},
+            {"org.rococoa.cocoa.foundation.NSArray", "getObjects_range", "0"},
+            {"org.rococoa.cocoa.foundation.NSIndexSet", "getIndexes_maxCount_inIndexRange", "0"},
+            {"org.rococoa.cocoa.foundation.NSFastEnumeration", "countByEnumeratingWithState_objects_count", "1"},
+            // Input arrays with count given by companion parameter
+            {"org.rococoa.cocoa.foundation.NSArray", "arrayWithObjects_count", "0"},
+            {"org.rococoa.cocoa.foundation.NSDictionary", "dictionaryWithObjects_forKeys_count", "0"},
+            {"org.rococoa.cocoa.foundation.NSDictionary", "dictionaryWithObjects_forKeys_count", "1"}
+    };
+
+    /**
+     * Buffer and array parameters must not be mapped to a by-reference type allocating memory for a single element
+     * only as the native implementation writes or reads past its end for more than one element.
+     */
+    @Test
+    public void testBufferParametersNotMappedByReference() throws Exception {
+        final List<String> failures = new ArrayList<>();
+        for(String[] buffer : BUFFERS) {
+            final Class<?> type = Class.forName(buffer[0], false, getClass().getClassLoader());
+            final int index = Integer.parseInt(buffer[2]);
+            boolean found = false;
+            for(Method method : type.getMethods()) {
+                if(!method.getName().equals(buffer[1])) {
+                    continue;
+                }
+                found = true;
+                final Class<?> parameter = method.getParameterTypes()[index];
+                if(ByReference.class.isAssignableFrom(parameter)) {
+                    failures.add(String.format("%s.%s parameter %d mapped to %s", type.getSimpleName(), buffer[1], index,
+                            parameter.getSimpleName()));
+                }
+            }
+            assertTrue(String.format("No method %s in %s", buffer[1], buffer[0]), found);
+        }
+        assertEquals(String.join("\n", failures), 0, failures.size());
     }
 
     /**

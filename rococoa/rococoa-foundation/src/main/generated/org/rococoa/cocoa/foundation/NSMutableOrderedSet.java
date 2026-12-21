@@ -23,7 +23,6 @@ package org.rococoa.cocoa.foundation;
 
 import com.sun.jna.Pointer;
 import org.rococoa.ID;
-import org.rococoa.ObjCObjectByReference;
 import org.rococoa.Rococoa;
 
 /**
@@ -78,7 +77,7 @@ public abstract class NSMutableOrderedSet extends NSOrderedSet {
          *
          * @since macOS 10.7
          */
-        NSMutableOrderedSet orderedSetWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt);
+        NSMutableOrderedSet orderedSetWithObjects_count(Pointer objects, NSUInteger cnt);
 
         /**
          * <code>+ (instancetype)orderedSetWithOrderedSet:(NSOrderedSet&lt;ObjectType&gt; *)set</code>
@@ -167,7 +166,7 @@ public abstract class NSMutableOrderedSet extends NSOrderedSet {
      *
      * @since macOS 10.7
      */
-    public static NSMutableOrderedSet orderedSetWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt) {
+    public static NSMutableOrderedSet orderedSetWithObjects_count(Pointer objects, NSUInteger cnt) {
         return CLASS.orderedSetWithObjects_count(objects, cnt);
     }
 
@@ -288,7 +287,7 @@ public abstract class NSMutableOrderedSet extends NSOrderedSet {
      *
      * @since macOS 10.7
      */
-    public abstract void addObjects_count(ObjCObjectByReference objects, NSUInteger count);
+    public abstract void addObjects_count(Pointer objects, NSUInteger count);
 
     /**
      * <code>- (void)addObjectsFromArray:(NSArray&lt;ObjectType&gt; *)array</code>
@@ -337,7 +336,7 @@ public abstract class NSMutableOrderedSet extends NSOrderedSet {
      *
      * @since macOS 10.7
      */
-    public abstract void replaceObjectsInRange_withObjects_count(NSRange range, ObjCObjectByReference objects, NSUInteger count);
+    public abstract void replaceObjectsInRange_withObjects_count(NSRange range, Pointer objects, NSUInteger count);
 
     /**
      * <code>- (void)replaceObjectsAtIndexes:(NSIndexSet *)indexes withObjects:(NSArray&lt;ObjectType&gt; *)objects</code>
@@ -485,7 +484,7 @@ public abstract class NSMutableOrderedSet extends NSOrderedSet {
      *
      * @since macOS 10.7
      */
-    public abstract NSMutableOrderedSet initWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt);
+    public abstract NSMutableOrderedSet initWithObjects_count(Pointer objects, NSUInteger cnt);
 
     /**
      * <code>- (instancetype)initWithObject:(ObjectType)object</code>

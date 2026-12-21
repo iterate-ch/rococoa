@@ -23,7 +23,6 @@ package org.rococoa.cocoa.foundation;
 
 import com.sun.jna.Pointer;
 import org.rococoa.ID;
-import org.rococoa.ObjCObjectByReference;
 import org.rococoa.Rococoa;
 
 /**
@@ -63,7 +62,7 @@ public abstract class NSCountedSet extends NSMutableSet {
         /**
          * <code>+ (instancetype)setWithObjects:(ObjectType  _Nonnull const *)objects count:(NSUInteger)cnt</code>
          */
-        NSCountedSet setWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt);
+        NSCountedSet setWithObjects_count(Pointer objects, NSUInteger cnt);
 
         /**
          * <code>+ (instancetype)setWithSet:(NSSet&lt;ObjectType&gt; *)set</code>
@@ -119,7 +118,7 @@ public abstract class NSCountedSet extends NSMutableSet {
     /**
      * <code>+ (instancetype)setWithObjects:(ObjectType  _Nonnull const *)objects count:(NSUInteger)cnt</code>
      */
-    public static NSCountedSet setWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt) {
+    public static NSCountedSet setWithObjects_count(Pointer objects, NSUInteger cnt) {
         return CLASS.setWithObjects_count(objects, cnt);
     }
 
@@ -192,7 +191,7 @@ public abstract class NSCountedSet extends NSMutableSet {
     /**
      * <code>- (instancetype)initWithObjects:(ObjectType  _Nonnull const *)objects count:(NSUInteger)cnt</code>
      */
-    public abstract NSCountedSet initWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt);
+    public abstract NSCountedSet initWithObjects_count(Pointer objects, NSUInteger cnt);
 
     /**
      * <code>- (instancetype)initWithSet:(NSSet&lt;ObjectType&gt; *)set copyItems:(BOOL)flag</code>

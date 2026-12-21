@@ -22,8 +22,6 @@
 package org.rococoa.cocoa.appkit;
 
 import com.sun.jna.Pointer;
-import com.sun.jna.ptr.IntByReference;
-import com.sun.jna.ptr.ShortByReference;
 import org.rococoa.Rococoa;
 import org.rococoa.cocoa.CGFloat;
 import org.rococoa.cocoa.foundation.NSAffineTransform;
@@ -614,7 +612,7 @@ public abstract class NSBezierPath extends NSObject implements NSCopying, NSSecu
      *
      * @since macOS 10.13
      */
-    public abstract void appendBezierPathWithCGGlyphs_count_inFont(ShortByReference glyphs, NSInteger count, NSFont font);
+    public abstract void appendBezierPathWithCGGlyphs_count_inFont(Pointer glyphs, NSInteger count, NSFont font);
 
     /**
      * <code>- (void)appendBezierPathWithRoundedRect:(NSRect)rect xRadius:(CGFloat)xRadius yRadius:(CGFloat)yRadius</code>
@@ -662,7 +660,7 @@ public abstract class NSBezierPath extends NSObject implements NSCopying, NSSecu
      * @deprecated Deprecated in macOS 10.14. Use -appendBezierPathWithCGGlyphs:count:inFont: instead
      */
     @Deprecated
-    public abstract void appendBezierPathWithGlyphs_count_inFont(IntByReference glyphs, NSInteger count, NSFont font);
+    public abstract void appendBezierPathWithGlyphs_count_inFont(Pointer glyphs, NSInteger count, NSFont font);
 
     /**
      * <code>- (void)appendBezierPathWithPackedGlyphs:(const char *)packedGlyphs</code>

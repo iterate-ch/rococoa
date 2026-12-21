@@ -66,7 +66,7 @@ public abstract class NSString extends NSObject implements NSCopying, NSMutableC
         /**
          * <code>+ (instancetype)stringWithCharacters:(const unichar *)characters length:(NSUInteger)length</code>
          */
-        NSString stringWithCharacters_length(ShortByReference characters, NSUInteger length);
+        NSString stringWithCharacters_length(Pointer characters, NSUInteger length);
 
         /**
          * <code>+ (instancetype)stringWithUTF8String:(const char *)nullTerminatedCString</code>
@@ -221,7 +221,7 @@ public abstract class NSString extends NSObject implements NSCopying, NSMutableC
     /**
      * <code>+ (instancetype)stringWithCharacters:(const unichar *)characters length:(NSUInteger)length</code>
      */
-    public static NSString stringWithCharacters_length(ShortByReference characters, NSUInteger length) {
+    public static NSString stringWithCharacters_length(Pointer characters, NSUInteger length) {
         return CLASS.stringWithCharacters_length(characters, length);
     }
 
@@ -365,7 +365,7 @@ public abstract class NSString extends NSObject implements NSCopying, NSMutableC
     /**
      * <code>- (void)getCharacters:(unichar *)buffer range:(NSRange)range</code>
      */
-    public abstract void getCharacters_range(ShortByReference buffer, NSRange range);
+    public abstract void getCharacters_range(Pointer buffer, NSRange range);
 
     /**
      * <code>- (NSComparisonResult)compare:(NSString *)string</code>
@@ -783,17 +783,17 @@ public abstract class NSString extends NSObject implements NSCopying, NSMutableC
     /**
      * <code>- (instancetype)initWithCharactersNoCopy:(unichar *)characters length:(NSUInteger)length freeWhenDone:(BOOL)freeBuffer</code>
      */
-    public abstract NSString initWithCharactersNoCopy_length_freeWhenDone(ShortByReference characters, NSUInteger length, boolean freeBuffer);
+    public abstract NSString initWithCharactersNoCopy_length_freeWhenDone(Pointer characters, NSUInteger length, boolean freeBuffer);
 
     /**
      * <code>- (instancetype)initWithCharactersNoCopy:(unichar *)chars length:(NSUInteger)len deallocator:(void (^)(unichar * _Nonnull, NSUInteger))deallocator</code>
      */
-    public abstract NSString initWithCharactersNoCopy_length_deallocator(ShortByReference chars, NSUInteger len, ID deallocator);
+    public abstract NSString initWithCharactersNoCopy_length_deallocator(Pointer chars, NSUInteger len, ID deallocator);
 
     /**
      * <code>- (instancetype)initWithCharacters:(const unichar *)characters length:(NSUInteger)length</code>
      */
-    public abstract NSString initWithCharacters_length(ShortByReference characters, NSUInteger length);
+    public abstract NSString initWithCharacters_length(Pointer characters, NSUInteger length);
 
     /**
      * <code>- (instancetype)initWithUTF8String:(const char *)nullTerminatedCString</code>

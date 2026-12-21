@@ -67,7 +67,7 @@ public abstract class NSDictionary extends NSObject implements NSCopying, NSMuta
         /**
          * <code>+ (instancetype)dictionaryWithObjects:(ObjectType  _Nonnull const *)objects forKeys:(id&lt;NSCopying&gt;  _Nonnull const *)keys count:(NSUInteger)cnt</code>
          */
-        NSDictionary dictionaryWithObjects_forKeys_count(ObjCObjectByReference objects, ObjCObjectByReference keys, NSUInteger cnt);
+        NSDictionary dictionaryWithObjects_forKeys_count(Pointer objects, Pointer keys, NSUInteger cnt);
 
         /**
          * <code>+ (instancetype)dictionaryWithDictionary:(NSDictionary&lt;KeyType,ObjectType&gt; *)dict</code>
@@ -169,7 +169,7 @@ public abstract class NSDictionary extends NSObject implements NSCopying, NSMuta
     /**
      * <code>+ (instancetype)dictionaryWithObjects:(ObjectType  _Nonnull const *)objects forKeys:(id&lt;NSCopying&gt;  _Nonnull const *)keys count:(NSUInteger)cnt</code>
      */
-    public static NSDictionary dictionaryWithObjects_forKeys_count(ObjCObjectByReference objects, ObjCObjectByReference keys, NSUInteger cnt) {
+    public static NSDictionary dictionaryWithObjects_forKeys_count(Pointer objects, Pointer keys, NSUInteger cnt) {
         return CLASS.dictionaryWithObjects_forKeys_count(objects, keys, cnt);
     }
 
@@ -228,7 +228,7 @@ public abstract class NSDictionary extends NSObject implements NSCopying, NSMuta
     /**
      * <code>- (instancetype)initWithObjects:(ObjectType  _Nonnull const *)objects forKeys:(id&lt;NSCopying&gt;  _Nonnull const *)keys count:(NSUInteger)cnt</code>
      */
-    public abstract NSDictionary initWithObjects_forKeys_count(ObjCObjectByReference objects, ObjCObjectByReference keys, NSUInteger cnt);
+    public abstract NSDictionary initWithObjects_forKeys_count(Pointer objects, Pointer keys, NSUInteger cnt);
 
     /**
      * <code>- (instancetype)initWithCoder:(NSCoder *)coder</code>
@@ -297,7 +297,7 @@ public abstract class NSDictionary extends NSObject implements NSCopying, NSMuta
      *
      * @since macOS 10.7
      */
-    public abstract void getObjects_andKeys_count(ObjCObjectByReference objects, ObjCObjectByReference keys, NSUInteger count);
+    public abstract void getObjects_andKeys_count(Pointer objects, Pointer keys, NSUInteger count);
 
     /**
      * <code>- (ObjectType)objectForKeyedSubscript:(KeyType)key</code>
@@ -418,7 +418,7 @@ public abstract class NSDictionary extends NSObject implements NSCopying, NSMuta
     /**
      * <code>- (NSUInteger)countByEnumeratingWithState:(NSFastEnumerationState *)state objects:(K  _Nullable *)buffer count:(NSUInteger)len</code>
      */
-    public abstract NSUInteger countByEnumeratingWithState_objects_count(Pointer state, ObjCObjectByReference buffer, NSUInteger len);
+    public abstract NSUInteger countByEnumeratingWithState_objects_count(Pointer state, Pointer buffer, NSUInteger len);
 
     /**
      * <code>- (unsigned long long)fileSize</code>

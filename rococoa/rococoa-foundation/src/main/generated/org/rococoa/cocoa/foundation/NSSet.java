@@ -23,7 +23,6 @@ package org.rococoa.cocoa.foundation;
 
 import com.sun.jna.Pointer;
 import org.rococoa.ID;
-import org.rococoa.ObjCObjectByReference;
 import org.rococoa.Rococoa;
 import org.rococoa.Selector;
 
@@ -49,7 +48,7 @@ public abstract class NSSet extends NSObject implements NSCopying, NSMutableCopy
         /**
          * <code>+ (instancetype)setWithObjects:(ObjectType  _Nonnull const *)objects count:(NSUInteger)cnt</code>
          */
-        NSSet setWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt);
+        NSSet setWithObjects_count(Pointer objects, NSUInteger cnt);
 
         /**
          * <code>+ (instancetype)setWithSet:(NSSet&lt;ObjectType&gt; *)set</code>
@@ -115,7 +114,7 @@ public abstract class NSSet extends NSObject implements NSCopying, NSMutableCopy
     /**
      * <code>+ (instancetype)setWithObjects:(ObjectType  _Nonnull const *)objects count:(NSUInteger)cnt</code>
      */
-    public static NSSet setWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt) {
+    public static NSSet setWithObjects_count(Pointer objects, NSUInteger cnt) {
         return CLASS.setWithObjects_count(objects, cnt);
     }
 
@@ -156,7 +155,7 @@ public abstract class NSSet extends NSObject implements NSCopying, NSMutableCopy
     /**
      * <code>- (instancetype)initWithObjects:(ObjectType  _Nonnull const *)objects count:(NSUInteger)cnt</code>
      */
-    public abstract NSSet initWithObjects_count(ObjCObjectByReference objects, NSUInteger cnt);
+    public abstract NSSet initWithObjects_count(Pointer objects, NSUInteger cnt);
 
     /**
      * <code>- (instancetype)initWithCoder:(NSCoder *)coder</code>

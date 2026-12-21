@@ -23,7 +23,6 @@ package org.rococoa.cocoa.foundation;
 
 import com.sun.jna.Pointer;
 import org.rococoa.ObjCObject;
-import org.rococoa.ObjCObjectByReference;
 
 /**
  * Protocol <code>NSFastEnumeration</code> declared in <code>Foundation/NSEnumerator.h</code>.
@@ -33,5 +32,5 @@ public interface NSFastEnumeration extends ObjCObject {
     /**
      * <code>- (NSUInteger)countByEnumeratingWithState:(NSFastEnumerationState *)state objects:(id  _Nullable *)buffer count:(NSUInteger)len</code>
      */
-    NSUInteger countByEnumeratingWithState_objects_count(Pointer state, ObjCObjectByReference buffer, NSUInteger len);
+    NSUInteger countByEnumeratingWithState_objects_count(Pointer state, Pointer buffer, NSUInteger len);
 }

@@ -22,7 +22,6 @@
 package org.rococoa.cocoa.appkit;
 
 import com.sun.jna.Pointer;
-import com.sun.jna.ptr.ShortByReference;
 import org.rococoa.ObjCObject;
 import org.rococoa.cocoa.CGFloat;
 import org.rococoa.cocoa.foundation.NSDictionary;
@@ -32,7 +31,6 @@ import org.rococoa.cocoa.foundation.NSRange;
 import org.rococoa.cocoa.foundation.NSRect;
 import org.rococoa.cocoa.foundation.NSSize;
 import org.rococoa.cocoa.foundation.NSUInteger;
-import org.rococoa.cocoa.foundation.NSUIntegerByReference;
 
 /**
  * Protocol <code>NSLayoutManagerDelegate</code> declared in <code>AppKit/NSLayoutManager.h</code>.
@@ -44,7 +42,7 @@ public interface NSLayoutManagerDelegate extends ObjCObject {
      *
      * @since macOS 10.11
      */
-    NSUInteger layoutManager_shouldGenerateGlyphs_properties_characterIndexes_font_forGlyphRange(NSLayoutManager layoutManager, ShortByReference glyphs, Pointer props, NSUIntegerByReference charIndexes, NSFont aFont, NSRange glyphRange);
+    NSUInteger layoutManager_shouldGenerateGlyphs_properties_characterIndexes_font_forGlyphRange(NSLayoutManager layoutManager, Pointer glyphs, Pointer props, Pointer charIndexes, NSFont aFont, NSRange glyphRange);
 
     /**
      * <code>- (CGFloat)layoutManager:(NSLayoutManager *)layoutManager lineSpacingAfterGlyphAtIndex:(NSUInteger)glyphIndex withProposedLineFragmentRect:(NSRect)rect</code>

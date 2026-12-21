@@ -24,7 +24,6 @@ package org.rococoa.cocoa.foundation;
 import com.sun.jna.Pointer;
 import com.sun.jna.ptr.ByteByReference;
 import com.sun.jna.ptr.LongByReference;
-import com.sun.jna.ptr.ShortByReference;
 import org.rococoa.ID;
 import org.rococoa.ObjCObjectByReference;
 import org.rococoa.Rococoa;
@@ -71,7 +70,7 @@ public abstract class NSMutableString extends NSString {
         /**
          * <code>+ (instancetype)stringWithCharacters:(const unichar *)characters length:(NSUInteger)length</code>
          */
-        NSMutableString stringWithCharacters_length(ShortByReference characters, NSUInteger length);
+        NSMutableString stringWithCharacters_length(Pointer characters, NSUInteger length);
 
         /**
          * <code>+ (instancetype)stringWithUTF8String:(const char *)nullTerminatedCString</code>
@@ -163,7 +162,7 @@ public abstract class NSMutableString extends NSString {
     /**
      * <code>+ (instancetype)stringWithCharacters:(const unichar *)characters length:(NSUInteger)length</code>
      */
-    public static NSMutableString stringWithCharacters_length(ShortByReference characters, NSUInteger length) {
+    public static NSMutableString stringWithCharacters_length(Pointer characters, NSUInteger length) {
         return CLASS.stringWithCharacters_length(characters, length);
     }
 
@@ -346,17 +345,17 @@ public abstract class NSMutableString extends NSString {
     /**
      * <code>- (instancetype)initWithCharactersNoCopy:(unichar *)characters length:(NSUInteger)length freeWhenDone:(BOOL)freeBuffer</code>
      */
-    public abstract NSMutableString initWithCharactersNoCopy_length_freeWhenDone(ShortByReference characters, NSUInteger length, boolean freeBuffer);
+    public abstract NSMutableString initWithCharactersNoCopy_length_freeWhenDone(Pointer characters, NSUInteger length, boolean freeBuffer);
 
     /**
      * <code>- (instancetype)initWithCharactersNoCopy:(unichar *)chars length:(NSUInteger)len deallocator:(void (^)(unichar * _Nonnull, NSUInteger))deallocator</code>
      */
-    public abstract NSMutableString initWithCharactersNoCopy_length_deallocator(ShortByReference chars, NSUInteger len, ID deallocator);
+    public abstract NSMutableString initWithCharactersNoCopy_length_deallocator(Pointer chars, NSUInteger len, ID deallocator);
 
     /**
      * <code>- (instancetype)initWithCharacters:(const unichar *)characters length:(NSUInteger)length</code>
      */
-    public abstract NSMutableString initWithCharacters_length(ShortByReference characters, NSUInteger length);
+    public abstract NSMutableString initWithCharacters_length(Pointer characters, NSUInteger length);
 
     /**
      * <code>- (instancetype)initWithUTF8String:(const char *)nullTerminatedCString</code>
