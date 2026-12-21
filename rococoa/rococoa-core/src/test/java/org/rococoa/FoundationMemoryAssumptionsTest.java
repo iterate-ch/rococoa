@@ -101,29 +101,6 @@ public class FoundationMemoryAssumptionsTest {
         Foundation.cfRelease(idNSString);
     }
 
-    @Ignore
-    @Test
-    public void crashDoubleFreeing() {
-        ID idNSObject = Foundation.sendReturnsID(Foundation.getClass("NSObject"), "new");
-        assertRetainCount(1, idNSObject);
-
-        Foundation.cfRelease(idNSObject);
-        Foundation.cfRelease(idNSObject); // crash
-    }
-
-    @Ignore
-    @Test
-    public void zombies() {
-        assertEquals("YES", System.getenv("NSZombiesEnabled"));
-        assertEquals("16", System.getenv("CFZombieLevel"));
-
-        ID idNSObject = Foundation.sendReturnsID(Foundation.getClass("NSObject"), "new");
-        assertRetainCount(1, idNSObject);
-
-        Foundation.cfRelease(idNSObject);
-        Foundation.cfRelease(idNSObject); // crash, but with stderr logging
-    }
-
     @Test
     public void nSStringSpecialCases() {
         ID idEmptyNSString = Foundation.sendReturnsID(Foundation.getClass("NSString"), "alloc");
