@@ -187,6 +187,10 @@ public final class Parser {
         if(file.endsWith("/usr/include/objc/NSObject.h")) {
             return Model.Framework.FOUNDATION;
         }
+        if(file.endsWith("/CoreFoundation.framework/Headers/CFCGTypes.h")) {
+            // Geometry types of CoreGraphics
+            return Model.Framework.COREGRAPHICS;
+        }
         return null;
     }
 
