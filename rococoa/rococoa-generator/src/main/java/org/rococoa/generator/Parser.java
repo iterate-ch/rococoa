@@ -26,8 +26,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 import static org.rococoa.generator.LibClang.*;
@@ -48,6 +50,11 @@ public final class Parser {
     private final Map<String, JType> classes = new HashMap<>();
     private final Map<String, Model.Framework> classFrameworks = new HashMap<>();
     private final Map<String, JType> structs = new HashMap<>();
+    private final Map<String, JType> callbacks = new HashMap<>();
+    /**
+     * Names of all functions declared in mapped frameworks
+     */
+    private final Set<String> functions = new HashSet<>();
     private TypeMapper mapper;
 
     /**
@@ -93,8 +100,15 @@ public final class Parser {
                     classes.put(name, JType.of(framework.javaPackage, name));
                     classFrameworks.put(name, framework);
                 }
+                else if(c.kind == CXCursor_FunctionDecl) {
+                    functions.add(Clang.spelling(c));
+                }
+                else if(c.kind == CXCursor_TypedefDecl && framework.callbacks() && framework.includes(Clang.spelling(c))
+                        && isFunctionPointer(c)) {
+                    callbacks.put(Clang.spelling(c), JType.of(framework.javaPackage, Clang.spelling(c)));
+                }
             }
-            mapper = new TypeMapper(classes, structs);
+            mapper = new TypeMapper(classes, structs, callbacks);
             for(CXCursor.ByValue c : decls) {
                 final Model.Framework framework = framework(c);
                 if(null != framework && c.kind == CXCursor_StructDecl && lib.clang_isCursorDefinition(c) != 0
@@ -134,6 +148,11 @@ public final class Parser {
                         break;
                     case CXCursor_FunctionDecl:
                         function(c, framework);
+                        break;
+                    case CXCursor_TypedefDecl:
+                        if(callbacks.containsKey(Clang.spelling(c))) {
+                            callback(c, framework);
+                        }
                         break;
                 }
             }
@@ -272,9 +291,9 @@ public final class Parser {
 
     /**
      * Name of parameter giving the number of elements of a buffer or array such as <code>count</code>,
-     * <code>maxLength</code>, <code>bufferSize</code> or <code>range</code>
+     * <code>maxLength</code>, <code>bufferSize</code>, <code>capacity</code> or <code>range</code>
      */
-    private static final Pattern COUNT = Pattern.compile("(?i).*(count|cnt|len|size|max|range).*");
+    private static final Pattern COUNT = Pattern.compile("(?i).*(count|cnt|len|size|max|range|capacity).*");
 
     /**
      * Name of parameter for single value returned by reference such as <code>startPtr</code>, <code>outRange</code>
@@ -283,10 +302,10 @@ public final class Parser {
     private static final Pattern OUT = Pattern.compile("(?i).*(ptr|pointer)|out[A-Z].*|error|outError|.*p");
 
     /**
-     * Name of parameter for multiple elements such as <code>objects</code>, <code>glyphBuffer</code> or
-     * <code>list</code>
+     * Name of parameter for multiple elements such as <code>objects</code>, <code>glyphBuffer</code>,
+     * <code>list</code>, <code>redTable</code> or <code>unicodeString</code>
      */
-    private static final Pattern COLLECTION = Pattern.compile("(?i).*(buf|buffer|array|list)|.*[^s]s");
+    private static final Pattern COLLECTION = Pattern.compile("(?i).*(buf|buffer|array|list|table)|unicodeString|.*[^s]s");
 
     /**
      * @return True for parameter passed by value giving a number of elements such as <code>NSUInteger count</code>
@@ -586,6 +605,9 @@ public final class Parser {
                 if(type.equals(JType.INT)) {
                     return Integer.toString((int) v);
                 }
+                if(type.equals(JType.SHORT)) {
+                    return "(short) " + (short) v;
+                }
                 if(type.equals(JType.BOOLEAN)) {
                     return v != 0 ? "true" : "false";
                 }
@@ -617,9 +639,14 @@ public final class Parser {
     private void function(final CXCursor.ByValue c, final Model.Framework framework) {
         final String name = Clang.spelling(c);
         if(lib.clang_Cursor_getStorageClass(c) == CX_SC_Static || lib.clang_Cursor_isFunctionInlined(c) != 0) {
+            if(!functions.contains(name) || name.startsWith("__")) {
+                return;
+            }
+            model.skipped.add("Function " + name + ": inline");
             return;
         }
         if(Clang.isUnavailable(c)) {
+            model.skipped.add("Function " + name + ": unavailable");
             return;
         }
         final StringBuilder signature = new StringBuilder(Clang.spelling(lib.clang_getCursorResultType(c)))
@@ -658,7 +685,7 @@ public final class Parser {
             return;
         }
         model.functions.add(new Model.Function(name, framework, returnType, params, Clang.availability(c), signature.toString(),
-                isRetained(c, name)));
+                isRetained(c, name) ? release(c) : null));
     }
 
     /**
@@ -682,12 +709,61 @@ public final class Parser {
         return false;
     }
 
+    /**
+     * @return Function to release the reference returned. Types not derived from <code>CFType</code> such as
+     * <code>CGPDFScannerRef</code> can only be released with their own function.
+     */
+    private String release(final CXCursor.ByValue c) {
+        final CXType.ByValue t = Clang.strip(lib.clang_getCursorResultType(c));
+        if(TypeMapper.isReference(t)) {
+            final String type = Clang.string(lib.clang_getTypedefName(t));
+            final String name = type.substring(0, type.length() - "Ref".length()) + "Release";
+            if(functions.contains(name)) {
+                return name;
+            }
+        }
+        return "CFRelease";
+    }
+
+    /**
+     * @return True for type definition of pointer to function
+     */
+    private static boolean isFunctionPointer(final CXCursor.ByValue c) {
+        final CXType.ByValue t = lib.clang_getCanonicalType(lib.clang_getTypedefDeclUnderlyingType(c));
+        return t.kind == CXType_Pointer
+                && lib.clang_getCanonicalType(lib.clang_getPointeeType(t)).kind == CXType_FunctionProto;
+    }
+
+    private void callback(final CXCursor.ByValue c, final Model.Framework framework) throws IOException {
+        final String name = Clang.spelling(c);
+        final CXType.ByValue type = lib.clang_getTypedefDeclUnderlyingType(c);
+        final CXType.ByValue function = lib.clang_getCanonicalType(lib.clang_getPointeeType(lib.clang_getCanonicalType(type)));
+        final List<Model.Param> params = new ArrayList<>();
+        try {
+            for(CXCursor.ByValue arg : Clang.children(c)) {
+                if(arg.kind != CXCursor_ParmDecl) {
+                    continue;
+                }
+                final JType mapped = mapper.map(lib.clang_getCursorType(arg), TypeMapper.Position.FUNCTION_PARAM);
+                // No conversion to by-reference types for arguments of callbacks
+                params.add(new Model.Param(Clang.spelling(arg), mapped.isByReference() ? JType.POINTER : mapped));
+            }
+            model.callbacks.add(new Model.Callback(name, framework, header(c),
+                    mapper.map(lib.clang_getResultType(function), TypeMapper.Position.FUNCTION_RETURN), params,
+                    Clang.availability(c), Clang.spelling(type)));
+        }
+        catch(TypeMapper.UnsupportedTypeException e) {
+            // Referenced from functions and structures already
+            throw new IOException(String.format("Callback %s: %s", name, e.getMessage()));
+        }
+    }
+
     private void struct(final CXCursor.ByValue c, final Model.Framework framework) {
         final String name = Clang.spelling(c);
         if(name.isEmpty() || name.contains(" ") || TypeMapper.isHandwrittenStruct(name)) {
             return;
         }
-        final String javaName = name.startsWith("_") ? name.substring(1) : name;
+        final String javaName = name.replaceFirst("^_+", "");
         final List<Model.Field> fields = new ArrayList<>();
         for(CXCursor.ByValue child : Clang.children(c)) {
             if(child.kind != CXCursor_FieldDecl) {

@@ -85,6 +85,14 @@ public final class Model {
             return this == framework || dependencies.contains(framework);
         }
 
+        /**
+         * @return True to map function pointer types declared in framework to callback interfaces. Mapped to pointers
+         * by default to keep the signatures of existing mappings. Override in framework to enable.
+         */
+        public boolean callbacks() {
+            return false;
+        }
+
         public static Framework forPackage(final String javaPackage) {
             for(Framework f : values()) {
                 if(f.javaPackage.equals(javaPackage)) {
@@ -214,10 +222,18 @@ public final class Model {
     }
 
     /**
-     * @param retained Returns reference or object in out parameter owned by caller by the Create Rule
+     * @param release Name of function to release the reference returned or set in an out parameter owned by the caller
+     *                by the Create Rule or null if not owned
      */
     public record Function(String name, Framework framework, JType returnType, List<Param> params,
-                           Availability availability, String signature, boolean retained) {
+                           Availability availability, String signature, String release) {
+    }
+
+    /**
+     * Function pointer type
+     */
+    public record Callback(String name, Framework framework, String header, JType returnType, List<Param> params,
+                           Availability availability, String signature) {
     }
 
     public record Field(String name, JType type) {
@@ -236,6 +252,7 @@ public final class Model {
     public final List<Global> globals = new ArrayList<>();
     public final List<Function> functions = new ArrayList<>();
     public final Map<String, Struct> structs = new LinkedHashMap<>();
+    public final List<Callback> callbacks = new ArrayList<>();
     /**
      * Values on x86_64 of enumeration constants differing from arm64 by name
      */

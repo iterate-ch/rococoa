@@ -24,6 +24,7 @@ package org.rococoa.cocoa.appkit;
 import com.sun.jna.NativeLibrary;
 import com.sun.jna.Platform;
 import com.sun.jna.Pointer;
+import com.sun.jna.Structure;
 import org.rococoa.ID;
 import org.rococoa.Rococoa;
 import org.rococoa.cocoa.foundation.NSObject;
@@ -5834,6 +5835,105 @@ public final class AppKitConstants {
     public static final long NSPenUpperSideMask = 4L;
 
     /**
+     * <code>static const NSEventSubtype NSWindowExposedEventType</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.12.
+     */
+    @Deprecated
+    public static final short NSWindowExposedEventType = (short) 0;
+
+    /**
+     * <code>static const NSEventSubtype NSApplicationActivatedEventType</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.12.
+     */
+    @Deprecated
+    public static final short NSApplicationActivatedEventType = (short) 1;
+
+    /**
+     * <code>static const NSEventSubtype NSApplicationDeactivatedEventType</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.12.
+     */
+    @Deprecated
+    public static final short NSApplicationDeactivatedEventType = (short) 2;
+
+    /**
+     * <code>static const NSEventSubtype NSWindowMovedEventType</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.12.
+     */
+    @Deprecated
+    public static final short NSWindowMovedEventType = (short) 4;
+
+    /**
+     * <code>static const NSEventSubtype NSScreenChangedEventType</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.12.
+     */
+    @Deprecated
+    public static final short NSScreenChangedEventType = (short) 8;
+
+    /**
+     * <code>static const NSEventSubtype NSAWTEventType</code>
+     *
+     * @since macOS 10.10
+     * @deprecated Deprecated in macOS 10.12. This subtype no longer exists
+     */
+    @Deprecated
+    public static final short NSAWTEventType = (short) 16;
+
+    /**
+     * <code>static const NSEventSubtype NSPowerOffEventType</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.12.
+     */
+    @Deprecated
+    public static final short NSPowerOffEventType = (short) 1;
+
+    /**
+     * <code>static const NSEventSubtype NSMouseEventSubtype</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.12.
+     */
+    @Deprecated
+    public static final short NSMouseEventSubtype = (short) 0;
+
+    /**
+     * <code>static const NSEventSubtype NSTabletPointEventSubtype</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.12.
+     */
+    @Deprecated
+    public static final short NSTabletPointEventSubtype = (short) 1;
+
+    /**
+     * <code>static const NSEventSubtype NSTabletProximityEventSubtype</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.12.
+     */
+    @Deprecated
+    public static final short NSTabletProximityEventSubtype = (short) 2;
+
+    /**
+     * <code>static const NSEventSubtype NSTouchEventSubtype</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.12.
+     */
+    @Deprecated
+    public static final short NSTouchEventSubtype = (short) 3;
+
+    /**
      * <code>const NSPasteboardType NSPasteboardTypeString</code>
      *
      * @since macOS 10.6
@@ -9267,6 +9367,15 @@ public final class AppKitConstants {
      */
     public static NSString NSCollectionElementKindSectionFooter() {
         return Rococoa.wrap(ID.getGlobal("AppKit", "NSCollectionElementKindSectionFooter"), NSString.class);
+    }
+
+    /**
+     * <code>const NSDirectionalEdgeInsets NSDirectionalEdgeInsetsZero</code>
+     *
+     * @since macOS 10.15
+     */
+    public static NSDirectionalEdgeInsets NSDirectionalEdgeInsetsZero() {
+        return copy(NativeLibrary.getInstance("AppKit").getGlobalVariableAddress("NSDirectionalEdgeInsetsZero"), new NSDirectionalEdgeInsets());
     }
 
     /**
@@ -15919,5 +16028,14 @@ public final class AppKitConstants {
      */
     public static NSString NSTextContentStorageUnsupportedAttributeAddedNotification() {
         return Rococoa.wrap(ID.getGlobal("AppKit", "NSTextContentStorageUnsupportedAttributeAddedNotification"), NSString.class);
+    }
+
+    /**
+     * Copy to not write to constant memory when passing the structure to a function
+     */
+    private static <T extends Structure> T copy(final Pointer address, final T structure) {
+        structure.getPointer().write(0, address.getByteArray(0, structure.size()), 0, structure.size());
+        structure.read();
+        return structure;
     }
 }

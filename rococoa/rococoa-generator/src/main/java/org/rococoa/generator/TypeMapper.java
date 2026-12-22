@@ -113,6 +113,10 @@ public final class TypeMapper {
      */
     private final Map<String, JType> structs;
     /**
+     * Generated callback interfaces by name of function pointer type
+     */
+    private final Map<String, JType> callbacks;
+    /**
      * Framework of declaration being mapped. Types of frameworks not available as a dependency are not referenced.
      */
     private Model.Framework framework;
@@ -126,9 +130,11 @@ public final class TypeMapper {
         return other == null || framework == null || framework.sees(other);
     }
 
-    public TypeMapper(final Map<String, JType> classes, final Map<String, JType> structs) {
+    public TypeMapper(final Map<String, JType> classes, final Map<String, JType> structs,
+                      final Map<String, JType> callbacks) {
         this.classes = classes;
         this.structs = structs;
+        this.callbacks = callbacks;
     }
 
     public static boolean isHandwrittenStruct(final String name) {
@@ -157,6 +163,10 @@ public final class TypeMapper {
                         return JType.POINTER;
                     }
                     return mapped;
+                }
+                final JType callback = callbacks.get(name);
+                if(callback != null && isVisible(callback) && (position.isParam() || position == Position.FIELD)) {
+                    return callback;
                 }
                 return map(lib.clang_getTypedefDeclUnderlyingType(lib.clang_getTypeDeclaration(t)), position);
             }

@@ -22,6 +22,8 @@
 package org.rococoa.cocoa.foundation;
 
 import com.sun.jna.NativeLibrary;
+import com.sun.jna.Pointer;
+import com.sun.jna.Structure;
 import org.rococoa.ID;
 import org.rococoa.Rococoa;
 
@@ -4011,6 +4013,68 @@ public final class FoundationConstants {
     public static final long NSHashTableWeakMemory = 5L;
 
     /**
+     * <code>const NSHashTableCallBacks NSIntegerHashCallBacks</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSHashTableCallBacks NSIntegerHashCallBacks() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSIntegerHashCallBacks"), new NSHashTableCallBacks());
+    }
+
+    /**
+     * <code>const NSHashTableCallBacks NSNonOwnedPointerHashCallBacks</code>
+     */
+    public static NSHashTableCallBacks NSNonOwnedPointerHashCallBacks() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSNonOwnedPointerHashCallBacks"), new NSHashTableCallBacks());
+    }
+
+    /**
+     * <code>const NSHashTableCallBacks NSNonRetainedObjectHashCallBacks</code>
+     */
+    public static NSHashTableCallBacks NSNonRetainedObjectHashCallBacks() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSNonRetainedObjectHashCallBacks"), new NSHashTableCallBacks());
+    }
+
+    /**
+     * <code>const NSHashTableCallBacks NSObjectHashCallBacks</code>
+     */
+    public static NSHashTableCallBacks NSObjectHashCallBacks() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSObjectHashCallBacks"), new NSHashTableCallBacks());
+    }
+
+    /**
+     * <code>const NSHashTableCallBacks NSOwnedObjectIdentityHashCallBacks</code>
+     */
+    public static NSHashTableCallBacks NSOwnedObjectIdentityHashCallBacks() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSOwnedObjectIdentityHashCallBacks"), new NSHashTableCallBacks());
+    }
+
+    /**
+     * <code>const NSHashTableCallBacks NSOwnedPointerHashCallBacks</code>
+     */
+    public static NSHashTableCallBacks NSOwnedPointerHashCallBacks() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSOwnedPointerHashCallBacks"), new NSHashTableCallBacks());
+    }
+
+    /**
+     * <code>const NSHashTableCallBacks NSPointerToStructHashCallBacks</code>
+     */
+    public static NSHashTableCallBacks NSPointerToStructHashCallBacks() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSPointerToStructHashCallBacks"), new NSHashTableCallBacks());
+    }
+
+    /**
+     * <code>const NSHashTableCallBacks NSIntHashCallBacks</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.5. Not supported
+     */
+    @Deprecated
+    public static NSHashTableCallBacks NSIntHashCallBacks() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSIntHashCallBacks"), new NSHashTableCallBacks());
+    }
+
+    /**
      * <code>const NSHTTPCookiePropertyKey NSHTTPCookieName</code>
      *
      * @since macOS 10.2
@@ -4305,6 +4369,36 @@ public final class FoundationConstants {
     }
 
     /**
+     * <code>const NSPoint NSZeroPoint</code>
+     */
+    public static NSPoint NSZeroPoint() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSZeroPoint"), new NSPoint());
+    }
+
+    /**
+     * <code>const NSSize NSZeroSize</code>
+     */
+    public static NSSize NSZeroSize() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSZeroSize"), new NSSize());
+    }
+
+    /**
+     * <code>const NSRect NSZeroRect</code>
+     */
+    public static NSRect NSZeroRect() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSZeroRect"), new NSRect());
+    }
+
+    /**
+     * <code>const NSEdgeInsets NSEdgeInsetsZero</code>
+     *
+     * @since macOS 10.10
+     */
+    public static NSEdgeInsets NSEdgeInsetsZero() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSEdgeInsetsZero"), new NSEdgeInsets());
+    }
+
+    /**
      * <code>const NSExceptionName NSInvalidArchiveOperationException</code>
      */
     public static NSString NSInvalidArchiveOperationException() {
@@ -4363,6 +4457,109 @@ public final class FoundationConstants {
      * @since macOS 10.8
      */
     public static final long NSMapTableWeakMemory = 5L;
+
+    /**
+     * <code>const NSMapTableKeyCallBacks NSIntegerMapKeyCallBacks</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSMapTableKeyCallBacks NSIntegerMapKeyCallBacks() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSIntegerMapKeyCallBacks"), new NSMapTableKeyCallBacks());
+    }
+
+    /**
+     * <code>const NSMapTableKeyCallBacks NSNonOwnedPointerMapKeyCallBacks</code>
+     */
+    public static NSMapTableKeyCallBacks NSNonOwnedPointerMapKeyCallBacks() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSNonOwnedPointerMapKeyCallBacks"), new NSMapTableKeyCallBacks());
+    }
+
+    /**
+     * <code>const NSMapTableKeyCallBacks NSNonOwnedPointerOrNullMapKeyCallBacks</code>
+     */
+    public static NSMapTableKeyCallBacks NSNonOwnedPointerOrNullMapKeyCallBacks() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSNonOwnedPointerOrNullMapKeyCallBacks"), new NSMapTableKeyCallBacks());
+    }
+
+    /**
+     * <code>const NSMapTableKeyCallBacks NSNonRetainedObjectMapKeyCallBacks</code>
+     */
+    public static NSMapTableKeyCallBacks NSNonRetainedObjectMapKeyCallBacks() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSNonRetainedObjectMapKeyCallBacks"), new NSMapTableKeyCallBacks());
+    }
+
+    /**
+     * <code>const NSMapTableKeyCallBacks NSObjectMapKeyCallBacks</code>
+     */
+    public static NSMapTableKeyCallBacks NSObjectMapKeyCallBacks() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSObjectMapKeyCallBacks"), new NSMapTableKeyCallBacks());
+    }
+
+    /**
+     * <code>const NSMapTableKeyCallBacks NSOwnedPointerMapKeyCallBacks</code>
+     */
+    public static NSMapTableKeyCallBacks NSOwnedPointerMapKeyCallBacks() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSOwnedPointerMapKeyCallBacks"), new NSMapTableKeyCallBacks());
+    }
+
+    /**
+     * <code>const NSMapTableKeyCallBacks NSIntMapKeyCallBacks</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.5. Not supported
+     */
+    @Deprecated
+    public static NSMapTableKeyCallBacks NSIntMapKeyCallBacks() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSIntMapKeyCallBacks"), new NSMapTableKeyCallBacks());
+    }
+
+    /**
+     * <code>const NSMapTableValueCallBacks NSIntegerMapValueCallBacks</code>
+     *
+     * @since macOS 10.5
+     */
+    public static NSMapTableValueCallBacks NSIntegerMapValueCallBacks() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSIntegerMapValueCallBacks"), new NSMapTableValueCallBacks());
+    }
+
+    /**
+     * <code>const NSMapTableValueCallBacks NSNonOwnedPointerMapValueCallBacks</code>
+     */
+    public static NSMapTableValueCallBacks NSNonOwnedPointerMapValueCallBacks() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSNonOwnedPointerMapValueCallBacks"), new NSMapTableValueCallBacks());
+    }
+
+    /**
+     * <code>const NSMapTableValueCallBacks NSObjectMapValueCallBacks</code>
+     */
+    public static NSMapTableValueCallBacks NSObjectMapValueCallBacks() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSObjectMapValueCallBacks"), new NSMapTableValueCallBacks());
+    }
+
+    /**
+     * <code>const NSMapTableValueCallBacks NSNonRetainedObjectMapValueCallBacks</code>
+     */
+    public static NSMapTableValueCallBacks NSNonRetainedObjectMapValueCallBacks() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSNonRetainedObjectMapValueCallBacks"), new NSMapTableValueCallBacks());
+    }
+
+    /**
+     * <code>const NSMapTableValueCallBacks NSOwnedPointerMapValueCallBacks</code>
+     */
+    public static NSMapTableValueCallBacks NSOwnedPointerMapValueCallBacks() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSOwnedPointerMapValueCallBacks"), new NSMapTableValueCallBacks());
+    }
+
+    /**
+     * <code>const NSMapTableValueCallBacks NSIntMapValueCallBacks</code>
+     *
+     * @since macOS 10.0
+     * @deprecated Deprecated in macOS 10.5. Not supported
+     */
+    @Deprecated
+    public static NSMapTableValueCallBacks NSIntMapValueCallBacks() {
+        return copy(NativeLibrary.getInstance("Foundation").getGlobalVariableAddress("NSIntMapValueCallBacks"), new NSMapTableValueCallBacks());
+    }
 
     /**
      * <code>const NSExceptionName NSInvocationOperationVoidResultException</code>
@@ -7979,5 +8176,14 @@ public final class FoundationConstants {
     @Deprecated
     public static NSString NSUserNotificationDefaultSoundName() {
         return Rococoa.wrap(ID.getGlobal("Foundation", "NSUserNotificationDefaultSoundName"), NSString.class);
+    }
+
+    /**
+     * Copy to not write to constant memory when passing the structure to a function
+     */
+    private static <T extends Structure> T copy(final Pointer address, final T structure) {
+        structure.getPointer().write(0, address.getByteArray(0, structure.size()), 0, structure.size());
+        structure.read();
+        return structure;
     }
 }

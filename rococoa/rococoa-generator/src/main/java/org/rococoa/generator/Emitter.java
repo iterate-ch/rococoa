@@ -251,6 +251,9 @@ public final class Emitter {
             }
             write(s.framework(), s.name(), renderStruct(s));
         }
+        for(Model.Callback c : model.callbacks) {
+            write(c.framework(), c.name(), renderCallback(c));
+        }
         final Map<Model.Framework, List<Model.Enum>> anonymous = new EnumMap<>(Model.Framework.class);
         final Set<String> enumNames = new HashSet<>();
         for(Model.Enum e : model.enums) {
@@ -364,6 +367,9 @@ public final class Emitter {
         // Reserve names of structures first as referenced from mapped types already
         for(Model.Struct s : model.structs.values()) {
             names.get(s.framework()).add(s.name());
+        }
+        for(Model.Callback c : model.callbacks) {
+            names.get(c.framework()).add(c.name());
         }
         for(Model.ObjCType t : model.classes.values()) {
             if(names.get(t.framework).contains(t.name)) {
@@ -862,6 +868,21 @@ public final class Emitter {
         return unit(s.framework(), imports, out);
     }
 
+    private String renderCallback(final Model.Callback c) {
+        final Imports imports = new Imports(c.framework());
+        final StringBuilder out = new StringBuilder();
+        javadoc(out, "", List.of("Callback <code>" + c.name() + "</code> declared in <code>" + c.header() + "</code>.",
+                "<p><code>" + escape(c.signature()) + "</code>",
+                "<p>Keep a reference to the implementation as long as it can be called from native code."), c.availability());
+        out.append("public interface ").append(c.name()).append(" extends ")
+                .append(imports.ref(new JType("com.sun.jna.Callback"))).append(" {\n\n    ")
+                .append(imports.ref(c.returnType())).append(" callback(")
+                .append(params(c.params()).stream().map(p -> imports.ref(p.type()) + " " + p.name())
+                        .collect(Collectors.joining(", ")))
+                .append(");\n}\n");
+        return unit(c.framework(), imports, out);
+    }
+
     /**
      * Write manifest with SDK used for generation merged into the manifest of the module jar
      */
@@ -912,6 +933,11 @@ public final class Emitter {
                     .append(" : ").append(literal(x86, e.wide)).append(";\n");
         }
     }
+
+    /**
+     * Structures with handwritten mapping
+     */
+    private static final Set<JType> STRUCTS = Set.of(JType.NSRECT, JType.NSPOINT, JType.NSSIZE, JType.NSRANGE, JType.CFRANGE);
 
     private static final JType PLATFORM = new JType("com.sun.jna.Platform");
 
@@ -971,8 +997,22 @@ public final class Emitter {
             out.append("    public static ").append(imports.ref(type)).append(' ').append(g.name()).append("() {\n")
                     .append("        return ").append(expression).append(";\n    }\n");
         }
+        if(model.globals.stream().anyMatch(g -> g.framework() == f && g.value() == null && isStruct(g.type()))) {
+            final String structure = imports.ref(new JType("com.sun.jna.Structure"));
+            out.append("\n    /**\n     * Copy to not write to constant memory when passing the structure to a function\n     */\n");
+            out.append("    private static <T extends ").append(structure).append("> T copy(final ")
+                    .append(imports.ref(JType.POINTER)).append(" address, final T structure) {\n")
+                    .append("        structure.getPointer().write(0, address.getByteArray(0, structure.size()), 0, structure.size());\n")
+                    .append("        structure.read();\n")
+                    .append("        return structure;\n    }\n");
+        }
         out.append("}\n");
         return unit(f, imports, out);
+    }
+
+    private boolean isStruct(final JType type) {
+        return STRUCTS.contains(type)
+                || model.structs.values().stream().anyMatch(s -> JType.of(s.framework().javaPackage, s.name()).equals(type));
     }
 
     private static JType global(final JType type) {
@@ -1020,6 +1060,9 @@ public final class Emitter {
         if(t.equals(JType.POINTER)) {
             return address + ".getPointer(0)";
         }
+        if(isStruct(t)) {
+            return String.format("copy(%s, new %s())", address, imports.ref(t));
+        }
         return null;
     }
 
@@ -1043,9 +1086,9 @@ public final class Emitter {
             out.append('\n');
             final List<String> doc = new ArrayList<>();
             doc.add("<code>" + escape(fn.signature()) + "</code>");
-            if(fn.retained()) {
+            if(fn.release() != null) {
                 doc.add("<p>Follows the Create Rule. The caller owns the reference returned or set in an out parameter and "
-                        + "must release it with <code>CFRelease</code>.");
+                        + "must release it with <code>" + fn.release() + "</code>.");
             }
             javadoc(out, "    ", doc, fn.availability());
             out.append("    ").append(imports.ref(fn.returnType())).append(' ').append(fn.name()).append('(');
