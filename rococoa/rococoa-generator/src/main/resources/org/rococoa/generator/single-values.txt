@@ -18,6 +18,9 @@ NSGetWindowServerMemory 3 windowDumpString
 NSOpenGLGetOption 1 param
 NSOpenGLGetVersion 0 major
 NSOpenGLGetVersion 1 minor
+SMJobBless 3 outError
+SMJobRemove 4 outError
+SMJobSubmit 3 outError
 URLByResolvingBookmarkData:options:relativeToURL:bookmarkDataIsStale:error: 3 isStale
 URLForPublishingUbiquitousItemAtURL:expirationDate:error: 1 outDate
 browser:validateDrop:proposedRow:column:dropOperation: 2 row
