@@ -46,4 +46,12 @@ public interface NativeBackend {
      * @return Core Foundation and runtime functions
      */
     FoundationFunctions createFoundationFunctions();
+
+    /**
+     * @return Methods implemented on Objective-C proxies for Java objects or null to forward all messages with
+     * <code>NSInvocation</code>
+     */
+    default ProxyMethods createProxyMethods() {
+        return null;
+    }
 }
