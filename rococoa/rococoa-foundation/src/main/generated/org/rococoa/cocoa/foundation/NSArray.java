@@ -479,7 +479,7 @@ public abstract class NSArray extends NSObject implements NSCopying, NSMutableCo
      * @deprecated Deprecated in macOS 10.13. Use -getObjects:range: instead
      */
     @Deprecated
-    public abstract void getObjects(ObjCObjectByReference objects);
+    public abstract void getObjects(Pointer objects);
 
     /**
      * <code>- (NSArray&lt;ObjectType&gt; *)initWithContentsOfFile:(NSString *)path</code>

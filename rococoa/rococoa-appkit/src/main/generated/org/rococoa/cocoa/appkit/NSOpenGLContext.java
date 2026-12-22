@@ -22,7 +22,6 @@
 package org.rococoa.cocoa.appkit;
 
 import com.sun.jna.Pointer;
-import com.sun.jna.ptr.IntByReference;
 import org.rococoa.Rococoa;
 import org.rococoa.cocoa.foundation.NSInteger;
 import org.rococoa.cocoa.foundation.NSLocking;
@@ -194,7 +193,7 @@ public abstract class NSOpenGLContext extends NSObject implements NSLocking {
     /**
      * <code>- (void)getValues:(GLint *)vals forParameter:(NSOpenGLContextParameter)param</code>
      */
-    public abstract void getValues_forParameter(IntByReference vals, NSInteger param);
+    public abstract void getValues_forParameter(Pointer vals, NSInteger param);
 
     /**
      * <code>&#64;property GLint currentVirtualScreen</code>

@@ -143,7 +143,7 @@ public abstract class NSIndexPath extends NSObject implements NSCopying, NSSecur
      * @deprecated Deprecated in macOS 100000.
      */
     @Deprecated
-    public abstract void getIndexes(NSUIntegerByReference indexes);
+    public abstract void getIndexes(Pointer indexes);
 
     /**
      * <code>- (instancetype)init</code>

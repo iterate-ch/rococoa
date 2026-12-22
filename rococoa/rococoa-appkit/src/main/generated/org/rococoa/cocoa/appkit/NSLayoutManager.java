@@ -723,7 +723,7 @@ public abstract class NSLayoutManager extends NSObject implements NSSecureCoding
      *
      * @since macOS 10.7
      */
-    public abstract NSUInteger getLineFragmentInsertionPointsForCharacterAtIndex_alternatePositions_inDisplayOrder_positions_characterIndexes(NSUInteger charIndex, boolean aFlag, boolean dFlag, Pointer positions, NSUIntegerByReference charIndexes);
+    public abstract NSUInteger getLineFragmentInsertionPointsForCharacterAtIndex_alternatePositions_inDisplayOrder_positions_characterIndexes(NSUInteger charIndex, boolean aFlag, boolean dFlag, Pointer positions, Pointer charIndexes);
 
     /**
      * <code>- (void)enumerateLineFragmentsForGlyphRange:(NSRange)glyphRange usingBlock:(void (^)(NSRect, NSRect, NSTextContainer * _Nonnull, NSRange, BOOL * _Nonnull))block</code>

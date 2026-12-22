@@ -29,8 +29,10 @@ import org.junit.Test;
 import org.rococoa.Foundation;
 import org.rococoa.ID;
 import org.rococoa.ObjCObject;
+import org.rococoa.ObjCObjectByReference;
 import org.rococoa.Rococoa;
 import org.rococoa.cocoa.appkit.AppKitConstants;
+import org.rococoa.cocoa.appkit.AppKitLibrary;
 import org.rococoa.cocoa.foundation.FoundationConstants;
 import org.rococoa.cocoa.foundation.FoundationLibrary;
 import org.rococoa.cocoa.foundation.NSComparisonResult;
@@ -48,6 +50,7 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -55,6 +58,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
@@ -279,6 +283,18 @@ public class GeneratedMappingsTest extends RococoaTestCase {
             {"org.rococoa.cocoa.foundation.NSArray", "getObjects_range", "0"},
             {"org.rococoa.cocoa.foundation.NSIndexSet", "getIndexes_maxCount_inIndexRange", "0"},
             {"org.rococoa.cocoa.foundation.NSFastEnumeration", "countByEnumeratingWithState_objects_count", "1"},
+            // Output buffers with number of elements not given by a parameter
+            {"org.rococoa.cocoa.foundation.NSString", "getCharacters", "0"},
+            {"org.rococoa.cocoa.foundation.NSArray", "getObjects", "0"},
+            {"org.rococoa.cocoa.foundation.NSDictionary", "getObjects_andKeys", "0"},
+            {"org.rococoa.cocoa.foundation.NSDictionary", "getObjects_andKeys", "1"},
+            {"org.rococoa.cocoa.foundation.NSIndexPath", "getIndexes", "0"},
+            {"org.rococoa.cocoa.appkit.NSBitmapImageRep", "getPixel_atX_y", "0"},
+            {"org.rococoa.cocoa.appkit.NSBitmapImageRep", "setPixel_atX_y", "0"},
+            {"org.rococoa.cocoa.appkit.NSLayoutManager", "getLineFragmentInsertionPointsForCharacterAtIndex_alternatePositions_inDisplayOrder_positions_characterIndexes", "3"},
+            {"org.rococoa.cocoa.appkit.NSLayoutManager", "getLineFragmentInsertionPointsForCharacterAtIndex_alternatePositions_inDisplayOrder_positions_characterIndexes", "4"},
+            {"org.rococoa.cocoa.appkit.NSOpenGLContext", "getValues_forParameter", "0"},
+            {"org.rococoa.cocoa.appkit.AppKitLibrary", "NSDrawColorTiledRects", "3"},
             // Input arrays with count given by companion parameter
             {"org.rococoa.cocoa.foundation.NSArray", "arrayWithObjects_count", "0"},
             {"org.rococoa.cocoa.foundation.NSDictionary", "dictionaryWithObjects_forKeys_count", "0"},
@@ -310,6 +326,66 @@ public class GeneratedMappingsTest extends RococoaTestCase {
             assertTrue(String.format("No method %s in %s", buffer[1], buffer[0]), found);
         }
         assertEquals(String.join("\n", failures), 0, failures.size());
+    }
+
+    /**
+     * List of parameters reviewed to take the address of a single value used by the generator
+     */
+    private static final Path SINGLE_VALUES = Paths.get("..", "rococoa-generator", "src", "main", "resources",
+            "org", "rococoa", "generator", "single-values.txt");
+
+    /**
+     * Only parameters reviewed to take the address of a single value are mapped to a by-reference type
+     */
+    @Test
+    public void testByReferenceParametersReviewed() throws Exception {
+        final Set<String> reviewed = new HashSet<>();
+        for(String line : Files.readAllLines(SINGLE_VALUES, StandardCharsets.UTF_8)) {
+            if(!line.startsWith("#")) {
+                // Without name of parameter
+                reviewed.add(line.substring(0, line.lastIndexOf(' ')));
+            }
+        }
+        final Set<String> failures = new TreeSet<>();
+        final Set<String> found = new HashSet<>();
+        for(Entry e : entries()) {
+            if("class".equals(e.kind) || !e.selector.endsWith(":")) {
+                continue;
+            }
+            final Class<?> type = Class.forName("+".equals(e.kind) ? e.javaType + "$_Class" : e.javaType, false,
+                    getClass().getClassLoader());
+            final String name = e.selector.substring(0, e.selector.length() - 1).replace(':', '_');
+            for(Method method : type.getDeclaredMethods()) {
+                if(method.getName().equals(name)) {
+                    checkReviewed(method, e.selector, reviewed, found, failures);
+                }
+            }
+        }
+        for(Class<?> library : new Class<?>[]{FoundationLibrary.class, AppKitLibrary.class}) {
+            for(Method method : library.getDeclaredMethods()) {
+                checkReviewed(method, method.getName(), reviewed, found, failures);
+            }
+        }
+        assertEquals(String.join("\n", failures), 0, failures.size());
+        assertTrue(found.size() > 100);
+    }
+
+    private static void checkReviewed(final Method method, final String declaration, final Set<String> reviewed,
+                                      final Set<String> found, final Set<String> failures) {
+        final String[] parts = declaration.split(":");
+        final Class<?>[] types = method.getParameterTypes();
+        for(int i = 0; i < types.length; i++) {
+            if(!ByReference.class.isAssignableFrom(types[i])) {
+                continue;
+            }
+            if(reviewed.contains(declaration + " " + i)) {
+                found.add(declaration + " " + i);
+            }
+            else if(!ObjCObjectByReference.class.equals(types[i]) || !parts[i].toLowerCase(Locale.ROOT).endsWith("error")) {
+                // Only NSError ** is mapped without review
+                failures.add(String.format("%s parameter %d mapped to %s", declaration, i, types[i].getSimpleName()));
+            }
+        }
     }
 
     /**

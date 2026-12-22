@@ -69,6 +69,13 @@ public final class Generator {
         Files.createDirectories(report.getParent());
         Files.write(report, emitter.report(), StandardCharsets.UTF_8);
         System.out.printf("Wrote %d files. Skipped declarations listed in %s%n", emitter.count(), report);
+        final Path pointers = project.resolve("rococoa-generator/target/pointer-parameters.txt");
+        Files.write(pointers, model.pointers, StandardCharsets.UTF_8);
+        System.out.printf("Mapped %d parameters to pointers not listed in single-values.txt. Review new entries in %s%n",
+                model.pointers.size(), pointers);
+        for(String unused : model.unusedSingleValues) {
+            System.out.printf("Remove from single-values.txt as no longer declared: %s%n", unused);
+        }
     }
 
     /**

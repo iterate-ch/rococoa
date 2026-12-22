@@ -355,7 +355,7 @@ public abstract class NSDictionary extends NSObject implements NSCopying, NSMuta
      * @deprecated Deprecated in macOS 10.13. Use -getObjects:andKeys:count: instead
      */
     @Deprecated
-    public abstract void getObjects_andKeys(ObjCObjectByReference objects, ObjCObjectByReference keys);
+    public abstract void getObjects_andKeys(Pointer objects, Pointer keys);
 
     /**
      * <code>- (NSDictionary&lt;KeyType,ObjectType&gt; *)initWithContentsOfFile:(NSString *)path</code>

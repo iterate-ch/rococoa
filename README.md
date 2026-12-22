@@ -121,6 +121,11 @@ that must be called on the main thread such as AppKit.
 * `NSString *` is mapped to `String` except for global variables. `id` is mapped to `ID` for parameters and to
   `NSObject` for return values. Blocks are mapped to `ID`, use `ObjCBlock` to implement them. `char *` and other
   pointers are mapped to `Pointer`, out parameters for objects to `ObjCObjectByReference`.
+* Parameters such as `NSUInteger *` are mapped to `Pointer` unless listed in
+  [single-values.txt](rococoa/rococoa-generator/src/main/resources/org/rococoa/generator/single-values.txt) as reviewed
+  to take the address of a single value, which are mapped to a type such as `NSUIntegerByReference`. For buffers and
+  arrays pass a `Memory` large enough for all elements. After updating Xcode review new entries in
+  `rococoa-generator/target/pointer-parameters.txt`.
 * Availability is documented with `@since` and deprecations are annotated with `@Deprecated`.
 
 ## Documentation

@@ -265,4 +265,12 @@ public final class Model {
      * Declarations skipped with reason
      */
     public final List<String> skipped = new ArrayList<>();
+    /**
+     * Parameters mapped to a pointer because not reviewed to take the address of a single value
+     */
+    public final List<String> pointers = new ArrayList<>();
+    /**
+     * Parameters reviewed to take the address of a single value but no longer declared
+     */
+    public final List<String> unusedSingleValues = new ArrayList<>();
 }

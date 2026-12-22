@@ -22,7 +22,6 @@
 package org.rococoa.cocoa.appkit;
 
 import com.sun.jna.Pointer;
-import com.sun.jna.ptr.IntByReference;
 import org.rococoa.Rococoa;
 import org.rococoa.cocoa.foundation.NSCoding;
 import org.rococoa.cocoa.foundation.NSData;
@@ -120,7 +119,7 @@ public abstract class NSOpenGLPixelFormat extends NSObject implements NSCoding {
     /**
      * <code>- (void)getValues:(GLint *)vals forAttribute:(NSOpenGLPixelFormatAttribute)attrib forVirtualScreen:(GLint)screen</code>
      */
-    public abstract void getValues_forAttribute_forVirtualScreen(IntByReference vals, int attrib, int screen);
+    public abstract void getValues_forAttribute_forVirtualScreen(Pointer vals, int attrib, int screen);
 
     /**
      * <code>&#64;property (readonly) GLint numberOfVirtualScreens</code>

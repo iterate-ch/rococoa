@@ -24,7 +24,6 @@ package org.rococoa.cocoa.foundation;
 import com.sun.jna.Pointer;
 import com.sun.jna.ptr.ByteByReference;
 import com.sun.jna.ptr.LongByReference;
-import com.sun.jna.ptr.ShortByReference;
 import org.rococoa.ID;
 import org.rococoa.ObjCObjectByReference;
 import org.rococoa.Rococoa;
@@ -1004,7 +1003,7 @@ public abstract class NSString extends NSObject implements NSCopying, NSMutableC
     /**
      * <code>- (void)getCharacters:(unichar *)buffer</code>
      */
-    public abstract void getCharacters(ShortByReference buffer);
+    public abstract void getCharacters(Pointer buffer);
 
     /**
      * <code>- (NSString *)variantFittingPresentationWidth:(NSInteger)width</code>

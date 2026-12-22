@@ -37,7 +37,6 @@ import org.rococoa.cocoa.foundation.NSObject;
 import org.rococoa.cocoa.foundation.NSRect;
 import org.rococoa.cocoa.foundation.NSSecureCoding;
 import org.rococoa.cocoa.foundation.NSUInteger;
-import org.rococoa.cocoa.foundation.NSUIntegerByReference;
 import org.rococoa.cocoa.foundation.NSURL;
 
 /**
@@ -483,12 +482,12 @@ public abstract class NSBitmapImageRep extends NSImageRep implements NSSecureCod
     /**
      * <code>- (void)getPixel:(NSUInteger *)p atX:(NSInteger)x y:(NSInteger)y</code>
      */
-    public abstract void getPixel_atX_y(NSUIntegerByReference p, NSInteger x, NSInteger y);
+    public abstract void getPixel_atX_y(Pointer p, NSInteger x, NSInteger y);
 
     /**
      * <code>- (void)setPixel:(NSUInteger *)p atX:(NSInteger)x y:(NSInteger)y</code>
      */
-    public abstract void setPixel_atX_y(NSUIntegerByReference p, NSInteger x, NSInteger y);
+    public abstract void setPixel_atX_y(Pointer p, NSInteger x, NSInteger y);
 
     /**
      * <code>&#64;property (readonly) CGImageRef CGImage</code>

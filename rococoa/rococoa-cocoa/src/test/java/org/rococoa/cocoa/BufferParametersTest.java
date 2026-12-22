@@ -25,10 +25,12 @@ import com.sun.jna.Pointer;
 import org.junit.Test;
 import org.rococoa.ObjCObject;
 import org.rococoa.Rococoa;
+import org.rococoa.cocoa.appkit.NSBitmapImageRep;
 import org.rococoa.cocoa.foundation.NSArray;
 import org.rococoa.cocoa.foundation.NSData;
 import org.rococoa.cocoa.foundation.NSDictionary;
 import org.rococoa.cocoa.foundation.NSIndexSet;
+import org.rococoa.cocoa.foundation.NSInteger;
 import org.rococoa.cocoa.foundation.NSNumber;
 import org.rococoa.cocoa.foundation.NSString;
 import org.rococoa.cocoa.foundation.NSUInteger;
@@ -36,6 +38,7 @@ import org.rococoa.test.RococoaTestCase;
 
 import java.nio.charset.StandardCharsets;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.rococoa.cocoa.Ranges.range;
 
@@ -68,6 +71,31 @@ public class BufferParametersTest extends RococoaTestCase {
         final Memory buffer = new Memory(5 * Character.BYTES);
         NSString.stringWithString("Hello World").getCharacters_range(buffer, range(6, 5));
         assertEquals("World", new String(buffer.getByteArray(0, 5 * Character.BYTES), StandardCharsets.UTF_16LE));
+    }
+
+    @Test
+    public void testGetAllCharacters() {
+        final Memory buffer = new Memory(5 * Character.BYTES);
+        NSString.stringWithString("Hello").getCharacters(buffer);
+        assertEquals("Hello", new String(buffer.getByteArray(0, 5 * Character.BYTES), StandardCharsets.UTF_16LE));
+    }
+
+    /**
+     * One value for every sample of the pixel
+     */
+    @Test
+    public void testPixel() {
+        final NSBitmapImageRep image = NSBitmapImageRep.CLASS.alloc()
+                .initWithBitmapDataPlanes_pixelsWide_pixelsHigh_bitsPerSample_samplesPerPixel_hasAlpha_isPlanar_colorSpaceName_bytesPerRow_bitsPerPixel(
+                        null, new NSInteger(2), new NSInteger(2), new NSInteger(8), new NSInteger(4), true, false,
+                        "NSDeviceRGBColorSpace", new NSInteger(0), new NSInteger(0));
+        final long[] samples = {10, 20, 30, 255};
+        final Memory pixel = new Memory((long) Native.LONG_SIZE * samples.length);
+        pixel.write(0, samples, 0, samples.length);
+        image.setPixel_atX_y(pixel, new NSInteger(1), new NSInteger(1));
+        final Memory result = new Memory(pixel.size());
+        image.getPixel_atX_y(result, new NSInteger(1), new NSInteger(1));
+        assertArrayEquals(samples, result.getLongArray(0, samples.length));
     }
 
     @Test
