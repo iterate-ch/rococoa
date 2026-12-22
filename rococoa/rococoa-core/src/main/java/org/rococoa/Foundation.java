@@ -27,6 +27,7 @@ import org.rococoa.internal.foundation.JnaFoundationFunctions;
 import org.rococoa.spi.FoundationFunctions;
 import org.rococoa.spi.MessageSender;
 import org.rococoa.spi.NativeBackend;
+import org.rococoa.spi.TypedMessageSender;
 
 import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
@@ -230,8 +231,9 @@ public abstract class Foundation {
      * Note that you are responsible for memory management if returnType is ID.
      *
      * @param returnType Expected return type mapping
-     * @param method     Used to determine if variadic function call is required
-     * @param args       Arguments including ID and selector
+     * @param method     Used to determine if variadic function call is required. Not required when passing more
+     *                   arguments than named in the selector, which is always a variadic function call.
+     * @param args       Message arguments excluding receiver and selector
      */
     @SuppressWarnings("unchecked")
     public static <T> T send(ID receiver, Selector selector, Class<T> returnType, Method method, Object... args) {
@@ -239,7 +241,7 @@ public abstract class Foundation {
             logging.finest(String.format("sending (%s) %s.%s(%s)",
                     returnType.getSimpleName(), receiver, selector.getName(), new VarArgsUnpacker(args)));
         }
-        final boolean varArgs = method != null && method.isVarArgs();
+        final boolean varArgs = (method != null && method.isVarArgs()) || hasVariadicArguments(selector, args);
         if (messageSender != null) {
             final Object result = messageSender.send(returnType, receiver, selector, varArgs, args);
             if (result != MessageSender.UNHANDLED) {
@@ -250,6 +252,17 @@ public abstract class Foundation {
             return (T) messageSendLibrary.syntheticSendVarArgsMessage(returnType, receiver, selector, args);
         }
         return (T) messageSendLibrary.syntheticSendMessage(returnType, receiver, selector, args);
+    }
+
+    /**
+     * @return True if there are more arguments than named in the selector
+     */
+    private static boolean hasVariadicArguments(final Selector selector, final Object[] args) {
+        if (args == null || args.length == 0) {
+            return false;
+        }
+        final int fixed = TypedMessageSender.fixedArguments(selector);
+        return fixed >= 0 && args.length > fixed;
     }
 
     /**

@@ -307,7 +307,7 @@ public abstract class TypedMessageSender implements MessageSender {
     /**
      * @return Number of arguments in selector name or -1 if unknown
      */
-    static int fixedArguments(final Selector selector) {
+    public static int fixedArguments(final Selector selector) {
         final String name = selector.getName();
         if (name == null) {
             return -1;

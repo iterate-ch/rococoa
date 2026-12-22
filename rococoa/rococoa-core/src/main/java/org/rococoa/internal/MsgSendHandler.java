@@ -118,14 +118,15 @@ class MsgSendHandler implements InvocationHandler {
 
     /**
      * @param args Return type, receiver, selector and array of message arguments
-     * @return Receiver, selector and message arguments without promoting float to double as for variadic functions
+     * @return Receiver, selector and message arguments without promoting float to double as for variadic functions.
+     * Terminated with null, ignored by methods not requiring it, for variadic methods only passed the named argument.
      */
     private static Object[] flatten(final Object[] args) {
         final Object[] arguments = (Object[]) args[3];
         if (arguments == null) {
-            return new Object[]{args[1], args[2]};
+            return new Object[]{args[1], args[2], null};
         }
-        final Object[] flattened = new Object[2 + arguments.length];
+        final Object[] flattened = new Object[2 + arguments.length + 1];
         flattened[0] = args[1];
         flattened[1] = args[2];
         System.arraycopy(arguments, 0, flattened, 2, arguments.length);

@@ -105,6 +105,24 @@ public class FoundationTest extends RococoaTestCase {
     }
 
     @Test
+    public void testVariadicWithoutMethod() {
+        final ID format = Foundation.cfString("%.2f %d %.2f");
+        final ID formatted = Foundation.sendReturnsID(Foundation.getClass("NSString"), "stringWithFormat:", format, 2.5f, 42, 1.25d);
+        assertEquals("2.50 42 1.25", Foundation.toString(formatted));
+        Foundation.cfRelease(format);
+    }
+
+    @Test
+    public void testVariadicWithoutMethodIsNilTerminated() {
+        final ID a = Foundation.cfString("a");
+        final ID b = Foundation.cfString("b");
+        final ID array = Foundation.sendReturnsID(Foundation.getClass("NSArray"), "arrayWithObjects:", a, b);
+        assertEquals(2, (int) Foundation.send(array, "count", int.class));
+        Foundation.cfRelease(a);
+        Foundation.cfRelease(b);
+    }
+
+    @Test
     public void testSendNoArgs() {
         ID clas = Foundation.getClass("NSDate");
         ID instance = Foundation.sendReturnsID(clas, "date");
