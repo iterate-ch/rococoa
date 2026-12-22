@@ -41,7 +41,12 @@ public final class Model {
             }
         },
         SERVICEMANAGEMENT("ServiceManagement", "org.rococoa.cocoa.servicemanagement", "rococoa-servicemanagement", FOUNDATION),
-        USERNOTIFICATIONS("UserNotifications", "org.rococoa.cocoa.usernotifications", "rococoa-usernotifications", FOUNDATION);
+        USERNOTIFICATIONS("UserNotifications", "org.rococoa.cocoa.usernotifications", "rococoa-usernotifications", FOUNDATION),
+        SECURITY("Security", "org.rococoa.cocoa.security", "rococoa-security",
+                List.of("SecTrust", "kSecTrust", "SecKeychain", "kSecKeychain", "errSec", "SecItemClass", "SecItemAttr",
+                        "kSecClass", "kSecAttr", "SecProtocolType", "SecAuthenticationType"), FOUNDATION),
+        SECURITYINTERFACE("SecurityInterface", "org.rococoa.cocoa.securityinterface", "rococoa-securityinterface",
+                FOUNDATION, APPKIT);
 
         public final String library;
         public final String javaPackage;
