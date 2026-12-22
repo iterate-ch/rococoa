@@ -29,6 +29,7 @@
         <module>rococoa-ffm</module>
         <module>rococoa-foundation</module>
         <module>rococoa-generator</module>
+        <module>rococoa-quicklook</module>
         <module>rococoa-security</module>
         <module>rococoa-securityinterface</module>
         <module>rococoa-servicemanagement</module>
@@ -174,6 +175,11 @@
             <dependency>
                 <groupId>org.rococoa</groupId>
                 <artifactId>rococoa-securityinterface</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.rococoa</groupId>
+                <artifactId>rococoa-quicklook</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
