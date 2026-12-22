@@ -27,9 +27,9 @@ import java.lang.ref.WeakReference;
 import java.util.concurrent.CyclicBarrier;
 
 /**
- * NSAutoreleasePool's behaviour wrt threads is interesting. On earlier macOS releases
- * draining a pool created on another thread crashed. This is no longer observed with
- * current releases. The tests here document the observed behaviour.
+ * NSAutoreleasePool's behaviour wrt threads is interesting. Draining a pool on another
+ * thread than the one it was created on is undefined behaviour that may crash or corrupt
+ * the pools of the draining thread. It is therefore not tested here.
  * <p/>
  * Our default policy is to release the pool's id in its finalizer - this is equivalent
  * to draining it, and will fail if the finalizer is only run after the thread has
@@ -83,38 +83,6 @@ public class NSAutoreleasePoolThreadTest {
         thread.start();
         thread.join();
         RococoaTestCase.gc();
-    }
-
-    @Test
-    public void drainPoolCreatedOnAFinishedThread() throws InterruptedException {
-        final NSAutoreleasePool[] poolHolder = new NSAutoreleasePool[1];
-        Thread thread = new Thread("test") {
-            public void run() {
-                poolHolder[0] = NSAutoreleasePool.new_();
-            }
-        };
-        thread.start();
-        thread.join();
-        poolHolder[0].drain();
-    }
-
-    @Test
-    public void drainPoolCreatedOnANotFinishedThread() throws InterruptedException {
-        final NSAutoreleasePool[] poolHolder = new NSAutoreleasePool[1];
-        final CyclicBarrier beforeDrain = new CyclicBarrier(2);
-        final CyclicBarrier afterDrain = new CyclicBarrier(2);
-        Thread thread = new Thread("test") {
-            public void run() {
-                poolHolder[0] = NSAutoreleasePool.new_();
-                await(beforeDrain);
-                await(afterDrain);
-            }
-        };
-        thread.start();
-        await(beforeDrain);
-        poolHolder[0].drain();
-        await(afterDrain);
-        thread.join();
     }
 
     @Test
