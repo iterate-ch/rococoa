@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+Rococoa-SDK-Version: macosx26.2
+Rococoa-Xcode-Version: 26.3 (17C529)
+

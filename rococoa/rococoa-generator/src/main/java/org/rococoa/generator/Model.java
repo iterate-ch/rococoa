@@ -33,7 +33,12 @@ public final class Model {
 
     public enum Framework {
         FOUNDATION("Foundation", "org.rococoa.cocoa.foundation", "rococoa-foundation"),
-        APPKIT("AppKit", "org.rococoa.cocoa.appkit", "rococoa-appkit", FOUNDATION);
+        APPKIT("AppKit", "org.rococoa.cocoa.appkit", "rococoa-appkit", FOUNDATION),
+        SECURITY("Security", "org.rococoa.cocoa.security", "rococoa-security",
+                List.of("SecTrust", "kSecTrust", "SecKeychain", "kSecKeychain", "errSec", "SecItemClass", "SecItemAttr",
+                        "kSecClass", "kSecAttr", "SecProtocolType", "SecAuthenticationType"), FOUNDATION),
+        SECURITYINTERFACE("SecurityInterface", "org.rococoa.cocoa.securityinterface", "rococoa-securityinterface",
+                FOUNDATION, APPKIT);
 
         public final String library;
         public final String javaPackage;
