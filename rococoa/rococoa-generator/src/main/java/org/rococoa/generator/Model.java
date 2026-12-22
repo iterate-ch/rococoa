@@ -40,6 +40,7 @@ public final class Model {
                 return true;
             }
         },
+        LOCALAUTHENTICATION("LocalAuthentication", "org.rococoa.cocoa.localauthentication", "rococoa-localauthentication", FOUNDATION),
         SERVICEMANAGEMENT("ServiceManagement", "org.rococoa.cocoa.servicemanagement", "rococoa-servicemanagement", FOUNDATION),
         USERNOTIFICATIONS("UserNotifications", "org.rococoa.cocoa.usernotifications", "rococoa-usernotifications", FOUNDATION),
         SECURITY("Security", "org.rococoa.cocoa.security", "rococoa-security",
