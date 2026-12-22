@@ -22,6 +22,7 @@ package org.rococoa.ffm;
 import org.rococoa.spi.FoundationFunctions;
 import org.rococoa.spi.MessageSender;
 import org.rococoa.spi.NativeBackend;
+import org.rococoa.spi.ProxyMethods;
 
 /**
  * Binds native calls with Panama Foreign Function &amp; Memory API downcall handles. Requires <code>--enable-native-access</code> for the module or class path containing this class.
@@ -46,5 +47,10 @@ public final class FfmBackend implements NativeBackend {
     @Override
     public FoundationFunctions createFoundationFunctions() {
         return new FfmFoundationFunctions();
+    }
+
+    @Override
+    public ProxyMethods createProxyMethods() {
+        return new FfmProxyMethods();
     }
 }
