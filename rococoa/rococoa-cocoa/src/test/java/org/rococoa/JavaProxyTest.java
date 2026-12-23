@@ -130,7 +130,7 @@ public class JavaProxyTest extends RococoaTestCase {
 
         public void takesObjCObjectByReference(ObjCObjectByReference reference) {
             arg = reference.getValueAs(NSString.class);
-            reference.setObject(NSString.stringWithString("out"));
+            reference.setObject(NSString.CLASS.stringWithString("out"));
         }
 
         public void takesObjCObjectByReferenceNotSet(ObjCObjectByReference reference) {
@@ -337,7 +337,7 @@ public class JavaProxyTest extends RococoaTestCase {
         assertEquals("out", reference.getValueAs(NSString.class).toString());
 
         // Out parameter only. Initial value is not read
-        reference.setObject(NSString.stringWithString("in"));
+        reference.setObject(NSString.CLASS.stringWithString("in"));
         caller.takesObjCObjectByReference(reference);
         assertNull(implementor.arg);
         assertEquals("out", reference.getValueAs(NSString.class).toString());

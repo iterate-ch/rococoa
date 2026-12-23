@@ -10,8 +10,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # macos-latest is arm64, macos-15-intel is x86_64
-        os: [ macos-latest, macos-15-intel ]
+        # macos-15 is arm64, macos-15-intel is x86_64. Pinned to the macOS version selectors not implemented
+        # at runtime are excluded for in rococoa-cocoa GeneratedMappingsTest
+        os: [ macos-15, macos-15-intel ]
         msgsend: [ ffm, direct, jna ]
     name: build (${{ matrix.os }}, ${{ matrix.msgsend }})
     steps:

@@ -21,6 +21,8 @@ package org.rococoa.internal;
 
 import org.junit.Test;
 import org.rococoa.ID;
+import org.rococoa.Rococoa;
+import org.rococoa.cocoa.TestMappings;
 import org.rococoa.cocoa.foundation.NSData;
 import org.rococoa.cocoa.foundation.NSDictionary;
 import org.rococoa.cocoa.foundation.NSObject;
@@ -89,23 +91,23 @@ public class NSObjectInvocationHandlerTest extends RococoaTestCase {
 
     @Test
     public void testNilReturnValues() {
-        NSDictionary dict = NSDictionary.dictionaryWithObjectsAndKeys(
-                NSString.stringWithString("Value"), NSString.stringWithString("Key")
+        NSDictionary dict = TestMappings.nsDictionaryClass().dictionaryWithObjectsAndKeys(
+                NSString.CLASS.stringWithString("Value"), NSString.CLASS.stringWithString("Key")
         );
-        ID id = dict.objectForKey((ID) null);
+        NSObject id = dict.objectForKey((ID) null);
         assertNull(id);
-        NSObject nsObject = dict.objectForKey((NSObject) null);
+        NSObject nsObject = Rococoa.cast(dict, TestMappings.NSDictionaryWithObjectKeys.class).objectForKey((NSObject) null);
         assertNull(nsObject);
     }
 
     @Test
     public void testReturnValues() {
-        NSDictionary dict = NSDictionary.dictionaryWithObjectsAndKeys(
-                NSString.stringWithString("Value"), NSString.stringWithString("Key")
+        NSDictionary dict = TestMappings.nsDictionaryClass().dictionaryWithObjectsAndKeys(
+                NSString.CLASS.stringWithString("Value"), NSString.CLASS.stringWithString("Key")
         );
-        ID id = dict.objectForKey(NSString.stringWithString("Key").id());
+        NSObject id = dict.objectForKey(NSString.CLASS.stringWithString("Key").id());
         assertNotNull(id);
-        NSObject nsObject = dict.objectForKey(NSString.stringWithString("Key"));
+        NSObject nsObject = Rococoa.cast(dict, TestMappings.NSDictionaryWithObjectKeys.class).objectForKey(NSString.CLASS.stringWithString("Key"));
         assertNotNull(nsObject);
     }
 }
