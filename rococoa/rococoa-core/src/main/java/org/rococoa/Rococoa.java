@@ -199,6 +199,7 @@ public abstract class Rococoa  {
                         .method(
                             isAbstract()
                                 .or(is(ObjCObjectInvocationHandler.OBJECT_EQUALS))
+                                .or(is(ObjCObjectInvocationHandler.OBJECT_HASHCODE))
                                 .or(is(ObjCObjectInvocationHandler.OBJECT_TOSTRING))
                                 .or(is(ObjCObjectInvocationHandler.OCOBJECT_ID))
                         )

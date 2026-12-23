@@ -23,6 +23,9 @@ import org.junit.Test;
 import org.rococoa.cocoa.foundation.*;
 import org.rococoa.test.RococoaTestCase;
 
+import java.util.Collections;
+import java.util.HashSet;
+
 import static org.junit.Assert.*;
 
 public class RococoaTest extends RococoaTestCase {
@@ -51,6 +54,53 @@ public class RococoaTest extends RococoaTestCase {
         assertNotSame(s1, s2);
         assertNotEquals(s1.id(), s2.id());
         assertEquals(s1, s2);
+    }
+
+    @Test
+    public void testHashCodeMapsToHash() {
+        NSString s1 = NSString.stringWithString("string");
+        NSString s2 = NSString.stringWithString("STRING").lowercaseString();
+        assertNotEquals(s1.id(), s2.id());
+        assertEquals(s1.hashCode(), s2.hashCode());
+        assertEquals(Long.hashCode(Foundation.send(s1.id(), "hash", long.class)), s1.hashCode());
+        assertNotEquals(s1.hashCode(), NSString.stringWithString("another").hashCode());
+        assertTrue(new HashSet<>(Collections.singleton(s1)).contains(s2));
+    }
+
+    private interface StringInterface extends ObjCObject {
+    }
+
+    @Test
+    public void testHashCodeOfInterface() {
+        NSString string = NSString.stringWithString("string");
+        StringInterface alias = Rococoa.wrap(string.id(), StringInterface.class);
+        assertEquals(string, alias);
+        assertEquals(string.hashCode(), alias.hashCode());
+    }
+
+    @Test
+    public void testHashCodeOfClass() {
+        NSNumber._Class alias = Rococoa.createClass("NSNumber", NSNumber._Class.class);
+        assertEquals(NSNumber.CLASS, alias);
+        assertEquals(NSNumber.CLASS.hashCode(), alias.hashCode());
+    }
+
+    @Test
+    public void testHashCodeOfProxy() {
+        ObjCObject proxy = Rococoa.proxy(new Object());
+        assertEquals(proxy.hashCode(), Rococoa.wrap(proxy.id(), ObjCObject.class).hashCode());
+    }
+
+    public static abstract class StringWithHashCode extends NSString {
+        @Override
+        public int hashCode() {
+            return 42;
+        }
+    }
+
+    @Test
+    public void testHashCodeOverridden() {
+        assertEquals(42, Rococoa.cast(NSString.stringWithString("string"), StringWithHashCode.class).hashCode());
     }
 
     @Test

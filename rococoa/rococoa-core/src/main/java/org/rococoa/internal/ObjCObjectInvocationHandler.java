@@ -151,6 +151,7 @@ public class ObjCObjectInvocationHandler implements InvocationHandler {
 
     private boolean isSpecialMethod(Method method) {
         return (OBJECT_TOSTRING.equals(method) ||
+                OBJECT_HASHCODE.equals(method) ||
                 OBJECT_EQUALS.equals(method) ||
                 OCOBJECT_ID.equals(method));
     }
@@ -158,6 +159,9 @@ public class ObjCObjectInvocationHandler implements InvocationHandler {
     private Object invokeSpecialMethod(final Method method, final Object[] args) {
         if (OBJECT_TOSTRING.equals(method)) {
             return invokeDescription();
+        }
+        if (OBJECT_HASHCODE.equals(method)) {
+            return invokeHash();
         }
         if (OBJECT_EQUALS.equals(method)) {
             if (args[0] == null) {
@@ -176,6 +180,13 @@ public class ObjCObjectInvocationHandler implements InvocationHandler {
 
     private Object invokeDescription() {
         return sendOnThisOrMainThread(null, ocInstance, "description", String.class);
+    }
+
+    /**
+     * Consistent with {@link #invokeIsEqual(ID)} as objects that are equal must return the same hash
+     */
+    private Object invokeHash() {
+        return Long.hashCode((Long) sendOnThisOrMainThread(null, ocInstance, "hash", Long.class));
     }
 
     private Object invokeIsEqual(final ID another) {
