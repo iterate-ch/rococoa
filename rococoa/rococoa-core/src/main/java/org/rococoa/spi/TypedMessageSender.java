@@ -307,7 +307,7 @@ public abstract class TypedMessageSender implements MessageSender {
     /**
      * @return Number of arguments in selector name or -1 if unknown
      */
-    static int fixedArguments(final Selector selector) {
+    public static int fixedArguments(final Selector selector) {
         final String name = selector.getName();
         if (name == null) {
             return -1;
@@ -343,7 +343,11 @@ public abstract class TypedMessageSender implements MessageSender {
         }
     }
 
-    static Object promote(final Object value) {
+    /**
+     * @return Value converted to <code>int</code> or <code>double</code> as of the default argument promotion of C for
+     * variadic arguments
+     */
+    public static Object promote(final Object value) {
         if (value instanceof Byte || value instanceof Short) {
             return ((Number) value).intValue();
         }
