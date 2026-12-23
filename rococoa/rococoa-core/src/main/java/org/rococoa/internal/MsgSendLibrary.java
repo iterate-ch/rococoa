@@ -24,19 +24,13 @@ import org.rococoa.ID;
 import org.rococoa.Selector;
 
 import com.sun.jna.Library;
-import com.sun.jna.Structure;
 
 /**
  * JNA Library for special message send calls, called and marshalled specially.
  */
 public interface MsgSendLibrary extends Library {                
-    // This doesn't exist in the library, but is synthesised by msgSendHandler. Not declared variadic as JNA would
-    // promote float arguments to double as for C variadic functions while objc_msgSend expects them unpromoted.
+    // These don't exist in the library, but are synthesised by MsgSendHandler. Not declared variadic as JNA would
+    // promote all float arguments to double while objc_msgSend expects named arguments unpromoted.
     Object syntheticSendMessage(Class<?> returnType, ID receiver, Selector selector,  Object[] args);
-    Object syntheticSendVarArgsMessage(Class<?> returnType, ID receiver, Selector selector,  Object... args);
-
-    // We don't call these directly, but through syntheticSendMessage
-    Object objc_msgSend(ID receiver, Selector selector, Object... args);
-    Object objc_msgSend(ID receiver, Selector selector, Object arg, Object... args);
-    Structure objc_msgSend_stret(ID receiver, Selector selector, Object... args);
+    Object syntheticSendVarArgsMessage(Class<?> returnType, ID receiver, Selector selector,  Object[] args);
 }

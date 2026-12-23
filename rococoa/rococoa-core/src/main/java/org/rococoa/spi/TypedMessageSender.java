@@ -343,7 +343,11 @@ public abstract class TypedMessageSender implements MessageSender {
         }
     }
 
-    static Object promote(final Object value) {
+    /**
+     * @return Value converted to <code>int</code> or <code>double</code> as of the default argument promotion of C for
+     * variadic arguments
+     */
+    public static Object promote(final Object value) {
         if (value instanceof Byte || value instanceof Short) {
             return ((Number) value).intValue();
         }

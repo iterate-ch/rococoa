@@ -123,6 +123,34 @@ public class FoundationTest extends RococoaTestCase {
     }
 
     @Test
+    public void testVariadicWithMultipleNamedArguments() {
+        final ID format = Foundation.cfString("%d-%.2f-%d-%d-%@");
+        final ID argument = Foundation.cfString("a");
+        final ID locale = Foundation.sendReturnsID(Foundation.getClass("NSLocale"), "localeWithLocaleIdentifier:", "en_US_POSIX");
+        final ID formatted = Foundation.sendReturnsID(Foundation.sendReturnsID(Foundation.getClass("NSString"), "alloc"),
+                "initWithFormat:locale:", format, locale, 42, 2.5f, (short) -7, (byte) 3, argument);
+        assertEquals("42-2.50--7-3-a", Foundation.toString(formatted));
+        Foundation.cfRelease(formatted);
+        Foundation.cfRelease(argument);
+        Foundation.cfRelease(format);
+    }
+
+    private interface VariadicString extends ObjCObject {
+        ID initWithFormat_locale(ID format, ID locale, Object... args);
+    }
+
+    @Test
+    public void testVariadicMethodWithMultipleNamedArguments() {
+        final ID format = Foundation.cfString("%d-%d");
+        final ID locale = Foundation.sendReturnsID(Foundation.getClass("NSLocale"), "localeWithLocaleIdentifier:", "en_US_POSIX");
+        final VariadicString string = Rococoa.wrap(Foundation.sendReturnsID(Foundation.getClass("NSString"), "alloc"),
+                VariadicString.class);
+        final ID formatted = string.initWithFormat_locale(format, locale, 42, 7);
+        assertEquals("42-7", Foundation.toString(formatted));
+        Foundation.cfRelease(format);
+    }
+
+    @Test
     public void testSendNoArgs() {
         ID clas = Foundation.getClass("NSDate");
         ID instance = Foundation.sendReturnsID(clas, "date");

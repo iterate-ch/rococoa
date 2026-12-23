@@ -19,6 +19,7 @@
 
 package org.rococoa.internal;
 
+import com.sun.jna.Function;
 import com.sun.jna.Library;
 import com.sun.jna.NativeLibrary;
 import com.sun.jna.NativeLong;
@@ -26,14 +27,12 @@ import com.sun.jna.Structure;
 import org.rococoa.ID;
 import org.rococoa.RococoaException;
 import org.rococoa.Selector;
+import org.rococoa.spi.TypedMessageSender;
 
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.util.Arrays;
 import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
 
 /**
  * Very special case InvocationHandler that invokes the correct message dispatch
@@ -62,9 +61,11 @@ import java.util.Map;
 class MsgSendHandler implements InvocationHandler {
 
     /**
-     * @see com.sun.jna.Function#OPTION_INVOKING_METHOD
+     * Offset in call flags of the number of fixed arguments for variadic calls. Private in {@link Function}.
+     *
+     * @see Function#USE_VARARGS
      */
-    private final String OPTION_INVOKING_METHOD = "invoking-method";
+    private final static int USE_VARARGS_SHIFT = 7;
 
     private final static int I386_STRET_CUTOFF = 9;
     private final static int IA64_STRET_CUTOFF = 17;
@@ -74,85 +75,81 @@ class MsgSendHandler implements InvocationHandler {
     public final static boolean AARCH64 = System.getProperty("os.arch").trim().equalsIgnoreCase("aarch64");
     public final static boolean PPC = System.getProperty("os.arch").trim().equalsIgnoreCase("ppc");
 
-    private final static Method OBJC_MSGSEND;
-    private final static Method OBJC_MSGSEND_VAR_ARGS;
-    private final static Method OBJC_MSGSEND_STRET;
-
-    static {
-        try {
-            OBJC_MSGSEND = MsgSendLibrary.class.getDeclaredMethod("objc_msgSend",
-                    ID.class, Selector.class, Object[].class);
-            OBJC_MSGSEND_VAR_ARGS = MsgSendLibrary.class.getDeclaredMethod("objc_msgSend",
-                    ID.class, Selector.class, Object.class, Object[].class);
-            OBJC_MSGSEND_STRET = MsgSendLibrary.class.getDeclaredMethod("objc_msgSend_stret",
-                    ID.class, Selector.class, Object[].class);
-        } catch (NoSuchMethodException x) {
-            throw new RococoaException(x);
-        }
-    }
-
-    private final MethodFunctionPair objc_msgSend_stret_Pair;
-    private final MethodFunctionPair objc_msgSend_varArgs_Pair;
-    private final MethodFunctionPair objc_msgSend_Pair;
+    private final NativeLibrary lib;
+    private final Function objc_msgSend;
+    private final Function objc_msgSend_stret;
 
     private final RococoaTypeMapper rococoaTypeMapper = new RococoaTypeMapper();
 
     public MsgSendHandler(final NativeLibrary lib) {
-        this.objc_msgSend_Pair = new MethodFunctionPair(AARCH64 ? null : OBJC_MSGSEND,
-                lib.getFunction("objc_msgSend"));
-        this.objc_msgSend_varArgs_Pair = new MethodFunctionPair(OBJC_MSGSEND_VAR_ARGS,
-                lib.getFunction("objc_msgSend"));
-        this.objc_msgSend_stret_Pair = new MethodFunctionPair(OBJC_MSGSEND_STRET,
-                AARCH64 ? null : lib.getFunction("objc_msgSend_stret"));
+        this.lib = lib;
+        this.objc_msgSend = lib.getFunction("objc_msgSend");
+        this.objc_msgSend_stret = AARCH64 ? null : lib.getFunction("objc_msgSend_stret");
     }
 
     public Object invoke(final Object proxy, final Method method, final Object[] args) {
-        Class<?> returnTypeForThisCall = (Class<?>) args[0];
-        final boolean varArgs = MsgSendInvocationMapper.SYNTHETIC_SEND_VARARGS_MSG.equals(method);
-        MethodFunctionPair invocation = this.invocationFor(returnTypeForThisCall, varArgs);
-        Map<String, Object> options = new HashMap<>(Collections.singletonMap(Library.OPTION_TYPE_MAPPER, rococoaTypeMapper));
-        // Declared variadic. Only set for variadic messages as libffi rejects unpromoted float arguments in variadic calls
-        options.put(OPTION_INVOKING_METHOD, varArgs ? invocation.method : null);
-        return invocation.function.invoke(returnTypeForThisCall, varArgs ? Arrays.copyOfRange(args, 1, args.length) : flatten(args), options);
+        final Class<?> returnTypeForThisCall = (Class<?>) args[0];
+        final Object[] arguments = flatten(args);
+        Function function = this.functionFor(returnTypeForThisCall);
+        // Only set up as variadic for variadic messages as libffi rejects unpromoted float arguments in variadic calls
+        if (MsgSendInvocationMapper.SYNTHETIC_SEND_VARARGS_MSG.equals(method)) {
+            final int fixed = fixedArguments((Selector) args[2], arguments.length - 1);
+            for (int i = fixed; i < arguments.length; i++) {
+                arguments[i] = TypedMessageSender.promote(arguments[i]);
+            }
+            // Cached by library for name and flags
+            function = lib.getFunction(function.getName(), fixed << USE_VARARGS_SHIFT);
+        }
+        return function.invoke(returnTypeForThisCall, arguments,
+                Collections.singletonMap(Library.OPTION_TYPE_MAPPER, rococoaTypeMapper));
+    }
+
+    /**
+     * Variadic arguments are passed on the stack on arm64 and named arguments in registers.
+     *
+     * @param count Number of arguments including receiver and selector
+     * @return Number of arguments including receiver and selector named in selector
+     */
+    private static int fixedArguments(final Selector selector, final int count) {
+        final int named = TypedMessageSender.fixedArguments(selector);
+        // Assume a single named argument if name of selector is not known
+        return Math.min(2 + (named < 0 ? 1 : named), count);
     }
 
     /**
      * @param args Return type, receiver, selector and array of message arguments
-     * @return Receiver, selector and message arguments without promoting float to double as for variadic functions.
-     * Terminated with null, ignored by methods not requiring it, for variadic methods only passed the named argument.
+     * @return Receiver, selector and message arguments. Terminated with null for variadic methods requiring nil
+     * termination, ignored by all others.
      */
     private static Object[] flatten(final Object[] args) {
         final Object[] arguments = (Object[]) args[3];
-        if (arguments == null) {
-            return new Object[]{args[1], args[2], null};
-        }
-        final Object[] flattened = new Object[2 + arguments.length + 1];
+        final int count = arguments == null ? 0 : arguments.length;
+        final Object[] flattened = new Object[2 + count + 1];
         flattened[0] = args[1];
         flattened[1] = args[2];
-        System.arraycopy(arguments, 0, flattened, 2, arguments.length);
+        if (count > 0) {
+            System.arraycopy(arguments, 0, flattened, 2, count);
+        }
         return flattened;
     }
 
-    private MethodFunctionPair invocationFor(Class<?> returnTypeForThisCall, boolean varArgs) {
+    private Function functionFor(Class<?> returnTypeForThisCall) {
         if (AARCH64) {
-            if (varArgs) {
-                return objc_msgSend_varArgs_Pair;
-            }
-            return objc_msgSend_Pair;
+            return objc_msgSend;
         }
         boolean isStruct = Structure.class.isAssignableFrom(returnTypeForThisCall);
         boolean isStructByValue = isStruct && Structure.ByValue.class.isAssignableFrom(returnTypeForThisCall);
         if (!isStructByValue) {
-            return objc_msgSend_Pair;
+            return objc_msgSend;
         }
         try {
             if (PPC) {
                 // on ppc32 structs never return in registers
-                return objc_msgSend_stret_Pair;
+                return objc_msgSend_stret;
             }
             // on i386 structs with sizeof exactly equal to 1, 2, 4, or 8 return in registers
             Structure prototype = (Structure) returnTypeForThisCall.getDeclaredConstructor().newInstance();
-            return prototype.size() < STRET_CUTOFF ? objc_msgSend_Pair : objc_msgSend_stret_Pair;
+            return prototype.size() < STRET_CUTOFF ? objc_msgSend : objc_msgSend_stret;
         } catch (InstantiationException | IllegalAccessException | NoSuchMethodException | InvocationTargetException e) {
             throw new RococoaException(e);
         }
