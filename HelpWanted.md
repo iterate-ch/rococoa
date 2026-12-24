@@ -1,23 +1,26 @@
-# Rococoa Needs Help #
+# Contributing to Rococoa
 
-## Review ##
+## Questions and Issues
 
-I'm a Java hacker, and know very little Objective-C.
+* Ask questions in the [discussions](https://github.com/iterate-ch/rococoa/discussions).
+* Report defects as an [issue](https://github.com/iterate-ch/rococoa/issues). Include the version of macOS and Java, the
+  processor architecture and the backend used (`ffm`, `direct` or `jna`). For crashes attach the `hs_err_pid*.log`
+  written by the JVM.
 
-Actually, I now know more about the internals than I could possibly want to, but I'm really not fluent in the ways of Cocoa.
+## Pull Requests
 
-I'd really appreciate a review by someone who does know Objective-C, and ideally some Java, to see if there are any issues that I haven't thought about.
+Follow [Building](Building.md) to build and test. Tests for pull requests run on arm64 and x86_64 with each of the
+backends.
 
-If you're really a Objective-C wizard, maybe you could look over [objc\_msgSend.html Returning values from objc\_msgSend etc] and answer the questions there.
+## Mappings
 
-## Development ##
+The classes in `rococoa-foundation` and `rococoa-appkit` are generated. Do not edit the files in `src/main/generated`
+but change `rococoa-generator` and [regenerate](README.md#mappings).
 
-If you'd like to help with development, that would be great too.
+Contributions are welcome for
 
-## Contrib ##
-
-Whilst writing Java wrappers for Cocoa classes isn't hard, it would be nice if there was more available out of the box.
-
-If you've wrapped an Objective-C class we don't have, or extended an available one, please send them back.
-
-In all cases, [posting](https://rococoa.dev.java.net/servlets/ProjectMailingListList) to the user or dev mailing list is probably the best way to get attention
+* Declarations currently not mapped, listed in `rococoa/rococoa-generator/target/skipped.txt` after running the
+  generator.
+* Reviewing pointer parameters for
+  [single-values.txt](rococoa/rococoa-generator/src/main/resources/org/rococoa/generator/single-values.txt).
+* Mappings for other frameworks.

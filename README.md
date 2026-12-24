@@ -1,37 +1,57 @@
 #  Welcome to Rococoa
 
-Rococoa is a generic Java binding to the Mac Objective-C object system. It 
-allows the creation and use of Objective-C objects in Java, and the 
+Rococoa is a generic Java binding to the Mac Objective-C object system. It
+allows the creation and use of Objective-C objects in Java, and the
 implementation of Objective-C interfaces in Java.
 
 [![Java CI with Maven](https://github.com/iterate-ch/rococoa/actions/workflows/test.yml/badge.svg)](https://github.com/iterate-ch/rococoa/actions/workflows/test.yml)
 
-## Rococoa Acknowledgements
-Rococoa owes much to the following people and organisations
-  * [JNA](https://github.com/java-native-access/jna) does all the heavy lifting of calling into Cocoa and marshaling parameters. Timothy Wall also added pass struct by value and other extension points to make our life simpler.
-  * [Paul Loy](http://www.keteracel.com) was the alpha guinea-pig.
-  * Simon Taylor, Gareth Sylvester-Bradley and Dion Crannitch for Objective-C help.
-  * Richard Care, Matt Bowers, Andy Collins and Morgan David let it go.
-  * [Apple Inc](http://www.apple.com) produced Quicktime, Java on Mac OS, the Cocoa-Java Bridge and Quicktime for Java, then killed at least 2 of them.
-If you know Java and Cocoa your name could be on this list! [Get involved!](HelpWanted.md). This project is now maintained by [iterate GmbH](https://iterate.ch/).
+```java
+NSAutoreleasePool pool = NSAutoreleasePool.new_();
+try {
+    NSMutableArray array = NSMutableArray.arrayWithCapacity(new NSUInteger(1));
+    array.addObject(NSString.stringWithString("Hello").id());
+    System.out.println(array.description());
+}
+finally {
+    pool.drain();
+}
+```
 
-## Projects using Rococoa
+## Requirements
 
-_Make sure you comply with the GNU Lesser General Public License when releasing an application that uses Rococoa._
+* macOS 10.13 or later on Apple silicon (arm64) or Intel (x86_64)
+* Java 8 or later. The optional `rococoa-ffm` backend requires Java 25.
 
-  * [Cyberduck](https://github.com/iterate-ch/cyberduck) - Libre file transfer client for macOS and Windows. Command line interface (CLI) for Linux, macOS and Windows.
+## Modules
+
+| Artifact | Description |
+| --- | --- |
+| `rococoa-core` | Runtime to send messages to Objective-C objects and to implement Objective-C objects and blocks in Java |
+| `librococoa` | Native library required by `rococoa-core` (type `dylib`) |
+| `rococoa-ffm` | Optional backend using the Java Foreign Function & Memory API |
+| `rococoa-direct` | Optional backend using JNA direct mapping |
+| `rococoa-foundation` | Mappings for Foundation |
+| `rococoa-appkit` | Mappings for AppKit |
+| `rococoa-cocoa` | No classes of its own. Depends on `rococoa-foundation` and `rococoa-appkit` |
+
+`rococoa-foundation` and `rococoa-appkit` are not part of release 0.11.2 and will first be available in 0.11.3. Until then
+use the snapshots. In earlier releases `rococoa-cocoa` contains a smaller set of handwritten mappings.
 
 ## Usage
-### Maven Artifacts (LGPL)
-Maven artifacts are available in a repository hosted on Amazon S3.
 
-1. Use the following Maven configuration in your project POM to reference artifacts
-     ```xml
+### Maven Artifacts
+
+Artifacts are available in a repository hosted on Amazon S3. Refer to the
+[releases](https://github.com/iterate-ch/rococoa/releases) for the latest version.
+
+1. Add the repository to your project POM
+
+    ```xml
     <repositories>
         <repository>
             <id>maven.cyberduck.io-release</id>
             <url>https://s3.eu-west-1.amazonaws.com/repo.maven.cyberduck.io/releases</url>
-            <layout>default</layout>
             <releases>
                 <enabled>true</enabled>
             </releases>
@@ -42,24 +62,64 @@ Maven artifacts are available in a repository hosted on Amazon S3.
     </repositories>
     ```
 
-2. Add the dependencies as follows
-    ```
-    <dependency>
-        <groupId>org.rococoa</groupId>
-        <artifactId>rococoa-core</artifactId>
-        <version>0.9.1</version>
-    </dependency>
-    <dependency>
-        <groupId>org.rococoa</groupId>
-        <artifactId>librococoa</artifactId>
-        <version>0.9.1</version>
-        <type>dylib</type>
-        <scope>runtime</scope>
-    </dependency>
+    Snapshots of the `master` branch are published to
+    `https://s3.eu-west-1.amazonaws.com/repo.maven.cyberduck.io/snapshots`.
+
+    With Gradle, restrict the repository to the group `org.rococoa`, as it returns status 403 for artifacts it does
+    not host
+
+    ```kotlin
+    repositories {
+        mavenCentral()
+        maven {
+            url = uri("https://s3.eu-west-1.amazonaws.com/repo.maven.cyberduck.io/releases")
+            content { includeGroup("org.rococoa") }
+        }
+    }
     ```
 
-3. Optionally add a backend for faster native calls. Without a backend, all calls go through JNA interface mapping.
+2. Add the dependency. The native library `librococoa` is a transitive dependency.
+
+    ```xml
+    <properties>
+        <rococoa.version>0.11.2</rococoa.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.rococoa</groupId>
+            <artifactId>rococoa-core</artifactId>
+            <version>${rococoa.version}</version>
+        </dependency>
+    </dependencies>
     ```
+
+3. Copy the native library to a directory without the version in its filename
+
+    ```xml
+    <plugin>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <executions>
+            <execution>
+                <phase>generate-sources</phase>
+                <goals>
+                    <goal>copy-dependencies</goal>
+                </goals>
+                <configuration>
+                    <includeTypes>dylib</includeTypes>
+                    <stripVersion>true</stripVersion>
+                    <outputDirectory>${project.build.directory}</outputDirectory>
+                </configuration>
+            </execution>
+        </executions>
+    </plugin>
+    ```
+
+    and run with the system property `jna.library.path` set to this directory.
+
+4. Optionally add a backend for faster native calls. Without a backend, all calls go through JNA interface mapping.
+
+    ```xml
     <dependency>
         <groupId>org.rococoa</groupId>
         <artifactId>rococoa-ffm</artifactId>
@@ -71,8 +131,9 @@ Maven artifacts are available in a repository hosted on Amazon S3.
 
     With several backends on the class path, `rococoa-ffm` is preferred. Use the system property `rococoa.msgsend` with `ffm`, `direct` or `jna` to select one explicitly.
 
-4. Optionally add the mappings for Foundation and AppKit.
-    ```
+5. Optionally add the mappings for Foundation and AppKit.
+
+    ```xml
     <dependency>
         <groupId>org.rococoa</groupId>
         <artifactId>rococoa-appkit</artifactId>
@@ -129,12 +190,23 @@ that must be called on the main thread such as AppKit.
 * Availability is documented with `@since` and deprecations are annotated with `@Deprecated`.
 
 ## Documentation
- * [Building](Building.md)
- * [How To](HowTo.md)
- * [Take the Whistlestop Tour](WhistlestopTour.md)
- * [Limitations](Limitations.md)
- * [Memory](Memory.md)
- * [NIBLoading](NIBLoading.md)
- * [ObjcMsgSend](ObjcMsgSend.md)
- * [Help Wanted](HelpWanted.md)
- * [How To](HowTo.md)
+
+* [Whistlestop Tour](WhistlestopTour.md) - Map your first Objective-C class
+* [How To](HowTo.md) - Recipes for common tasks
+* [Memory Management](Memory.md) - Autorelease pools and object ownership. Read this before shipping code.
+* [Loading NIBs](NIBLoading.md) - Tutorial for a Cocoa application with a user interface
+* [Limitations](Limitations.md)
+* [Message Sending](ObjcMsgSend.md) - How `objc_msgSend` is called from Java
+* [Building](Building.md)
+* [Contributing](HelpWanted.md)
+
+## Projects using Rococoa
+
+* [Cyberduck](https://github.com/iterate-ch/cyberduck) - Libre file transfer client for macOS and Windows. Command line interface (CLI) for Linux, macOS and Windows.
+
+## License
+
+Rococoa is licensed under the [GNU Lesser General Public License](COPYING.LESSER) version 3 or later. _Make sure you
+comply with the license when releasing an application that uses Rococoa._
+
+This project is maintained by [iterate GmbH](https://iterate.ch/). See also the [Acknowledgements](Acknowledgements.md).

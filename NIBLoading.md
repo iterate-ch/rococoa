@@ -1,135 +1,141 @@
-# Hello World Tutorial for NIBs #
+# Hello World Tutorial for NIBs
 
-This tutorial will help you bootstrap a full blown Cocoa application without any AWT. It discusses autorelease pools, loading of NIB files etc.
+This tutorial shows how to write a Cocoa application in Java without AWT, with the user interface loaded from a NIB
+file. It uses the mappings of `rococoa-appkit`.
 
-## Main class to load NSApplication ##
+## Main class
 
-Create a main class similar to
+```java
+import org.rococoa.cocoa.appkit.NSApplication;
+import org.rococoa.cocoa.foundation.NSAutoreleasePool;
 
-```
-import org.rococoa.cocoa.foundation. NSAutoreleasePool
-
-public class MainController {
-	public static void main(String[] args) {
-		final NSAutoreleasePool pool = NSAutoreleasePool.push();
-		try {			
-                        // This method also makes a connection to the window server and completes other initialization.
-                        // Your program should invoke this method as one of the first statements in main();
-                        // The NSApplication class sets up autorelease pools (instances of the NSAutoreleasePool class)
-                        // during initialization and inside the event loop—specifically, within its initialization
-                        // (or sharedApplication) and run methods.
-			final NSApplication app = NSApplication.sharedApplication();
-			WindowController w = new WindowController();
-                        // Starts the main event loop. The loop continues until a stop: or terminate: message is
-                        // received. Upon each iteration through the loop, the next available event
-                        // from the window server is stored and then dispatched by sending it to NSApp using sendEvent:.
-                        // The global application object uses autorelease pools in its run method.
-			app.run();
-		} finally {
-			pool.drain();
-		}
-	}
+public class Main {
+    public static void main(String[] args) {
+        final NSAutoreleasePool pool = NSAutoreleasePool.new_();
+        try {
+            // Connects to the window server. Call before using any other class of AppKit
+            final NSApplication app = NSApplication.sharedApplication();
+            final WindowController controller = new WindowController();
+            // Runs the main event loop until the application is terminated
+            app.run();
+        }
+        finally {
+            pool.drain();
+        }
+    }
 }
 ```
 
-Make sure to register this class with the key in the Info.plist dictionary of your application bundle in the Java section. Refer to http://developer.apple.com/mac/library/documentation/Java/Reference/Java_InfoplistRef/Articles/JavaDictionaryInfo.plistKeys.html for more information.
+## Run on the main thread
 
-## Make sure no AWT thread is started ##
-
-  * In the Info.plist of your application add  the `StartOnMainThread` flag like
-```
-       <key>Java</key>
-       <dict>
-           <key>StartOnMainThread</key>
-           <true/>
-       </dict>
-```
-The event processing on the AppKit thread should then work after invoking `NSApplication.run()` as expected.
-
-## Design NIB file ##
-Create a NIB file in _InterfaceBuilder_ with a `NSWindow` instance and a `NSButton`.
-
-![http://pixel.recoil.org/rococoa/Nib.png](http://pixel.recoil.org/rococoa/Nib.png)
-
-> Define a new outlet in the NIB file owner named `mainWindow` and connect it the the `NSWindow` instance. Define an action named `buttonClicked:` on the file owner and control drag from the `NSButton` instance to the file owner to connect the action. All outlets and actions in the NIB should have Objective-C syntax. Leave the file owner in the NIB file of type `NSObject` as is.
-
-![http://pixel.recoil.org/rococoa/Outlets.png](http://pixel.recoil.org/rococoa/Outlets.png)
-![http://pixel.recoil.org/rococoa/Connections.png](http://pixel.recoil.org/rococoa/Connections.png)
-
-## Implement the controller class (aka file owner) ##
-Implement the window controller to load your first NIB and become the file owner.
+AppKit must be used on the main thread of the process. By default, the `java` launcher runs `main` on another thread, and
+creating a window fails with `NSWindow should only be instantiated on the main thread!`. Run with the option
 
 ```
+-XstartOnFirstThread
+```
+
+Do not use AWT, Swing or JavaFX in the same process, as these run their own event loop on the main thread.
+
+## Design the NIB file
+
+Interface Builder in Xcode only connects outlets and actions it knows from a class. Add a header file for the controller
+to your Xcode project. It is only used at design time and requires no implementation.
+
+```objc
+#import <Cocoa/Cocoa.h>
+
+@interface WindowController : NSObject
+@property (assign) IBOutlet NSWindow *mainWindow;
+- (IBAction)buttonClicked:(id)sender;
+@end
+```
+
+Create a file `MyNib.xib` with a window and add a button.
+
+1. Set the class of _File's Owner_ to `WindowController`.
+2. Connect the outlet `mainWindow` of _File's Owner_ to the window.
+3. Connect the button to the action `buttonClicked:` of _File's Owner_.
+
+Compile it with
+
+```bash
+ibtool --compile MyNib.nib MyNib.xib
+```
+
+and copy `MyNib.nib` to `Contents/Resources` of your application bundle.
+
+## Implement the controller
+
+The controller is the owner of the NIB file. Outlets are set by calling the setter, and actions call the method with the
+name of the action.
+
+```java
 import org.rococoa.ID;
-import org.rococoa.NSObject;
+import org.rococoa.ObjCObjectByReference;
 import org.rococoa.Rococoa;
+import org.rococoa.cocoa.appkit.NSBundleNibLoading;
+import org.rococoa.cocoa.appkit.NSWindow;
+import org.rococoa.cocoa.foundation.NSArray;
+import org.rococoa.cocoa.foundation.NSBundle;
+import org.rococoa.cocoa.foundation.NSObject;
 
 public class WindowController {
 
+    /**
+     * Objective-C object forwarding messages to this instance. Released when garbage collected, therefore keep a
+     * reference for as long as it is used from Objective-C.
+     */
+    private final NSObject proxy = Rococoa.proxy(this, NSObject.class);
+
+    /**
+     * Keep a reference to the objects in the NIB
+     */
+    private final NSArray topLevelObjects;
+
+    private NSWindow window;
+
     public WindowController() {
-        String bundleName = "MyNib"
-        // Load the NIB file and pass it our Rococoa proxy as the file owner.
-        if(!NSBundle.loadNibNamed(bundleName, this.id())) {
-            System.err.println("Couldn't load " + bundleName + ".nib");
-            return;
+        final ObjCObjectByReference objects = new ObjCObjectByReference();
+        // Methods added to NSBundle by AppKit
+        final NSBundleNibLoading bundle = Rococoa.cast(NSBundle.mainBundle(), NSBundleNibLoading.class);
+        if (!bundle.loadNibNamed_owner_topLevelObjects("MyNib", proxy.id(), objects)) {
+            throw new IllegalStateException("Couldn't load MyNib.nib");
         }
+        topLevelObjects = objects.getValueAs(NSArray.class);
     }
 
-    // Injected outlet from NIB
-    private NSWindow window;
-    
-    // Called when loading NIB using NSBundle. NIB has a mainWindow outlet defined.
-    public void setMainWindow(NSWindow mainWindow) {
-        System.out.println("Outlet set to: " + mainWindow.title());
+    // Outlet mainWindow
+    public void setMainWindow(NSWindow window) {
+        this.window = window;
+        System.out.println("Outlet set to: " + window.title());
     }
-    
-    // NSButton in NIB has an action to the file owner named buttonClicked:    
+
+    // Action buttonClicked:
     public void buttonClicked(ID sender) {
         System.out.println("Hello World from: " + sender);
-    }
-	
-    /**
-     * You need to keep a reference to the returned value for as long as it is
-     * active. When it is GCd, it will release the Objective-C proxy.
-     */
-    private NSObject proxy;
-
-    private ID id;
-
-    public NSObject proxy() {
-	 return this.proxy(NSObject.class);
-    }
-
-    public NSObject proxy(Class<? extends NSObject> type) {
-        if(null == proxy) {
-            proxy = Rococoa.proxy(this, type);
-	}
-	return proxy;
-    }
-
-    public org.rococoa.ID id() {
-	 return this.id(NSObject.class);
-    }
-
-    public org.rococoa.ID id(Class<? extends NSObject> type) {
-	if(null == id) {
-            id = this.proxy(type).id();
-	}
-	return id;
     }
 }
 ```
 
-## Implementing a delegate ##
+When not running from an application bundle, replace `NSBundle.mainBundle()` with `NSBundle.bundleWithPath(path)` for the
+directory containing the NIB file.
 
-See also [Memory Management](Memory#Java_weak_references_and_Rococoa_proxies.md).
+## Implement a delegate
 
-## Missing Rococoa Classes? ##
+Add the methods of the delegate you need to the controller
 
-  * If you are looking in Rococoa for classes such as NSBundle, NSWindow etc., or for some of the methods used above, be aware that they do not come all bundled yet with Rococoa. The [JNAerator](http://code.google.com/p/jnaerator/) project helps in generating the necessary stubs for Obj-C classes.
+```java
+public void windowWillClose(NSNotification notification) {
+    System.out.println("Window will close");
+}
+```
 
-  * A good part of the Foundation and AppKit classes can be found in the [Cyberduck](http://cyberduck.ch) source code repository ([AppKit](http://svn.cyberduck.ch/branches/rococoa/source/ch/cyberduck/ui/cocoa/application/) GPL, [Foundation](http://svn.cyberduck.ch/branches/rococoa/source/ch/cyberduck/ui/cocoa/foundation/), GPL). These are generated using JNAerator and edited to fix generation errors.
+and set it with
 
-  * You might want to take a look at the state of the [Nativelibs4java](http://code.google.com/p/nativelibs4java/wiki/MacOSXFrameworks) project which aims to cover all major OS X frameworks with auto-generated classes.
+```java
+window.setDelegate(proxy.id());
+```
 
-  * See the ticket [Foundation and AppKit framework coverage	](http://code.google.com/p/rococoa/issues/detail?id=4).
+The delegate is not retained by the window. See
+[Memory Management](Memory.md#java-weak-references-and-rococoa-proxies).

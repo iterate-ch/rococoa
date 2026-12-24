@@ -1,59 +1,52 @@
-# Building Rococoa #
-## Prequisites ##
+# Building Rococoa
 
-  * Maven 2 (tested with Maven 2.1.0)
-  * XCode 3.0 or later.
+## Prerequisites
 
-Builds work on Mac OS X 10.5+ on Intel. Building on PPC shows test failures with `long` return values and tests must be omitted using `-Dmaven.test.skip`.
+* macOS with [Xcode](https://developer.apple.com/xcode/). The command line tools are not sufficient, as the native
+  library is built with `xcodebuild`.
+* JDK 25. All modules other than `rococoa-ffm` and `rococoa-generator` are compiled for Java 8.
+* [Maven](https://maven.apache.org) 3
 
-## Command-line Build Steps ##
+## Build
 
-[Checkout](http://code.google.com/p/rococoa/source/checkout) from Subversion or download the [latest release](http://code.google.com/p/rococoa/downloads/list).
-
-Build and test with
-```
-mvn test
-```
-If all is successful, you should have a screenful of output, culminating in
-```
-Results :
-[surefire] Tests run: 58, Failures: 0, Errors: 0
-
-[INFO] ------------------------------------------------------------------------
-[INFO] BUILD SUCCESSFUL
-[INFO] ------------------------------------------------------------------------
-[INFO] Total time: 1 minute 46 seconds
-[INFO] Finished at: Fri Feb 22 11:39:09 GMT 2008
-[INFO] Final Memory: 5M/10M
-[INFO] ------------------------------------------------------------------------
+```bash
+git clone https://github.com/iterate-ch/rococoa.git
+cd rococoa
 ```
 
-~~For some reason the native compile step takes an age to fire up xcodebuild on
-my Leopard MacBook, but then XCode itself takes an age to start as well. Your
-mileage may vary.~~
+Build and test all modules with
 
-## Other interesting Maven goals include ##
+```bash
+mvn verify --file rococoa/pom.xml
+```
 
-  * `mvn clean`
-  * `mvn site` generate javadoc and stuff
-  * `mvn package` to build the distribution.
+This builds `librococoa.dylib` as a universal binary for arm64 and x86_64 in `rococoa/rococoa-core/build/Release`. Use
+`mvn install` instead to use the artifacts in other projects on your machine.
 
-## Developing using Eclipse ##
+## Test
 
-To generate an Eclipse project for the Maven build `mvn eclipse:eclipse`.
+Set the system property `rococoa.msgsend` to `ffm`, `direct` or `jna` to run the tests with a specific backend
 
-This will generate the .classpath and .project files for an Eclipse project,
-that you can import into a workspace. The dependent libraries will be specified
-relative to a <em>Classpath Variable</em> ```
-M2_REPO```. This should be set (
-`Eclipse/Preferences.../Java/Build Path/Classpath Variables`) to
-`~/.m2/repository</code>`.
+```bash
+mvn verify --file rococoa/pom.xml -Drococoa.msgsend=jna
+```
 
-<p>If all is well the tests in <pre><code>rococoa/src/test/java</code></pre> should pass when<br>
-run with Eclipse's JUnit test runner.<br>
-<br>
-<h2>Developing using JetBrains IntelliJ Idea</h2>
+The [workflow](.github/workflows/test.yml) for pull requests runs the tests with all of them on arm64 and x86_64.
 
-Make sure the Maven Plugin is enabled. Then choose<br>
-<ul><li>New Project. Import project from external model and select <i>Maven</i>. The modules should be automatically recognized and added to your project.<br>
-</li><li>To run test cases from within the project, set the working directory in the configuration panel to the path of the rococoa-core module. Otherwise the rococoa.dylib will not be found.
+## Generate Mappings
+
+The sources of `rococoa-foundation` and `rococoa-appkit` are checked in. Regenerating them is only required after
+updating Xcode or changing the generator. See [Mappings](README.md#mappings).
+
+## IntelliJ IDEA
+
+Open `rococoa/pom.xml` as a project. Build once with Maven, as this copies the native libraries to the `target` folder
+of the modules. To run tests from the IDE, set the working directory to the module of the test and add the VM options
+
+```
+--enable-native-access=ALL-UNNAMED -Djna.library.path=target
+```
+
+## Snapshots
+
+Every push to `master` publishes [snapshots](README.md#maven-artifacts).
