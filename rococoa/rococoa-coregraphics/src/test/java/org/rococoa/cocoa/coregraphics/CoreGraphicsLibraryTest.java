@@ -27,6 +27,7 @@ import com.sun.jna.Structure;
 import com.sun.jna.ptr.IntByReference;
 import com.sun.jna.ptr.LongByReference;
 import com.sun.jna.ptr.PointerByReference;
+import org.junit.After;
 import org.junit.Test;
 import org.rococoa.cocoa.CGFloat;
 import org.rococoa.cocoa.foundation.NSPoint;
@@ -36,6 +37,7 @@ import org.rococoa.cocoa.foundation.NSSize;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.Assert.*;
@@ -44,6 +46,17 @@ import static org.junit.Assert.*;
  * Calls CoreGraphics with the generated mappings. Draws to memory only and does not require access to the window server.
  */
 public class CoreGraphicsLibraryTest {
+
+    /**
+     * Keeps callbacks reachable that are called after the function they are passed to returned. The native function is
+     * freed by JNA when the callback is garbage collected.
+     */
+    private static final List<Object> callbacks = new CopyOnWriteArrayList<>();
+
+    @After
+    public void clear() {
+        callbacks.clear();
+    }
 
     /**
      * Functions not included in the generated mappings
@@ -287,8 +300,8 @@ public class CoreGraphicsLibraryTest {
     public void testShadingFunctionCallbacks() {
         final AtomicInteger evaluated = new AtomicInteger();
         final AtomicInteger released = new AtomicInteger();
-        final CGFunctionCallbacks callbacks = new CGFunctionCallbacks();
-        callbacks.evaluate = new CGFunctionEvaluateCallback() {
+        final CGFunctionCallbacks functions = new CGFunctionCallbacks();
+        functions.evaluate = new CGFunctionEvaluateCallback() {
             @Override
             public void callback(final Pointer info, final Pointer in, final Pointer out) {
                 evaluated.incrementAndGet();
@@ -296,14 +309,15 @@ public class CoreGraphicsLibraryTest {
                 out.write(0, new double[]{0, 1, 0, 1}, 0, 4);
             }
         };
-        callbacks.releaseInfo = new CGFunctionReleaseInfoCallback() {
+        functions.releaseInfo = new CGFunctionReleaseInfoCallback() {
             @Override
             public void callback(final Pointer info) {
                 released.incrementAndGet();
             }
         };
-        callbacks.write();
-        final Pointer function = cg.CGFunctionCreate(null, 1, array(0, 1), 4, array(0, 1, 0, 1, 0, 1, 0, 1), callbacks.getPointer());
+        functions.write();
+        callbacks.add(functions);
+        final Pointer function = cg.CGFunctionCreate(null, 1, array(0, 1), 4, array(0, 1, 0, 1, 0, 1, 0, 1), functions.getPointer());
         final Pointer space = cg.CGColorSpaceCreateDeviceRGB();
         final Pointer shading = cg.CGShadingCreateAxial(space, new NSPoint(0, 0), new NSPoint(10, 0), function, true, true);
         assertNotNull(shading);
@@ -330,6 +344,7 @@ public class CoreGraphicsLibraryTest {
                 released.add(size);
             }
         };
+        callbacks.add(callback);
         final Pointer provider = cg.CGDataProviderCreateWithData(null, data, 16, callback);
         assertEquals(cg.CGDataProviderGetTypeID(), cf.CFGetTypeID(provider));
         cg.CGDataProviderRelease(provider);
