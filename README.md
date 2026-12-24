@@ -33,6 +33,7 @@ finally {
 | `rococoa-direct` | Optional backend using JNA direct mapping |
 | `rococoa-foundation` | Mappings for Foundation |
 | `rococoa-appkit` | Mappings for AppKit |
+| `rococoa-coregraphics` | Mappings for CoreGraphics |
 | `rococoa-cocoa` | No classes of its own. Depends on `rococoa-foundation` and `rococoa-appkit` |
 
 `rococoa-foundation` and `rococoa-appkit` are not part of release 0.11.2 and will first be available in 0.11.3. Until then
@@ -131,7 +132,7 @@ Artifacts are available in a repository hosted on Amazon S3. Refer to the
 
     With several backends on the class path, `rococoa-ffm` is preferred. Use the system property `rococoa.msgsend` with `ffm`, `direct` or `jna` to select one explicitly.
 
-5. Optionally add the mappings for Foundation and AppKit.
+5. Optionally add the mappings for Foundation, AppKit and other frameworks. Each framework is mapped in its own module. Add a dependency for each module used, for example
 
     ```xml
     <dependency>
@@ -147,9 +148,8 @@ Artifacts are available in a repository hosted on Amazon S3. Refer to the
     See [Mappings](#mappings) for how Objective-C declarations are mapped.
 
 ## Mappings
-The Foundation, AppKit and CoreGraphics mappings are generated from the macOS SDK headers with `rococoa-generator` using libclang
-from Xcode. The generated sources are checked in to `src/main/generated` of the `rococoa-foundation`,
-`rococoa-appkit` and `rococoa-coregraphics` modules. To regenerate after updating Xcode run
+The mappings are generated from the macOS SDK headers with `rococoa-generator` using libclang from Xcode. The generated
+sources are checked in to `src/main/generated` of the module for each framework. To regenerate after updating Xcode run
 
 ```bash
 mvn -f rococoa/rococoa-generator/pom.xml compile exec:java
@@ -190,9 +190,8 @@ that must be called on the main thread such as AppKit.
 * The Java method name is the selector with colons replaced by underscores such as `setValue_forKey`. A trailing
   underscore is appended to Java keywords such as `new_`.
 * Named enumerations are mapped to a class with constants such as `NSStringCompareOptions`. Anonymous enumerations,
-  constants and global variables are available from `FoundationConstants`, `AppKitConstants` and
-  `CoreGraphicsConstants`.
-* Functions are available from the JNA libraries `FoundationLibrary`, `AppKitLibrary` and `CoreGraphicsLibrary`.
+  constants and global variables are available from a class named after the framework such as `FoundationConstants`.
+* Functions are available from a JNA library named after the framework such as `FoundationLibrary`.
 * References of CoreGraphics such as `CGContextRef` are mapped to `Pointer`, `CGPoint`, `CGSize` and `CGRect` to
   `NSPoint`, `NSSize` and `NSRect`. References returned from functions with `Create` or `Copy` in the name are owned by
   the caller and must be released with the function documented. Function pointer types are mapped to JNA callbacks. Keep
