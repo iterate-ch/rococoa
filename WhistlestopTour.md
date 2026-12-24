@@ -1,281 +1,144 @@
-# Rococoa Whistlestop Tour #
+# Rococoa Whistlestop Tour
 
-First download and unzip the latest release. Add
-`dist/rococoa-n.n.n.jar` and the jars in `lib` to
-your classpath. Add `bin/librococoa.dylib` to your
-`java.library.path` (the easiest way to do this is to drop it into
-the directory from which you run code).
+This tour maps `NSMutableArray` from scratch to show how mappings work. The
+[generated mappings](README.md#mappings) of `rococoa-foundation` already include this class, so you only need to do this
+for classes of other frameworks. The tour uses `NSObject`, `NSString` and `NSUInteger` of the generated mappings.
 
-<strong>I'm about to gloss over some memory management issues. Please don't<br>
-ship code based on Rococoa without getting at least as far as<br>
-<a href='Memory.md'>that section</a>.</strong>
+First [add Rococoa to your project](README.md#usage), including `rococoa-foundation`.
 
-Now choose a Cocoa class you'd like to represent in Java. Let's say
-NSMutableArray. Create a Java interface called NSMutableArray, extending
-`org.rococoa.NSObject`.
+**I'm about to gloss over some memory management issues. Please don't ship code based on Rococoa without reading
+[Memory Management](Memory.md).**
 
-```
+## Map a class
 
-*public interface NSMutableArray extends NSObject {
-}*
-```
+Create an abstract class named after the Objective-C class, extending `NSObject`
 
-To create an NSMutableArray in Objective-C we would call the class (static)
-method `+ (id)arrayWithCapacity:(NSUInteger) numItems`. We don't have
-any way to add static methods to a Java interface, so add a nested class and add
-the desired method to that.
-
-```
-
-public interface NSMutableArray extends NSObject {
-
-*public interface _Class extends NSClass {
-NSMutableArray arrayWithCapacity(int numItems);
-}*
+```java
+public abstract class NSMutableArray extends NSObject {
 }
 ```
 
-The nested class name `_Class` is just a convention. The method
-name should be the same as the Objective-C name, and primitive arguments just
-map to their obvious Java equivalents. The `id` returned we know
-represents an instance of NSMutableArray, so we may as well say so.
+To create an instance in Objective-C, we would call the class method
+`+ (instancetype)arrayWithCapacity:(NSUInteger)numItems`. Class methods are declared in a nested interface
 
-Now we need an instance of this inner class to call our method. Rococoa will
-create this for us, if we tell it the name of the Objective-C class that we are
-wrapping, and the type of the wrapper. I call these statics
-`CLASS`.
+```java
+public abstract class NSMutableArray extends NSObject {
 
-```
+    public static final _Class CLASS = Rococoa.createClass("NSMutableArray", _Class.class);
 
-public interface NSMutableArray extends NSObject {
-
-*public static final _Class CLASS = Rococoa.createClass("NSMutableArray", _Class.class);*
-
-public interface _Class extends NSClass {
-NSMutableArray arrayWithCapacity(int numItems);
-}
+    public interface _Class extends NSObject._Class {
+        NSMutableArray arrayWithCapacity(NSUInteger numItems);
+    }
 }
 ```
 
-Now everything is in place to create an instance, let's do that and call the NSObject method `- (NSString *)description`, mapped in NSObject.java as `String description()`.
+The names `_Class` and `CLASS` are just a convention. The method name must be the same as in Objective-C. The types must
+have the same size, so use `NSUInteger` and not `int`. The `instancetype` returned is known to be an `NSMutableArray`,
+so we may as well say so. `Rococoa.createClass` creates the implementation for the Objective-C class with the given
+name.
 
-```
+## Create an instance
 
-*public class NSMutableArrayTest extends RococoaTestCase {*
+Let's create an instance and call the method `- (NSString *)description`, already mapped in `NSObject`
 
-*public void test() {
-NSMutableArray array = NSMutableArray.CLASS.arrayWithCapacity(3);
-assertEquals("(\n)", array.description());
-}*
-*}*
-```
-
-OK, so it's not much of a description, but if it works, you've created an
-Objective-C object and called a method on it. Let's add some more interesting
-operations.
-
-Provided that it is implemented in Objective-C, adding an operation is simply
-a question of adding to our Java interface. So in the parent of NSMutableArray,
-NSArray, we find `- (NSUInteger)count`. We can add that to our
-interface and then call it.
-
-```
-
-public interface NSMutableArray extends NSObject {
-
-public static final _Class CLASS = Rococoa.createClass("NSMutableArray", Class.class);
-public interface _Class extends NSClass {
-NSMutableArray arrayWithCapacity(int numItems);
+```java
+NSAutoreleasePool pool = NSAutoreleasePool.new_();
+try {
+    NSMutableArray array = NSMutableArray.CLASS.arrayWithCapacity(new NSUInteger(3));
+    assertEquals("(\n)", array.description());
 }
-
-*int count();*
-}
-
-public class NSMutableArrayTest extends RococoaTestCase {
-
-public void test() {
-NSMutableArray array = NSMutableArray.CLASS.arrayWithCapacity(3);
-assertEquals("(\n)", array.description());
-*assertEquals(0, array.count());*
-}
+finally {
+    pool.drain();
 }
 ```
 
-Hmmm, pretty boring, but necessary if we're going to test `-
-(void)addObject:(id)anObject`.
+It's not much of a description, but you've created an Objective-C object and called a method on it. The autorelease pool
+is omitted in the following examples, but always required.
 
-That `(id)` parameter is Objective-C's way of saying any NSObject,
-so the corresponding Java code is:
+## Add methods
 
+Provided that it is implemented in Objective-C, adding a method is simply a question of declaring it. For
+`- (NSUInteger)count` and `- (void)addObject:(id)anObject` add
+
+```java
+public abstract NSUInteger count();
+
+public abstract void addObject(NSObject anObject);
 ```
 
-public interface NSMutableArray extends NSObject {
+to `NSMutableArray`. The type `id` is any object, so we use `NSObject`.
 
-public static final _Class CLASS = Rococoa.createClass("NSMutableArray", _Class.class);
-public interface _Class extends NSClass {
-NSMutableArray arrayWithCapacity(int numItems);
-}
+```java
+NSMutableArray array = NSMutableArray.CLASS.arrayWithCapacity(new NSUInteger(3));
+assertEquals(0, array.count().intValue());
 
-int count();
-*
-void addObject(NSObject anObject);*
-}.
-```
-
-The only NSObject subclass that we've seen so far is our NSMutableArray (OK,
-_Class is as well, smarty-pants), and adding an array to an array is too
-hardcore, so for our test be glad that Rococoa has already implemented some of
-NSString, and a factory method `NSString stringWithString(java.lang.String
-string)`._
-
-```
-
-public class NSMutableArrayTest extends RococoaTestCase {
-
-public void test() {
-NSMutableArray array = NSMutableArray.CLASS.arrayWithCapacity(3);
-assertEquals(0, array.count());
-*
-NSString aString = NSString.stringWithString("Hello"));
-array.addObject(aString);
-assertEquals(1, array.count());
-assertEquals("(\n    Hello\n)", array.description());*
-}
-}
-```
-
-As passing strings around is pretty fundamental, Rococoa marsalls them
-specially. If you declare a parameter as java.lang.String, Rococoa will create
-the NSString for you.
-
-```
-
-public interface NSMutableArray extends NSObject {
-
-public static final _Class CLASS = Rococoa.createClass("NSMutableArray", _Class.class);
-public interface _Class extends NSClass {
-NSMutableArray arrayWithCapacity(int numItems);
-}
-
-int count();
-void addObject(NSObject anObject);
-
-*void addObject(String string);*
-
-}
-
-public class NSMutableArrayTest extends RococoaTestCase {
-
-public void test() {
-NSMutableArray array = NSMutableArray.CLASS.arrayWithCapacity(3);
-assertEquals(0, array.count());
 array.addObject(NSString.stringWithString("Hello"));
-
-*array.addObject("Goodbye");
-assertEquals(2, array.count());
-assertEquals("(\n    Hello,\n    Goodbye\n)", array.description());*
-}
-}
+assertEquals(1, array.count().intValue());
+assertEquals("(\n    Hello\n)", array.description());
 ```
 
-The same is true for returning strings.
+## Strings
 
+As passing strings around is pretty fundamental, Rococoa converts between `NSString` and `java.lang.String` for
+parameters and return values. Add an overload
+
+```java
+public abstract void addObject(String string);
 ```
 
-public interface NSMutableArray extends NSObject {
+and call it with
 
-public static final _Class CLASS = Rococoa.createClass("NSMutableArray", _Class.class);
-public interface _Class extends NSClass {
-NSMutableArray arrayWithCapacity(int numItems);
-}
-
-int count();
-void addObject(NSObject anObject);
-void addObject(String string);
-
-*String objectAtIndex(int index);*
-
-}
-
-public class NSMutableArrayTest extends RococoaTestCase {
-
-public void test() {
-NSMutableArray array = NSMutableArray.CLASS.arrayWithCapacity(3);
-assertEquals(0, array.count());
-array.addObject(NSString.stringWithString("Hello"));
+```java
 array.addObject("Goodbye");
-assertEquals(2, array.count());
-
-*String first = array.objectAtIndex(0);
-assertEquals("Hello", first);
-assertEquals("Goodbye", array.objectAtIndex(1));*
-}
-}
+assertEquals(2, array.count().intValue());
 ```
 
-Of course we can't overload `String objectAtIndex(int index)` and
-add the more generic `NSObject objectAtIndex(int index)`. Let's go
-back to returning NSObject.
+## Return objects
 
+Elements of the array can be of any type, so declare `- (id)objectAtIndex:(NSUInteger)index` as
+
+```java
+public abstract NSObject objectAtIndex(NSUInteger index);
 ```
 
-public interface NSMutableArray extends NSObject {
+The method `equals` calls `isEqual:`, so we can compare with an `NSString`
 
-public static final _Class CLASS = Rococoa.createClass("NSMutableArray", _Class.class);
-public interface _Class extends NSClass {
-NSMutableArray arrayWithCapacity(int numItems);
-}
-
-int count();
-void addObject(NSObject anObject);
-void addObject(String string);
-
-NSObject objectAtIndex(int index);
-}
-```
-
-Now we can compare with an NSString.
-
-```
-
-public class NSMutableArrayTest extends RococoaTestCase {
-
-public void test() {
-NSMutableArray array = NSMutableArray.CLASS.arrayWithCapacity(3);
-assertEquals(0, array.count());
-array.addObject(NSString.stringWithString("Hello"));
-array.addObject("Goodbye");
-assertEquals(2, array.count());
-
-*NSObject first = array.objectAtIndex(0);
-assertEquals(NSString.stringWithString("Hello"), first);*
-}
-}
-```
-
-Alternatively we can downcast to NSString using `Rococoa.cast(NSObject object, Class<T> desiredType)`.
-
-```
-
-public class NSMutableArrayTest extends RococoaTestCase {
-
-public void test() {
-NSMutableArray array = NSMutableArray.CLASS.arrayWithCapacity(3);
-assertEquals(0, array.count());
-array.addObject(NSString.stringWithString("Hello"));
-array.addObject("Goodbye");
-assertEquals(2, array.count());
-
-NSObject first = array.objectAtIndex(0);
+```java
+NSObject first = array.objectAtIndex(new NSUInteger(0));
 assertEquals(NSString.stringWithString("Hello"), first);
+```
 
-*NSString firstAsString = Rococoa.cast(first, NSString.class);
-assertEquals("Hello", firstAsString.toString());
-assertEquals("Goodbye", Rococoa.cast(array.objectAtIndex(1), NSString.class).toString());*
+To use the methods of `NSString`, convert it with `Rococoa.cast`. A Java cast does not work, as `first` only wraps the
+Objective-C object as an `NSObject`.
 
-}
+```java
+NSString string = Rococoa.cast(first, NSString.class);
+assertEquals("Hello", string.toString());
+```
+
+## The complete class
+
+```java
+import org.rococoa.Rococoa;
+import org.rococoa.cocoa.foundation.NSObject;
+import org.rococoa.cocoa.foundation.NSUInteger;
+
+public abstract class NSMutableArray extends NSObject {
+
+    public static final _Class CLASS = Rococoa.createClass("NSMutableArray", _Class.class);
+
+    public interface _Class extends NSObject._Class {
+        NSMutableArray arrayWithCapacity(NSUInteger numItems);
+    }
+
+    public abstract NSUInteger count();
+
+    public abstract void addObject(NSObject anObject);
+
+    public abstract void addObject(String string);
+
+    public abstract NSObject objectAtIndex(NSUInteger index);
 }
 ```
 
-That's the end of our quick tour. I thought there were too many apostrophes,
-but if that hasn't put you off, please see the HowTo for more information.
+That's the end of our quick tour. See [How To](HowTo.md) for more.
