@@ -1,0 +1,159 @@
+name: Generate Mappings
+on:
+  workflow_dispatch:
+    inputs:
+      sdk:
+        description: macOS SDK to generate mappings from
+        required: true
+        type: choice
+        # The version of Xcode in parentheses is selected and must be installed on the runner
+        options:
+          - macOS 26.2 (Xcode 26.3)
+          - macOS 26.4 (Xcode 26.4)
+          - macOS 26.5 (Xcode 26.6)
+          - macOS 27.0 (Xcode 27.1)
+          - macOS 27.2 (Xcode 27.2)
+          - macOS 27.3 (Xcode 27.3)
+  pull_request:
+    paths:
+      - .github/workflows/mappings.yml
+      - rococoa/rococoa-generator/**
+      - rococoa/*/src/main/generated/**
+      - rococoa/*/src/test/resources/**/generated-selectors.txt
+
+permissions:
+  contents: read
+
+env:
+  # Pathspecs of files written by the generator
+  SOURCES: ':(glob)rococoa/*/src/main/generated/**'
+  SELECTORS: ':(glob)rococoa/*/src/test/resources/**/generated-selectors.txt'
+
+jobs:
+  xcode:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.xcode.outputs.version }}
+      runner: ${{ steps.xcode.outputs.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Determine Xcode version and runner
+        id: xcode
+        env:
+          SDK: ${{ inputs.sdk }}
+        run: |
+          if [ -n "$SDK" ]; then
+            VERSION=$(sed -n 's/.*(Xcode \([0-9.]*\))$/\1/p' <<< "$SDK")
+          else
+            # Pull request. Use the version of the checked in mappings
+            VERSION=$(sed -n 's/^Rococoa-Xcode-Version: \([0-9.]*\).*/\1/p' rococoa/rococoa-foundation/src/main/generated/META-INF/MANIFEST.MF)
+          fi
+          if ! [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+)+$ ]]; then
+            echo "::error::No Xcode version found in '${SDK:-MANIFEST.MF}'"
+            exit 1
+          fi
+          # Runner images include a single major version of Xcode other than macos-15
+          case "$VERSION" in
+            16.*) runner=macos-15 ;;
+            26.*) runner=macos-26 ;;
+            27.*) runner=xcode-27 ;;
+            *) echo "::error::No runner known for Xcode $VERSION"; exit 1 ;;
+          esac
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "runner=$runner" >> "$GITHUB_OUTPUT"
+
+  generate:
+    needs: xcode
+    runs-on: ${{ needs.xcode.outputs.runner }}
+    env:
+      XCODE_VERSION: ${{ needs.xcode.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: 25
+          cache: maven
+      - name: Select Xcode
+        run: |
+          developer="/Applications/Xcode_${XCODE_VERSION}.app/Contents/Developer"
+          if [ ! -d "$developer" ]; then
+            echo "::error::Xcode $XCODE_VERSION is not installed on this runner"
+            ls -d /Applications/Xcode*.app
+            exit 1
+          fi
+          echo "DEVELOPER_DIR=$developer" >> "$GITHUB_ENV"
+          DEVELOPER_DIR="$developer" xcodebuild -version
+          DEVELOPER_DIR="$developer" xcrun --sdk macosx --show-sdk-version
+      - name: Generate mappings
+        # The generator defaults to libclang from /Applications/Xcode.app regardless of the selected version
+        run: >
+          mvn -B -f rococoa/rococoa-generator/pom.xml compile exec:java
+          "-Dlibclang.path=$DEVELOPER_DIR/Toolchains/XcodeDefault.xctoolchain/usr/lib/libclang.dylib"
+      - name: Upload mappings
+        uses: actions/upload-artifact@v7
+        with:
+          name: mappings
+          if-no-files-found: error
+          path: |
+            rococoa/*/src/main/generated/
+            rococoa/*/src/test/resources/**/generated-selectors.txt
+            rococoa/rococoa-generator/target/skipped.txt
+            rococoa/rococoa-generator/target/pointer-parameters.txt
+      - name: Compile mappings
+        run: mvn -B -f rococoa/pom.xml package -DskipTests
+      - name: Compare with checked in mappings
+        if: github.event_name == 'pull_request'
+        run: |
+          git add --intent-to-add -- "$SOURCES" "$SELECTORS"
+          if ! git diff --stat --exit-code -- "$SOURCES" "$SELECTORS"; then
+            echo "::error::Checked in mappings differ from those generated with Xcode $XCODE_VERSION"
+            exit 1
+          fi
+
+  # Separate job to not run the build with a token that has write access
+  pull-request:
+    if: github.event_name == 'workflow_dispatch'
+    needs: [ xcode, generate ]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Remove checked in mappings
+        # Declarations may no longer exist in the SDK
+        run: git rm -r --quiet -- "$SOURCES" "$SELECTORS"
+      - name: Download mappings
+        uses: actions/download-artifact@v8
+        with:
+          name: mappings
+          path: rococoa
+      - name: Open pull request
+        # Sets pipefail
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          XCODE_VERSION: ${{ needs.xcode.outputs.version }}
+          BRANCH: mappings/xcode-${{ needs.xcode.outputs.version }}-${{ github.run_number }}
+          BASE: ${{ github.ref_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          git add --all -- "$SOURCES" "$SELECTORS"
+          if git diff --cached --quiet; then
+            echo "::notice::Mappings generated with Xcode $XCODE_VERSION are the same as those checked in"
+            exit 0
+          fi
+          sdk=$(sed -n 's/^Rococoa-SDK-Version: //p' rococoa/rococoa-foundation/src/main/generated/META-INF/MANIFEST.MF)
+          title="Generate mappings with Xcode $XCODE_VERSION"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch --create "$BRANCH"
+          git commit --quiet --message "$title"
+          git push origin "$BRANCH"
+          {
+            echo "Mappings generated from the SDK \`$sdk\` with Xcode $XCODE_VERSION."
+            echo
+            echo "Review \`pointer-parameters.txt\` and \`skipped.txt\` in the artifact of the [workflow run]($RUN_URL)."
+          } | gh pr create --base "$BASE" --head "$BRANCH" --title "$title" --body-file - | tee -a "$GITHUB_STEP_SUMMARY"
