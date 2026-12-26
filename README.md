@@ -154,6 +154,10 @@ from Xcode. The generated sources are checked in to `src/main/generated` of the 
 mvn -f rococoa/rococoa-generator/pom.xml compile exec:java
 ```
 
+or run the [workflow](.github/workflows/mappings.yml) _Generate Mappings_ with the macOS SDK to use, which opens a pull
+request with the changes. For pull requests changing the generator or the mappings, the workflow verifies that the checked in
+sources match those generated with the Xcode version in their `MANIFEST.MF`.
+
 Declarations that cannot be mapped are listed in `rococoa/rococoa-generator/target/skipped.txt`. Generated classes
 contain only what is declared in the headers. Add variadic methods or overloads with other parameter types by extending
 the generated class or its `_Class` interface in your project, for example
