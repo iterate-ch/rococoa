@@ -28,6 +28,8 @@
         <module>rococoa-ffm</module>
         <module>rococoa-foundation</module>
         <module>rococoa-generator</module>
+        <module>rococoa-security</module>
+        <module>rococoa-securityinterface</module>
     </modules>
 
     <developers>
@@ -144,6 +146,16 @@
             <dependency>
                 <groupId>org.rococoa</groupId>
                 <artifactId>rococoa-appkit</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.rococoa</groupId>
+                <artifactId>rococoa-security</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.rococoa</groupId>
+                <artifactId>rococoa-securityinterface</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
