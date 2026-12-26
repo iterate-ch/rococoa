@@ -33,7 +33,8 @@ public final class Model {
 
     public enum Framework {
         FOUNDATION("Foundation", "org.rococoa.cocoa.foundation", "rococoa-foundation"),
-        APPKIT("AppKit", "org.rococoa.cocoa.appkit", "rococoa-appkit", FOUNDATION);
+        APPKIT("AppKit", "org.rococoa.cocoa.appkit", "rococoa-appkit", FOUNDATION),
+        USERNOTIFICATIONS("UserNotifications", "org.rococoa.cocoa.usernotifications", "rococoa-usernotifications", FOUNDATION);
 
         public final String library;
         public final String javaPackage;
