@@ -33,6 +33,7 @@ finally {
 | `rococoa-direct` | Optional backend using JNA direct mapping |
 | `rococoa-foundation` | Mappings for Foundation |
 | `rococoa-appkit` | Mappings for AppKit |
+| `rococoa-quicklook` | Mappings for QuickLookUI and QuickLookThumbnailing |
 | `rococoa-cocoa` | No classes of its own. Depends on `rococoa-foundation` and `rococoa-appkit` |
 
 `rococoa-foundation` and `rococoa-appkit` are not part of release 0.11.2 and will first be available in 0.11.3. Until then
@@ -131,7 +132,7 @@ Artifacts are available in a repository hosted on Amazon S3. Refer to the
 
     With several backends on the class path, `rococoa-ffm` is preferred. Use the system property `rococoa.msgsend` with `ffm`, `direct` or `jna` to select one explicitly.
 
-5. Optionally add the mappings for Foundation and AppKit.
+5. Optionally add the mappings for Foundation, AppKit and other frameworks. Each framework is mapped in its own module. Add a dependency for each module used, for example
 
     ```xml
     <dependency>
@@ -142,13 +143,13 @@ Artifacts are available in a repository hosted on Amazon S3. Refer to the
     ```
     * `rococoa-foundation` contains the classes, protocols, enumerations, constants and functions of Foundation in the package `org.rococoa.cocoa.foundation`.
     * `rococoa-appkit` contains those of AppKit in the package `org.rococoa.cocoa.appkit` and depends on `rococoa-foundation`.
+    * `rococoa-quicklook` contains the classes, protocols, enumerations and constants of QuickLookUI and QuickLookThumbnailing in the package `org.rococoa.cocoa.quicklook` and depends on `rococoa-appkit`.
 
     See [Mappings](#mappings) for how Objective-C declarations are mapped.
 
 ## Mappings
-The Foundation and AppKit mappings are generated from the macOS SDK headers with `rococoa-generator` using libclang
-from Xcode. The generated sources are checked in to `src/main/generated` of the `rococoa-foundation` and
-`rococoa-appkit` modules. To regenerate after updating Xcode run
+The mappings are generated from the macOS SDK headers with `rococoa-generator` using libclang from Xcode. The generated
+sources are checked in to `src/main/generated` of the module for each framework. To regenerate after updating Xcode run
 
 ```bash
 mvn -f rococoa/rococoa-generator/pom.xml compile exec:java
@@ -189,8 +190,8 @@ that must be called on the main thread such as AppKit.
 * The Java method name is the selector with colons replaced by underscores such as `setValue_forKey`. A trailing
   underscore is appended to Java keywords such as `new_`.
 * Named enumerations are mapped to a class with constants such as `NSStringCompareOptions`. Anonymous enumerations,
-  constants and global variables are available from `FoundationConstants` and `AppKitConstants`.
-* Functions are available from the JNA libraries `FoundationLibrary` and `AppKitLibrary`.
+  constants and global variables are available from a class named after the framework such as `FoundationConstants`.
+* Functions are available from a JNA library named after the framework such as `FoundationLibrary`.
 * `NSString *` is mapped to `String` except for global variables. `id` is mapped to `ID` for parameters and to
   `NSObject` for return values. Blocks are mapped to `ID`, use `ObjCBlock` to implement them. `char *` and other
   pointers are mapped to `Pointer`, out parameters for objects to `ObjCObjectByReference`.

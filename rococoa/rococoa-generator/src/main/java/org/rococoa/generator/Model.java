@@ -33,7 +33,10 @@ public final class Model {
 
     public enum Framework {
         FOUNDATION("Foundation", "org.rococoa.cocoa.foundation", "rococoa-foundation"),
-        APPKIT("AppKit", "org.rococoa.cocoa.appkit", "rococoa-appkit", FOUNDATION);
+        APPKIT("AppKit", "org.rococoa.cocoa.appkit", "rococoa-appkit", FOUNDATION),
+        QUICKLOOKUI("QuickLookUI", "org.rococoa.cocoa.quicklook", "rococoa-quicklook", FOUNDATION, APPKIT),
+        QUICKLOOKTHUMBNAILING("QuickLookThumbnailing", "org.rococoa.cocoa.quicklook", "rococoa-quicklook", FOUNDATION, APPKIT,
+                QUICKLOOKUI);
 
         public final String library;
         public final String javaPackage;
