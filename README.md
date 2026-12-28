@@ -165,6 +165,18 @@ public interface NSArrayClass extends NSArray._Class {
 NSArray array = Rococoa.createClass("NSArray", NSArrayClass.class).arrayWithObjects(a, b);
 ```
 
+Objective-C classes are only available once their framework is loaded. Generated packages are annotated with
+`@NativeFramework`, and `Rococoa.createClass` and `Rococoa.create` load the frameworks named when a class is not found.
+Types extending a generated class or `_Class` interface use the frameworks of the generated package. For your own
+mappings of other frameworks annotate the package in `package-info.java`
+
+```java
+@NativeFramework("WebKit")
+package com.example.webkit;
+
+import org.rococoa.NativeFramework;
+```
+
 Calls are made on the calling thread. Use `Foundation.runOnMainThread` or `Foundation.callOnMainThread` for APIs
 that must be called on the main thread such as AppKit.
 

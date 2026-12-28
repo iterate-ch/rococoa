@@ -48,10 +48,11 @@ public abstract class Rococoa  {
     private static final Logger logging = Logger.getLogger("org.rococoa.proxy");
 
     /**
-     * Create a Java NSClass representing the Objective-C class with ocClassName
+     * Create a Java NSClass representing the Objective-C class with ocClassName. Loads the
+     * frameworks named with {@link NativeFramework} for the package of type if the class is not found.
      */
     public static <T extends ObjCClass> T createClass(String ocClassName, Class<T> type) {
-        return wrap(Foundation.getClass(ocClassName), type, false);
+        return wrap(FrameworkLoader.getClass(ocClassName, type), type, false);
     }
 
     /**
@@ -91,7 +92,7 @@ public abstract class Rococoa  {
             logging.finest(String.format("creating [%s (%s)].%s(%s)",
                     ocClassName, javaClass.getName(), ocFactoryName, new VarArgsUnpacker(args)));
         }
-        ID ocClass = Foundation.getClass(ocClassName);
+        ID ocClass = FrameworkLoader.getClass(ocClassName, javaClass);
         ID ocInstance = Foundation.send(ocClass, ocFactoryName, ID.class, method, args);
         CFIndex initialRetainCount = Foundation.cfGetRetainCount(ocInstance);
         T result = wrap(ocInstance, javaClass, retain);

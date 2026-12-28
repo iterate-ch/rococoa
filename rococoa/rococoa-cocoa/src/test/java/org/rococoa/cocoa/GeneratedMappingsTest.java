@@ -61,11 +61,13 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
@@ -74,6 +76,27 @@ import static org.junit.Assert.assertTrue;
  * introduced in a later macOS version than running are skipped.
  */
 public class GeneratedMappingsTest extends RococoaTestCase {
+
+    /**
+     * Initializes the classes given as arguments in a process with no framework loaded by other tests
+     */
+    public static final class Loader {
+        public static void main(final String[] args) {
+            for(String name : args) {
+                try {
+                    Class.forName(name);
+                }
+                catch(ClassNotFoundException | LinkageError e) {
+                    Throwable cause = e;
+                    while(cause.getCause() != null) {
+                        cause = cause.getCause();
+                    }
+                    System.out.println("Failure loading " + name + ": " + cause);
+                }
+            }
+            System.out.println("Loaded " + args.length);
+        }
+    }
 
     private static final class Entry {
         final String javaType;
@@ -244,6 +267,47 @@ public class GeneratedMappingsTest extends RococoaTestCase {
             }
         }
         assertEquals(String.join("\n", failures), 0, failures.size());
+    }
+
+    /**
+     * Classes must load their framework. Uses a new process for each package, as frameworks loaded before hide classes
+     * not loading their own.
+     */
+    @Test
+    public void testFrameworksLoaded() throws Exception {
+        final Map<String, List<String>> packages = new TreeMap<>();
+        for(Entry e : entries()) {
+            // Deprecated classes are possibly removed
+            if("class".equals(e.kind) && !e.deprecated && isAvailable(e)) {
+                packages.computeIfAbsent(e.javaType.substring(0, e.javaType.lastIndexOf('.')), k -> new ArrayList<>()).add(e.javaType);
+            }
+        }
+        assertFalse(packages.isEmpty());
+        final List<String> failures = new ArrayList<>();
+        for(Map.Entry<String, List<String>> p : packages.entrySet()) {
+            final List<String> command = new ArrayList<>(Arrays.asList(
+                    Paths.get(System.getProperty("java.home"), "bin", "java").toString(),
+                    "-Djna.library.path=" + System.getProperty("jna.library.path"),
+                    "-cp", System.getProperty("java.class.path"), Loader.class.getName()));
+            command.addAll(p.getValue());
+            final Process process = new ProcessBuilder(command).redirectErrorStream(true).start();
+            final List<String> output = new ArrayList<>();
+            try(BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
+                String line;
+                while((line = reader.readLine()) != null) {
+                    output.add(line);
+                }
+            }
+            assertEquals(p.getKey() + "\n" + String.join("\n", output), 0, process.waitFor());
+            assertTrue(String.join("\n", output), output.contains("Loaded " + p.getValue().size()));
+            output.stream().filter(line -> line.startsWith("Failure loading ")).forEach(failures::add);
+        }
+        if(isStrict()) {
+            assertEquals(String.join("\n", failures), 0, failures.size());
+        }
+        else {
+            failures.forEach(System.err::println);
+        }
     }
 
     @Test
