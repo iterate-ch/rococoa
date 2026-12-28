@@ -19,6 +19,8 @@ on:
       - .github/workflows/mappings.yml
       - rococoa/rococoa-generator/**
       - rococoa/*/src/main/generated/**
+      # Generated types colliding with handwritten classes are skipped or renamed
+      - rococoa/*/src/main/java/**
       - rococoa/*/src/test/resources/**/generated-selectors.txt
 
 permissions:
