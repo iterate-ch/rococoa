@@ -24,6 +24,7 @@
         <module>rococoa-cocoa</module>
         <module>rococoa-core</module>
         <module>rococoa-core/dylib</module>
+        <module>rococoa-coregraphics</module>
         <module>rococoa-direct</module>
         <module>rococoa-ffm</module>
         <module>rococoa-foundation</module>
@@ -144,6 +145,11 @@
             <dependency>
                 <groupId>org.rococoa</groupId>
                 <artifactId>rococoa-appkit</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.rococoa</groupId>
+                <artifactId>rococoa-coregraphics</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

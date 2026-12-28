@@ -33,7 +33,13 @@ public final class Model {
 
     public enum Framework {
         FOUNDATION("Foundation", "org.rococoa.cocoa.foundation", "rococoa-foundation"),
-        APPKIT("AppKit", "org.rococoa.cocoa.appkit", "rococoa-appkit", FOUNDATION);
+        APPKIT("AppKit", "org.rococoa.cocoa.appkit", "rococoa-appkit", FOUNDATION),
+        COREGRAPHICS("CoreGraphics", "org.rococoa.cocoa.coregraphics", "rococoa-coregraphics", FOUNDATION) {
+            @Override
+            public boolean callbacks() {
+                return true;
+            }
+        };
 
         public final String library;
         public final String javaPackage;
