@@ -34,6 +34,7 @@ finally {
 | `rococoa-foundation` | Mappings for Foundation |
 | `rococoa-appkit` | Mappings for AppKit |
 | `rococoa-coregraphics` | Mappings for CoreGraphics |
+| `rococoa-localauthentication` | Mappings for LocalAuthentication |
 | `rococoa-servicemanagement` | Mappings for ServiceManagement |
 | `rococoa-usernotifications` | Mappings for UserNotifications |
 | `rococoa-security` | Mappings for trust and keychain functions of Security |
@@ -149,6 +150,7 @@ Artifacts are available in a repository hosted on Amazon S3. Refer to the
     * `rococoa-foundation` contains the classes, protocols, enumerations, constants and functions of Foundation in the package `org.rococoa.cocoa.foundation`.
     * `rococoa-appkit` contains those of AppKit in the package `org.rococoa.cocoa.appkit` and depends on `rococoa-foundation`.
     * `rococoa-coregraphics` contains the functions, structures, callbacks, enumerations and constants of CoreGraphics in the package `org.rococoa.cocoa.coregraphics` and depends on `rococoa-foundation`.
+    * `rococoa-localauthentication` contains the classes, protocols, enumerations and constants of LocalAuthentication in the package `org.rococoa.cocoa.localauthentication` and depends on `rococoa-foundation`.
     * `rococoa-servicemanagement` contains `SMAppService` and the functions, enumerations and constants of ServiceManagement in the package `org.rococoa.cocoa.servicemanagement` and depends on `rococoa-foundation`.
     * `rococoa-usernotifications` contains the classes, protocols, enumerations and constants of UserNotifications in the package `org.rococoa.cocoa.usernotifications` and depends on `rococoa-foundation`.
     * `rococoa-security` contains the functions and constants of Security for trust and keychain in the package `org.rococoa.cocoa.security` and depends on `rococoa-foundation`.

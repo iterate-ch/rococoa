@@ -29,6 +29,7 @@
         <module>rococoa-ffm</module>
         <module>rococoa-foundation</module>
         <module>rococoa-generator</module>
+        <module>rococoa-localauthentication</module>
         <module>rococoa-quicklook</module>
         <module>rococoa-security</module>
         <module>rococoa-securityinterface</module>
@@ -155,6 +156,11 @@
             <dependency>
                 <groupId>org.rococoa</groupId>
                 <artifactId>rococoa-coregraphics</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.rococoa</groupId>
+                <artifactId>rococoa-localauthentication</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
