@@ -46,7 +46,10 @@ public final class Model {
                 List.of("SecTrust", "kSecTrust", "SecKeychain", "kSecKeychain", "errSec", "SecItemClass", "SecItemAttr",
                         "kSecClass", "kSecAttr", "SecProtocolType", "SecAuthenticationType"), FOUNDATION),
         SECURITYINTERFACE("SecurityInterface", "org.rococoa.cocoa.securityinterface", "rococoa-securityinterface",
-                FOUNDATION, APPKIT);
+                FOUNDATION, APPKIT),
+        QUICKLOOKUI("QuickLookUI", "org.rococoa.cocoa.quicklook", "rococoa-quicklook", FOUNDATION, APPKIT),
+        QUICKLOOKTHUMBNAILING("QuickLookThumbnailing", "org.rococoa.cocoa.quicklook", "rococoa-quicklook", FOUNDATION, APPKIT,
+                QUICKLOOKUI);
 
         public final String library;
         public final String javaPackage;
