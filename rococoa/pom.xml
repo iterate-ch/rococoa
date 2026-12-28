@@ -29,6 +29,8 @@
         <module>rococoa-ffm</module>
         <module>rococoa-foundation</module>
         <module>rococoa-generator</module>
+        <module>rococoa-security</module>
+        <module>rococoa-securityinterface</module>
         <module>rococoa-servicemanagement</module>
         <module>rococoa-usernotifications</module>
     </modules>
@@ -162,6 +164,16 @@
             <dependency>
                 <groupId>org.rococoa</groupId>
                 <artifactId>rococoa-usernotifications</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.rococoa</groupId>
+                <artifactId>rococoa-security</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.rococoa</groupId>
+                <artifactId>rococoa-securityinterface</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
