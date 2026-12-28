@@ -34,6 +34,7 @@ finally {
 | `rococoa-foundation` | Mappings for Foundation |
 | `rococoa-appkit` | Mappings for AppKit |
 | `rococoa-coregraphics` | Mappings for CoreGraphics |
+| `rococoa-servicemanagement` | Mappings for ServiceManagement |
 | `rococoa-cocoa` | No classes of its own. Depends on `rococoa-foundation` and `rococoa-appkit` |
 
 `rococoa-foundation` and `rococoa-appkit` are not part of release 0.11.2 and will first be available in 0.11.3. Until then
@@ -144,6 +145,7 @@ Artifacts are available in a repository hosted on Amazon S3. Refer to the
     * `rococoa-foundation` contains the classes, protocols, enumerations, constants and functions of Foundation in the package `org.rococoa.cocoa.foundation`.
     * `rococoa-appkit` contains those of AppKit in the package `org.rococoa.cocoa.appkit` and depends on `rococoa-foundation`.
     * `rococoa-coregraphics` contains the functions, structures, callbacks, enumerations and constants of CoreGraphics in the package `org.rococoa.cocoa.coregraphics` and depends on `rococoa-foundation`.
+    * `rococoa-servicemanagement` contains `SMAppService` and the functions, enumerations and constants of ServiceManagement in the package `org.rococoa.cocoa.servicemanagement` and depends on `rococoa-foundation`.
 
     See [Mappings](#mappings) for how Objective-C declarations are mapped.
 

@@ -29,6 +29,7 @@
         <module>rococoa-ffm</module>
         <module>rococoa-foundation</module>
         <module>rococoa-generator</module>
+        <module>rococoa-servicemanagement</module>
     </modules>
 
     <developers>
@@ -150,6 +151,11 @@
             <dependency>
                 <groupId>org.rococoa</groupId>
                 <artifactId>rococoa-coregraphics</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.rococoa</groupId>
+                <artifactId>rococoa-servicemanagement</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

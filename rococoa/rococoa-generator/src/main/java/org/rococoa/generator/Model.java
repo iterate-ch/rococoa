@@ -39,7 +39,8 @@ public final class Model {
             public boolean callbacks() {
                 return true;
             }
-        };
+        },
+        SERVICEMANAGEMENT("ServiceManagement", "org.rococoa.cocoa.servicemanagement", "rococoa-servicemanagement", FOUNDATION);
 
         public final String library;
         public final String javaPackage;
