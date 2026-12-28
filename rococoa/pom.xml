@@ -30,6 +30,7 @@
         <module>rococoa-foundation</module>
         <module>rococoa-generator</module>
         <module>rococoa-servicemanagement</module>
+        <module>rococoa-usernotifications</module>
     </modules>
 
     <developers>
@@ -156,6 +157,11 @@
             <dependency>
                 <groupId>org.rococoa</groupId>
                 <artifactId>rococoa-servicemanagement</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.rococoa</groupId>
+                <artifactId>rococoa-usernotifications</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>

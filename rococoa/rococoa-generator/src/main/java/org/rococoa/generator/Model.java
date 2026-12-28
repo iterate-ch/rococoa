@@ -40,7 +40,8 @@ public final class Model {
                 return true;
             }
         },
-        SERVICEMANAGEMENT("ServiceManagement", "org.rococoa.cocoa.servicemanagement", "rococoa-servicemanagement", FOUNDATION);
+        SERVICEMANAGEMENT("ServiceManagement", "org.rococoa.cocoa.servicemanagement", "rococoa-servicemanagement", FOUNDATION),
+        USERNOTIFICATIONS("UserNotifications", "org.rococoa.cocoa.usernotifications", "rococoa-usernotifications", FOUNDATION);
 
         public final String library;
         public final String javaPackage;
